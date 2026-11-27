@@ -1,0 +1,36 @@
+(* Retries, Retry-After and timeouts of Cloudflare_lwt, against a local
+   fault-injection server (base_url). [now] gives the time in seconds. *)
+
+let ( let* ) = Lwt.bind
+module R = Cloudflare_runtime
+
+let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+let run ~now ~base_url =
+  Random.self_init ();
+  let id = Printf.sprintf "%08x" (Random.bits ()) in
+  let buf = Buffer.create 512 in
+  let line fmt = Printf.ksprintf (fun s -> Buffer.add_string buf (s ^ "\n")) fmt in
+  let auth = R.Token "unused" in
+  let case ?timeout ?retry ?(base_url = base_url) name path =
+    let op = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
+    let retries = ref [] in
+    let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
+    let t0 = now () in
+    let* outcome =
+      Lwt.catch
+        (fun () -> Lwt.map (fun h -> Printf.sprintf "ok, server saw %d request(s)" h) (Cloudflare_lwt.run ~base_url ?timeout ?retry ~on_retry ~auth op))
+        (function Cloudflare_lwt.Error e -> Lwt.return (Format.asprintf "error: %a" R.pp_error e) | e -> Lwt.fail e)
+    in
+    line "%-34s %-45s %.1fs" name outcome (now () -. t0);
+    List.iter (fun r -> line "    retry %s" r) (List.rev !retries);
+    Lwt.return ()
+  in
+  let* () = case "503, 503, then 200" "/flaky" in
+  let* () = case "429 with Retry-After: 1" "/ratelimit" in
+  let* () = case "always 503 (2 retries)" "/always503" in
+  let* () = case "400 (not retried)" "/bad" in
+  let* () = case "slow (3s), timeout 1s, no retry" ~timeout:1. ~retry:Cloudflare_lwt.no_retry "/slow" in
+  let* () = case "slow (3s), timeout 5s" ~timeout:5. "/slow" in
+  let* () = case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_lwt.default_retry with initial_delay = 0.2 } "/x" in
+  Lwt.return (Buffer.contents buf)

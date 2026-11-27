@@ -51,6 +51,16 @@ let print_records ~zone_name =
   envelope, or a `'a Cloudflare_runtime.page` for paginated lists.
 - **Failures** are Lwt failures with `Cloudflare_lwt.Error` (`Api` for API
   errors with their codes, `Unexpected`, `Transport`, `Runtime`).
+- **Retries and timeouts:** as in Cloudflare's official SDKs, requests are
+  retried on transport errors and on HTTP 408, 409, 429 and 5xx.
+  - By default there are 2 retries, with exponential backoff and jitter,
+    from 0.5 s up to 8 s.
+  - A `Retry-After` header is honoured.
+  - Each attempt times out after 60 s by default.
+  - `run`, `fold_pages` and `all` take `?timeout`, `?retry` (e.g.
+    `Cloudflare_lwt.no_retry`) and `?on_retry` (for logging).
+  - `examples/robust_check` checks all this against a fault-injection
+    server, natively (curl, cohttp) and in Workers (fetch, js and wasm).
 - **Same code natively and in a Worker:** `examples/lwt_demo/demo.ml` is
   linked with the curl backend in `native.ml` and with the fetch backend in
   `worker.ml`.
@@ -93,6 +103,10 @@ let () =
   - An exception escaping a raw `Js.wrap_callback` is still opaque; fixing
     that needs js_of_ocaml/wasm_of_ocaml (or `Promise.error_of_exn`) to
     produce a JS `Error`.
+- **Global scope:** Workers forbid random number generation, timers and
+  I/O at global scope, i.e. during OCaml module initialisation. Seed
+  `Random` inside handlers (`Cloudflare_lwt` seeds its retry jitter
+  lazily).
 - **Effects mode:** use `--effects=double-translation` for wasm_of_ocaml
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
@@ -214,7 +228,6 @@ locations.
 
 - **Untyped results:** about 640 types are left as `Jsont.json`, mostly
   unions without a tag. They need try-each decoding, as the Go SDK does.
-- **REST robustness:** no retries, rate-limit (429) handling or timeouts.
 - **Streaming on the REST side**, natively.
 - **Queues**, and the `queue` handler.
 - **Worker-only APIs:** Durable Objects (they need JS class exports),
