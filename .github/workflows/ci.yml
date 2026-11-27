@@ -1,0 +1,56 @@
+# Build and test the OCaml packages of cfgen/.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  native:
+    # Packages with released dependencies only.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cfgen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: >
+          opam install --deps-only --with-test ./cloudflare-api.opam
+          ./cloudflare-api-lwt.opam ./cloudflare-api-lwt-curl.opam
+          ./cloudflare-api-lwt-cohttp.opam ./cloudflare-services.opam ./cfgen.opam
+          ocamlformat.0.30.0
+      - run: >
+          opam exec -- dune build
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-services,cfgen
+          @install
+      - run: opam exec -- dune test test
+      # api/ must be what gen-api.sh produces from spec/ and overrides.json.
+      - run: opam exec -- ./gen-api.sh && git diff --stat --exit-code -- api
+
+  js:
+    # cloudflare-api-lwt-js and cloudflare-worker need js_of_ocaml's
+    # development version (Js_of_ocaml.Fetch, Js_of_ocaml.Promise,
+    # Js_of_ocaml_lwt.Promise). Enable once it is published, and set the
+    # repository to pin below.
+    if: false
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cfgen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev binaryen
+      - run: |
+          for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
+            opam pin add -n $p "git+https://github.com/ocsigen/js_of_ocaml.git#master"
+          done
+      - run: opam install --deps-only ./cloudflare-api-lwt-js.opam ./cloudflare-worker.opam
+      - run: opam exec -- dune build @install
+      - run: opam exec -- dune build --profile release ./examples/kv_check/dist ./examples/kv_check/dist-js

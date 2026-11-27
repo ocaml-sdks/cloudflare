@@ -1,4 +1,4 @@
 (library
  (name d1_binding)
- (public_name cfgen.d1.binding)
+ (public_name cloudflare-worker.d1)
  (libraries cloudflare_d1 cloudflare_lwt cloudflare_runtime js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw))

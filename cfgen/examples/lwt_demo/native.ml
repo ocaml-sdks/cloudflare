@@ -22,7 +22,7 @@ let () =
           Ok
             (Lwt_main.run
                (Cloudflare_lwt.run ~base_url:("https://" ^ host) ~auth:(Cloudflare_runtime.Token "not-a-token")
-                  (Cloudflare_zones.Zones.list ())))
+                  (Cloudflare_api_zones.list ())))
         with Cloudflare_lwt.Error e -> Error e
       in
       Printf.printf "TLS %-26s %s\n" host

@@ -1,4 +1,4 @@
 (library
  (name cloudflare_stream)
- (public_name cfgen.stream)
+ (public_name cloudflare-worker.stream)
  (libraries js_of_ocaml js_of_ocaml-lwt lwt))

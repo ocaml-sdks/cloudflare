@@ -1,5 +1,5 @@
 module R = Cloudflare_runtime
-module Api = Cloudflare_r2_rest_api.R2_objects
+module Api = Cloudflare_api_r2.Objects
 
 type t = { base_url : string option; auth : R.auth; account_id : string; bucket : string }
 

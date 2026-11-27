@@ -1,4 +1,4 @@
-open Cloudflare_dns_records.Dns_records
+open Cloudflare_api_dns.Records
 
 type any_op = Op : 'a Cloudflare_runtime.op -> any_op
 

@@ -1,4 +1,4 @@
-open Cloudflare_dns_records.Dns_records
+open Cloudflare_api_dns.Records
 
 let decode : type a. a Cloudflare_runtime.op -> string -> (a, string) result =
  fun op s ->

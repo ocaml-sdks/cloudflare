@@ -2,8 +2,8 @@
    cfgen.lwt.unix or cfgen.lwt.js. *)
 
 module R = Cloudflare_runtime
-module Dns = Cloudflare_dns_records.Dns_records
-module Zones = Cloudflare_zones.Zones
+module Dns = Cloudflare_api_dns.Records
+module Zones = Cloudflare_api_zones
 
 let ( let* ) = Lwt.bind
 

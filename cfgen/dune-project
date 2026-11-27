@@ -1,2 +1,54 @@
-(lang dune 3.17)
+(lang dune 3.18)
 (using directory-targets 0.1)
+(name cloudflare-ocaml)
+(generate_opam_files true)
+(license ISC)
+(maintenance_intent "(latest)")
+
+(package
+ (name cloudflare-api)
+ (synopsis "Bindings for the whole Cloudflare REST API, generated from its OpenAPI specification")
+ (description "One library per area of the API (cloudflare-api.dns, cloudflare-api.zones, ...). Operations describe requests and decode responses with jsont codecs, without performing any I/O: run them with cloudflare-api-lwt.")
+ (depends (ocaml (>= 5.1)) dune (jsont (>= 0.4.0)) (bytesrw (>= 0.1))))
+
+(package
+ (name cloudflare-api-lwt)
+ (synopsis "Run Cloudflare API operations with Lwt, natively and in Cloudflare Workers")
+ (description "A dune virtual library: link one of cloudflare-api-lwt-curl, cloudflare-api-lwt-cohttp (native) or cloudflare-api-lwt-js (js_of_ocaml / wasm_of_ocaml).")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (lwt (>= 5.7))))
+
+(package
+ (name cloudflare-api-lwt-curl)
+ (synopsis "libcurl backend for cloudflare-api-lwt")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api-lwt (= :version)) (ezcurl (>= 0.4)) (lwt (>= 5.7))))
+
+(package
+ (name cloudflare-api-lwt-cohttp)
+ (synopsis "cohttp-lwt-unix backend for cloudflare-api-lwt")
+ (description "With OpenSSL 4, needs ssl >= 0.8.1.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api-lwt (= :version)) (cohttp-lwt-unix (>= 6.0)))
+ (conflicts (ssl (< 0.8.1))))
+
+(package
+ (name cloudflare-api-lwt-js)
+ (synopsis "fetch backend for cloudflare-api-lwt (js_of_ocaml / wasm_of_ocaml)")
+ (description "Needs the js_of_ocaml development version (Js_of_ocaml.Fetch, Js_of_ocaml.Promise, Js_of_ocaml_lwt.Promise.to_lwt).")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api-lwt (= :version)) js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt))
+
+(package
+ (name cloudflare-services)
+ (synopsis "Workers KV, R2 and D1, with one interface for Worker bindings and the REST API")
+ (description "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S and their implementations over the REST API (usable anywhere). The implementations over Worker bindings are in cloudflare-worker.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-api-lwt (= :version)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
+
+(package
+ (name cloudflare-worker)
+ (synopsis "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)")
+ (description "Handlers (fetch, scheduled), requests and responses, streams, Worker bindings for KV, R2 and D1, and worker-bundle, which turns compiled OCaml into a Worker.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt-js (= :version)) js_of_ocaml js_of_ocaml-lwt (jsont (>= 0.4.0)) (lwt (>= 5.7))))
+
+(package
+ (name cfgen)
+ (synopsis "Generator of the Cloudflare API bindings (development tool)")
+ (description "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen-api.sh), and typed Worker environments from wrangler configurations (cfgen-env).")
+ (depends (ocaml (>= 5.1)) dune (cmarkit (>= 0.3)) (yojson (>= 2.0))))

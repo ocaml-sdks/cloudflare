@@ -26,7 +26,7 @@ let () =
       let g = Dns.read_file gen_payload in
       let gjs = Jstr.of_string g in
       let codec =
-        match (Cloudflare_dns_records.Dns_records.list ~zone_id:"z" ()).response with
+        match (Cloudflare_api_dns.Records.list ~zone_id:"z" ()).response with
         | Cloudflare_runtime.Json t -> t
       in
       (match Jsont_brr.decode codec gjs with Ok _ -> () | Error e -> failwith (Jstr.to_string (Jv.Error.message e)));

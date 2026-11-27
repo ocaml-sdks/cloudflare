@@ -15,7 +15,7 @@ let () =
   | [| _; _; gen_payload |] ->
       let g = Dns.read_file gen_payload in
       let codec =
-        match (Cloudflare_dns_records.Dns_records.list ~zone_id:"z" ()).response with
+        match (Cloudflare_api_dns.Records.list ~zone_id:"z" ()).response with
         | Cloudflare_runtime.Json t -> t
       in
       (match Jsont_bytesrw.decode_string codec g with

@@ -1,4 +1,4 @@
 (library
  (name d1_rest)
- (public_name cfgen.d1.rest)
- (libraries cloudflare_d1 cloudflare_lwt cloudflare_runtime cloudflare_d1_rest_api lwt jsont))
+ (public_name cloudflare-services.d1.rest)
+ (libraries cloudflare_d1 cloudflare_lwt cloudflare_runtime cloudflare_api_d1 lwt jsont))

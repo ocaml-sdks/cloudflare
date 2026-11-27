@@ -3,7 +3,7 @@
 (executable
  (name worker_bundle)
  (public_name worker-bundle)
- (package cfgen))
+ (package cloudflare-worker))
 
 (rule
  (target shim_files.ml)

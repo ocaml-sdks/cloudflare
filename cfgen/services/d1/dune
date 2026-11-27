@@ -1,4 +1,4 @@
 (library
  (name cloudflare_d1)
- (public_name cfgen.d1)
+ (public_name cloudflare-services.d1)
  (libraries lwt jsont))

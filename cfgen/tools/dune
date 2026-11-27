@@ -3,10 +3,5 @@
 (executable
  (name decode_live)
  (modules decode_live)
- (libraries cloudflare_dns_records cloudflare_runtime jsont jsont.bytesrw))
+ (libraries cloudflare_api_dns cloudflare_runtime jsont jsont.bytesrw))
 
-; cf_dns ZONE [PER_PAGE]: list a zone's DNS records against the live API.
-(executable
- (name cf_dns)
- (modules cf_dns)
- (libraries cloudflare_dns_records cloudflare_zones cloudflare_runtime cloudflare_curl))

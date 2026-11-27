@@ -1,2 +1,1 @@
-; wholespec/ is a separate dune project (see wholespec/run.sh).
-(dirs :standard \ wholespec node_modules)
+(dirs :standard \ node_modules)

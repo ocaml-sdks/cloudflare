@@ -6,7 +6,7 @@
 (executable
  (name native)
  (modules native)
- (libraries dns jsont.bytesrw cloudflare_dns_records))
+ (libraries dns jsont.bytesrw cloudflare_api_dns))
 
 (executable
  (name wasm)
@@ -14,4 +14,4 @@
  (modes js wasm)
  (js_of_ocaml (flags (:standard --effects=%{env:JSEFFECTS=disabled})))
  (wasm_of_ocaml (flags (:standard --effects=%{env:EFFECTS=jspi})))
- (libraries dns jsont.bytesrw jsont.brr brr cloudflare_dns_records))
+ (libraries dns jsont.bytesrw jsont.brr brr cloudflare_api_dns))

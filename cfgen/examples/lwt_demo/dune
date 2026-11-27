@@ -3,12 +3,12 @@
  (name lwt_demo)
  (modules demo)
  (wrapped false)
- (libraries cloudflare_lwt cloudflare_runtime cloudflare_dns_records cloudflare_zones lwt))
+ (libraries cloudflare_lwt cloudflare_runtime cloudflare_api_dns cloudflare_api_zones lwt))
 
 (executable
  (name native)
  (modules native)
- (libraries lwt_demo cloudflare_lwt_unix cloudflare_zones lwt.unix))
+ (libraries lwt_demo cloudflare_lwt_unix cloudflare_api_zones lwt.unix))
 
 ; The same program with the cohttp-lwt-unix backend.
 (rule (copy native.ml native_cohttp.ml))
@@ -16,7 +16,7 @@
 (executable
  (name native_cohttp)
  (modules native_cohttp)
- (libraries lwt_demo cloudflare_lwt_cohttp cloudflare_zones lwt.unix))
+ (libraries lwt_demo cloudflare_lwt_cohttp cloudflare_api_zones lwt.unix))
 
 (executable
  (name worker)

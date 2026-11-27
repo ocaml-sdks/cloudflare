@@ -1,6 +1,6 @@
 module R = Cloudflare_runtime
-module Keys = Cloudflare_kv_rest_api.Kv_keys
-module Metadata = Cloudflare_kv_rest_api.Kv_metadata
+module Keys = Cloudflare_api_kv.Keys
+module Metadata = Cloudflare_api_kv.Metadata
 
 type t = { base_url : string option; auth : R.auth; account_id : string; namespace_id : string }
 
