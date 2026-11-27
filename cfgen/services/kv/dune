@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_kv)
+ (public_name cfgen.kv)
+ (libraries lwt jsont jsont.bytesrw))

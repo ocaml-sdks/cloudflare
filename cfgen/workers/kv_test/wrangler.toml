@@ -1,0 +1,7 @@
+name = "kv-binding-test"
+main = "dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "local-kv-test"

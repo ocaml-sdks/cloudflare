@@ -1,0 +1,4 @@
+opam-version: "2.0"
+synopsis: "Generate OCaml bindings for the Cloudflare API from its OpenAPI spec (prototype)"
+depends: ["ocaml" "dune" "cmarkit" "yojson" "jsont"]
+build: ["dune" "build" "-p" name "-j" jobs]

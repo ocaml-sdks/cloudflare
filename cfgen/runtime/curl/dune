@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_curl)
+ (public_name cfgen.curl)
+ (libraries cloudflare_runtime ezcurl))

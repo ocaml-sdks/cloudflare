@@ -1,0 +1,5 @@
+(library
+ (name kv_binding)
+ (public_name cfgen.kv.binding)
+ (libraries cloudflare_kv cloudflare_lwt cloudflare_runtime js_of_ocaml js_of_ocaml-lwt lwt jsont)
+ (preprocess (pps js_of_ocaml-ppx)))

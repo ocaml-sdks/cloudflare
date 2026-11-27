@@ -1,0 +1,20 @@
+== decode list response
+  example.com       ttl=1      A 198.51.100.4
+  example.com       ttl=3600   MX mx.example.com (priority 10)
+  example.com       ttl=1      CAA flags=0 tag=issue value=letsencrypt.org
+  sub.example.com   ttl=86400  NS
+  new.example.com   ttl=1      unknown type, other members: {"content":"something","settings":{}}
+  result_info: page 1, total_count 5
+== decode with "comment": null (made nullable by overrides.json)
+  ok
+== build a request
+  path: /zones/z%2F1/dns_records
+  query: type=MX&match=all&tag=env:prod&page=2&per_page=50&order=name&direction=desc
+== encode a request body (create)
+  {"type":"MX","comment":"Mail","name":"example.com","ttl":3600,"content":"mx.example.com","priority":10}
+== export returns text
+  Text
+== encode an unknown-type record (Other)
+  {"type":"","name":"x.example.com","content":"z"}
+== lenient decoding: required string null, required bool absent
+  name="" proxied=false comment=None

@@ -1,0 +1,9 @@
+; EFFECTS selects the effect implementation: double-translation (default), cps or jspi.
+; With jspi, effect handlers cannot be used inside the fetch handler.
+(executable
+ (name worker)
+ (modes wasm)
+ (libraries js_of_ocaml)
+ (preprocess (pps js_of_ocaml-ppx))
+ (wasm_of_ocaml
+  (flags (:standard --effects=%{env:EFFECTS=double-translation}))))

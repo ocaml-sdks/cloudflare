@@ -1,0 +1,4 @@
+(library
+ (name r2_rest)
+ (public_name cfgen.r2.rest)
+ (libraries cloudflare_r2 cloudflare_lwt cloudflare_runtime cloudflare_r2_rest_api lwt jsont))

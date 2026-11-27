@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_r2)
+ (public_name cfgen.r2)
+ (libraries lwt))

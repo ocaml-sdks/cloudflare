@@ -1,0 +1,12 @@
+; decode_live OP FILE: decode a saved API response with the generated codec
+; for operation OP, and report the first decoding error, if any.
+(executable
+ (name decode_live)
+ (modules decode_live)
+ (libraries cloudflare_dns_records cloudflare_runtime jsont jsont.bytesrw))
+
+; cf_dns ZONE [PER_PAGE]: list a zone's DNS records against the live API.
+(executable
+ (name cf_dns)
+ (modules cf_dns)
+ (libraries cloudflare_dns_records cloudflare_zones cloudflare_runtime cloudflare_curl))

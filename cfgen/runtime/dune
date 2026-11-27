@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_runtime)
+ (public_name cfgen.runtime)
+ (libraries jsont jsont.bytesrw))

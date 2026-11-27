@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_brr)
+ (public_name cfgen.brr)
+ (libraries cloudflare_runtime brr))

@@ -1,0 +1,5 @@
+; Output of `cfgen --all` (see ../run.sh), with a copy of the runtime.
+(library
+ (name cloudflare_all)
+ (libraries jsont jsont.bytesrw)
+ (flags (:standard -w -a)))

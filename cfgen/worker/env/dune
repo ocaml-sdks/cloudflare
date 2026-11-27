@@ -1,0 +1,7 @@
+; cfgen-env ENV.json MODULE_DIR: typed accessors for a Worker's bindings,
+; from the extracted output of `wrangler types` (see gen-env.sh).
+(executable
+ (name cfgen_env)
+ (public_name cfgen-env)
+ (package cfgen)
+ (libraries cfgen yojson))

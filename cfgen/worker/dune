@@ -1,0 +1,6 @@
+; Runtime support for Workers written in OCaml (js_of_ocaml / wasm_of_ocaml).
+(library
+ (name cloudflare_worker)
+ (public_name cfgen.worker)
+ (libraries js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
+ (preprocess (pps js_of_ocaml-ppx)))

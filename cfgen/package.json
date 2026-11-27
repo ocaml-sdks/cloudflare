@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Node tools used by cfgen: wrangler (local dev, types) and TypeScript (declaration extractor).",
+  "devDependencies": {
+    "wrangler": "4.168.0",
+    "typescript": "5.9.3"
+  }
+}

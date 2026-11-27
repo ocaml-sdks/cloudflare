@@ -1,0 +1,11 @@
+(library
+ (name cfgen)
+ (modules markdown_odoc normalise emit overrides)
+ (libraries cmarkit yojson str))
+
+(executable
+ (name main)
+ (public_name cfgen)
+ (package cfgen)
+ (modules main)
+ (libraries cfgen yojson))

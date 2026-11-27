@@ -1,0 +1,20 @@
+; Regenerate with: dune build @gen --auto-promote
+(rule
+ (alias gen)
+ (targets dns_records.ml dns_records.mli)
+ (mode promote)
+ (deps
+  (:spec %{project_root}/spec/openapi.json)
+  %{project_root}/.ocamlformat
+  (:overrides %{project_root}/overrides.json))
+ (action
+  (progn
+   (setenv CFGEN_OVERRIDES %{overrides}
+    (run %{exe:../../gen/main.exe} %{spec} dns.records dns-records_ dns_records . "DNS records"))
+   (run ocamlformat -i dns_records.ml dns_records.mli))))
+
+(library
+ (name cloudflare_dns_records)
+ (public_name cfgen.dns_records)
+ (libraries cloudflare_runtime jsont)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70)))

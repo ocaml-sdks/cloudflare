@@ -1,0 +1,29 @@
+(* /      the R2 scenario through the binding (Env.bucket), plus custom metadata
+   /rest?account=ID&bucket=NAME (with "Authorization: Bearer ...")
+          the same scenario through the REST API *)
+open Cloudflare_worker
+
+module Binding_check = Check.Make (R2_binding)
+module Rest_check = Check.Make (R2_rest)
+
+let fetch req env _ctx =
+  match Request.path req with
+  | "/rest" -> (
+      match (Request.query req "account", Request.query req "bucket", Request.header req "authorization") with
+      | Some account_id, Some bucket, Some a when String.starts_with ~prefix:"Bearer " a ->
+          let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
+          Lwt.map Response.text (Rest_check.run (R2_rest.v ~auth ~account_id ~bucket ()))
+      | _ -> Lwt.return (Response.text ~status:400 "need ?account=&bucket= and a Bearer token\n"))
+  | _ ->
+      let b = Env.bucket env in
+      let ( let* ) = Lwt.bind in
+      let* report = Binding_check.run b in
+      let* () = R2_binding.put_with_metadata ~custom_metadata:[ ("owner", "ocaml") ] b "cfgen-test/meta" "x" in
+      let* m = R2_binding.custom_metadata b "cfgen-test/meta" in
+      let* () = R2_binding.delete b "cfgen-test/meta" in
+      Lwt.return
+        (Response.text
+           (report ^ Printf.sprintf "binding only, custom metadata: %s\n"
+              (match m with Some l -> String.concat "," (List.map (fun (k, v) -> k ^ "=" ^ v) l) | None -> "None")))
+
+let () = run ~fetch ()

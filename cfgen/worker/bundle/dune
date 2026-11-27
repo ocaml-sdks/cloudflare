@@ -1,0 +1,20 @@
+; worker-bundle IN.bc.js|IN.bc.wasm.js OUTDIR: turn js_of_ocaml or
+; wasm_of_ocaml output into a Worker directory (entry point index.js).
+(executable
+ (name worker_bundle)
+ (public_name worker-bundle)
+ (package cfgen))
+
+(rule
+ (target shim_files.ml)
+ (deps ../shim/index.js ../shim/prelude.js ../shim/postlude.js)
+ (action
+  (with-stdout-to %{target}
+   (progn
+    (echo "let index_js = {shim|")
+    (cat ../shim/index.js)
+    (echo "|shim}\nlet prelude_js = {shim|")
+    (cat ../shim/prelude.js)
+    (echo "|shim}\nlet postlude_js = {shim|")
+    (cat ../shim/postlude.js)
+    (echo "|shim}\n")))))

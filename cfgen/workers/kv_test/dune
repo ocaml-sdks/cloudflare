@@ -1,0 +1,16 @@
+; Hand-written KV binding, exercised in local workerd with js_of_ocaml and
+; wasm_of_ocaml (see build.sh).
+(executable
+ (name worker)
+ (modules worker kv)
+ (modes js wasm)
+ (libraries brr jsont jsont.bytesrw)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(executable
+ (name int_check)
+ (modules int_check)
+ (modes js wasm)
+ (libraries brr))
+(dirs :standard \ dist)

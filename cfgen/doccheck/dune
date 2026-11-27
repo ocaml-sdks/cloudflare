@@ -1,0 +1,5 @@
+; Throwaway check: every description in the spec, converted, must go
+; through odoc without warnings.
+(executable
+ (name doccheck)
+ (libraries cfgen yojson))
