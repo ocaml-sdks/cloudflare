@@ -10,8 +10,10 @@
 
 (** Specifies the duration in milliseconds or as a string like '5 minutes'. *)
 module Create_body_item_instance_retention_error_retention : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Specifies the duration in milliseconds.","type":"integer"}], [{"example":"5 minutes","pattern":"^(\\\\d+)\\\\s+(second|minute|hour|day|week|month|year)s?$","type":"string"}]. *)
+  type t =
+    | Int of int  (** Specifies the duration in milliseconds. *)
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +21,10 @@ end
 
 (** Specifies the duration in milliseconds or as a string like '5 minutes'. *)
 module Create_body_item_instance_retention_success_retention : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Specifies the duration in milliseconds.","type":"integer"}], [{"example":"5 minutes","pattern":"^(\\\\d+)\\\\s+(second|minute|hour|day|week|month|year)s?$","type":"string"}]. *)
+  type t =
+    | Int of int  (** Specifies the duration in milliseconds. *)
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

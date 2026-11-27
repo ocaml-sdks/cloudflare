@@ -8,10 +8,388 @@
 
 (** {1 Types} *)
 
+(** The type of DNS record associated with the application. *)
+module Dns_type : sig
+  type t =
+    | CNAME
+    | ADDRESS
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The name and type of DNS record for the Spectrum application. *)
+module Dns : sig
+  type t = {
+    name : string option;
+        (** The name of the DNS record associated with the application.
+
+Example: [ssh.example.com]. *)
+    type_ : Dns_type.t option;
+        (** The type of DNS record associated with the application.
+
+Example: [CNAME]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The IP versions supported for inbound connections on Spectrum anycast IPs. *)
+module Edge_ips_Dynamic_connectivity : sig
+  type t =
+    | All
+    | Ipv4
+    | Ipv6
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Edge_ips_Dynamic : sig
+  type t = {
+    connectivity : Edge_ips_Dynamic_connectivity.t option;
+        (** The IP versions supported for inbound connections on Spectrum anycast IPs.
+
+Example: [all]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"dynamic\"] in {!Edge_ips.t}."]
+
+module Edge_ips_Static : sig
+  type t = {
+    ips : string list option;
+        [@ocaml.doc
+          "The array of customer owned IPs we broadcast via anycast for this \
+           hostname and application.\n\n\
+           Example: [[\"192.0.2.1\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"static\"] in {!Edge_ips.t}."]
+
+(** The anycast edge IP configuration for the hostname of this application. *)
+module Edge_ips : sig
+  type case =
+    | Dynamic of Edge_ips_Dynamic.t
+    | Static of Edge_ips_Static.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated. Holds
+            the object's other members; the [type] value itself is not kept. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Origin_dns_type : sig
+  type t =
+    | M
+    | A
+    | AAAA
+    | SRV
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "The type of DNS record associated with the origin. \"\" is used to specify \
+   a combination of A/AAAA records."]
+
+(** The name and type of DNS record for the Spectrum application. *)
+module Origin_dns : sig
+  type t = {
+    name : string option;
+        (** The name of the DNS record associated with the origin.
+
+Example: [origin.example.com]. *)
+    ttl : int option;
+        (** The TTL of our resolution of your DNS record in seconds. *)
+    type_ : Origin_dns_type.t option;
+        [@ocaml.doc
+          "The type of DNS record associated with the origin. \"\" is used to \
+           specify a combination of A/AAAA records.\n\n\
+           Example: []."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Origin_port : sig
+  type t =
+    | Int of int
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "The destination port at the origin. Only specified in conjunction with \
+   origin_dns. May use an integer to specify a single origin port, for example \
+   [1000], or a string to specify a range of origin ports, for example \
+   [\"1000-2000\"]. Notes: If specifying a port range, the number of ports in \
+   the range must match the number of ports specified in the \"protocol\" \
+   field."]
+
+(** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. *)
+module Origin_worker_status : sig
+  type t =
+    | Available
+    | Not_found
+    | Unknown
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Enables Proxy Protocol to the origin. Refer to {{:https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/} Enable Proxy protocol} for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. *)
+module Proxy_protocol : sig
+  type t =
+    | Off
+    | V1
+    | V2
+    | Simple
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The type of TLS termination associated with the application. *)
+module Tls : sig
+  type t =
+    | Off
+    | Flexible
+    | Full
+    | Strict
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Traffic_type : sig
+  type t =
+    | Direct
+    | Http
+    | Https
+    | Worker
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Determines how data travels from the edge to your origin. When set to \
+   \"direct\", Spectrum will send traffic directly to your origin, and the \
+   application's type is derived from the [protocol]. When set to \"http\" or \
+   \"https\", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends \
+   traffic to your origin, and the application type matches this property \
+   exactly. When set to \"worker\", traffic is sent to the Worker specified by \
+   [origin_worker_id]."]
+
+(** An alternative of {!List_result.t}. *)
+module App_config : sig
+  type t = {
+    created_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    id : string;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    modified_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    argo_smart_routing : bool option;
+        [@ocaml.doc
+          "Enables Argo Smart Routing for this application. Notes: Only \
+           available for TCP or UDP applications with traffic_type set to \
+           \"direct\".\n\n\
+           Example: [true]."]
+    dns : Dns.t;
+        (** The name and type of DNS record for the Spectrum application. *)
+    edge_alpn_protocols : string list option;
+        [@ocaml.doc
+          "ALPN protocol IDs the edge offers on client TLS connections, in \
+           preference order, for example [[\"h2\"]] for gRPC or \
+           [[\"postgresql\"]] for PostgreSQL direct TLS. When set, clients \
+           that offer none of these protocols, or no ALPN at all, are \
+           disconnected. Empty means no ALPN. Notes: Requires tls \
+           \"flexible\", \"full\" or \"strict\", and is not available with \
+           traffic_type \"ftp\". IDs are case-sensitive and unique, each 1 to \
+           255 bytes; the list encodes to at most 65535 bytes, counting each \
+           ID plus one length byte.\n\n\
+           Example: [[\"h2\"]]."]
+    edge_ips : Edge_ips.t option;
+        (** The anycast edge IP configuration for the hostname of this application. *)
+    ip_firewall : bool option;
+        (** Enables IP Access Rules for this application. Notes: Only available for TCP applications.
+
+Example: [false]. *)
+    origin_direct : string list option;
+        (** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. *)
+    origin_dns : Origin_dns.t option;
+        (** The name and type of DNS record for the Spectrum application. *)
+    origin_port : Origin_port.t option;
+        [@ocaml.doc
+          "The destination port at the origin. Only specified in conjunction \
+           with origin_dns. May use an integer to specify a single origin \
+           port, for example [1000], or a string to specify a range of origin \
+           ports, for example [\"1000-2000\"]. Notes: If specifying a port \
+           range, the number of ports in the range must match the number of \
+           ports specified in the \"protocol\" field.\n\n\
+           Example: [22]."]
+    origin_worker_id : string option;
+        [@ocaml.doc
+          "Optional Worker script tag (worker ID) to use as the application's \
+           origin. Requires traffic_type \"worker\"; mutually exclusive with \
+           origin_direct, origin_dns, origin_port, proxy_protocol, and \
+           argo_smart_routing. For TCP applications, tls may be \"off\" or \
+           \"flexible\"; UDP applications require tls \"off\".\n\n\
+           Example: [277b7815c871434b960b60729659000a]."]
+    origin_worker_name : string option;
+        (** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. *)
+    origin_worker_status : Origin_worker_status.t option;
+        (** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. *)
+    protocol : string;
+        [@ocaml.doc
+          "The port configuration at Cloudflare's edge. May specify a single \
+           port, for example [\"tcp/1000\"], or a range of ports, for example \
+           [\"tcp/1000-2000\"].\n\n\
+           Example: [tcp/22]."]
+    proxy_protocol : Proxy_protocol.t option;
+        (** Enables Proxy Protocol to the origin. Refer to {{:https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/} Enable Proxy protocol} for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
+
+Example: [off]. *)
+    tls : Tls.t option;
+        (** The type of TLS termination associated with the application.
+
+Example: [off]. *)
+    traffic_type : Traffic_type.t;
+        [@ocaml.doc
+          "Determines how data travels from the edge to your origin. When set \
+           to \"direct\", Spectrum will send traffic directly to your origin, \
+           and the application's type is derived from the [protocol]. When set \
+           to \"http\" or \"https\", Spectrum will apply Cloudflare's \
+           HTTP/HTTPS features as it sends traffic to your origin, and the \
+           application type matches this property exactly. When set to \
+           \"worker\", traffic is sent to the Worker specified by \
+           [origin_worker_id].\n\n\
+           Example: [direct]."]
+    virtual_network_id : string option;
+        (** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
+
+Example: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_result.t}. *)
+module Paygo_app_config : sig
+  type t = {
+    created_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    id : string;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    modified_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    dns : Dns.t;
+        (** The name and type of DNS record for the Spectrum application. *)
+    origin_direct : string list option;
+        (** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. *)
+    origin_worker_id : string option;
+        [@ocaml.doc
+          "Optional Worker script tag (worker ID) to use as the application's \
+           origin. Requires traffic_type \"worker\"; mutually exclusive with \
+           origin_direct, origin_dns, origin_port, proxy_protocol, and \
+           argo_smart_routing. For TCP applications, tls may be \"off\" or \
+           \"flexible\"; UDP applications require tls \"off\".\n\n\
+           Example: [277b7815c871434b960b60729659000a]."]
+    origin_worker_name : string option;
+        (** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. *)
+    origin_worker_status : Origin_worker_status.t option;
+        (** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. *)
+    protocol : string;
+        [@ocaml.doc
+          "The port configuration at Cloudflare's edge. May specify a single \
+           port, for example [\"tcp/1000\"], or a range of ports, for example \
+           [\"tcp/1000-2000\"].\n\n\
+           Example: [tcp/22]."]
+    traffic_type : string option;
+        [@ocaml.doc
+          "Determines how traffic is sent to the origin. If absent or empty, \
+           defaults to \"direct\". Direct mode uses origin_direct. Worker mode \
+           requires origin_worker_id, TCP or UDP with a single port, and CNAME \
+           DNS; origin_worker_id and origin_direct are mutually exclusive. A \
+           PAYG zone may have at most one Worker application per transport \
+           (one TCP and one UDP); creating another for the same transport, or \
+           converting another application to Worker while that quota is full, \
+           is rejected with error code 11034 and HTTP status 400."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"items":{"$ref":"#/components/schemas/spectrum-config_app_config"},"type":"array"}], [{"items":{"$ref":"#/components/schemas/spectrum-config_paygo_app_config"},"minItems":1,"type":"array"}]. *)
+  type t =
+    | List of App_config.t list
+    | List_2 of Paygo_app_config.t list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -56,8 +434,10 @@ end
 
 (** Request body of {!val-create}. *)
 module Update_app_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [app_config], [paygo_app_config]. *)
+  type t =
+    | App_config of App_config.t
+    | Paygo_app_config of Paygo_app_config.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -65,8 +445,10 @@ end
 
 (** Response of {!val-create}. *)
 module Create_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [app_config], [paygo_app_config]. *)
+  type t =
+    | App_config of App_config.t
+    | Paygo_app_config of Paygo_app_config.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

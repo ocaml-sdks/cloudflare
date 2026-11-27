@@ -185,8 +185,10 @@ end
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [configuration], [{"enum":[null],"nullable":true,"type":"object"}]. *)
+  type t =
+    | Configuration of Configuration.t  (** Cloudflare Tunnel configuration *)
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

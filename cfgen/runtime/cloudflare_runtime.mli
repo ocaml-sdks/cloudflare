@@ -97,6 +97,40 @@ val next_page : 'a page op -> 'a page -> 'a page op option
     request that returned [p], or [None] if [p] is the last page. Uses the
     cursor when the response has one, and the page number otherwise. *)
 
+(** {1 Untagged unions}
+
+    Used by generated code for [oneOf]/[anyOf] schemas without a tag:
+    alternatives are chosen by the JSON value's kind, and objects by their
+    member names; candidates are tried in that order until one decodes. *)
+
+module Untagged : sig
+  type kind =
+    | Object of string list * string list
+        (** Known member names, required member names. *)
+    | Any_object
+    | String
+    | Enum of string list
+        (** A string among these values only (generated enums accept any
+            string, through their [Other] case). *)
+    | Number
+    | Integer
+    | Bool
+    | Array
+    | Any
+
+  type 'a case
+
+  val case : kind -> 'b Jsont.t -> ('b -> 'a) -> 'a case
+
+  val decode : other:(Jsont.json -> 'a) -> 'a case list -> Jsont.json -> 'a
+  (** Objects: candidates with all their required members present and no
+      unknown member come first, then those with their required members
+      present (most known members first), then the others. [other] when
+      nothing decodes. *)
+
+  val encode : 'b Jsont.t -> 'b -> Jsont.json
+end
+
 (** {1 Lenient decoding} *)
 
 val lenient : 'a -> 'a Jsont.t -> 'a Jsont.t

@@ -28,10 +28,17 @@ module Allocation_type : sig
   (** JSON codec. *)
 end
 
+module Allocation_value_5 : sig
+  type t = { max : int; min : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Contains the allocation value whose concrete type the [type] field determines: bool yields a boolean, max_count yields an integer, enum_number yields an array of numbers, range yields an object with [min] and [max], and string yields a string. *)
 module Allocation_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"boolean"}], [{"type":"integer"}], [{"type":"string"}], [{"items":{"type":"number"},"type":"array"}], [{"properties":{"max":{"type":"integer"},"min":{"type":"integer"}},"required":["min","max"],"type":"object"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

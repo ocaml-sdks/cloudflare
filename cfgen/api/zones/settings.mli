@@ -2386,10 +2386,166 @@ module Setting : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Zone_settings_single_request.t}. *)
+module Zone_settings_single_request_1 : sig
+  type t = { enabled : bool option  (** ssl-recommender enrollment setting. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Zone_settings_single_request_2.t}. *)
+module Setting_value : sig
+  type t =
+    | M0rtt_value of M0rtt_value.t  (** Value of the 0-RTT setting. *)
+    | Advanced_ddos_value of Advanced_ddos_value.t
+        (** Value of the zone setting. Notes: Defaults to on for Business+ plans *)
+    | Cache_rules_aegis_value of Cache_rules_aegis_value.t
+        (** Value of the zone setting. *)
+    | Always_online_value of Always_online_value.t
+        (** Value of the zone setting. *)
+    | Always_use_https_value of Always_use_https_value.t
+        (** Value of the zone setting. *)
+    | Automatic_https_rewrites_value of Automatic_https_rewrites_value.t
+        (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
+    | Brotli_value of Brotli_value.t  (** Value of the zone setting. *)
+    | Int of int
+        (** Value of the zone setting in seconds. Minimum values by plan:
+
+{ul
+{- Free: 1 second}
+{- Pro: 1 second}
+{- Business: 1 second}
+{- Enterprise: 1 second Setting a TTL of 0 is equivalent to selecting [Respect Existing Headers] and is allowed for all plans.}} *)
+    | Browser_check_value of Browser_check_value.t
+        (** Value of the zone setting. *)
+    | Cache_level_value of Cache_level_value.t
+        (** Value of the zone setting. *)
+    | Number of float  (** Value of the zone setting. *)
+    | China_network_enabled_value of China_network_enabled_value.t
+        (** Value of the zone setting. *)
+    | Content_converter_value of Content_converter_value.t
+        (** Value of the zone setting. *)
+    | List of string list  (** Value of the zone setting. *)
+    | Cname_flattening_value of Cname_flattening_value.t
+        (** Value of the cname flattening setting. *)
+    | Development_mode_value of Development_mode_value.t
+        (** Value of the zone setting. *)
+    | Early_hints_value of Early_hints_value.t
+        (** Value of the zone setting. *)
+    | Number_2 of float
+        (** Value of the zone setting. Notes: The minimum TTL available depends on the plan level of the zone. (Enterprise = 30, Business = 1800, Pro = 3600, Free = 7200) *)
+    | Email_obfuscation_value of Email_obfuscation_value.t
+        (** Value of the zone setting. *)
+    | H2_prioritization_value of H2_prioritization_value.t
+        (** Value of the zone setting. *)
+    | Hotlink_protection_value of Hotlink_protection_value.t
+        (** Value of the zone setting. *)
+    | Http2_value of Http2_value.t  (** Value of the HTTP2 setting. *)
+    | Http3_value of Http3_value.t  (** Value of the HTTP3 setting. *)
+    | Image_resizing_value of Image_resizing_value.t
+        (** Whether the feature is enabled, disabled, or enabled in [open proxy] mode. *)
+    | Ip_geolocation_value of Ip_geolocation_value.t
+        (** Value of the zone setting. *)
+    | Ipv6_value of Ipv6_value.t  (** Value of the zone setting. *)
+    | Int_2 of int
+        (** Value of the zone setting. Notes: The size depends on the plan level of the zone. (Enterprise = 5000, Business = 200, Pro = 100, Free = 100) *)
+    | Min_tls_version_value of Min_tls_version_value.t
+        (** Value of the zone setting. *)
+    | Mirage_value of Mirage_value.t  (** Value of the zone setting. *)
+    | Nel_value of Nel_value.t  (** Value of the zone setting. *)
+    | Opportunistic_encryption_value of Opportunistic_encryption_value.t
+        (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
+    | Opportunistic_onion_value of Opportunistic_onion_value.t
+        (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
+    | Orange_to_orange_value of Orange_to_orange_value.t
+        (** Value of the zone setting. *)
+    | Origin_error_page_pass_thru_value of Origin_error_page_pass_thru_value.t
+        (** Value of the zone setting. *)
+    | Int_3 of int  (** Value of the Origin H2 Max Streams Setting. *)
+    | Cache_rules_origin_max_http_version_value of
+        Cache_rules_origin_max_http_version_value.t
+        (** Value of the Origin Max HTTP Version Setting. *)
+    | Polish_value of Polish_value.t  (** Value of the zone setting. *)
+    | Prefetch_preload_value of Prefetch_preload_value.t
+        (** Value of the zone setting. *)
+    | Pre_render_value of Pre_render_value.t  (** Value of the zone setting. *)
+    | Privacy_pass_value of Privacy_pass_value.t
+        (** Value of the Privacy Pass v1 (deprecated) zone setting *)
+    | Number_3 of float
+        (** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 *)
+    | Pseudo_ipv4_value of Pseudo_ipv4_value.t
+        (** Value of the Pseudo IPv4 setting. *)
+    | Redirects_for_ai_training_value of Redirects_for_ai_training_value.t
+        (** Value of the zone setting. *)
+    | Replace_insecure_js_value of Replace_insecure_js_value.t
+        (** Value of the zone setting. *)
+    | Response_buffering_value of Response_buffering_value.t
+        (** Value of the zone setting. *)
+    | Rocket_loader_value of Rocket_loader_value.t
+        (** Value of the zone setting. *)
+    | Automatic_platform_optimization of Automatic_platform_optimization.t
+    | Search_for_agents_value of Search_for_agents_value.t
+        (** Value of the zone setting. *)
+    | Security_header_value of Security_header_value.t
+    | Security_level_value of Security_level_value.t
+        (** Value of the zone setting. *)
+    | Server_side_exclude_value of Server_side_exclude_value.t
+        (** Value of the zone setting. *)
+    | Sha1_support_value of Sha1_support_value.t
+        (** Value of the zone setting. *)
+    | Sort_query_string_for_cache_value of Sort_query_string_for_cache_value.t
+        (** Value of the zone setting. *)
+    | Ssl_value of Ssl_value.t
+        (** Value of the zone setting. Notes: Depends on the zone's plan level *)
+    | Tls_1_2_only_value of Tls_1_2_only_value.t
+        (** Value of the zone setting. *)
+    | Tls_1_3_value of Tls_1_3_value.t
+        (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
+    | Tls_client_auth_value of Tls_client_auth_value.t
+        (** value of the zone setting. *)
+    | True_client_ip_header_value of True_client_ip_header_value.t
+        (** Value of the zone setting. *)
+    | Waf_value of Waf_value.t  (** Value of the zone setting. *)
+    | Webmcp_enabled_value of Webmcp_enabled_value.t
+        (** Value of the zone setting. *)
+    | String of string
+        [@ocaml.doc
+          "Root-relative path (with optional query string) of this zone's MCP \
+           endpoint, for example \"/api/mcp\". Surfaced to the injected bridge \
+           as the data-mcp-url attribute. Absolute and protocol-relative URLs, \
+           fragments, and characters outside RFC 3986 paths and queries are \
+           rejected. An empty value clears the override so the bridge uses \
+           /mcp."]
+    | String_2 of string
+        [@ocaml.doc
+          "Comma-separated list of WebMCP tool-pack names to activate for this \
+           zone (for example, \"c2pa,mcp-server-client\"), surfaced to the \
+           injected bridge as the data-packs attribute. An empty value clears \
+           the override so the bridge uses its built-in default pack set."]
+    | Webp_value of Webp_value.t  (** Value of the zone setting. *)
+    | Avif_value of Avif_value.t  (** Value of the zone setting. *)
+    | Websockets_value of Websockets_value.t  (** Value of the zone setting. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zone_settings_single_request.t}. *)
+module Zone_settings_single_request_2 : sig
+  type t = { value : Setting_value.t option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-edit}. *)
 module Zone_settings_single_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"enabled":{"$ref":"#/components/schemas/zones_ssl_recommender_enabled"}},"type":"object"}], [{"properties":{"value":{"$ref":"#/components/schemas/zones_setting_value"}},"type":"object"}]. *)
+  type t =
+    | Zone_settings_single_request_1 of Zone_settings_single_request_1.t
+    | Zone_settings_single_request_2 of Zone_settings_single_request_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

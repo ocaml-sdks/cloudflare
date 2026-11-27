@@ -206,10 +206,76 @@ module Realtimekit_bucket_config : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Storage_config.t}. *)
+module Storage_config_1 : sig
+  type t = { type_ : Jsont.json option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Storage_config.t}. *)
+module Storage_config_2 : sig
+  type t = {
+    access_key : Jsont.json;
+    region : Jsont.json;
+    secret : Jsont.json;
+    type_ : Jsont.json option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Storage_config.t}. *)
+module Storage_config_3 : sig
+  type t = {
+    access_key : Jsont.json;
+    region : Jsont.json;
+    type_ : Jsont.json option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Storage_config.t}. *)
+module Storage_config_4 : sig
+  type case =
+    | KEY
+    | PASSWORD
+    | Other of Jsont.json
+        (** A [auth_method] that was not known when these bindings were generated. Holds
+            the object's other members; the [auth_method] value itself is not kept. *)
+
+  type t = {
+    access_key : Jsont.json;
+    region : Jsont.json;
+    type_ : Jsont.json option;
+    auth_method : case;  (** The member [auth_method] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Storage_config.t}. *)
+module Storage_config_5 : sig
+  type t = { type_ : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [storage_config] member of {!Recording_config.t}. *)
 module Storage_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"type":{"enum":["gcs"]}}}], [{"properties":{"access_key":{"minLength":1},"region":{"minLength":1},"secret":{"minLength":1},"type":{"enum":["aws"]}},"required":["access_key","secret","region"]}], [{"properties":{"access_key":{"minLength":1},"region":{"minLength":1},"type":{"enum":["azure","digitalocean"]}},"required":["access_key","region"]}], [{"oneOf":[{"properties":{"auth_method":{"enum":["KEY"]}},"required":["private_key"]},{"properties":{"auth_method":{"enum":["PASSWORD"]}},"required":["password"]}],"properties":{"access_key":{"minLength":1},"region":{"minLength":1},"type":{"enum":["sftp"]}},"required":["access_key","region","auth_method","username","host","port"]}], [{"properties":{"type":{"type":"string","enum":["cloudflare"]}},"required":["access_key","account_id"],"type":"object"}]. *)
+  type t =
+    | Storage_config_1 of Storage_config_1.t
+    | Storage_config_2 of Storage_config_2.t
+    | Storage_config_3 of Storage_config_3.t
+    | Storage_config_4 of Storage_config_4.t
+    | Storage_config_5 of Storage_config_5.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

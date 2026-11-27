@@ -283,8 +283,10 @@ end
 
 (** Type of the [lines] member of {!Build_logs_response.t}. *)
 module Build_logs_response_lines_item_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Unix epoch timestamp","example":1636472400,"type":"number"}], [{"description":"Log message","example":"Building worker...","type":"string"}]. *)
+  type t =
+    | Number of float  (** Unix epoch timestamp *)
+    | String of string  (** Log message *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -307,8 +309,10 @@ end
 
 (** Request body of {!val-create}. *)
 module Create_build_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"required":["commit_hash"]}], [{"required":["branch"]}]. *)
+  type t =
+    | Json of Jsont.json
+    | Json_2 of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

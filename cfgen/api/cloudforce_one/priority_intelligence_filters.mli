@@ -21,10 +21,258 @@ Example: [Track North Korean or Russian actors phishing banks in the United Stat
   (** JSON codec. *)
 end
 
+(** Type of the [field] member of {!Generate_result_branches_item_item_1.t}. *)
+module Generate_result_branches_item_item_1_field : sig
+  type t =
+    | Attacker
+    | Attacker_country
+    | Category
+    | Created_at
+    | Date
+    | Event
+    | Indicator
+    | Indicator_type
+    | Mitre_attack
+    | Mitre_capec
+    | Tags
+    | Target_country
+    | Target_industry
+    | Tlp
+    | Uuid
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [op] member of {!Generate_result_branches_item_item_1.t}. *)
+module Generate_result_branches_item_item_1_op : sig
+  type t =
+    | Equals
+    | Not
+    | Gt
+    | Gte
+    | Lt
+    | Lte
+    | Like
+    | Contains
+    | Starts_with
+    | Ends_with
+    | Find
+    | Not_contains
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_1 : sig
+  type t = {
+    field : Generate_result_branches_item_item_1_field.t;
+    op : Generate_result_branches_item_item_1_op.t;
+    value : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [op] member of {!Generate_result_branches_item_item_2.t}. *)
+module Generate_result_branches_item_item_2_op : sig
+  type t =
+    | In
+    | Not_in
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_2 : sig
+  type t = {
+    field : Generate_result_branches_item_item_1_field.t;
+    op : Generate_result_branches_item_item_2_op.t;
+    value : string list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [field] member of {!Generate_result_branches_item_item_3.t}. *)
+module Generate_result_branches_item_item_3_field : sig
+  type t =
+    | Attacker
+    | Attacker_country
+    | Category
+    | Created_at
+    | Event
+    | Indicator_type
+    | Mitre_attack
+    | Mitre_capec
+    | Tags
+    | Target_country
+    | Target_industry
+    | Tlp
+    | Uuid
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_3 : sig
+  type t = {
+    field : Generate_result_branches_item_item_3_field.t;
+    op : string;
+    value : string list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [op] member of {!Generate_result_branches_item_item_4.t}. *)
+module Generate_result_branches_item_item_4_op : sig
+  type t =
+    | Equals
+    | Not
+    | Gt
+    | Gte
+    | Lt
+    | Lte
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Generate_result_branches_item_item_4.t}. *)
+module Generate_result_branches_item_item_4_value : sig
+  type t =
+    | Number of float
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_4 : sig
+  type t = {
+    field : string;
+    op : Generate_result_branches_item_item_4_op.t;
+    value : Generate_result_branches_item_item_4_value.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_5 : sig
+  type t = {
+    field : string;
+    op : Generate_result_branches_item_item_2_op.t;
+    value : Generate_result_branches_item_item_4_value.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Generate_result_branches_item_item_6.t}. *)
+module Generate_result_branches_item_item_6_value : sig
+  type t =
+    | Bool of bool
+    | String of string
+    | String_2 of string
+    | Number of float
+    | Number_2 of float
+    | String_3 of string
+    | String_4 of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_6 : sig
+  type t = {
+    field : string;
+    op : Generate_result_branches_item_item_4_op.t;
+    value : Generate_result_branches_item_item_6_value.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Generate_result_branches_item_item.t}. *)
+module Generate_result_branches_item_item_7 : sig
+  type t = {
+    field : string;
+    op : Generate_result_branches_item_item_2_op.t;
+    value : Generate_result_branches_item_item_6_value.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [branches] member of {!Generate_result.t}. *)
 module Generate_result_branches_item_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["attacker","attackerCountry","category","createdAt","date","event","indicator","indicatorType","mitreAttack","mitreCapec","tags","targetCountry","targetIndustry","tlp","uuid"]},"op":{"type":"string","enum":["equals","not","gt","gte","lt","lte","like","contains","startsWith","endsWith","find","notContains"]},"value":{"type":"string","maxLength":512,"minLength":1}},"required":["field","op","value"],"type":"object"}], [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["attacker","attackerCountry","category","createdAt","date","event","indicator","indicatorType","mitreAttack","mitreCapec","tags","targetCountry","targetIndustry","tlp","uuid"]},"op":{"type":"string","enum":["in","notIn"]},"value":{"type":"array","items":{"maxLength":512,"minLength":1,"type":"string"},"maxItems":100,"minItems":1}},"required":["field","op","value"],"type":"object"}], [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["attacker","attackerCountry","category","createdAt","event","indicatorType","mitreAttack","mitreCapec","tags","targetCountry","targetIndustry","tlp","uuid"]},"op":{"type":"string","enum":["containsAny"]},"value":{"type":"array","items":{"maxLength":512,"minLength":1,"type":"string"},"maxItems":50,"minItems":1}},"required":["field","op","value"],"type":"object"}], [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["killChain"]},"op":{"type":"string","enum":["equals","not","gt","gte","lt","lte"]},"value":{"anyOf":[{"type":"number"},{"pattern":"^-?(?:\\\\d+\\\\.?\\\\d*|\\\\.\\\\d+)$","type":"string"}]}},"required":["field","op","value"],"type":"object"}], [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["killChain"]},"op":{"type":"string","enum":["in","notIn"]},"value":{"type":"array","items":{"anyOf":[{"type":"number"},{"pattern":"^-?(?:\\\\d+\\\\.?\\\\d*|\\\\.\\\\d+)$","type":"string"}]},"maxItems":100,"minItems":1}},"required":["field","op","value"],"type":"object"}], [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["hasChildren"]},"op":{"type":"string","enum":["equals","not","gt","gte","lt","lte"]},"value":{"anyOf":[{"type":"boolean"},{"enum":["true"],"type":"string"},{"enum":["false"],"type":"string"},{"enum":[1],"type":"number"},{"enum":[0],"type":"number"},{"enum":["1"],"type":"string"},{"enum":["0"],"type":"string"}]}},"required":["field","op","value"],"type":"object"}], [{"additionalProperties":false,"properties":{"field":{"type":"string","enum":["hasChildren"]},"op":{"type":"string","enum":["in","notIn"]},"value":{"type":"array","items":{"anyOf":[{"type":"boolean"},{"enum":["true"],"type":"string"},{"enum":["false"],"type":"string"},{"enum":[1],"type":"number"},{"enum":[0],"type":"number"},{"enum":["1"],"type":"string"},{"enum":["0"],"type":"string"}]},"maxItems":100,"minItems":1}},"required":["field","op","value"],"type":"object"}]. *)
+  type t =
+    | Generate_result_branches_item_item_1 of
+        Generate_result_branches_item_item_1.t
+    | Generate_result_branches_item_item_2 of
+        Generate_result_branches_item_item_2.t
+    | Generate_result_branches_item_item_3 of
+        Generate_result_branches_item_item_3.t
+    | Generate_result_branches_item_item_4 of
+        Generate_result_branches_item_item_4.t
+    | Generate_result_branches_item_item_5 of
+        Generate_result_branches_item_item_5.t
+    | Generate_result_branches_item_item_6 of
+        Generate_result_branches_item_item_6.t
+    | Generate_result_branches_item_item_7 of
+        Generate_result_branches_item_item_7.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

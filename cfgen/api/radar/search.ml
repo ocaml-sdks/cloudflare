@@ -2,10 +2,122 @@
 
 [@@@warning "-30"]
 
-module Global_result_search_item_entity = struct
-  type t = Jsont.json
+module Global_result_search_item_entity_1_category = struct
+  type t = ACCESS_ISP | HOSTING_CLOUD_CONTENT | ORGANIZATION | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "ACCESS_ISP" -> ACCESS_ISP
+    | "HOSTING_CLOUD_CONTENT" -> HOSTING_CLOUD_CONTENT
+    | "ORGANIZATION" -> ORGANIZATION
+    | s -> Other s
+
+  let to_string = function
+    | ACCESS_ISP -> "ACCESS_ISP"
+    | HOSTING_CLOUD_CONTENT -> "HOSTING_CLOUD_CONTENT"
+    | ORGANIZATION -> "ORGANIZATION"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Global_result_search_item_entity_1_category" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Global_result_search_item_entity_1 = struct
+  type t = {
+    aka : string option;
+    asn : int;
+    category : Global_result_search_item_entity_1_category.t option;
+    country : string option;
+    name : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Global_result_search_item_entity_1"
+      (fun aka asn category country name ->
+        { aka; asn; category; country; name })
+    |> Jsont.Object.mem "aka" (Jsont.option Jsont.string) ~dec_absent:None
+         ~enc:(fun (r : t) -> r.aka)
+    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+    |> Jsont.Object.mem "category"
+         (Jsont.option Global_result_search_item_entity_1_category.jsont)
+         ~dec_absent:None ~enc:(fun (r : t) -> r.category)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.string) ~dec_absent:None
+         ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string) ~dec_absent:None
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Global_result_search_item_entity_2_parent = struct
+  type t = { code : string option; name : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Global_result_search_item_entity_2_parent"
+      (fun code name type_ -> { code; name; type_ })
+    |> Jsont.Object.mem "code" (Jsont.option Jsont.string) ~dec_absent:None
+         ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Global_result_search_item_entity_2 = struct
+  type t = {
+    geo_id : string;
+    name : string;
+    parent : Global_result_search_item_entity_2_parent.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Global_result_search_item_entity_2"
+      (fun geo_id name parent -> { geo_id; name; parent })
+    |> Jsont.Object.mem "geoId" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.geo_id)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "parent"
+         (Jsont.option Global_result_search_item_entity_2_parent.jsont)
+         ~dec_absent:None ~enc:(fun (r : t) -> r.parent)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Global_result_search_item_entity = struct
+  type t =
+    | Global_result_search_item_entity_1 of Global_result_search_item_entity_1.t
+    | Global_result_search_item_entity_2 of Global_result_search_item_entity_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "aka"; "asn"; "category"; "country"; "name" ],
+                 [ "category"; "asn"; "name"; "aka"; "country" ] ))
+            Global_result_search_item_entity_1.jsont
+            (fun x -> Global_result_search_item_entity_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "geoId"; "name"; "parent" ], [ "geoId"; "name"; "parent" ]))
+            Global_result_search_item_entity_2.jsont
+            (fun x -> Global_result_search_item_entity_2 x);
+        ]
+    in
+    let enc = function
+      | Global_result_search_item_entity_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Global_result_search_item_entity_1.jsont x
+      | Global_result_search_item_entity_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Global_result_search_item_entity_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Global_result_search_item_entity" ~dec ~enc Jsont.json
 end
 
 module Global_result_search_item = struct

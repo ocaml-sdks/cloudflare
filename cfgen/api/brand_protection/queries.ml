@@ -98,10 +98,117 @@ module Query_bulk = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Get_result = struct
-  type t = Jsont.json
+module Get_result_1_item_parameters_string_matches_item = struct
+  type t = { pattern : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Get_result_1_item_parameters_string_matches_item"
+      (fun pattern -> { pattern })
+    |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Get_result_1_item_parameters = struct
+  type t = {
+    max_time : string option;
+    min_time : string option;
+    string_matches : Get_result_1_item_parameters_string_matches_item.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_result_1_item_parameters"
+      (fun max_time min_time string_matches ->
+        { max_time; min_time; string_matches })
+    |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.max_time)
+    |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.min_time)
+    |> Jsont.Object.mem "string_matches"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Get_result_1_item_parameters_string_matches_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.string_matches)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Get_result_1_item = struct
+  type t = {
+    created : string;
+    parameters : Get_result_1_item_parameters.t option;
+    query_id : int;
+    query_tag : string;
+    scan : bool;
+    updated : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_result_1_item"
+      (fun created parameters query_id query_tag scan updated ->
+        { created; parameters; query_id; query_tag; scan; updated })
+    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "parameters"
+         (Jsont.option Get_result_1_item_parameters.jsont) ~dec_absent:None
+         ~enc:(fun (r : t) -> r.parameters)
+    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+    |> Jsont.Object.mem "query_tag" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.query_tag)
+    |> Jsont.Object.mem "scan" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.scan)
+    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Get_result = struct
+  type t =
+    | List of Get_result_1_item.t list
+    | Get_result_1_item of Get_result_1_item.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Get_result_1_item.jsont) (fun x -> List x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created";
+                   "parameters";
+                   "query_id";
+                   "query_tag";
+                   "scan";
+                   "updated";
+                 ],
+                 [
+                   "query_id";
+                   "query_tag";
+                   "scan";
+                   "parameters";
+                   "created";
+                   "updated";
+                 ] ))
+            Get_result_1_item.jsont
+            (fun x -> Get_result_1_item x);
+        ]
+    in
+    let enc = function
+      | List x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list Get_result_1_item.jsont)
+            x
+      | Get_result_1_item x ->
+          Cloudflare_runtime.Untagged.encode Get_result_1_item.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Get_result" ~dec ~enc Jsont.json
 end
 
 module Dismiss_result = struct

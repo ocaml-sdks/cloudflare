@@ -137,8 +137,11 @@ end
 
 (** Type of the [value] member of {!List_filters_item.t}. *)
 module List_filters_item_value_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -254,8 +257,11 @@ end
 
 (** Type of the [metadata] member of {!Update_body.t}. *)
 module Update_body_metadata_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

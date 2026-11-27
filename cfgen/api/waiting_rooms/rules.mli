@@ -66,10 +66,54 @@ Example: [ip.src in {10.20.30.40}]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Rule_position.t}. *)
+module Rule_position_1 : sig
+  type t = {
+    index : int option;
+        (** Places the rule in the exact position specified by the integer number <POSITION_NUMBER>. Position numbers start with 1. Existing rules in the ruleset from the specified position number onward are shifted one position (no rule is overwritten). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Rule_position.t}. *)
+module Rule_position_2 : sig
+  type t = {
+    before : string option;
+        [@ocaml.doc
+          "Places the rule before rule <RULE_ID>. Use this argument with an \
+           empty rule ID value (\"\") to set the rule as the first rule in the \
+           ruleset.\n\n\
+           Example: [<RULE_ID>]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Rule_position.t}. *)
+module Rule_position_3 : sig
+  type t = {
+    after : string option;
+        [@ocaml.doc
+          "Places the rule after rule <RULE_ID>. Use this argument with an \
+           empty rule ID value (\"\") to set the rule as the last rule in the \
+           ruleset.\n\n\
+           Example: [<RULE_ID>]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Reorder the position of a rule *)
 module Rule_position : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"index":{"description":"Places the rule in the exact position specified by the integer number <POSITION_NUMBER>. Position numbers start with 1. Existing rules in the ruleset from the specified position number onward are shifted one position (no rule is overwritten).","type":"integer","x-auditable":true}},"type":"object"}], [{"properties":{"before":{"description":"Places the rule before rule <RULE_ID>. Use this argument with an empty rule ID value (\\"\\") to set the rule as the first rule in the ruleset.","type":"string","example":"<RULE_ID>","x-auditable":true}},"type":"object"}], [{"properties":{"after":{"description":"Places the rule after rule <RULE_ID>. Use this argument with an empty rule ID value (\\"\\") to set the rule as the last rule in the ruleset.","type":"string","example":"<RULE_ID>","x-auditable":true}},"type":"object"}]. *)
+  type t =
+    | Rule_position_1 of Rule_position_1.t
+    | Rule_position_2 of Rule_position_2.t
+    | Rule_position_3 of Rule_position_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -546,7 +546,7 @@ module Identity_providers = struct
   module Federation_grants = Identity_providers_federation_grants
   (** Group [zero-trust.identity-providers.federation-grants]. *)
 
-  module Saml_certificate = Identity_providers_saml_certificate
+  module Saml_certificate_api = Identity_providers_saml_certificate
   (** Group [zero-trust.identity-providers.saml-certificate]. *)
 
   module Scim = struct

@@ -72,10 +72,71 @@ module List_status : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Create_body_commands_item_args.t}. *)
+module Create_body_commands_item_args_warp_diag_args : sig
+  type t = {
+    test_all_routes : bool option;
+        (** Test an IP address from all included or excluded ranges. Essentially the same as running 'route get <ip>' and collecting the results. This option may increase the time taken to collect the warp-diag. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body_commands_item_args.t}. *)
+module Create_body_commands_item_args_pcap_args : sig
+  type t = {
+    max_file_size_mb : float option;
+        (** Maximum file size (in MB) for the capture file. If the capture artifact exceeds the specified max file size, it will NOT be uploaded. *)
+    packet_size_bytes : float option;
+        (** Maximum number of bytes to save for each packet *)
+    time_limit_min : float option;  (** Limit on capture duration (in minutes) *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [interfaces] member of {!Create_body_commands_item_args_speed_test_args.t}. *)
+module Create_body_commands_item_args_speed_test_args_interfaces_item : sig
+  type t =
+    | Default
+    | Tunnel
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body_commands_item_args.t}. *)
+module Create_body_commands_item_args_speed_test_args : sig
+  type t = {
+    interfaces :
+      Create_body_commands_item_args_speed_test_args_interfaces_item.t list
+      option;
+        (** List of interfaces to run the speed test on *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Command arguments. Allowed fields depend on [type]. *)
 module Create_body_commands_item_args : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"test-all-routes":{"description":"Test an IP address from all included or excluded ranges. Essentially the same as running 'route get <ip>' and collecting the results. This option may increase the time taken to collect the warp-diag.","type":"boolean","default":true,"x-auditable":true}},"title":"warp-diag args","type":"object"}], [{"additionalProperties":false,"properties":{"max-file-size-mb":{"description":"Maximum file size (in MB) for the capture file. If the capture artifact exceeds the specified max file size, it will NOT be uploaded.","type":"number","default":5,"minimum":1,"x-auditable":true},"packet-size-bytes":{"description":"Maximum number of bytes to save for each packet","type":"number","default":160,"minimum":1,"x-auditable":true},"time-limit-min":{"description":"Limit on capture duration (in minutes)","type":"number","default":5,"minimum":1,"x-auditable":true}},"title":"pcap args","type":"object"}], [{"additionalProperties":false,"properties":{"interfaces":{"description":"List of interfaces to run the speed test on","type":"array","items":{"enum":["default","tunnel"],"type":"string","x-auditable":true}}},"title":"speed-test args","type":"object"}]. *)
+  type t =
+    | Create_body_commands_item_args_warp_diag_args of
+        Create_body_commands_item_args_warp_diag_args.t  (** warp-diag args *)
+    | Create_body_commands_item_args_pcap_args of
+        Create_body_commands_item_args_pcap_args.t  (** pcap args *)
+    | Create_body_commands_item_args_speed_test_args of
+        Create_body_commands_item_args_speed_test_args.t  (** speed-test args *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -202,10 +202,173 @@ Example: [1]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_1 : sig
+  type t = {
+    mode : string;
+        (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_2 : sig
+  type t = {
+    region : string;
+        (** Cloud region for targeted placement in format 'provider:region'.
+
+Example: [aws:us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_3 : sig
+  type t = {
+    hostname : string;
+        (** HTTP hostname for targeted placement.
+
+Example: [api.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_4 : sig
+  type t = {
+    host : string;
+        (** TCP host and port for targeted placement.
+
+Example: [db.example.com:5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_5 : sig
+  type t = {
+    mode : string;  (** Targeted placement mode. *)
+    region : string;
+        (** Cloud region for targeted placement in format 'provider:region'.
+
+Example: [aws:us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_6 : sig
+  type t = {
+    hostname : string;
+        (** HTTP hostname for targeted placement.
+
+Example: [api.example.com]. *)
+    mode : string;  (** Targeted placement mode. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_7 : sig
+  type t = {
+    host : string;
+        (** TCP host and port for targeted placement.
+
+Example: [db.example.com:5432]. *)
+    mode : string;  (** Targeted placement mode. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_target.t}. *)
+module Placement_target_1 : sig
+  type t = {
+    region : string;
+        (** Cloud region in format 'provider:region'.
+
+Example: [aws:us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_target.t}. *)
+module Placement_target_2 : sig
+  type t = {
+    hostname : string;
+        (** HTTP hostname for targeted placement.
+
+Example: [api.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_target.t}. *)
+module Placement_target_3 : sig
+  type t = {
+    host : string;
+        (** TCP host:port for targeted placement.
+
+Example: [db.example.com:5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A target to run your Worker near. *)
+module Placement_target : sig
+  type t =
+    | Placement_target_1 of Placement_target_1.t
+    | Placement_target_2 of Placement_target_2.t
+    | Placement_target_3 of Placement_target_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_info_no_status.t}. *)
+module Placement_info_no_status_8 : sig
+  type t = {
+    mode : string;  (** Targeted placement mode. *)
+    target : Placement_target.t list;
+        (** Array of placement targets (currently limited to single target). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module Placement_info_no_status : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"mode":{"description":"Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).","type":"string","enum":["smart"],"x-auditable":true}},"required":["mode"],"type":"object"}], [{"additionalProperties":false,"properties":{"region":{"description":"Cloud region for targeted placement in format 'provider:region'.","type":"string","example":"aws:us-east-1","x-auditable":true}},"required":["region"],"type":"object"}], [{"additionalProperties":false,"properties":{"hostname":{"description":"HTTP hostname for targeted placement.","type":"string","example":"api.example.com","x-auditable":true}},"required":["hostname"],"type":"object"}], [{"additionalProperties":false,"properties":{"host":{"description":"TCP host and port for targeted placement.","type":"string","example":"db.example.com:5432","x-auditable":true}},"required":["host"],"type":"object"}], [{"additionalProperties":false,"properties":{"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true},"region":{"description":"Cloud region for targeted placement in format 'provider:region'.","type":"string","example":"aws:us-east-1","x-auditable":true}},"required":["mode","region"],"type":"object"}], [{"additionalProperties":false,"properties":{"hostname":{"description":"HTTP hostname for targeted placement.","type":"string","example":"api.example.com","x-auditable":true},"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true}},"required":["mode","hostname"],"type":"object"}], [{"additionalProperties":false,"properties":{"host":{"description":"TCP host and port for targeted placement.","type":"string","example":"db.example.com:5432","x-auditable":true},"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true}},"required":["mode","host"],"type":"object"}], [{"additionalProperties":false,"properties":{"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true},"target":{"description":"Array of placement targets (currently limited to single target).","type":"array","items":{"$ref":"#/components/schemas/workers_placement_target"},"maxItems":1,"minItems":1,"x-auditable":true}},"required":["mode","target"],"type":"object"}]. *)
+  type t =
+    | Placement_info_no_status_1 of Placement_info_no_status_1.t
+    | Placement_info_no_status_2 of Placement_info_no_status_2.t
+    | Placement_info_no_status_3 of Placement_info_no_status_3.t
+    | Placement_info_no_status_4 of Placement_info_no_status_4.t
+    | Placement_info_no_status_5 of Placement_info_no_status_5.t
+    | Placement_info_no_status_6 of Placement_info_no_status_6.t
+    | Placement_info_no_status_7 of Placement_info_no_status_7.t
+    | Placement_info_no_status_8 of Placement_info_no_status_8.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

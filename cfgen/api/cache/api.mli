@@ -8,10 +8,133 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!Invalidate_environment_body.t}. *)
+module Flex_purge_by_tags : sig
+  type t = {
+    tags : string list option;
+        [@ocaml.doc
+          "Cache tags. Targets all content whose [Cache-Tag] response header \
+           contains at least one of these tags. See \
+           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/} \
+           Purge cache by cache-tags}.\n\n\
+           Example: [[\"product-1234\",\"homepage\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Invalidate_environment_body.t}. *)
+module Flex_purge_by_hostnames : sig
+  type t = {
+    hosts : string list option;
+        [@ocaml.doc
+          "Hostnames, such as [www.example.com]. Targets all content cached \
+           for these hostnames. See \
+           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/} \
+           Purge cache by hostname}.\n\n\
+           Example: [[\"www.example.com\",\"images.example.com\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Invalidate_environment_body.t}. *)
+module Flex_purge_by_prefixes : sig
+  type t = {
+    prefixes : string list option;
+        [@ocaml.doc
+          "URL prefixes, each a hostname followed by a path, such as \
+           [www.example.com/blog/]. Targets all content whose URL starts with \
+           one of these prefixes. Do not include a scheme, query string, or \
+           fragment. See \
+           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/} \
+           Purge cache by prefix}.\n\n\
+           Example: \
+           [[\"www.example.com/blog/\",\"images.example.com/avatars/\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Invalidate_environment_body.t}. *)
+module Everything : sig
+  type t = {
+    purge_everything : bool option;
+        (** Set to [true] to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/} Purge everything}.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Invalidate_environment_body.t}. *)
+module Single_file : sig
+  type t = {
+    files : string list option;
+        [@ocaml.doc
+          "Full URLs, such as [https://www.example.com/css/styles.css]. \
+           Targets the content cached for each URL. If your cache key includes \
+           request headers, send objects with [url] and [headers] instead. See \
+           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/} \
+           Purge by single-file}.\n\n\
+           Example: \
+           [[\"https://www.example.com/css/styles.css\",\"https://www.example.com/js/index.js\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [files] member of {!Single_file_with_url_and_headers.t}. *)
+module Single_file_with_url_and_headers_files_item : sig
+  type t = {
+    headers : string Cloudflare_runtime.String_map.t option;
+        [@ocaml.doc
+          "Request headers and the values the content was cached with.\n\n\
+           Example: [{\"CF-Device-Type\":\"desktop\",\"CF-IPCountry\":\"US\"}]."]
+    url : string option;
+        (** Full URL of the content.
+
+Example: [https://www.example.com/cat_picture.jpg]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Invalidate_environment_body.t}. *)
+module Single_file_with_url_and_headers : sig
+  type t = {
+    files : Single_file_with_url_and_headers_files_item.t list option;
+        (** URLs with the request headers your cache key uses. Use this form when your cache key includes request headers, or the visitor's device type, country, or language: send the header values each URL was cached with, such as [CF-Device-Type], [CF-IPCountry], or [Accept-Language].
+
+When you send the [Origin] header, include the scheme and hostname. Include the port unless it is the default for the scheme: 80 for [http], 443 for [https].
+
+See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/} Purge by single-file}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-invalidate_environment}. *)
 module Invalidate_environment_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [FlexPurgeByTags], [FlexPurgeByHostnames], [FlexPurgeByPrefixes], [Everything], [SingleFile], [SingleFileWithUrlAndHeaders]. *)
+  type t =
+    | Flex_purge_by_tags of Flex_purge_by_tags.t  (** Purge by tags *)
+    | Flex_purge_by_hostnames of Flex_purge_by_hostnames.t
+        (** Purge by hostnames *)
+    | Flex_purge_by_prefixes of Flex_purge_by_prefixes.t
+        (** Purge by prefixes *)
+    | Everything of Everything.t  (** Purge everything *)
+    | Single_file of Single_file.t  (** Purge files *)
+    | Single_file_with_url_and_headers of Single_file_with_url_and_headers.t
+        (** Purge files with URL and headers *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

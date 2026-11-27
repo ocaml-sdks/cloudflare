@@ -57,10 +57,148 @@ module Namespace_script_and_version_settings_item_compatibility_flags : sig
   (** JSON codec. *)
 end
 
+(** CacheW configuration for a single [type: worker] entrypoint. When present it overrides the Worker's global [cache_options.enabled] for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. *)
+module Entrypoint_cache_options : sig
+  type t = {
+    enabled : bool;
+        (** Whether caching is enabled for this entrypoint.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
+module Worker_export : sig
+  type t = {
+    cache : Entrypoint_cache_options.t option;
+        (** Cache override for this entrypoint. Overrides the Worker's global [cache_options.enabled] for this entrypoint only. *)
+    state : string option;
+        (** Live export. May be omitted; defaults to [created]. *)
+    type_ : string;  (** Marks this entry as a Worker entrypoint export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+module Export_storage : sig
+  type t =
+    | Sqlite
+    | Legacy_kv
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
+module Durable_object_export : sig
+  type t = {
+    container : string option;
+        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries.
+
+Example: [my-container]. *)
+    state : string option;
+        (** Live export. May be omitted; defaults to [created]. *)
+    storage : Export_storage.t;
+        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
+module Durable_object_deleted_export : sig
+  type t = {
+    state : string;  (** Tombstone that deletes the namespace. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
+module Durable_object_renamed_export : sig
+  type t = {
+    renamed_to : string;
+        (** The destination class name. Must differ from the source class (the map key) and must be declared as a live ([created]) entry in the same [exports] map. Write-only: never present in GET responses.
+
+Example: [NewName]. *)
+    state : string;  (** Tombstone that renames the namespace's class. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
+module Durable_object_transferred_export : sig
+  type t = {
+    state : string;
+        (** Tombstone that transfers the namespace to another script. *)
+    transferred_to : string;
+        (** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses.
+
+Example: [target-worker]. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
+module Durable_object_expecting_transfer_export : sig
+  type t = {
+    container : string option;
+        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object once the transfer settles. Valid only on live entries.
+
+Example: [my-container]. *)
+    state : string;  (** Target side of a two-phase transfer. *)
+    storage : Export_storage.t;
+        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+    transfer_from : string;
+        (** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for [expecting-transfer] entries.
+
+Example: [source-worker]. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A single entry in the [exports] map, keyed by export name (a [WorkerEntrypoint] class name, a Durable Object class name, or [default] for the Worker's default export). The [type] discriminator selects the top-level shape: [worker] entrypoint entries may carry [cache] configuration, while [durable-object] entries are further refined by the optional [state] field (default [created]). Tombstone states ([deleted], [renamed], [transferred]) express destructive lifecycle operations declaratively; [expecting-transfer] is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. *)
 module Export_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [worker_export], [durable_object_export], [durable_object_deleted_export], [durable_object_renamed_export], [durable_object_transferred_export], [durable_object_expecting_transfer_export]. *)
+  type t =
+    | Worker_export of Worker_export.t
+        (** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
+    | Durable_object_export of Durable_object_export.t
+        (** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
+    | Durable_object_deleted_export of Durable_object_deleted_export.t
+        (** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
+    | Durable_object_renamed_export of Durable_object_renamed_export.t
+        (** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
+    | Durable_object_transferred_export of Durable_object_transferred_export.t
+        (** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
+    | Durable_object_expecting_transfer_export of
+        Durable_object_expecting_transfer_export.t
+        (** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -235,10 +373,99 @@ Example: [1000]. *)
   (** JSON codec. *)
 end
 
+(** Type of the [renamed_classes] member of {!Single_step_migrations.t}. *)
+module Single_step_migrations_renamed_classes_item : sig
+  type t = { from : string option; to_ : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [transferred_classes] member of {!Single_step_migrations.t}. *)
+module Single_step_migrations_transferred_classes_item : sig
+  type t = {
+    from : string option;
+    from_script : string option;
+    to_ : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A single set of migrations to apply. *)
+module Single_step_migrations : sig
+  type t = {
+    new_tag : string option;
+        (** Tag to set as the latest migration tag.
+
+Example: [v2]. *)
+    old_tag : string option;
+        (** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected.
+
+Example: [v1]. *)
+    deleted_classes : string list option;
+        (** A list of classes to delete Durable Object namespaces from. *)
+    new_classes : string list option;
+        (** A list of classes to create Durable Object namespaces from. *)
+    new_sqlite_classes : string list option;
+        (** A list of classes to create Durable Object namespaces with SQLite from. *)
+    renamed_classes : Single_step_migrations_renamed_classes_item.t list option;
+        (** A list of classes with Durable Object namespaces that were renamed. *)
+    transferred_classes :
+      Single_step_migrations_transferred_classes_item.t list option;
+        (** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [steps] member of {!Multiple_step_migrations.t}. *)
+module Migration_step : sig
+  type t = {
+    deleted_classes : string list option;
+        (** A list of classes to delete Durable Object namespaces from. *)
+    new_classes : string list option;
+        (** A list of classes to create Durable Object namespaces from. *)
+    new_sqlite_classes : string list option;
+        (** A list of classes to create Durable Object namespaces with SQLite from. *)
+    renamed_classes : Single_step_migrations_renamed_classes_item.t list option;
+        (** A list of classes with Durable Object namespaces that were renamed. *)
+    transferred_classes :
+      Single_step_migrations_transferred_classes_item.t list option;
+        (** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_migrations.t}. *)
+module Multiple_step_migrations : sig
+  type t = {
+    new_tag : string option;
+        (** Tag to set as the latest migration tag.
+
+Example: [v2]. *)
+    old_tag : string option;
+        (** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected.
+
+Example: [v1]. *)
+    steps : Migration_step.t list option;  (** Migrations to apply in order. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Migrations to apply for Durable Objects associated with this Worker. *)
 module Namespace_script_and_version_settings_item_migrations : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [single_step_migrations], [multiple_step_migrations]. *)
+  type t =
+    | Single_step_migrations of Single_step_migrations.t
+        (** A single set of migrations to apply. *)
+    | Multiple_step_migrations of Multiple_step_migrations.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -391,10 +618,181 @@ Example: [false]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_1 : sig
+  type t = {
+    mode : string;
+        (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_2 : sig
+  type t = {
+    region : string;
+        (** Cloud region for targeted placement in format 'provider:region'.
+
+Example: [aws:us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_3 : sig
+  type t = {
+    hostname : string;
+        (** HTTP hostname for targeted placement.
+
+Example: [api.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_4 : sig
+  type t = {
+    host : string;
+        (** TCP host and port for targeted placement.
+
+Example: [db.example.com:5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_5 : sig
+  type t = {
+    mode : string;  (** Targeted placement mode. *)
+    region : string;
+        (** Cloud region for targeted placement in format 'provider:region'.
+
+Example: [aws:us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_6 : sig
+  type t = {
+    hostname : string;
+        (** HTTP hostname for targeted placement.
+
+Example: [api.example.com]. *)
+    mode : string;  (** Targeted placement mode. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_7 : sig
+  type t = {
+    host : string;
+        (** TCP host and port for targeted placement.
+
+Example: [db.example.com:5432]. *)
+    mode : string;  (** Targeted placement mode. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_target.t}. *)
+module Placement_target_1 : sig
+  type t = {
+    region : string;
+        (** Cloud region in format 'provider:region'.
+
+Example: [aws:us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_target.t}. *)
+module Placement_target_2 : sig
+  type t = {
+    hostname : string;
+        (** HTTP hostname for targeted placement.
+
+Example: [api.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Placement_target.t}. *)
+module Placement_target_3 : sig
+  type t = {
+    host : string;
+        (** TCP host:port for targeted placement.
+
+Example: [db.example.com:5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A target to run your Worker near. *)
+module Placement_target : sig
+  type t =
+    | Placement_target_1 of Placement_target_1.t
+    | Placement_target_2 of Placement_target_2.t
+    | Placement_target_3 of Placement_target_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Namespace_script_and_version_settings_item_placement.t}. *)
+module Namespace_script_and_version_settings_item_placement_8 : sig
+  type t = {
+    mode : string;  (** Targeted placement mode. *)
+    target : Placement_target.t list;
+        (** Array of placement targets (currently limited to single target). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module Namespace_script_and_version_settings_item_placement : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"mode":{"description":"Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).","type":"string","enum":["smart"],"x-auditable":true}},"required":["mode"],"type":"object"}], [{"additionalProperties":false,"properties":{"region":{"description":"Cloud region for targeted placement in format 'provider:region'.","type":"string","example":"aws:us-east-1","x-auditable":true}},"required":["region"],"type":"object"}], [{"additionalProperties":false,"properties":{"hostname":{"description":"HTTP hostname for targeted placement.","type":"string","example":"api.example.com","x-auditable":true}},"required":["hostname"],"type":"object"}], [{"additionalProperties":false,"properties":{"host":{"description":"TCP host and port for targeted placement.","type":"string","example":"db.example.com:5432","x-auditable":true}},"required":["host"],"type":"object"}], [{"additionalProperties":false,"properties":{"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true},"region":{"description":"Cloud region for targeted placement in format 'provider:region'.","type":"string","example":"aws:us-east-1","x-auditable":true}},"required":["mode","region"],"type":"object"}], [{"additionalProperties":false,"properties":{"hostname":{"description":"HTTP hostname for targeted placement.","type":"string","example":"api.example.com","x-auditable":true},"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true}},"required":["mode","hostname"],"type":"object"}], [{"additionalProperties":false,"properties":{"host":{"description":"TCP host and port for targeted placement.","type":"string","example":"db.example.com:5432","x-auditable":true},"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true}},"required":["mode","host"],"type":"object"}], [{"additionalProperties":false,"properties":{"mode":{"description":"Targeted placement mode.","type":"string","enum":["targeted"],"x-auditable":true},"target":{"description":"Array of placement targets (currently limited to single target).","type":"array","items":{"$ref":"#/components/schemas/workers_placement_target"},"maxItems":1,"minItems":1,"x-auditable":true}},"required":["mode","target"],"type":"object"}]. *)
+  type t =
+    | Namespace_script_and_version_settings_item_placement_1 of
+        Namespace_script_and_version_settings_item_placement_1.t
+    | Namespace_script_and_version_settings_item_placement_2 of
+        Namespace_script_and_version_settings_item_placement_2.t
+    | Namespace_script_and_version_settings_item_placement_3 of
+        Namespace_script_and_version_settings_item_placement_3.t
+    | Namespace_script_and_version_settings_item_placement_4 of
+        Namespace_script_and_version_settings_item_placement_4.t
+    | Namespace_script_and_version_settings_item_placement_5 of
+        Namespace_script_and_version_settings_item_placement_5.t
+    | Namespace_script_and_version_settings_item_placement_6 of
+        Namespace_script_and_version_settings_item_placement_6.t
+    | Namespace_script_and_version_settings_item_placement_7 of
+        Namespace_script_and_version_settings_item_placement_7.t
+    | Namespace_script_and_version_settings_item_placement_8 of
+        Namespace_script_and_version_settings_item_placement_8.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

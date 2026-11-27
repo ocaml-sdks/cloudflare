@@ -283,14 +283,129 @@ module Domain_transfer_check_request : sig
   (** JSON codec. *)
 end
 
+(** Transfer eligibility reason code.
+
+{ul
+{- [extension_not_supported_via_api]: This API excludes the extension; dashboard flows support it.}
+{- [extension_not_supported]: Cloudflare Registrar excludes the extension.}
+{- [domain_premium]: This API currently excludes premium transfers.}
+{- [extension_disallows_transfer]: Extension currently blocks transfer operations.}
+{- [domain_not_exists]: No registration record exists for the domain.}
+{- [domain_on_cloudflare]: Cloudflare already serves as the domain's registrar.}
+{- [domain_locked]: Losing registrar reports transfer-prohibited lock status.}
+{- [registry_status]: Registry status currently blocks transfer (for example, pending transfer or deletion state).}
+{- [domain_outside_transfer_window]: Domain is within a transfer wait window (for example, recently registered).}
+{- [domain_max_term]: Completing transfer would exceed the registry maximum term.}
+{- [invalid_auth_code]: The provided auth code is incorrect.}
+{- [invalid_auth_code_format]: Auth code fails Base64 validation.}
+{- [dnssec_enabled]: DNSSEC is enabled. It must be disabled before transfer.}
+{- [zone_not_found]: The target account lacks a Cloudflare zone for the domain.}
+{- [zone_status_invalid]: The Cloudflare zone cannot transfer in its current state.}
+{- [invalid_zone_plan]: The zone plan fails transfer requirements.}
+{- [domain_unsupported]: This endpoint rejects the domain name format.}} *)
+module Domain_transfer_check_reason : sig
+  type t =
+    | Extension_not_supported_via_api
+    | Extension_not_supported
+    | Domain_premium
+    | Extension_disallows_transfer
+    | Domain_not_exists
+    | Domain_on_cloudflare
+    | Domain_locked
+    | Registry_status
+    | Domain_outside_transfer_window
+    | Domain_max_term
+    | Invalid_auth_code
+    | Invalid_auth_code_format
+    | Dnssec_enabled
+    | Zone_not_found
+    | Zone_status_invalid
+    | Invalid_zone_plan
+    | Domain_unsupported
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [reasons] member of {!Domain_transfer_check_result_transferable_result.t}. *)
+module Domain_transfer_check_result_transferable_result_reasons_item : sig
+  type t = {
+    code : Domain_transfer_check_reason.t;
+        (** Transfer eligibility reason code.
+
+{ul
+{- [extension_not_supported_via_api]: This API excludes the extension; dashboard flows support it.}
+{- [extension_not_supported]: Cloudflare Registrar excludes the extension.}
+{- [domain_premium]: This API currently excludes premium transfers.}
+{- [extension_disallows_transfer]: Extension currently blocks transfer operations.}
+{- [domain_not_exists]: No registration record exists for the domain.}
+{- [domain_on_cloudflare]: Cloudflare already serves as the domain's registrar.}
+{- [domain_locked]: Losing registrar reports transfer-prohibited lock status.}
+{- [registry_status]: Registry status currently blocks transfer (for example, pending transfer or deletion state).}
+{- [domain_outside_transfer_window]: Domain is within a transfer wait window (for example, recently registered).}
+{- [domain_max_term]: Completing transfer would exceed the registry maximum term.}
+{- [invalid_auth_code]: The provided auth code is incorrect.}
+{- [invalid_auth_code_format]: Auth code fails Base64 validation.}
+{- [dnssec_enabled]: DNSSEC is enabled. It must be disabled before transfer.}
+{- [zone_not_found]: The target account lacks a Cloudflare zone for the domain.}
+{- [zone_status_invalid]: The Cloudflare zone cannot transfer in its current state.}
+{- [invalid_zone_plan]: The zone plan fails transfer requirements.}
+{- [domain_unsupported]: This endpoint rejects the domain name format.}}
+
+Example: [domain_locked]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Domain_transfer_check_result.t}. *)
+module Domain_transfer_check_result_transferable_result : sig
+  type t = {
+    reasons :
+      Domain_transfer_check_result_transferable_result_reasons_item.t list
+      option;
+    transferable : bool;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Domain_transfer_check_result.t}. *)
+module Domain_transfer_check_result_non_transferable_result : sig
+  type t = {
+    reasons :
+      Domain_transfer_check_result_transferable_result_reasons_item.t list
+      option;
+    transferable : bool;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Transfer eligibility for a single domain. [reasons] is always present:
 
 {ul
 {- Empty when [transferable] is [true].}
 {- One or more reason objects when [transferable] is [false].}} *)
 module Domain_transfer_check_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"reasons":{"type":"array","items":{"properties":{"code":{"$ref":"#/components/schemas/registrar_domain_transfer_check_reason"}},"required":["code"],"type":"object"},"maxItems":0},"transferable":{"type":"boolean","enum":[true]}},"required":["pricing","transferable"],"title":"Transferable Result","type":"object"}], [{"properties":{"reasons":{"type":"array","items":{"properties":{"code":{"$ref":"#/components/schemas/registrar_domain_transfer_check_reason"}},"required":["code"],"type":"object"},"minItems":1},"transferable":{"type":"boolean","enum":[false]}},"required":["transferable"],"title":"Non-Transferable Result","type":"object"}]. *)
+  type t =
+    | Domain_transfer_check_result_transferable_result of
+        Domain_transfer_check_result_transferable_result.t
+        (** Transferable Result *)
+    | Domain_transfer_check_result_non_transferable_result of
+        Domain_transfer_check_result_non_transferable_result.t
+        (** Non-Transferable Result *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

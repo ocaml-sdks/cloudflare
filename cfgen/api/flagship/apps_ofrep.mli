@@ -11,7 +11,7 @@
 (** Type of the [context] member of {!Ofrep_evaluation_request.t}. *)
 module Json_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}], [{"additionalProperties":{"$ref":"#/components/schemas/flagship_JsonValue"},"type":"object"}], [{"items":{"$ref":"#/components/schemas/flagship_JsonValue"},"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -28,30 +28,13 @@ module Ofrep_evaluation_request : sig
   (** JSON codec. *)
 end
 
-(** Type of the [flags] member of {!Ofrep_bulk_evaluation_response.t}. *)
-module Ofrep_bulk_evaluation_response_flags_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [OfrepEvaluationSuccess], [OfrepEvaluationFailure]. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Response of {!val-evaluate_all}. *)
-module Ofrep_bulk_evaluation_response : sig
-  type t = {
-    flags : Ofrep_bulk_evaluation_response_flags_item.t list;
-        (** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [metadata] member of {!Ofrep_evaluation_success.t}. *)
 module Ofrep_evaluation_success_metadata_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"boolean"}], [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | Bool of bool
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -90,6 +73,65 @@ module Ofrep_evaluation_success : sig
     value : Json_value.t option;
     variant : string option;
         (** Name of the variation that supplied the resolved value. Omitted when the flag is disabled. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** OpenFeature error code for the failed evaluation. *)
+module Ofrep_evaluation_failure_error_code : sig
+  type t =
+    | PROVIDER_NOT_READY
+    | FLAG_NOT_FOUND
+    | PARSE_ERROR
+    | TYPE_MISMATCH
+    | TARGETING_KEY_MISSING
+    | INVALID_CONTEXT
+    | GENERAL
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Ofrep_bulk_evaluation_response_flags_item.t}. *)
+module Ofrep_evaluation_failure : sig
+  type t = {
+    error_code : Ofrep_evaluation_failure_error_code.t;
+        (** OpenFeature error code for the failed evaluation. *)
+    error_details : string option;
+        (** Human-readable description of the failure. *)
+    key : string option;
+        (** Key of the flag that failed. Omitted on request-level errors. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [flags] member of {!Ofrep_bulk_evaluation_response.t}. *)
+module Ofrep_bulk_evaluation_response_flags_item : sig
+  type t =
+    | Ofrep_evaluation_success of Ofrep_evaluation_success.t
+    | Ofrep_evaluation_failure of Ofrep_evaluation_failure.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Response of {!val-evaluate_all}. *)
+module Ofrep_bulk_evaluation_response : sig
+  type t = {
+    flags : Ofrep_bulk_evaluation_response_flags_item.t list;
+        (** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. *)
   }
 
   val jsont : t Jsont.t

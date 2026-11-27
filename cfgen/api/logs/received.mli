@@ -10,8 +10,10 @@
 
 (** Response of {!val-get}. *)
 module Logs_response_json_lines : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"object"}]. *)
+  type t =
+    | String of string
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +21,10 @@ end
 
 (** Sets the (inclusive) beginning of the requested time frame. This can be a unix timestamp (in seconds or nanoseconds), or an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than seven days. *)
 module Start : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"integer"}]. *)
+  type t =
+    | String of string
+    | Int of int
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -28,8 +32,10 @@ end
 
 (** Sets the (exclusive) end of the requested time frame. This can be a unix timestamp (in seconds or nanoseconds), or an absolute timestamp that conforms to RFC 3339. [end] must be at least five minutes earlier than now and must be later than [start]. Difference between [start] and [end] must be not greater than one hour. *)
 module End : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"integer"}]. *)
+  type t =
+    | String of string
+    | Int of int
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

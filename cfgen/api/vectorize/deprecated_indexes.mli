@@ -88,10 +88,40 @@ Example: [2022-11-15T18:25:44.442097Z]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Index_configuration.t}. *)
+module Index_dimension_configuration : sig
+  type t = {
+    dimensions : int;
+        (** Specifies the number of dimensions for the index
+
+Example: [768]. *)
+    metric : Index_metric.t;
+        (** Specifies the type of metric to use calculating distance. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Index_configuration.t}. *)
+module Index_preset_configuration : sig
+  type t = {
+    preset : Index_preset.t;
+        (** Specifies the preset to use for the index.
+
+Example: [@cf/baai/bge-small-en-v1.5]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Specifies the type of configuration to use for the index. *)
 module Index_configuration : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [index-dimension-configuration], [index-preset-configuration]. *)
+  type t =
+    | Index_dimension_configuration of Index_dimension_configuration.t
+    | Index_preset_configuration of Index_preset_configuration.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

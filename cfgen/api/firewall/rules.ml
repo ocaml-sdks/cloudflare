@@ -72,10 +72,77 @@ module Products_item = struct
     Jsont.map ~kind:"Products_item" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Filter_rule_response_filter = struct
-  type t = Jsont.json
+module Filter = struct
+  type t = {
+    description : string option;
+    expression : string option;
+    id : string option;
+    paused : bool option;
+    ref : string option;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Filter" (fun description expression id paused ref ->
+        { description; expression; id; paused; ref })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.expression)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.id)
+    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
+    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.ref)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Deleted_filter = struct
+  type t = { deleted : bool; id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deleted_filter" (fun deleted id -> { deleted; id })
+    |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Filter_rule_response_filter = struct
+  type t =
+    | Filter of Filter.t
+    | Deleted_filter of Deleted_filter.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "description"; "expression"; "id"; "paused"; "ref" ], []))
+            Filter.jsont
+            (fun x -> Filter x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "deleted"; "id" ], [ "id"; "deleted" ]))
+            Deleted_filter.jsont
+            (fun x -> Deleted_filter x);
+        ]
+    in
+    let enc = function
+      | Filter x -> Cloudflare_runtime.Untagged.encode Filter.jsont x
+      | Deleted_filter x ->
+          Cloudflare_runtime.Untagged.encode Deleted_filter.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Filter_rule_response_filter" ~dec ~enc Jsont.json
 end
 
 module Filter_rule_response = struct
@@ -122,39 +189,112 @@ module Filter_rule_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Action = struct
-  type t = Jsont.json
+module Mode = struct
+  type t =
+    | Simulate
+    | Ban
+    | Challenge
+    | Js_challenge
+    | Managed_challenge
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "simulate" -> Simulate
+    | "ban" -> Ban
+    | "challenge" -> Challenge
+    | "js_challenge" -> Js_challenge
+    | "managed_challenge" -> Managed_challenge
+    | s -> Other s
+
+  let to_string = function
+    | Simulate -> "simulate"
+    | Ban -> "ban"
+    | Challenge -> "challenge"
+    | Js_challenge -> "js_challenge"
+    | Managed_challenge -> "managed_challenge"
+    | Other s -> s
+
+  let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Filter = struct
+module Custom_response_1 = struct
+  type t = { body : string option; content_type : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Custom_response_1" (fun body content_type ->
+        { body; content_type })
+    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.body)
+    |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.content_type)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Custom_response = struct
+  type t = Custom_response_1 of Custom_response_1.t | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "body"; "content_type" ], []))
+            Custom_response_1.jsont
+            (fun x -> Custom_response_1 x);
+        ]
+    in
+    let enc = function
+      | Custom_response_1 x ->
+          Cloudflare_runtime.Untagged.encode Custom_response_1.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Custom_response" ~dec ~enc Jsont.json
+end
+
+module Action_1 = struct
   type t = {
-    description : string option;
-    expression : string option;
-    id : string option;
-    paused : bool option;
-    ref : string option;
+    mode : Mode.t option;
+    response : Custom_response.t option;
+    timeout : float option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Filter" (fun description expression id paused ref ->
-        { description; expression; id; paused; ref })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    Jsont.Object.map ~kind:"Action_1" (fun mode response timeout ->
+        { mode; response; timeout })
+    |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "response" (Jsont.option Custom_response.jsont)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+           r.response)
+    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expression)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ref)
+           r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Action = struct
+  type t = Action_1 of Action_1.t | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "mode"; "response"; "timeout" ], []))
+            Action_1.jsont
+            (fun x -> Action_1 x);
+        ]
+    in
+    let enc = function
+      | Action_1 x -> Cloudflare_runtime.Untagged.encode Action_1.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Action" ~dec ~enc Jsont.json
 end
 
 module Create_body = struct

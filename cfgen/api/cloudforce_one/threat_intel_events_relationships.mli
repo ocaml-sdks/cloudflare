@@ -67,8 +67,10 @@ end
 
 (** An optional array of relationship types to filter by. *)
 module List_relationship_types : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"items":{"type":"string"},"type":"array"}]. *)
+  type t =
+    | String of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

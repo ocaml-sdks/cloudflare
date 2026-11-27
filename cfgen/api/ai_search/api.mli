@@ -1293,8 +1293,11 @@ end
 
 (** Type of the [custom_metadata] member of {!Chat_completions_body_ai_search_options.t}. *)
 module Chat_completions_body_ai_search_options_custom_metadata_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1454,10 +1457,85 @@ module Chat_completions_body_ai_search_options : sig
   (** JSON codec. *)
 end
 
+module Chat_completions_body_messages_item_content_2_item_Text : sig
+  type t = { text : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"text\"] in \
+   {!Chat_completions_body_messages_item_content_2_item.t}."]
+
+(** Type of the [image_url] member of {!Chat_completions_body_messages_item_content_2_item_Image_url.t}. *)
+module Chat_completions_body_messages_item_content_2_item_Image_url_image_url : sig
+  type t = { url : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Chat_completions_body_messages_item_content_2_item_Image_url : sig
+  type t = {
+    image_url :
+      Chat_completions_body_messages_item_content_2_item_Image_url_image_url.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"image_url\"] in \
+   {!Chat_completions_body_messages_item_content_2_item.t}."]
+
+(** Type of the [file] member of {!Chat_completions_body_messages_item_content_2_item_File.t}. *)
+module Chat_completions_body_messages_item_content_2_item_File_file : sig
+  type t = {
+    file_data : string option;
+    file_id : string option;
+    filename : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Chat_completions_body_messages_item_content_2_item_File : sig
+  type t = {
+    file : Chat_completions_body_messages_item_content_2_item_File_file.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"file\"] in \
+   {!Chat_completions_body_messages_item_content_2_item.t}."]
+
+(** An alternative of {!Chat_completions_body_messages_item_content.t}. *)
+module Chat_completions_body_messages_item_content_2_item : sig
+  type case =
+    | Text of Chat_completions_body_messages_item_content_2_item_Text.t
+    | Image_url of
+        Chat_completions_body_messages_item_content_2_item_Image_url.t
+    | File of Chat_completions_body_messages_item_content_2_item_File.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated. Holds
+            the object's other members; the [type] value itself is not kept. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [content] member of {!Chat_completions_body_messages_item.t}. *)
 module Chat_completions_body_messages_item_content : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"items":{"oneOf":[{"properties":{"text":{"type":"string","minLength":1},"type":{"type":"string","enum":["text"]}},"required":["type","text"],"type":"object"},{"properties":{"image_url":{"type":"object","properties":{"url":{"type":"string","maxLength":20971520,"minLength":1,"x-auditable":false}},"required":["url"]},"type":{"type":"string","enum":["image_url"]}},"required":["type","image_url"],"type":"object"},{"properties":{"file":{"type":"object","properties":{"file_data":{"type":"string","maxLength":13981144,"minLength":1},"file_id":{"type":"string"},"filename":{"type":"string","maxLength":255,"minLength":1}},"required":["filename"]},"type":{"type":"string","enum":["file"]}},"required":["type","file"],"type":"object"}]},"minItems":1,"type":"array"}], [{"enum":[null],"nullable":true,"type":"string"}]. *)
+  type t =
+    | String of string
+    | List of Chat_completions_body_messages_item_content_2_item.t list
+    | String_2 of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -212,6 +212,40 @@ module Scim_patch_request_operations_item_op = struct
       ~enc:to_string Jsont.string
 end
 
+module Scim_patch_request_operations_item_value_4_item = struct
+  type t =
+    | String of string
+    | Bool of bool
+    | Number of float
+    | Json of Jsont.json
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Scim_patch_request_operations_item_value_4_item" ~dec ~enc
+      Jsont.json
+end
+
 module Scim_patch_request_operations_item_value = struct
   type t = Jsont.json
 

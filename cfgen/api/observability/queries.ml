@@ -2,10 +2,248 @@
 
 [@@@warning "-30"]
 
-module Query_parameters_calculations_item = struct
-  type t = Jsont.json
+module Query_parameters_calculations_item_1_key_type = struct
+  type t = String | Number | Boolean | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "string" -> String
+    | "number" -> Number
+    | "boolean" -> Boolean
+    | s -> Other s
+
+  let to_string = function
+    | String -> "string"
+    | Number -> "number"
+    | Boolean -> "boolean"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Query_parameters_calculations_item_1_key_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Query_parameters_calculations_item_1_operator = struct
+  type t = Count | COUNT | Other of string
+
+  let of_string = function "count" -> Count | "COUNT" -> COUNT | s -> Other s
+  let to_string = function Count -> "count" | COUNT -> "COUNT" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Query_parameters_calculations_item_1_operator"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Query_parameters_calculations_item_1 = struct
+  type t = {
+    alias : string option;
+    key : string option;
+    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    operator : Query_parameters_calculations_item_1_operator.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Query_parameters_calculations_item_1"
+      (fun alias key key_type operator -> { alias; key; key_type; operator })
+    |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.alias)
+    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.key)
+    |> Jsont.Object.mem "keyType"
+         (Jsont.option Query_parameters_calculations_item_1_key_type.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.key_type)
+    |> Jsont.Object.mem "operator"
+         Query_parameters_calculations_item_1_operator.jsont
+         ~enc:(fun (r : t) -> r.operator)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Query_parameters_calculations_item_2_operator = struct
+  type t =
+    | Uniq
+    | Max
+    | Min
+    | Sum
+    | Avg
+    | Median
+    | P001
+    | P01
+    | P05
+    | P10
+    | P25
+    | P75
+    | P90
+    | P95
+    | P99
+    | P999
+    | Stddev
+    | Variance
+    | COUNT_DISTINCT
+    | MAX
+    | MIN
+    | SUM
+    | AVG
+    | MEDIAN
+    | P001_2
+    | P01_2
+    | P05_2
+    | P10_2
+    | P25_2
+    | P75_2
+    | P90_2
+    | P95_2
+    | P99_2
+    | P999_2
+    | STDDEV
+    | VARIANCE
+    | Other of string
+
+  let of_string = function
+    | "uniq" -> Uniq
+    | "max" -> Max
+    | "min" -> Min
+    | "sum" -> Sum
+    | "avg" -> Avg
+    | "median" -> Median
+    | "p001" -> P001
+    | "p01" -> P01
+    | "p05" -> P05
+    | "p10" -> P10
+    | "p25" -> P25
+    | "p75" -> P75
+    | "p90" -> P90
+    | "p95" -> P95
+    | "p99" -> P99
+    | "p999" -> P999
+    | "stddev" -> Stddev
+    | "variance" -> Variance
+    | "COUNT_DISTINCT" -> COUNT_DISTINCT
+    | "MAX" -> MAX
+    | "MIN" -> MIN
+    | "SUM" -> SUM
+    | "AVG" -> AVG
+    | "MEDIAN" -> MEDIAN
+    | "P001" -> P001_2
+    | "P01" -> P01_2
+    | "P05" -> P05_2
+    | "P10" -> P10_2
+    | "P25" -> P25_2
+    | "P75" -> P75_2
+    | "P90" -> P90_2
+    | "P95" -> P95_2
+    | "P99" -> P99_2
+    | "P999" -> P999_2
+    | "STDDEV" -> STDDEV
+    | "VARIANCE" -> VARIANCE
+    | s -> Other s
+
+  let to_string = function
+    | Uniq -> "uniq"
+    | Max -> "max"
+    | Min -> "min"
+    | Sum -> "sum"
+    | Avg -> "avg"
+    | Median -> "median"
+    | P001 -> "p001"
+    | P01 -> "p01"
+    | P05 -> "p05"
+    | P10 -> "p10"
+    | P25 -> "p25"
+    | P75 -> "p75"
+    | P90 -> "p90"
+    | P95 -> "p95"
+    | P99 -> "p99"
+    | P999 -> "p999"
+    | Stddev -> "stddev"
+    | Variance -> "variance"
+    | COUNT_DISTINCT -> "COUNT_DISTINCT"
+    | MAX -> "MAX"
+    | MIN -> "MIN"
+    | SUM -> "SUM"
+    | AVG -> "AVG"
+    | MEDIAN -> "MEDIAN"
+    | P001_2 -> "P001"
+    | P01_2 -> "P01"
+    | P05_2 -> "P05"
+    | P10_2 -> "P10"
+    | P25_2 -> "P25"
+    | P75_2 -> "P75"
+    | P90_2 -> "P90"
+    | P95_2 -> "P95"
+    | P99_2 -> "P99"
+    | P999_2 -> "P999"
+    | STDDEV -> "STDDEV"
+    | VARIANCE -> "VARIANCE"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Query_parameters_calculations_item_2_operator"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Query_parameters_calculations_item_2 = struct
+  type t = {
+    alias : string option;
+    key : string;
+    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    operator : Query_parameters_calculations_item_2_operator.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Query_parameters_calculations_item_2"
+      (fun alias key key_type operator -> { alias; key; key_type; operator })
+    |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.alias)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "keyType"
+         (Jsont.option Query_parameters_calculations_item_1_key_type.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.key_type)
+    |> Jsont.Object.mem "operator"
+         Query_parameters_calculations_item_2_operator.jsont
+         ~enc:(fun (r : t) -> r.operator)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Query_parameters_calculations_item = struct
+  type t =
+    | Query_parameters_calculations_item_1 of
+        Query_parameters_calculations_item_1.t
+    | Query_parameters_calculations_item_2 of
+        Query_parameters_calculations_item_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "alias"; "key"; "keyType"; "operator" ], [ "operator" ]))
+            Query_parameters_calculations_item_1.jsont
+            (fun x -> Query_parameters_calculations_item_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "alias"; "key"; "keyType"; "operator" ], [ "key"; "operator" ]))
+            Query_parameters_calculations_item_2.jsont
+            (fun x -> Query_parameters_calculations_item_2 x);
+        ]
+    in
+    let enc = function
+      | Query_parameters_calculations_item_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Query_parameters_calculations_item_1.jsont x
+      | Query_parameters_calculations_item_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Query_parameters_calculations_item_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Query_parameters_calculations_item" ~dec ~enc Jsont.json
 end
 
 module Query_parameters_filter_combination = struct
@@ -197,9 +435,32 @@ module Filter_leaf_type = struct
 end
 
 module Filter_leaf_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Filter_leaf_value" ~dec ~enc Jsont.json
 end
 
 module Filter_leaf = struct
@@ -264,33 +525,17 @@ module Filter_node = struct
     |> Jsont.Object.finish
 end
 
-module Query_parameters_group_bys_item_type = struct
-  type t = String | Number | Boolean | Other of string
-
-  let of_string = function
-    | "string" -> String
-    | "number" -> Number
-    | "boolean" -> Boolean
-    | s -> Other s
-
-  let to_string = function
-    | String -> "string"
-    | Number -> "number"
-    | Boolean -> "boolean"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Query_parameters_group_bys_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Query_parameters_group_bys_item = struct
-  type t = { type_ : Query_parameters_group_bys_item_type.t; value : string }
+  type t = {
+    type_ : Query_parameters_calculations_item_1_key_type.t;
+    value : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_parameters_group_bys_item" (fun type_ value ->
         { type_; value })
-    |> Jsont.Object.mem "type" Query_parameters_group_bys_item_type.jsont
+    |> Jsont.Object.mem "type"
+         Query_parameters_calculations_item_1_key_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
@@ -344,9 +589,32 @@ module Query_parameters_havings_item = struct
 end
 
 module Query_parameters_needle_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Query_parameters_needle_value" ~dec ~enc Jsont.json
 end
 
 module Query_parameters_needle = struct

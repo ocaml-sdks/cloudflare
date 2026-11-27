@@ -353,10 +353,28 @@ Example: [5cc07c04-ea62-4a5a-95f0-419334a875a4]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Ownership_verification_http.t}. *)
+module Ownership_verification_http_1 : sig
+  type t = {
+    http_body : string option;
+        (** Token to be served.
+
+Example: [5cc07c04-ea62-4a5a-95f0-419334a875a4]. *)
+    http_url : string option;
+        (** The HTTP URL that will be checked during custom hostname verification and where the customer should host the token.
+
+Example: [http://custom.test.com/.well-known/cf-custom-hostname-challenge/0d89c70d-ad9f-4843-b99f-6cc0252067e9]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** This presents the token to be served by the given http url to activate a hostname. *)
 module Ownership_verification_http : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"http_body":{"description":"Token to be served.","type":"string","example":"5cc07c04-ea62-4a5a-95f0-419334a875a4"},"http_url":{"description":"The HTTP URL that will be checked during custom hostname verification and where the customer should host the token.","type":"string","example":"http://custom.test.com/.well-known/cf-custom-hostname-challenge/0d89c70d-ad9f-4843-b99f-6cc0252067e9"}},"type":"object"}]. *)
+  type t =
+    | Ownership_verification_http_1 of Ownership_verification_http_1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

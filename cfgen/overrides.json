@@ -1,5 +1,5 @@
 {
-  "_comment": "Corrections to the OpenAPI spec, from observed API behaviour. Keys are JSON pointers into the spec; values are merged into the object found there.",
+  "_comment": "Corrections to the OpenAPI spec, from observed API behaviour. Keys are JSON pointers into the spec; values are JSON Merge Patches (RFC 7386) applied there (null deletes a member).",
   "_dns-records_comment": "The API returns \"comment\": null for records without a comment (observed 2026-11-27 on list and get).",
   "/components/schemas/dns-records_comment": {
     "nullable": true
@@ -11,5 +11,11 @@
   "_r2_r2_delete_object_result": "Deleting an R2 object that does not exist returns \"result\": null (observed 2026-11-27).",
   "/components/schemas/r2_r2_delete_object_result": {
     "nullable": true
+  },
+  "_d1_params": "D1 query parameters can be any JSON value (numbers, null, ...), not only strings (observed 2026-11-27).",
+  "/components/schemas/d1_params": {
+    "items": {
+      "type": null
+    }
   }
 }

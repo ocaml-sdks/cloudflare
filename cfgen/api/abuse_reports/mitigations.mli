@@ -103,8 +103,10 @@ module List_sort : sig
 end
 
 module Mitigation_appeal_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"required":["appeals"],"type":"object"}], [{"required":["type"],"type":"object"}]. *)
+  type t =
+    | Json of Jsont.json
+    | Json_2 of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

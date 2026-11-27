@@ -83,10 +83,105 @@ Example: [verify-full]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Hyperdrive_origin_full.t}. *)
+module Hyperdrive_origin_full_public_database : sig
+  type t = {
+    database : string option;
+        (** Set the name of your origin database.
+
+Example: [postgres]. *)
+    password : string option;
+        (** Set the password needed to access your origin database. The API never returns this write-only value. *)
+    scheme : Hyperdrive_scheme.t option;
+        (** Specifies the URL scheme used to connect to your origin database. *)
+    user : string option;
+        (** Set the user of your origin database.
+
+Example: [postgres]. *)
+    host : string;
+        (** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed.
+
+Example: [database.example.com]. *)
+    port : int;
+        (** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified.
+
+Example: [5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_origin_full.t}. *)
+module Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel : sig
+  type t = {
+    database : string option;
+        (** Set the name of your origin database.
+
+Example: [postgres]. *)
+    password : string option;
+        (** Set the password needed to access your origin database. The API never returns this write-only value. *)
+    scheme : Hyperdrive_scheme.t option;
+        (** Specifies the URL scheme used to connect to your origin database. *)
+    user : string option;
+        (** Set the user of your origin database.
+
+Example: [postgres]. *)
+    access_client_id : string;
+        (** Defines the Client ID of the Access token to use when connecting to the origin database.
+
+Example: [0123456789abcdef0123456789abcdef.access]. *)
+    access_client_secret : string;
+        (** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value.
+
+Example: [0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef]. *)
+    host : string;
+        (** Defines the host (hostname or IP) of your origin database.
+
+Example: [database.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. *)
+module Hyperdrive_origin_full_database_reachable_through_a_workers_vpc : sig
+  type t = {
+    database : string option;
+        (** Set the name of your origin database.
+
+Example: [postgres]. *)
+    password : string option;
+        (** Set the password needed to access your origin database. The API never returns this write-only value. *)
+    scheme : Hyperdrive_scheme.t option;
+        (** Specifies the URL scheme used to connect to your origin database. *)
+    user : string option;
+        (** Set the user of your origin database.
+
+Example: [postgres]. *)
+    service_id : string;
+        (** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database.
+
+Example: [0123456789abcdef0123456789abcdef]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Combines database connection fields with exactly one supported network location. *)
 module Hyperdrive_origin_full : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"allOf":[{"$ref":"#/components/schemas/hyperdrive_hyperdrive-database-full"},{"$ref":"#/components/schemas/hyperdrive_internet-origin"}],"title":"Public Database"}], [{"allOf":[{"$ref":"#/components/schemas/hyperdrive_hyperdrive-database-full"},{"$ref":"#/components/schemas/hyperdrive_over-access-origin"}],"title":"Access-protected Database behind Cloudflare Tunnel"}], [{"allOf":[{"$ref":"#/components/schemas/hyperdrive_hyperdrive-database-full"},{"$ref":"#/components/schemas/hyperdrive_vpc-service-origin"}],"title":"Database reachable through a Workers VPC"}]. *)
+  type t =
+    | Hyperdrive_origin_full_public_database of
+        Hyperdrive_origin_full_public_database.t  (** Public Database *)
+    | Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel of
+        Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel
+        .t  (** Access-protected Database behind Cloudflare Tunnel *)
+    | Hyperdrive_origin_full_database_reachable_through_a_workers_vpc of
+        Hyperdrive_origin_full_database_reachable_through_a_workers_vpc.t
+        (** Database reachable through a Workers VPC *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -134,10 +229,139 @@ Example: [2017-01-01T00:00:00Z]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Hyperdrive_caching_create.t}. *)
+module Hyperdrive_caching_create_disabled : sig
+  type t = {
+    disabled : bool;
+    max_age : int option;
+    stale_while_revalidate : int option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_caching_create.t}. *)
+module Hyperdrive_caching_create_enabled : sig
+  type t = {
+    disabled : bool option;
+    max_age : int option;
+        (** Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified.
+
+Example: [60]. *)
+    stale_while_revalidate : int option;
+        (** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified.
+
+Example: [15]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [caching] member of {!Hyperdrive_config_create_with_origin.t}. *)
+module Hyperdrive_caching_create : sig
+  type t =
+    | Hyperdrive_caching_create_disabled of Hyperdrive_caching_create_disabled.t
+        (** Caching disabled *)
+    | Hyperdrive_caching_create_enabled of Hyperdrive_caching_create_enabled.t
+        (** Caching enabled *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_config_create.t}. *)
+module Hyperdrive_config_create_with_origin : sig
+  type t = {
+    caching : Hyperdrive_caching_create.t option;
+    mtls : Hyperdrive_mtls.t option;
+        (** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. *)
+    name : string;
+        (** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API.
+
+Example: [example-hyperdrive]. *)
+    origin_connection_limit : int option;
+        (** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.
+
+Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit.
+
+Example: [60]. *)
+    integration : Jsont.json option;
+    origin : Hyperdrive_origin_full.t;
+        (** Combines database connection fields with exactly one supported network location. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_config_create.t}. *)
+module Hyperdrive_config_create_with_integration : sig
+  type t = {
+    caching : Hyperdrive_caching_create.t option;
+    mtls : Hyperdrive_mtls.t option;
+        (** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. *)
+    name : string;
+        (** The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API.
+
+Example: [example-hyperdrive]. *)
+    origin_connection_limit : int option;
+        (** The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.
+
+Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit.
+
+Example: [60]. *)
+    integration : Hyperdrive_planet_scale_integration.t;
+        (** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. *)
+    origin : Jsont.json option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A request to create a Hyperdrive configuration using exactly one of caller-supplied origin credentials or a managed integration. *)
 module Hyperdrive_config_create : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [hyperdrive-config-create-with-origin], [hyperdrive-config-create-with-integration]. *)
+  type t =
+    | Hyperdrive_config_create_with_origin of
+        Hyperdrive_config_create_with_origin.t
+        (** Connect using origin credentials *)
+    | Hyperdrive_config_create_with_integration of
+        Hyperdrive_config_create_with_integration.t
+        (** Connect using a PlanetScale integration *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_caching.t}. *)
+module Hyperdrive_caching_disabled : sig
+  type t = {
+    disabled : bool option;
+        (** Set to true to disable caching of SQL responses. Default is false. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_caching.t}. *)
+module Hyperdrive_caching_enabled : sig
+  type t = {
+    disabled : bool option;
+        (** Set to true to disable caching of SQL responses. Default is false. *)
+    max_age : int option;
+        (** Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified.
+
+Example: [60]. *)
+    stale_while_revalidate : int option;
+        (** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified.
+
+Example: [15]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -145,8 +369,11 @@ end
 
 (** Type of the [caching] member of {!Hyperdrive_config.t}. *)
 module Hyperdrive_caching : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [hyperdrive-caching-disabled], [hyperdrive-caching-enabled]. *)
+  type t =
+    | Hyperdrive_caching_disabled of Hyperdrive_caching_disabled.t
+    | Hyperdrive_caching_enabled of Hyperdrive_caching_enabled.t
+        (** Caching enabled *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -192,10 +419,88 @@ Example: [2017-01-01T00:00:00Z]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Hyperdrive_config_patch_origin.t}. *)
+module Hyperdrive_database : sig
+  type t = {
+    database : string option;
+        (** Set the name of your origin database.
+
+Example: [postgres]. *)
+    password : string option;
+        (** Set the password needed to access your origin database. The API never returns this write-only value. *)
+    scheme : Hyperdrive_scheme.t option;
+        (** Specifies the URL scheme used to connect to your origin database. *)
+    user : string option;
+        (** Set the user of your origin database.
+
+Example: [postgres]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_config_patch_origin.t}. *)
+module Internet_origin : sig
+  type t = {
+    host : string;
+        (** Defines the publicly reachable hostname or IP of your origin database. Private, loopback, and link-local IP addresses are not allowed.
+
+Example: [database.example.com]. *)
+    port : int;
+        (** Defines the port of your origin database. Defaults to 5432 for PostgreSQL or 3306 for MySQL if not specified.
+
+Example: [5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Hyperdrive_config_patch_origin.t}. *)
+module Over_access_origin : sig
+  type t = {
+    access_client_id : string;
+        (** Defines the Client ID of the Access token to use when connecting to the origin database.
+
+Example: [0123456789abcdef0123456789abcdef.access]. *)
+    access_client_secret : string;
+        (** Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value.
+
+Example: [0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef]. *)
+    host : string;
+        (** Defines the host (hostname or IP) of your origin database.
+
+Example: [database.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. *)
+module Vpc_service_origin : sig
+  type t = {
+    service_id : string;
+        (** The identifier of the Workers VPC Service to connect through. Hyperdrive will egress through the specified VPC Service to reach the origin database.
+
+Example: [0123456789abcdef0123456789abcdef]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [origin] member of {!Hyperdrive_config_patch.t}. *)
 module Hyperdrive_config_patch_origin : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [hyperdrive-database], [internet-origin], [over-access-origin], [vpc-service-origin]. *)
+  type t =
+    | Hyperdrive_database of Hyperdrive_database.t  (** Connection Options *)
+    | Internet_origin of Internet_origin.t  (** Public Database *)
+    | Over_access_origin of Over_access_origin.t
+        (** Access-protected Database behind Cloudflare Tunnel *)
+    | Vpc_service_origin of Vpc_service_origin.t
+        (** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -12,10 +12,7 @@ let json_of_param : Cloudflare_d1.param -> Jsont.json = function
   | Text s -> Jsont.Json.string s
   | Bool b -> Jsont.Json.number (if b then 1. else 0.)
 
-let single (sql, params) =
-  Jsont.Json.object'
-    [ Jsont.Json.mem (Jsont.Json.name "sql") (Jsont.Json.string sql);
-      Jsont.Json.mem (Jsont.Json.name "params") (Jsont.Json.list (List.map json_of_param params)) ]
+let single (sql, params) = { Api.Single_query.sql; params = Some (List.map json_of_param params) }
 
 (* One statement result: rows decoded with [row]. *)
 let statement_jsont row =
@@ -32,12 +29,12 @@ let query t body row =
 let one ?(params = []) t row sql =
   Lwt.map
     (function [ r ] -> r | l -> failwith (Printf.sprintf "D1: %d results for one statement" (List.length l)))
-    (query t (single (sql, params)) row)
+    (query t (Api.Batch_query.Single_query (single (sql, params))) row)
 
 let all ?params t row sql = Lwt.map fst (one ?params t row sql)
 let first ?params t row sql = Lwt.map (fun (rows, _) -> match rows with r :: _ -> Some r | [] -> None) (one ?params t row sql)
 let run ?params t sql = Lwt.map snd (one ?params t Jsont.ignore sql)
 
 let batch t stmts =
-  let body = Jsont.Json.object' [ Jsont.Json.mem (Jsont.Json.name "batch") (Jsont.Json.list (List.map single stmts)) ] in
+  let body = Api.Batch_query.Batch_query_multiple_queries { batch = List.map single stmts } in
   Lwt.map (List.map snd) (query t body Jsont.ignore)

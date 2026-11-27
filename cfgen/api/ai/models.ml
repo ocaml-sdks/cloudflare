@@ -2,10 +2,78 @@
 
 [@@@warning "-30"]
 
-module List_response = struct
-  type t = Jsont.json
+module List_response_1 = struct
+  type t = {
+    errors : Jsont.json list;
+    messages : string list;
+    result : Jsont.json list;
+    success : bool;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"List_response_1"
+      (fun errors messages result success ->
+        { errors; messages; result; success })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "result"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_response_2 = struct
+  type t = { data : Jsont.json list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_response_2" (fun data -> { data })
+    |> Jsont.Object.mem "data"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.data)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_response = struct
+  type t =
+    | List_response_1 of List_response_1.t
+    | List_response_2 of List_response_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "result"; "success" ],
+                 [ "success"; "result"; "errors"; "messages" ] ))
+            List_response_1.jsont
+            (fun x -> List_response_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "data" ], [ "data" ]))
+            List_response_2.jsont
+            (fun x -> List_response_2 x);
+        ]
+    in
+    let enc = function
+      | List_response_1 x ->
+          Cloudflare_runtime.Untagged.encode List_response_1.jsont x
+      | List_response_2 x ->
+          Cloudflare_runtime.Untagged.encode List_response_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_response" ~dec ~enc Jsont.json
 end
 
 let list ~account_id ?per_page ?page ?task ?author ?source ?hide_experimental

@@ -1291,10 +1291,514 @@ module Create_body_notification_mode = struct
       ~enc:to_string Jsont.string
 end
 
-module Create_body_query_branches_item_item = struct
-  type t = Jsont.json
+module Create_body_query_branches_item_item_1_field = struct
+  type t =
+    | Attacker
+    | Attacker_country
+    | Category
+    | Created_at
+    | Date
+    | Event
+    | Indicator
+    | Indicator_type
+    | Mitre_attack
+    | Mitre_capec
+    | Tags
+    | Target_country
+    | Target_industry
+    | Tlp
+    | Uuid
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "attacker" -> Attacker
+    | "attackerCountry" -> Attacker_country
+    | "category" -> Category
+    | "createdAt" -> Created_at
+    | "date" -> Date
+    | "event" -> Event
+    | "indicator" -> Indicator
+    | "indicatorType" -> Indicator_type
+    | "mitreAttack" -> Mitre_attack
+    | "mitreCapec" -> Mitre_capec
+    | "tags" -> Tags
+    | "targetCountry" -> Target_country
+    | "targetIndustry" -> Target_industry
+    | "tlp" -> Tlp
+    | "uuid" -> Uuid
+    | s -> Other s
+
+  let to_string = function
+    | Attacker -> "attacker"
+    | Attacker_country -> "attackerCountry"
+    | Category -> "category"
+    | Created_at -> "createdAt"
+    | Date -> "date"
+    | Event -> "event"
+    | Indicator -> "indicator"
+    | Indicator_type -> "indicatorType"
+    | Mitre_attack -> "mitreAttack"
+    | Mitre_capec -> "mitreCapec"
+    | Tags -> "tags"
+    | Target_country -> "targetCountry"
+    | Target_industry -> "targetIndustry"
+    | Tlp -> "tlp"
+    | Uuid -> "uuid"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_query_branches_item_item_1_field"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_body_query_branches_item_item_1_op = struct
+  type t =
+    | Equals
+    | Not
+    | Gt
+    | Gte
+    | Lt
+    | Lte
+    | Like
+    | Contains
+    | Starts_with
+    | Ends_with
+    | Find
+    | Not_contains
+    | Other of string
+
+  let of_string = function
+    | "equals" -> Equals
+    | "not" -> Not
+    | "gt" -> Gt
+    | "gte" -> Gte
+    | "lt" -> Lt
+    | "lte" -> Lte
+    | "like" -> Like
+    | "contains" -> Contains
+    | "startsWith" -> Starts_with
+    | "endsWith" -> Ends_with
+    | "find" -> Find
+    | "notContains" -> Not_contains
+    | s -> Other s
+
+  let to_string = function
+    | Equals -> "equals"
+    | Not -> "not"
+    | Gt -> "gt"
+    | Gte -> "gte"
+    | Lt -> "lt"
+    | Lte -> "lte"
+    | Like -> "like"
+    | Contains -> "contains"
+    | Starts_with -> "startsWith"
+    | Ends_with -> "endsWith"
+    | Find -> "find"
+    | Not_contains -> "notContains"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_query_branches_item_item_1_op" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Create_body_query_branches_item_item_1 = struct
+  type t = {
+    field : Create_body_query_branches_item_item_1_field.t;
+    op : Create_body_query_branches_item_item_1_op.t;
+    value : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_1"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field"
+         Create_body_query_branches_item_item_1_field.jsont ~enc:(fun (r : t) ->
+           r.field)
+    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_1_op.jsont
+         ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item_2_op = struct
+  type t = In | Not_in | Other of string
+
+  let of_string = function "in" -> In | "notIn" -> Not_in | s -> Other s
+  let to_string = function In -> "in" | Not_in -> "notIn" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_query_branches_item_item_2_op" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Create_body_query_branches_item_item_2 = struct
+  type t = {
+    field : Create_body_query_branches_item_item_1_field.t;
+    op : Create_body_query_branches_item_item_2_op.t;
+    value : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_2"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field"
+         Create_body_query_branches_item_item_1_field.jsont ~enc:(fun (r : t) ->
+           r.field)
+    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
+         ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item_3_field = struct
+  type t =
+    | Attacker
+    | Attacker_country
+    | Category
+    | Created_at
+    | Event
+    | Indicator_type
+    | Mitre_attack
+    | Mitre_capec
+    | Tags
+    | Target_country
+    | Target_industry
+    | Tlp
+    | Uuid
+    | Other of string
+
+  let of_string = function
+    | "attacker" -> Attacker
+    | "attackerCountry" -> Attacker_country
+    | "category" -> Category
+    | "createdAt" -> Created_at
+    | "event" -> Event
+    | "indicatorType" -> Indicator_type
+    | "mitreAttack" -> Mitre_attack
+    | "mitreCapec" -> Mitre_capec
+    | "tags" -> Tags
+    | "targetCountry" -> Target_country
+    | "targetIndustry" -> Target_industry
+    | "tlp" -> Tlp
+    | "uuid" -> Uuid
+    | s -> Other s
+
+  let to_string = function
+    | Attacker -> "attacker"
+    | Attacker_country -> "attackerCountry"
+    | Category -> "category"
+    | Created_at -> "createdAt"
+    | Event -> "event"
+    | Indicator_type -> "indicatorType"
+    | Mitre_attack -> "mitreAttack"
+    | Mitre_capec -> "mitreCapec"
+    | Tags -> "tags"
+    | Target_country -> "targetCountry"
+    | Target_industry -> "targetIndustry"
+    | Tlp -> "tlp"
+    | Uuid -> "uuid"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_query_branches_item_item_3_field"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_body_query_branches_item_item_3 = struct
+  type t = {
+    field : Create_body_query_branches_item_item_3_field.t;
+    op : string;
+    value : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_3"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field"
+         Create_body_query_branches_item_item_3_field.jsont ~enc:(fun (r : t) ->
+           r.field)
+    |> Jsont.Object.mem "op" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item_4_op = struct
+  type t = Equals | Not | Gt | Gte | Lt | Lte | Other of string
+
+  let of_string = function
+    | "equals" -> Equals
+    | "not" -> Not
+    | "gt" -> Gt
+    | "gte" -> Gte
+    | "lt" -> Lt
+    | "lte" -> Lte
+    | s -> Other s
+
+  let to_string = function
+    | Equals -> "equals"
+    | Not -> "not"
+    | Gt -> "gt"
+    | Gte -> "gte"
+    | Lt -> "lt"
+    | Lte -> "lte"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_query_branches_item_item_4_op" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Create_body_query_branches_item_item_4_value = struct
+  type t = Number of float | String of string | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body_query_branches_item_item_4_value" ~dec ~enc
+      Jsont.json
+end
+
+module Create_body_query_branches_item_item_4 = struct
+  type t = {
+    field : string;
+    op : Create_body_query_branches_item_item_4_op.t;
+    value : Create_body_query_branches_item_item_4_value.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_4"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_4_op.jsont
+         ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value"
+         Create_body_query_branches_item_item_4_value.jsont ~enc:(fun (r : t) ->
+           r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item_5 = struct
+  type t = {
+    field : string;
+    op : Create_body_query_branches_item_item_2_op.t;
+    value : Create_body_query_branches_item_item_4_value.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_5"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
+         ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Create_body_query_branches_item_item_4_value.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item_6_value = struct
+  type t =
+    | Bool of bool
+    | String of string
+    | String_2 of string
+    | Number of float
+    | Number_2 of float
+    | String_3 of string
+    | String_4 of string
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string (fun x ->
+              String x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "false" ]) Jsont.string
+            (fun x -> String_2 x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string (fun x ->
+              String_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string (fun x ->
+              String_4 x);
+        ]
+    in
+    let enc = function
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | String_3 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | String_4 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body_query_branches_item_item_6_value" ~dec ~enc
+      Jsont.json
+end
+
+module Create_body_query_branches_item_item_6 = struct
+  type t = {
+    field : string;
+    op : Create_body_query_branches_item_item_4_op.t;
+    value : Create_body_query_branches_item_item_6_value.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_6"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_4_op.jsont
+         ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value"
+         Create_body_query_branches_item_item_6_value.jsont ~enc:(fun (r : t) ->
+           r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item_7 = struct
+  type t = {
+    field : string;
+    op : Create_body_query_branches_item_item_2_op.t;
+    value : Create_body_query_branches_item_item_6_value.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_query_branches_item_item_7"
+      (fun field op value -> { field; op; value })
+    |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
+    |> Jsont.Object.mem "op" Create_body_query_branches_item_item_2_op.jsont
+         ~enc:(fun (r : t) -> r.op)
+    |> Jsont.Object.mem "value"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Create_body_query_branches_item_item_6_value.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_query_branches_item_item = struct
+  type t =
+    | Create_body_query_branches_item_item_1 of
+        Create_body_query_branches_item_item_1.t
+    | Create_body_query_branches_item_item_2 of
+        Create_body_query_branches_item_item_2.t
+    | Create_body_query_branches_item_item_3 of
+        Create_body_query_branches_item_item_3.t
+    | Create_body_query_branches_item_item_4 of
+        Create_body_query_branches_item_item_4.t
+    | Create_body_query_branches_item_item_5 of
+        Create_body_query_branches_item_item_5.t
+    | Create_body_query_branches_item_item_6 of
+        Create_body_query_branches_item_item_6.t
+    | Create_body_query_branches_item_item_7 of
+        Create_body_query_branches_item_item_7.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_1.jsont
+            (fun x -> Create_body_query_branches_item_item_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_2.jsont
+            (fun x -> Create_body_query_branches_item_item_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_3.jsont
+            (fun x -> Create_body_query_branches_item_item_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_4.jsont
+            (fun x -> Create_body_query_branches_item_item_4 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_5.jsont
+            (fun x -> Create_body_query_branches_item_item_5 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_6.jsont
+            (fun x -> Create_body_query_branches_item_item_6 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "field"; "op"; "value" ], [ "field"; "op"; "value" ]))
+            Create_body_query_branches_item_item_7.jsont
+            (fun x -> Create_body_query_branches_item_item_7 x);
+        ]
+    in
+    let enc = function
+      | Create_body_query_branches_item_item_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_1.jsont x
+      | Create_body_query_branches_item_item_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_2.jsont x
+      | Create_body_query_branches_item_item_3 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_3.jsont x
+      | Create_body_query_branches_item_item_4 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_4.jsont x
+      | Create_body_query_branches_item_item_5 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_5.jsont x
+      | Create_body_query_branches_item_item_6 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_6.jsont x
+      | Create_body_query_branches_item_item_7 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_query_branches_item_item_7.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body_query_branches_item_item" ~dec ~enc Jsont.json
 end
 
 module Create_body_query = struct

@@ -8,10 +8,126 @@
 
 (** {1 Types} *)
 
+(** Type of the [keyType] member of {!Query_parameters_calculations_item_1.t}. *)
+module Query_parameters_calculations_item_1_key_type : sig
+  type t =
+    | String
+    | Number
+    | Boolean
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [operator] member of {!Query_parameters_calculations_item_1.t}. *)
+module Query_parameters_calculations_item_1_operator : sig
+  type t =
+    | Count
+    | COUNT
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Query_parameters_calculations_item.t}. *)
+module Query_parameters_calculations_item_1 : sig
+  type t = {
+    alias : string option;
+    key : string option;
+    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    operator : Query_parameters_calculations_item_1_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [operator] member of {!Query_parameters_calculations_item_2.t}. *)
+module Query_parameters_calculations_item_2_operator : sig
+  type t =
+    | Uniq
+    | Max
+    | Min
+    | Sum
+    | Avg
+    | Median
+    | P001
+    | P01
+    | P05
+    | P10
+    | P25
+    | P75
+    | P90
+    | P95
+    | P99
+    | P999
+    | Stddev
+    | Variance
+    | COUNT_DISTINCT
+    | MAX
+    | MIN
+    | SUM
+    | AVG
+    | MEDIAN
+    | P001_2
+    | P01_2
+    | P05_2
+    | P10_2
+    | P25_2
+    | P75_2
+    | P90_2
+    | P95_2
+    | P99_2
+    | P999_2
+    | STDDEV
+    | VARIANCE
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Query_parameters_calculations_item.t}. *)
+module Query_parameters_calculations_item_2 : sig
+  type t = {
+    alias : string option;
+    key : string;
+    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    operator : Query_parameters_calculations_item_2_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [calculations] member of {!Query_parameters.t}. *)
 module Query_parameters_calculations_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"alias":{"type":"string"},"key":{"type":"string"},"keyType":{"type":"string","enum":["string","number","boolean"]},"operator":{"type":"string","enum":["count","COUNT"]}},"required":["operator"],"type":"object"}], [{"properties":{"alias":{"type":"string"},"key":{"type":"string","pattern":"\\\\S"},"keyType":{"type":"string","enum":["string","number","boolean"]},"operator":{"type":"string","enum":["uniq","max","min","sum","avg","median","p001","p01","p05","p10","p25","p75","p90","p95","p99","p999","stddev","variance","COUNT_DISTINCT","MAX","MIN","SUM","AVG","MEDIAN","P001","P01","P05","P10","P25","P75","P90","P95","P99","P999","STDDEV","VARIANCE"]}},"required":["key","operator"],"type":"object"}]. *)
+  type t =
+    | Query_parameters_calculations_item_1 of
+        Query_parameters_calculations_item_1.t
+    | Query_parameters_calculations_item_2 of
+        Query_parameters_calculations_item_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -131,8 +247,11 @@ end
 
 (** Comparison value. Must match actual values in your data — verify with the values endpoint. Ensure the value type (string/number/boolean) matches the field type. String comparisons are case-sensitive. Regex uses RE2 syntax (no lookaheads/lookbehinds). *)
 module Filter_leaf_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -170,27 +289,12 @@ module Filter_node : sig
   (** JSON codec. *)
 end
 
-(** Type of the [type] member of {!Query_parameters_group_bys_item.t}. *)
-module Query_parameters_group_bys_item_type : sig
-  type t =
-    | String
-    | Number
-    | Boolean
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [groupBys] member of {!Query_parameters.t}. *)
 module Query_parameters_group_bys_item : sig
-  type t = { type_ : Query_parameters_group_bys_item_type.t; value : string }
+  type t = {
+    type_ : Query_parameters_calculations_item_1_key_type.t;
+    value : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -231,8 +335,11 @@ end
 
 (** Type of the [value] member of {!Query_parameters_needle.t}. *)
 module Query_parameters_needle_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

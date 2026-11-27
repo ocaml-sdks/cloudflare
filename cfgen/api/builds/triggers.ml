@@ -378,15 +378,47 @@ module Update_trigger_request = struct
 end
 
 module Delete_result = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | List of Jsont.json list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.json) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.json) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Delete_result" ~dec ~enc Jsont.json
 end
 
 module Create_build_request = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | Json_2 of Jsont.json | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
+            Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
+            Jsont.json (fun x -> Json_2 x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_build_request" ~dec ~enc Jsont.json
 end
 
 module Build_outcome = struct

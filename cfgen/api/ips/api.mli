@@ -8,10 +8,48 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!List_result.t}. *)
+module Ips : sig
+  type t = {
+    etag : string option;
+        (** A digest of the IP data. Useful for determining if the data has changed.
+
+Example: [a8e453d9d129a3769407127936edfdb0]. *)
+    ipv4_cidrs : string list option;
+        (** List of Cloudflare IPv4 CIDR addresses. *)
+    ipv6_cidrs : string list option;
+        (** List of Cloudflare IPv6 CIDR addresses. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_result.t}. *)
+module Ips_jdcloud : sig
+  type t = {
+    etag : string option;
+        (** A digest of the IP data. Useful for determining if the data has changed.
+
+Example: [a8e453d9d129a3769407127936edfdb0]. *)
+    ipv4_cidrs : string list option;
+        (** List of Cloudflare IPv4 CIDR addresses. *)
+    ipv6_cidrs : string list option;
+        (** List of Cloudflare IPv6 CIDR addresses. *)
+    jdcloud_cidrs : string list option;
+        (** List IPv4 and IPv6 CIDRs, only populated if [?networks=jdcloud] is used. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [ips], [ips_jdcloud]. *)
+  type t =
+    | Ips of Ips.t
+    | Ips_jdcloud of Ips_jdcloud.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

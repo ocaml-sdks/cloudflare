@@ -89,8 +89,10 @@ end
 
 (** Specifies the duration in milliseconds or as a string like '5 minutes'. *)
 module Create_body_instance_retention_error_retention : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Specifies the duration in milliseconds.","type":"integer"}], [{"example":"5 minutes","pattern":"^(\\\\d+)\\\\s+(second|minute|hour|day|week|month|year)s?$","type":"string"}]. *)
+  type t =
+    | Int of int  (** Specifies the duration in milliseconds. *)
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -98,8 +100,10 @@ end
 
 (** Specifies the duration in milliseconds or as a string like '5 minutes'. *)
 module Create_body_instance_retention_success_retention : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Specifies the duration in milliseconds.","type":"integer"}], [{"example":"5 minutes","pattern":"^(\\\\d+)\\\\s+(second|minute|hour|day|week|month|year)s?$","type":"string"}]. *)
+  type t =
+    | Int of int  (** Specifies the duration in milliseconds. *)
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -184,8 +188,10 @@ end
 
 (** Type of the [output] member of {!Get_result.t}. *)
 module Get_result_output : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -227,10 +233,176 @@ module Get_result_schedule : sig
   (** JSON codec. *)
 end
 
+(** Type of the [attempts] member of {!Get_result_steps_item_1.t}. *)
+module Get_result_steps_item_1_attempts_item : sig
+  type t = {
+    end_ : string option;
+    error : Get_result_error.t option;
+    start : string;
+    success : bool option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [backoff] member of {!Get_result_steps_item_1_config_retries.t}. *)
+module Get_result_steps_item_1_config_retries_backoff : sig
+  type t =
+    | Constant
+    | Linear
+    | Exponential
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Specifies the delay duration. The value '\[dynamic\]' means that a user-supplied function computes the delay. *)
+module Get_result_steps_item_1_config_retries_delay : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [retries] member of {!Get_result_steps_item_1_config.t}. *)
+module Get_result_steps_item_1_config_retries : sig
+  type t = {
+    backoff : Get_result_steps_item_1_config_retries_backoff.t option;
+    delay : Get_result_steps_item_1_config_retries_delay.t;
+        (** Specifies the delay duration. The value '\[dynamic\]' means that a user-supplied function computes the delay. *)
+    limit : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Specifies the timeout duration. *)
+module Get_result_steps_item_1_config_timeout : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Get_result_steps_item_1.t}. *)
+module Get_result_steps_item_1_config : sig
+  type t = {
+    retries : Get_result_steps_item_1_config_retries.t;
+    sensitive : string option;
+        (** When set to 'output', step output is redacted from log and step output responses. *)
+    timeout : Get_result_steps_item_1_config_timeout.t;
+        (** Specifies the timeout duration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Get_result_steps_item_1.t}. *)
+module Get_result_steps_item_1_type : sig
+  type t =
+    | Step
+    | Rollback
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_result_steps_item.t}. *)
+module Get_result_steps_item_1 : sig
+  type t = {
+    attempts : Get_result_steps_item_1_attempts_item.t list;
+    config : Get_result_steps_item_1_config.t;
+    end_ : string option;
+    name : string;
+    output : string option;
+    start : string;
+    success : bool option;
+    type_ : Get_result_steps_item_1_type.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_result_steps_item.t}. *)
+module Get_result_steps_item_2 : sig
+  type t = {
+    end_ : string;
+    error : Get_result_error.t option;
+    finished : bool;
+    name : string;
+    start : string;
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [trigger] member of {!Get_result_steps_item_3.t}. *)
+module Get_result_steps_item_3_trigger : sig
+  type t = { source : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_result_steps_item.t}. *)
+module Get_result_steps_item_3 : sig
+  type t = { trigger : Get_result_steps_item_3_trigger.t; type_ : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_result_steps_item.t}. *)
+module Get_result_steps_item_4 : sig
+  type t = {
+    end_ : string option;
+    error : Get_result_error.t option;
+    event_type : string option;
+    finished : bool;
+    name : string;
+    output : string option;
+    start : string;
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [steps] member of {!Get_result.t}. *)
 module Get_result_steps_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"attempts":{"type":"array","items":{"properties":{"end":{"type":"string","format":"date-time","nullable":true},"error":{"type":"object","nullable":true,"properties":{"message":{"type":"string"},"name":{"type":"string"}},"required":["name","message"]},"start":{"type":"string","format":"date-time"},"success":{"type":"boolean","nullable":true}},"required":["start","end","success","error"],"type":"object"}},"config":{"type":"object","properties":{"retries":{"type":"object","properties":{"backoff":{"type":"string","enum":["constant","linear","exponential"]},"delay":{"description":"Specifies the delay duration. The value '[dynamic]' means that a user-supplied function computes the delay.","anyOf":[{"type":"string"},{"type":"number"}]},"limit":{"type":"number"}},"required":["limit","delay"]},"sensitive":{"description":"When set to 'output', step output is redacted from log and step output responses.","type":"string","enum":["output"]},"timeout":{"description":"Specifies the timeout duration.","anyOf":[{"type":"string"},{"type":"number"}]}},"required":["retries","timeout"]},"end":{"type":"string","format":"date-time","nullable":true},"name":{"type":"string"},"output":{"type":"string","nullable":true},"start":{"type":"string","format":"date-time"},"success":{"type":"boolean","nullable":true},"type":{"type":"string","enum":["step","rollback"]}},"required":["name","start","end","attempts","config","output","success","type"],"type":"object"}], [{"properties":{"end":{"type":"string","format":"date-time"},"error":{"type":"object","nullable":true,"properties":{"message":{"type":"string"},"name":{"type":"string"}},"required":["name","message"]},"finished":{"type":"boolean"},"name":{"type":"string"},"start":{"type":"string","format":"date-time"},"type":{"type":"string","enum":["sleep"]}},"required":["name","start","end","finished","type","error"],"type":"object"}], [{"properties":{"trigger":{"type":"object","properties":{"source":{"type":"string"}},"required":["source"]},"type":{"type":"string","enum":["termination"]}},"required":["type","trigger"],"type":"object"}], [{"properties":{"end":{"type":"string","format":"date-time"},"error":{"type":"object","nullable":true,"properties":{"message":{"type":"string"},"name":{"type":"string"}},"required":["name","message"]},"event_type":{"type":"string"},"finished":{"type":"boolean"},"name":{"type":"string"},"output":{"type":"string"},"start":{"type":"string","format":"date-time"},"type":{"type":"string","enum":["waitForEvent"]}},"required":["name","start","finished","type","error"],"type":"object"}]. *)
+  type t =
+    | Get_result_steps_item_1 of Get_result_steps_item_1.t
+    | Get_result_steps_item_2 of Get_result_steps_item_2.t
+    | Get_result_steps_item_3 of Get_result_steps_item_3.t
+    | Get_result_steps_item_4 of Get_result_steps_item_4.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

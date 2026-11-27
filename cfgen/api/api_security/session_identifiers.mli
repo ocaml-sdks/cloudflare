@@ -8,10 +8,64 @@
 
 (** {1 Types} *)
 
+(** The type of characteristic. *)
+module Auth_id_characteristic_type : sig
+  type t =
+    | Header
+    | Cookie
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Auth ID Characteristic *)
+module Auth_id_characteristic : sig
+  type t = {
+    name : string;
+        (** The name of the characteristic field, i.e., the header or cookie name.
+
+Example: [authorization]. *)
+    type_ : Auth_id_characteristic_type.t;
+        (** The type of characteristic.
+
+Example: [header]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Auth ID Characteristic extracted from JWT Token Claims *)
+module Auth_id_characteristic_jwt_claim : sig
+  type t = {
+    name : string;
+        (** Claim location expressed as [$(token_config_id):$(json_path)], where [token_config_id] is the ID of the token configuration used in validating the JWT, and [json_path] is a RFC 9535 JSONPath (https://goessner.net/articles/JsonPath/, https://www.rfc-editor.org/rfc/rfc9535.html). The JSONPath expression may be in dot or bracket notation, may only specify literal keys or array indexes, and must return a singleton value, which will be interpreted as a string.
+
+Example: [e0de1a3a-8c2c-4f90-98d8-cbdf0a3f2cb5:$.foo.bar[0].baz]. *)
+    type_ : string;  (** The type of characteristic.
+
+Example: [jwt]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [auth_id_characteristics] member of {!Configuration.t}. *)
 module Auth_id_characteristics_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [auth_id_characteristic], [auth_id_characteristic_jwt_claim]. *)
+  type t =
+    | Auth_id_characteristic of Auth_id_characteristic.t
+        (** Auth ID Characteristic *)
+    | Auth_id_characteristic_jwt_claim of Auth_id_characteristic_jwt_claim.t
+        (** Auth ID Characteristic extracted from JWT Token Claims *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

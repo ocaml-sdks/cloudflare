@@ -59,8 +59,10 @@ Ranges that the Cloudflare web application provides will provide the following p
 {- Last 72 hours (from -4320 to -900): 1 hour resolution}
 {- Older than 3 days (-525600 to -4320): 1 day resolution.}} *)
 module Since : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"integer"}]. *)
+  type t =
+    | String of string
+    | Int of int
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -91,8 +93,10 @@ end
 
 (** The (exclusive) end of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. If omitted, the time of the request is used. *)
 module Until : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"integer"}]. *)
+  type t =
+    | String of string
+    | Int of int
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -187,8 +191,10 @@ Ranges that the Cloudflare web application provides will provide the following p
 {- Last 72 hours (from -4320 to -900): 1 hour resolution}
 {- Older than 3 days (-525600 to -4320): 1 day resolution.}} *)
 module Get_since : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"integer"}]. *)
+  type t =
+    | String of string
+    | Int of int
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -21,10 +21,81 @@ module Query_result_item : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Create_body.t}. *)
+module Create_body_1 : sig
+  type t = {
+    data : Jsont.json;  (** Single item data matching collection schema *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_2 : sig
+  type t = {
+    data : Jsont.json list;  (** Array of items to create (max 1000) *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"data":{"description":"Single item data matching collection schema","type":"object","additionalProperties":true}},"required":["data"],"type":"object"}], [{"properties":{"data":{"description":"Array of items to create (max 1000)","type":"array","items":{"additionalProperties":true,"type":"object"},"maxItems":1000,"minItems":1}},"required":["data"],"type":"object"}]. *)
+  type t =
+    | Create_body_1 of Create_body_1.t
+    | Create_body_2 of Create_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Response of {!val-get}. *)
+module Create_response_1_result : sig
+  type t = {
+    created_at : string;
+    data : Jsont.json;
+    id : string;
+    updated_at : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_response.t}. *)
+module Create_response_1 : sig
+  type t = { result : Create_response_1_result.t; success : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [errors] member of {!Create_response_2_result.t}. *)
+module Create_response_2_result_errors_item : sig
+  type t = { data : Jsont.json; error : string; index : float }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [result] member of {!Create_response_2.t}. *)
+module Create_response_2_result : sig
+  type t = {
+    errors : Create_response_2_result_errors_item.t list option;
+    failed : float option;
+    inserted : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_response.t}. *)
+module Create_response_2 : sig
+  type t = { result : Create_response_2_result.t; success : bool }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -32,21 +103,10 @@ end
 
 (** Response of {!val-create}. *)
 module Create_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"result":{"type":"object","properties":{"created_at":{"type":"string"},"data":{"type":"object","additionalProperties":true},"id":{"type":"string"},"updated_at":{"type":"string"}},"required":["id","data","created_at","updated_at"]},"success":{"type":"boolean","enum":[true]}},"required":["success","result"],"type":"object"}], [{"properties":{"result":{"type":"object","properties":{"errors":{"type":"array","items":{"properties":{"data":{"type":"object","additionalProperties":true},"error":{"type":"string"},"index":{"type":"number"}},"required":["index","error","data"],"type":"object"}},"failed":{"type":"number"},"inserted":{"type":"number"}},"required":["inserted"]},"success":{"type":"boolean","enum":[true]}},"required":["success","result"],"type":"object"}]. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Response of {!val-get}. *)
-module Get_result : sig
-  type t = {
-    created_at : string;
-    data : Jsont.json;
-    id : string;
-    updated_at : string;
-  }
+  type t =
+    | Create_response_1 of Create_response_1.t
+    | Create_response_2 of Create_response_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -68,10 +128,94 @@ module Delete_result : sig
   (** JSON codec. *)
 end
 
+(** Comparison operator *)
+module Search_body_filter_1_op : sig
+  type t =
+    | Eq
+    | Neq
+    | Gt
+    | Lt
+    | Gte
+    | Lte
+    | Contains
+    | Is_empty
+    | Is_not_empty
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Search_body_filter_1_value_4_item : sig
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Value to compare against (not needed for is_empty/is_not_empty) *)
+module Search_body_filter_1_value : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [any JSON value]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Leaf filter condition *)
+module Search_body_filter_1 : sig
+  type t = {
+    field : string;  (** Column name to filter on *)
+    op : Search_body_filter_1_op.t;  (** Comparison operator *)
+    value : Search_body_filter_1_value.t option;
+        (** Value to compare against (not needed for is_empty/is_not_empty) *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Search_body_filter.t}. *)
+module Search_body_filter_2 : sig
+  type t = {
+    and_ : Jsont.json list;
+        (** All conditions must match (AND logic). Each item can recursively contain more filters. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Search_body_filter.t}. *)
+module Search_body_filter_3 : sig
+  type t = {
+    or_ : Jsont.json list;
+        (** At least one condition must match (OR logic). Each item can recursively contain more filters. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Recursive filter supporting AND/OR nesting of conditions. Can be either a leaf condition (field/op/value) or a logical group (and/or array of nested filters). *)
 module Search_body_filter : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Leaf filter condition","properties":{"field":{"description":"Column name to filter on","type":"string"},"op":{"description":"Comparison operator","type":"string","enum":["eq","neq","gt","lt","gte","lte","contains","is_empty","is_not_empty"]},"value":{"description":"Value to compare against (not needed for is_empty/is_not_empty)","oneOf":[{"nullable":true,"type":"string"},{"type":"number"},{"type":"boolean"},{"items":{"oneOf":[{"type":"string"},{"type":"number"},{"type":"boolean"},{"additionalProperties":true,"type":"object"}]},"type":"array"},{"additionalProperties":true,"type":"object"}]}},"required":["field","op"],"type":"object"}], [{"properties":{"and":{"description":"All conditions must match (AND logic). Each item can recursively contain more filters.","type":"array","items":{"description":"Nested filter (can be a leaf condition or another AND/OR group)","type":"object"},"minItems":1}},"required":["and"],"type":"object"}], [{"properties":{"or":{"description":"At least one condition must match (OR logic). Each item can recursively contain more filters.","type":"array","items":{"description":"Nested filter (can be a leaf condition or another AND/OR group)","type":"object"},"minItems":1}},"required":["or"],"type":"object"}]. *)
+  type t =
+    | Search_body_filter_1 of Search_body_filter_1.t
+        (** Leaf filter condition *)
+    | Search_body_filter_2 of Search_body_filter_2.t
+    | Search_body_filter_3 of Search_body_filter_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -170,7 +314,7 @@ val get :
   collection_id:string ->
   item_id:string ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Create_response_1_result.t Cloudflare_runtime.op
 (** Get collection item.
 
 Retrieve a single item from a collection by its identifier.
@@ -185,7 +329,7 @@ val update :
   item_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Create_response_1_result.t Cloudflare_runtime.op
 (** Update collection item.
 
 Update an item in a collection with partial data.

@@ -94,10 +94,47 @@ module Interconnect_health_check_rate = struct
       ~enc:to_string Jsont.string
 end
 
-module Interconnect_health_check_target = struct
-  type t = Jsont.json
+module Health_check_target = struct
+  type t = { effective : string option; saved : string option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Health_check_target" (fun effective saved ->
+        { effective; saved })
+    |> Jsont.Object.mem "effective" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.effective)
+    |> Jsont.Object.mem "saved" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.saved)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Interconnect_health_check_target = struct
+  type t =
+    | Health_check_target of Health_check_target.t
+    | String of string
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "effective"; "saved" ], []))
+            Health_check_target.jsont
+            (fun x -> Health_check_target x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Health_check_target x ->
+          Cloudflare_runtime.Untagged.encode Health_check_target.jsont x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Interconnect_health_check_target" ~dec ~enc Jsont.json
 end
 
 module Interconnect_health_check_type = struct

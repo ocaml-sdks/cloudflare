@@ -1,4 +1,4 @@
-(test
- (name test_dns_records)
+(tests
+ (names test_dns_records test_untagged)
  (deps list_response.json list_response_null_comment.json)
- (libraries cloudflare_api_dns cloudflare_runtime jsont jsont.bytesrw))
+ (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_runtime jsont jsont.bytesrw))

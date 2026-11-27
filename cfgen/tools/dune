@@ -5,3 +5,9 @@
  (modules decode_live)
  (libraries cloudflare_api_dns cloudflare_runtime jsont jsont.bytesrw))
 
+
+; zone_settings ZONE_ID: decode a zone's settings with the generated unions.
+(executable
+ (name zone_settings)
+ (modules zone_settings)
+ (libraries cloudflare_api_zones cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime jsont.bytesrw lwt.unix))

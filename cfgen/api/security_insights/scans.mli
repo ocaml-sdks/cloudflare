@@ -90,10 +90,52 @@ module List_account_or_zone : sig
   (** JSON codec. *)
 end
 
+(** Type of the [issue_type] member of {!New_scan_request_1.t}. *)
+module Issue_type : sig
+  type t =
+    | Compliance_violation
+    | Email_security
+    | Exposed_infrastructure
+    | Insecure_configuration
+    | Weak_authentication
+    | Configuration_suggestion
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!New_scan_request.t}. *)
+module New_scan_request_1 : sig
+  type t = { issue_type : Issue_type.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!New_scan_request.t}. *)
+module New_scan_request_2 : sig
+  type t = {
+    issue_class : string;  (** Example: [always_use_https_not_enabled]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body for starting an on-demand scan. Specify issue_type or issue_class to scope the scan, or provide an empty object to scan all issue types. *)
 module New_scan_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"issue_type":{"$ref":"#/components/schemas/security-center_issueType"}},"required":["issue_type"],"type":"object"}], [{"properties":{"issue_class":{"$ref":"#/components/schemas/security-center_issueClass"}},"required":["issue_class"],"type":"object"}], [{"additionalProperties":false,"type":"object"}]. *)
+  type t =
+    | New_scan_request_1 of New_scan_request_1.t
+    | New_scan_request_2 of New_scan_request_2.t
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

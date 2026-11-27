@@ -154,8 +154,18 @@ the packages needs neither. CI checks that regenerating changes nothing.
     property with a one-value enum in every case), with an `Other`
     fallback for tags added later.
   - Unions of scalars collapse to the scalar.
-  - Other unions and free-form objects stay `Jsont.json`; about 640 types
-    are left that way.
+  - **Untagged unions** (457) become variants with one constructor per
+    alternative, plus `Other of Jsont.json`. Decoding
+    (`Cloudflare_runtime.Untagged`) only tries alternatives of the value's
+    kind (string, number, object, …), and an enum alternative only for one
+    of its values.
+    - For objects, it ranks the alternatives by member names: first those
+      with all their required members and no unknown one, then those with
+      their required members (most known members first), then the rest.
+    - The first alternative that decodes wins.
+    - `test/test_untagged.ml` covers generated and synthetic cases.
+  - **Unions covering every JSON kind, and free-form objects** (330 types)
+    stay `Jsont.json`.
 - **Operations:** path, query and header parameters become labelled
   arguments.
   - Bodies are JSON with a codec, or raw bytes.
@@ -165,8 +175,11 @@ the packages needs neither. CI checks that regenerating changes nothing.
   value, optional members accept both absent and `null`, enums have an
   `Other` case, and unknown members are ignored.
 - **`overrides.json`:** corrections to the spec, found against the live
-  API. For example, a DNS record's `comment` is nullable, and deleting a
-  missing R2 object returns `"result": null`.
+  API. Each is a JSON Merge Patch (RFC 7386) at a JSON pointer. For
+  example:
+  - a DNS record's `comment` is nullable;
+  - deleting a missing R2 object returns `"result": null`;
+  - D1 query parameters can be any JSON value, not only strings.
 
 ## Checks
 
@@ -226,8 +239,9 @@ locations.
 
 ## Not done yet
 
-- **Untyped results:** about 640 types are left as `Jsont.json`, mostly
-  unions without a tag. They need try-each decoding, as the Go SDK does.
+- **Live check of untagged unions:** `tools/zone_settings` decodes a
+  zone's settings, a union of about 60 cases, but needs a token with
+  "Zone Settings: Read".
 - **Streaming on the REST side**, natively.
 - **Queues**, and the `queue` handler.
 - **Worker-only APIs:** Durable Objects (they need JS class exports),

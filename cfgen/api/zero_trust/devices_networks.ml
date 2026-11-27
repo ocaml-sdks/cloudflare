@@ -2,10 +2,42 @@
 
 [@@@warning "-30"]
 
-module Schemas_config_response = struct
-  type t = Jsont.json
+module Tls_config_response = struct
+  type t = { sha256 : string option; tls_sockaddr : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Tls_config_response" (fun sha256 tls_sockaddr ->
+        { sha256; tls_sockaddr })
+    |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.sha256)
+    |> Jsont.Object.mem "tls_sockaddr"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.tls_sockaddr)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Schemas_config_response = struct
+  type t = Tls_config_response of Tls_config_response.t | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "sha256"; "tls_sockaddr" ], [ "tls_sockaddr" ]))
+            Tls_config_response.jsont
+            (fun x -> Tls_config_response x);
+        ]
+    in
+    let enc = function
+      | Tls_config_response x ->
+          Cloudflare_runtime.Untagged.encode Tls_config_response.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Schemas_config_response" ~dec ~enc Jsont.json
 end
 
 module Device_managed_networks = struct
@@ -34,10 +66,42 @@ module Device_managed_networks = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Schemas_config_request = struct
-  type t = Jsont.json
+module Tls_config_request = struct
+  type t = { sha256 : string option; tls_sockaddr : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Tls_config_request" (fun sha256 tls_sockaddr ->
+        { sha256; tls_sockaddr })
+    |> Jsont.Object.mem "sha256" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.sha256)
+    |> Jsont.Object.mem "tls_sockaddr"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.tls_sockaddr)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Schemas_config_request = struct
+  type t = Tls_config_request of Tls_config_request.t | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "sha256"; "tls_sockaddr" ], [ "tls_sockaddr" ]))
+            Tls_config_request.jsont
+            (fun x -> Tls_config_request x);
+        ]
+    in
+    let enc = function
+      | Tls_config_request x ->
+          Cloudflare_runtime.Untagged.encode Tls_config_request.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Schemas_config_request" ~dec ~enc Jsont.json
 end
 
 module Create_body = struct

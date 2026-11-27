@@ -10,8 +10,106 @@
 
 (** Response of {!val-list}. *)
 module List_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"object"}], [{"items":{"type":"object"},"type":"array"}]. *)
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Items_update_request_collection_item.t}. *)
+module List_item_ip_comment : sig
+  type t = {
+    ip : string;
+        (** An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR.
+
+Example: [10.0.0.1]. *)
+    comment : string option;
+        (** Defines an informative summary of the list item.
+
+Example: [Private IP address]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The definition of the redirect. *)
+module Item_redirect : sig
+  type t = {
+    include_subdomains : bool option;
+    preserve_path_suffix : bool option;
+    preserve_query_string : bool option;
+    source_url : string;  (** Example: [example.com/arch]. *)
+    status_code : int option;
+    subpath_matching : bool option;
+    target_url : string;  (** Example: [https://archlinux.org/]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Items_update_request_collection_item.t}. *)
+module List_item_redirect_comment : sig
+  type t = {
+    redirect : Item_redirect.t;  (** The definition of the redirect. *)
+    comment : string option;
+        (** Defines an informative summary of the list item.
+
+Example: [Private IP address]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Item_hostname : sig
+  type t = {
+    exclude_exact_hostname : bool option;
+        (** Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains.
+
+Example: [true]. *)
+    url_hostname : string;  (** Example: [example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, \
+   wildcards (*), and the hyphen (-)."]
+
+(** An alternative of {!Items_update_request_collection_item.t}. *)
+module List_item_hostname_comment : sig
+  type t = {
+    hostname : Item_hostname.t;
+        [@ocaml.doc
+          "Hostnames support ASCII(7) letters from a to z, the digits from 0 \
+           to 9, wildcards (*), and the hyphen (-)."]
+    comment : string option;
+        (** Defines an informative summary of the list item.
+
+Example: [Private IP address]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Items_update_request_collection_item.t}. *)
+module List_item_asn_comment : sig
+  type t = {
+    asn : int;  (** Defines a non-negative 32 bit integer.
+
+Example: [5567]. *)
+    comment : string option;
+        (** Defines an informative summary of the list item.
+
+Example: [Private IP address]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +117,12 @@ end
 
 (** Request body of {!val-create}. *)
 module Items_update_request_collection_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [list_item_ip_comment], [list_item_redirect_comment], [list_item_hostname_comment], [list_item_asn_comment]. *)
+  type t =
+    | List_item_ip_comment of List_item_ip_comment.t
+    | List_item_redirect_comment of List_item_redirect_comment.t
+    | List_item_hostname_comment of List_item_hostname_comment.t
+    | List_item_asn_comment of List_item_asn_comment.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

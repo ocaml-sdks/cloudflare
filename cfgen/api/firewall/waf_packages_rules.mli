@@ -8,10 +8,193 @@
 
 (** {1 Types} *)
 
+(** Defines the rule group to which the current WAF rule belongs. *)
+module Anomaly_rule_group : sig
+  type t = {
+    id : string option;
+        (** Defines the unique identifier of the rule group.
+
+Example: [de677e5818985db1285d0e80225f06e5]. *)
+    name : string option;
+        (** Defines the name of the rule group.
+
+Example: [Project Honey Pot]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Defines the mode anomaly. When set to [on], the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules. *)
+module Mode_anomaly : sig
+  type t =
+    | On
+    | Off
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** When triggered, anomaly detection WAF rules contribute to an overall threat score that will determine if a request is considered malicious. You can configure the total scoring threshold through the 'sensitivity' property of the WAF package. *)
+module Anomaly_rule : sig
+  type t = {
+    description : string;
+        (** Defines the public description of the WAF rule.
+
+Example: [SQL injection prevention for SELECT statements]. *)
+    group : Anomaly_rule_group.t;
+        (** Defines the rule group to which the current WAF rule belongs. *)
+    id : string;
+        (** Defines the unique identifier of the WAF rule.
+
+Example: [f939de3be84e66e757adcdcb87908023]. *)
+    package_id : string;
+        (** Defines the unique identifier of a WAF package.
+
+Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
+    priority : string;
+        (** Defines the order in which the individual WAF rule is executed within its rule group. *)
+    allowed_modes : Mode_anomaly.t list;
+        [@ocaml.doc
+          "Defines the available modes for the current WAF rule. Applies to \
+           anomaly detection WAF rules.\n\n\
+           Example: [[\"on\",\"off\"]]."]
+    mode : Mode_anomaly.t;
+        (** Defines the mode anomaly. When set to [on], the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules.
+
+Example: [on]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Defines the action that the current WAF rule will perform when triggered. Applies to traditional (deny) WAF rules. *)
+module Mode_deny_traditional : sig
+  type t =
+    | Default
+    | Disable
+    | Simulate
+    | Block
+    | Challenge
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** When triggered, traditional WAF rules cause the firewall to immediately act upon the request based on the configuration of the rule. A 'deny' rule will immediately respond to the request based on the configured rule action/mode (for example, 'block') and no other rules will be processed. *)
+module Traditional_deny_rule : sig
+  type t = {
+    description : string;
+        (** Defines the public description of the WAF rule.
+
+Example: [SQL injection prevention for SELECT statements]. *)
+    group : Anomaly_rule_group.t;
+        (** Defines the rule group to which the current WAF rule belongs. *)
+    id : string;
+        (** Defines the unique identifier of the WAF rule.
+
+Example: [f939de3be84e66e757adcdcb87908023]. *)
+    package_id : string;
+        (** Defines the unique identifier of a WAF package.
+
+Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
+    priority : string;
+        (** Defines the order in which the individual WAF rule is executed within its rule group. *)
+    allowed_modes : Mode_deny_traditional.t list;
+        [@ocaml.doc
+          "Defines the list of possible actions of the WAF rule when it is \
+           triggered.\n\n\
+           Example: \
+           [[\"default\",\"disable\",\"simulate\",\"block\",\"challenge\"]]."]
+    default_mode : Jsont.json;
+        (** Defines the default action/mode of a rule.
+
+Example: [block]. *)
+    mode : Mode_deny_traditional.t;
+        (** Defines the action that the current WAF rule will perform when triggered. Applies to traditional (deny) WAF rules.
+
+Example: [block]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** When set to [on], the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules. *)
+module Mode_allow_traditional : sig
+  type t =
+    | On
+    | Off
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** When triggered, traditional WAF rules cause the firewall to immediately act on the request based on the rule configuration. An 'allow' rule will immediately allow the request and no other rules will be processed. *)
+module Traditional_allow_rule : sig
+  type t = {
+    description : string;
+        (** Defines the public description of the WAF rule.
+
+Example: [SQL injection prevention for SELECT statements]. *)
+    group : Anomaly_rule_group.t;
+        (** Defines the rule group to which the current WAF rule belongs. *)
+    id : string;
+        (** Defines the unique identifier of the WAF rule.
+
+Example: [f939de3be84e66e757adcdcb87908023]. *)
+    package_id : string;
+        (** Defines the unique identifier of a WAF package.
+
+Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
+    priority : string;
+        (** Defines the order in which the individual WAF rule is executed within its rule group. *)
+    allowed_modes : Mode_allow_traditional.t list;
+        [@ocaml.doc
+          "Defines the available modes for the current WAF rule.\n\n\
+           Example: [[\"on\",\"off\"]]."]
+    mode : Mode_allow_traditional.t;
+        (** When set to [on], the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules.
+
+Example: [on]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module Rule : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [anomaly_rule], [traditional_deny_rule], [traditional_allow_rule]. *)
+  type t =
+    | Anomaly_rule of Anomaly_rule.t
+        (** When triggered, anomaly detection WAF rules contribute to an overall threat score that will determine if a request is considered malicious. You can configure the total scoring threshold through the 'sensitivity' property of the WAF package. *)
+    | Traditional_deny_rule of Traditional_deny_rule.t
+        (** When triggered, traditional WAF rules cause the firewall to immediately act upon the request based on the configuration of the rule. A 'deny' rule will immediately respond to the request based on the configured rule action/mode (for example, 'block') and no other rules will be processed. *)
+    | Traditional_allow_rule of Traditional_allow_rule.t
+        (** When triggered, traditional WAF rules cause the firewall to immediately act on the request based on the rule configuration. An 'allow' rule will immediately allow the request and no other rules will be processed. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -125,8 +308,14 @@ end
 
 (** Response of {!val-edit}. *)
 module Edit_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [anomaly_rule], [traditional_deny_rule], [traditional_allow_rule]. *)
+  type t =
+    | Anomaly_rule of Anomaly_rule.t
+        (** When triggered, anomaly detection WAF rules contribute to an overall threat score that will determine if a request is considered malicious. You can configure the total scoring threshold through the 'sensitivity' property of the WAF package. *)
+    | Traditional_deny_rule of Traditional_deny_rule.t
+        (** When triggered, traditional WAF rules cause the firewall to immediately act upon the request based on the configuration of the rule. A 'deny' rule will immediately respond to the request based on the configured rule action/mode (for example, 'block') and no other rules will be processed. *)
+    | Traditional_allow_rule of Traditional_allow_rule.t
+        (** When triggered, traditional WAF rules cause the firewall to immediately act on the request based on the rule configuration. An 'allow' rule will immediately allow the request and no other rules will be processed. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

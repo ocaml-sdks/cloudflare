@@ -2,10 +2,137 @@
 
 [@@@warning "-30"]
 
-module Monetization_rule = struct
-  type t = Jsont.json
+module Monetization_rule_input_fixed_price_scheme = struct
+  type t = Exact | Upto | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function "exact" -> Exact | "upto" -> Upto | s -> Other s
+  let to_string = function Exact -> "exact" | Upto -> "upto" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Monetization_rule_input_fixed_price_scheme" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Monetization_rule_input_fixed_price = struct
+  type t = {
+    address : string;
+    description : string option;
+    enabled : bool option;
+    expression : string;
+    id : string option;
+    price : string;
+    scheme : Monetization_rule_input_fixed_price_scheme.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Monetization_rule_input_fixed_price"
+      (fun address description enabled expression id price scheme ->
+        { address; description; enabled; expression; id; price; scheme })
+    |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.id)
+    |> Jsont.Object.mem "price" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.price)
+    |> Jsont.Object.mem "scheme"
+         Monetization_rule_input_fixed_price_scheme.jsont ~enc:(fun (r : t) ->
+           r.scheme)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Monetization_rule_input_origin_controlled = struct
+  type t = {
+    address : string;
+    description : string option;
+    enabled : bool option;
+    expression : string;
+    id : string option;
+    scheme : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Monetization_rule_input_origin_controlled"
+      (fun address description enabled expression id scheme ->
+        { address; description; enabled; expression; id; scheme })
+    |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.id)
+    |> Jsont.Object.mem "scheme" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.scheme)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Monetization_rule = struct
+  type t =
+    | Monetization_rule_input_fixed_price of
+        Monetization_rule_input_fixed_price.t
+    | Monetization_rule_input_origin_controlled of
+        Monetization_rule_input_origin_controlled.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "address";
+                   "description";
+                   "enabled";
+                   "expression";
+                   "id";
+                   "price";
+                   "scheme";
+                 ],
+                 [ "expression"; "address"; "scheme"; "price" ] ))
+            Monetization_rule_input_fixed_price.jsont
+            (fun x -> Monetization_rule_input_fixed_price x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "address";
+                   "description";
+                   "enabled";
+                   "expression";
+                   "id";
+                   "scheme";
+                 ],
+                 [ "expression"; "address"; "scheme" ] ))
+            Monetization_rule_input_origin_controlled.jsont
+            (fun x -> Monetization_rule_input_origin_controlled x);
+        ]
+    in
+    let enc = function
+      | Monetization_rule_input_fixed_price x ->
+          Cloudflare_runtime.Untagged.encode
+            Monetization_rule_input_fixed_price.jsont x
+      | Monetization_rule_input_origin_controlled x ->
+          Cloudflare_runtime.Untagged.encode
+            Monetization_rule_input_origin_controlled.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Monetization_rule" ~dec ~enc Jsont.json
 end
 
 module Monetization_rule_collection = struct
@@ -22,9 +149,57 @@ module Monetization_rule_collection = struct
 end
 
 module Monetization_rule_input = struct
-  type t = Jsont.json
+  type t =
+    | Monetization_rule_input_fixed_price of
+        Monetization_rule_input_fixed_price.t
+    | Monetization_rule_input_origin_controlled of
+        Monetization_rule_input_origin_controlled.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "address";
+                   "description";
+                   "enabled";
+                   "expression";
+                   "id";
+                   "price";
+                   "scheme";
+                 ],
+                 [ "expression"; "address"; "scheme"; "price" ] ))
+            Monetization_rule_input_fixed_price.jsont
+            (fun x -> Monetization_rule_input_fixed_price x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "address";
+                   "description";
+                   "enabled";
+                   "expression";
+                   "id";
+                   "scheme";
+                 ],
+                 [ "expression"; "address"; "scheme" ] ))
+            Monetization_rule_input_origin_controlled.jsont
+            (fun x -> Monetization_rule_input_origin_controlled x);
+        ]
+    in
+    let enc = function
+      | Monetization_rule_input_fixed_price x ->
+          Cloudflare_runtime.Untagged.encode
+            Monetization_rule_input_fixed_price.jsont x
+      | Monetization_rule_input_origin_controlled x ->
+          Cloudflare_runtime.Untagged.encode
+            Monetization_rule_input_origin_controlled.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Monetization_rule_input" ~dec ~enc Jsont.json
 end
 
 module Monetization_ruleset_input = struct

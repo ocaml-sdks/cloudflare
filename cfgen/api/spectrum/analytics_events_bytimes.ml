@@ -3,9 +3,32 @@
 [@@@warning "-30"]
 
 module Column_metrics = struct
-  type t = Jsont.json
+  type t =
+    | List of float list
+    | List_2 of float list list
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.number) (fun x -> List x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list (Jsont.list Jsont.number))
+            (fun x -> List_2 x);
+        ]
+    in
+    let enc = function
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.number) x
+      | List_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list (Jsont.list Jsont.number))
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Column_metrics" ~dec ~enc Jsont.json
 end
 
 module Column = struct

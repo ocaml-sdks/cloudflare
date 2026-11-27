@@ -403,9 +403,25 @@ module Cancel_delayed_downgrade_body = struct
 end
 
 module Cancel_delayed_downgrade_result = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | String of string | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Cancel_delayed_downgrade_result" ~dec ~enc Jsont.json
 end
 
 module Delete_result = struct

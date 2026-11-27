@@ -33,8 +33,11 @@ end
 
 (** Type of the [value] member of {!Email_rule_scalar_condition.t}. *)
 module Email_rule_scalar_condition_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -117,8 +120,10 @@ end
 
 (** Type of the [value] member of {!Email_rule_header_condition.t}. *)
 module Email_rule_header_condition_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -197,8 +202,11 @@ end
 
 (** Type of the [value] member of {!Meta_input_entry.t}. *)
 module Meta_input_entry_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"maxLength":10000,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -421,10 +429,119 @@ module Edit_approval_response_approval_status : sig
   (** JSON codec. *)
 end
 
+(** Type of the [type] member of {!Rule_meta_entry.t}. *)
+module Rule_meta_entry_type : sig
+  type t =
+    | String
+    | Bool
+    | Int
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Rule_meta_entry.t}. *)
+module Rule_meta_entry_value : sig
+  type t =
+    | String of string
+    | Bool of bool
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [meta] member of {!Rule_preview.t}. *)
+module Rule_meta_entry : sig
+  type t = {
+    key : string;
+    type_ : Rule_meta_entry_type.t;
+    value : Rule_meta_entry_value.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Pending_rule_change.t}. *)
+module Pending_rule_change_type : sig
+  type t =
+    | Update
+    | Delete
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Proposed update or deletion awaiting approval. The other rule fields describe the currently applied version. *)
+module Pending_rule_change : sig
+  type t = {
+    approval_id : float;  (** Example: [12345]. *)
+    requested_at : float;  (** Example: [1679529600000]. *)
+    requested_by : string;  (** Example: [user@example.com]. *)
+    type_ : Pending_rule_change_type.t;  (** Example: [update]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Edit_approval_response_approval_current_rule.t}. *)
+module Rule_preview : sig
+  type t = {
+    content : string option;
+        (** Example: [rule example { condition: true }]. *)
+    created_at : float;  (** Example: [1679529600000]. *)
+    created_by : string;  (** Example: [user@example.com]. *)
+    description : string;  (** Example: [Detects malicious proxy workers]. *)
+    enabled : bool;
+        (** Whether this rule is active for dice consumers.
+
+Example: [true]. *)
+    id : string;  (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
+    is_public : bool;
+        (** Whether this rule is visible to other internal accounts.
+
+Example: [false]. *)
+    meta : Rule_meta_entry.t list option;
+        (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
+    name : string;  (** Example: [block-malicious-workers]. *)
+    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    path : string;  (** Example: [yara/workers]. *)
+    pending_approval_id : float option;
+        (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
+    pending_change : Pending_rule_change.t option;
+        (** Proposed update or deletion awaiting approval. The other rule fields describe the currently applied version. *)
+    structured_source : string option;
+        (** Original JSON payload for rules created via the structured rules API. Null for hand-written rules. *)
+    updated_at : float;  (** Example: [1679529600000]. *)
+    updated_by : string;  (** Example: [user@example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [current_rule] member of {!Edit_approval_response_approval.t}. *)
 module Edit_approval_response_approval_current_rule : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [RulePreview]. *)
+  type t =
+    | Rule_preview of Rule_preview.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

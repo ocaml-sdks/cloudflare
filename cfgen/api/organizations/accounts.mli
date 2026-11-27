@@ -8,10 +8,115 @@
 
 (** {1 Types} *)
 
+(** Type of the [enterprise_provisioning_status] member of {!Account.t}. *)
+module Account_enterprise_provisioning_status : sig
+  type t =
+    | Pending
+    | Completed
+    | Rejected
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Account.t}. *)
+module Account_settings : sig
+  type t = {
+    abuse_contact_email : string option;
+    access_approval_expiry : string option;
+    api_access_enabled : bool option;
+    default_nameservers : string option;
+        (** Use {{:https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings} DNS Settings} instead. Deprecated.
+
+{b Deprecated.} *)
+    enforce_twofactor : bool option;
+    use_account_custom_ns_by_default : bool option;
+        (** Use {{:https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings} DNS Settings} instead. Deprecated.
+
+{b Deprecated.} *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Account.t}. *)
+module Account_type : sig
+  type t =
+    | Standard
+    | Enterprise
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Account : sig
+  type t = {
+    created_on : string;
+    enterprise_provisioning_status :
+      Account_enterprise_provisioning_status.t option;
+    id : string;
+    name : string option;
+    provisioning_mode : string option;
+    settings : Account_settings.t;
+    tags : string Cloudflare_runtime.String_map.t option;
+        (** Account tags, present only when [include_tags=true] is requested. *)
+    type_ : Account_type.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Legacy_account.t}. *)
+module Legacy_account_settings : sig
+  type t = {
+    access_approval_expiry : string option;
+    api_access_enabled : bool;
+    enforce_two_factor : bool;
+    use_account_custom_ns_by_default : bool;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Legacy_account : sig
+  type t = {
+    account_pubname : string option;
+    account_tag : string;
+    account_type : Account_type.t;
+    created_on : string;
+    settings : Legacy_account_settings.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [Account], [LegacyAccount]. *)
+  type t =
+    | Account of Account.t
+    | Legacy_account of Legacy_account.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

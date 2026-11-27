@@ -209,10 +209,67 @@ Example: [AQIDBAUGBwgBAgMEBQYHCAECAwQFBgcIAQIDBAUGBwg=]. *)
   (** JSON codec. *)
 end
 
+(** A Mesh node that connects your origin to Cloudflare's edge. *)
+module Warp_connector_tunnel : sig
+  type t = {
+    account_tag : string option;
+        (** Cloudflare account ID
+
+Example: [699d98642c564d2e855e9661899b7252]. *)
+    connections : Schemas_connection.t list option;
+        (** The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
+
+{b Deprecated.} *)
+    conns_active_at : string option;
+        (** Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If [null], the tunnel is inactive.
+
+Example: [2009-11-10T23:00:00Z]. *)
+    conns_inactive_at : string option;
+        (** Timestamp of when the tunnel became inactive (no connections to Cloudflare's edge). If [null], the tunnel is active.
+
+Example: [2009-11-10T23:00:00Z]. *)
+    created_at : string option;
+        (** Timestamp of when the resource was created.
+
+Example: [2021-01-25T18:22:34.317854Z]. *)
+    deleted_at : string option;
+        (** Timestamp of when the resource was deleted. If [null], the resource has not been deleted.
+
+Example: [2009-11-10T23:00:00Z]. *)
+    id : string option;
+        (** UUID of the tunnel.
+
+Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
+    metadata : Jsont.json option;
+        (** Metadata associated with the tunnel.
+
+Example: [{}]. *)
+    name : string option;
+        (** A user-friendly name for a tunnel.
+
+Example: [blog]. *)
+    status : Status.t option;
+        (** The status of the tunnel. Valid values are [inactive] (tunnel has never been run), [degraded] (tunnel is active and able to serve traffic but in an unhealthy state), [healthy] (tunnel is active and able to serve traffic), or [down] (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
+
+Example: [healthy]. *)
+    tun_type : Tunnel_type.t option;
+        (** The type of tunnel.
+
+Example: [cfd_tunnel]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [cfd_tunnel], [warp_connector_tunnel]. *)
+  type t =
+    | Cfd_tunnel of Cfd_tunnel.t
+        (** A Cloudflare Tunnel that connects your origin to Cloudflare's edge. *)
+    | Warp_connector_tunnel of Warp_connector_tunnel.t
+        (** A Mesh node that connects your origin to Cloudflare's edge. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -127,10 +127,287 @@ module Get_cf_r2_jurisdiction = struct
       Jsont.string
 end
 
-module Enable_body = struct
-  type t = Jsont.json
+module Enable_sippy_aws_destination = struct
+  type t = {
+    access_key_id : string option;
+    provider : string option;
+    secret_access_key : string option;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_aws_destination"
+      (fun access_key_id provider secret_access_key ->
+        { access_key_id; provider; secret_access_key })
+    |> Jsont.Object.mem "accessKeyId" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.access_key_id)
+    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.provider)
+    |> Jsont.Object.mem "secretAccessKey" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.secret_access_key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_aws_source = struct
+  type t = {
+    access_key_id : string option;
+    bucket : string option;
+    provider : string option;
+    region : string option;
+    secret_access_key : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_aws_source"
+      (fun access_key_id bucket provider region secret_access_key ->
+        { access_key_id; bucket; provider; region; secret_access_key })
+    |> Jsont.Object.mem "accessKeyId" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.access_key_id)
+    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.bucket)
+    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.provider)
+    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.region)
+    |> Jsont.Object.mem "secretAccessKey" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.secret_access_key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_aws = struct
+  type t = {
+    destination : Enable_sippy_aws_destination.t option;
+    source : Enable_sippy_aws_source.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_aws" (fun destination source ->
+        { destination; source })
+    |> Jsont.Object.mem "destination"
+         (Jsont.option Enable_sippy_aws_destination.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.destination)
+    |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_aws_source.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_gcs_destination = struct
+  type t = {
+    access_key_id : string option;
+    provider : string option;
+    secret_access_key : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_gcs_destination"
+      (fun access_key_id provider secret_access_key ->
+        { access_key_id; provider; secret_access_key })
+    |> Jsont.Object.mem "accessKeyId" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.access_key_id)
+    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.provider)
+    |> Jsont.Object.mem "secretAccessKey" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.secret_access_key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_gcs_source = struct
+  type t = {
+    bucket : string option;
+    client_email : string option;
+    private_key : string option;
+    provider : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_gcs_source"
+      (fun bucket client_email private_key provider ->
+        { bucket; client_email; private_key; provider })
+    |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.bucket)
+    |> Jsont.Object.mem "clientEmail" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.client_email)
+    |> Jsont.Object.mem "privateKey" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.private_key)
+    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.provider)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_gcs = struct
+  type t = {
+    destination : Enable_sippy_gcs_destination.t option;
+    source : Enable_sippy_gcs_source.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_gcs" (fun destination source ->
+        { destination; source })
+    |> Jsont.Object.mem "destination"
+         (Jsont.option Enable_sippy_gcs_destination.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.destination)
+    |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_gcs_source.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_s3_source = struct
+  type t = {
+    access_key_id : string option;
+    bucket_url : string option;
+    provider : string option;
+    secret_access_key : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_s3_source"
+      (fun access_key_id bucket_url provider secret_access_key ->
+        { access_key_id; bucket_url; provider; secret_access_key })
+    |> Jsont.Object.mem "accessKeyId" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.access_key_id)
+    |> Jsont.Object.mem "bucketUrl" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.bucket_url)
+    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.provider)
+    |> Jsont.Object.mem "secretAccessKey" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.secret_access_key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_s3 = struct
+  type t = {
+    destination : Enable_sippy_aws_destination.t option;
+    source : Enable_sippy_s3_source.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_s3" (fun destination source ->
+        { destination; source })
+    |> Jsont.Object.mem "destination"
+         (Jsont.option Enable_sippy_aws_destination.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.destination)
+    |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_s3_source.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_azure_source = struct
+  type t = {
+    account_key : string option;
+    account_name : string option;
+    container : string option;
+    provider : string option;
+    sas_token : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_azure_source"
+      (fun account_key account_name container provider sas_token ->
+        { account_key; account_name; container; provider; sas_token })
+    |> Jsont.Object.mem "accountKey" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_key)
+    |> Jsont.Object.mem "accountName" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_name)
+    |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.container)
+    |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.provider)
+    |> Jsont.Object.mem "sasToken" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.sas_token)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_sippy_azure = struct
+  type t = {
+    destination : Enable_sippy_aws_destination.t option;
+    source : Enable_sippy_azure_source.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Enable_sippy_azure" (fun destination source ->
+        { destination; source })
+    |> Jsont.Object.mem "destination"
+         (Jsont.option Enable_sippy_aws_destination.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.destination)
+    |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_azure_source.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Enable_body = struct
+  type t =
+    | Enable_sippy_aws of Enable_sippy_aws.t
+    | Enable_sippy_gcs of Enable_sippy_gcs.t
+    | Enable_sippy_s3 of Enable_sippy_s3.t
+    | Enable_sippy_azure of Enable_sippy_azure.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "destination"; "source" ], []))
+            Enable_sippy_aws.jsont
+            (fun x -> Enable_sippy_aws x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "destination"; "source" ], []))
+            Enable_sippy_gcs.jsont
+            (fun x -> Enable_sippy_gcs x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "destination"; "source" ], []))
+            Enable_sippy_s3.jsont
+            (fun x -> Enable_sippy_s3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "destination"; "source" ], []))
+            Enable_sippy_azure.jsont
+            (fun x -> Enable_sippy_azure x);
+        ]
+    in
+    let enc = function
+      | Enable_sippy_aws x ->
+          Cloudflare_runtime.Untagged.encode Enable_sippy_aws.jsont x
+      | Enable_sippy_gcs x ->
+          Cloudflare_runtime.Untagged.encode Enable_sippy_gcs.jsont x
+      | Enable_sippy_s3 x ->
+          Cloudflare_runtime.Untagged.encode Enable_sippy_s3.jsont x
+      | Enable_sippy_azure x ->
+          Cloudflare_runtime.Untagged.encode Enable_sippy_azure.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Enable_body" ~dec ~enc Jsont.json
 end
 
 module Disable_result = struct

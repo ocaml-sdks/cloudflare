@@ -8,10 +8,30 @@
 
 (** {1 Types} *)
 
+(** The Managed Network TLS Config Response. *)
+module Tls_config_response : sig
+  type t = {
+    sha256 : string option;
+        (** The SHA-256 hash of the TLS certificate presented by the host found at tls_sockaddr. If absent, regular certificate verification (trusted roots, valid timestamp, etc) will be used to validate the certificate.
+
+Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
+    tls_sockaddr : string;
+        [@ocaml.doc
+          "A network address of the form \"host:port\" that the WARP client \
+           will use to detect the presence of a TLS host.\n\n\
+           Example: [foobar:1234]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The configuration object containing information for the WARP client to detect the managed network. *)
 module Schemas_config_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [tls_config_response]. *)
+  type t =
+    | Tls_config_response of Tls_config_response.t
+        (** The Managed Network TLS Config Response. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -44,10 +64,29 @@ Example: [tls]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Schemas_config_request.t}. *)
+module Tls_config_request : sig
+  type t = {
+    sha256 : string option;
+        (** The SHA-256 hash of the TLS certificate presented by the host found at tls_sockaddr. If absent, regular certificate verification (trusted roots, valid timestamp, etc) will be used to validate the certificate.
+
+Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
+    tls_sockaddr : string;
+        [@ocaml.doc
+          "A network address of the form \"host:port\" that the WARP client \
+           will use to detect the presence of a TLS host.\n\n\
+           Example: [foobar:1234]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The configuration object containing information for the WARP client to detect the managed network. *)
 module Schemas_config_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [tls_config_request]. *)
+  type t =
+    | Tls_config_request of Tls_config_request.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

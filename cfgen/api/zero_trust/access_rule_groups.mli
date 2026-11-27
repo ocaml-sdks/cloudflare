@@ -17,10 +17,673 @@ module Created_at : sig
   (** JSON codec. *)
 end
 
+(** Type of the [group] member of {!Access_group_rule.t}. *)
+module Access_group_rule_group : sig
+  type t = {
+    id : string;
+        (** The ID of a previously created Access group.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Access group. *)
+module Access_group_rule : sig
+  type t = { group : Access_group_rule_group.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches any valid Access Service Token *)
+module Any_valid_service_token_rule : sig
+  type t = {
+    any_valid_service_token : Jsont.json;
+        (** An empty object which matches on all service tokens.
+
+Example: [{}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [auth_context] member of {!Auth_context_rule.t}. *)
+module Auth_context_rule_auth_context : sig
+  type t = {
+    ac_id : string;
+        (** The ACID of an Authentication context.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+    id : string;
+        (** The ID of an Authentication context.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+    identity_provider_id : string;
+        (** The ID of your Azure identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Azure Authentication Context. Requires an Azure identity provider. *)
+module Auth_context_rule : sig
+  type t = { auth_context : Auth_context_rule_auth_context.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [auth_method] member of {!Authentication_method_rule.t}. *)
+module Authentication_method_rule_auth_method : sig
+  type t = {
+    auth_method : string;
+        (** The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+
+Example: [mfa]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Enforce different MFA options *)
+module Authentication_method_rule : sig
+  type t = { auth_method : Authentication_method_rule_auth_method.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [azureAD] member of {!Azure_group_rule.t}. *)
+module Azure_group_rule_azure_ad : sig
+  type t = {
+    id : string;
+        (** The ID of an Azure group.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+    identity_provider_id : string;
+        (** The ID of your Azure identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Azure group. Requires an Azure identity provider. *)
+module Azure_group_rule : sig
+  type t = { azure_ad : Azure_group_rule_azure_ad.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches any valid client certificate. *)
+module Certificate_rule : sig
+  type t = { certificate : Jsont.json  (** Example: [{}]. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [common_name] member of {!Common_name_rule.t}. *)
+module Common_name_rule_common_name : sig
+  type t = {
+    common_name : string;
+        (** The common name to match.
+
+Example: [james@example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific common name. *)
+module Common_name_rule : sig
+  type t = { common_name : Common_name_rule_common_name.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [geo] member of {!Country_rule.t}. *)
+module Country_rule_geo : sig
+  type t = {
+    country_code : string;
+        (** The country code that should be matched.
+
+Example: [US]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific country *)
+module Country_rule : sig
+  type t = { geo : Country_rule_geo.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [device_posture] member of {!Device_posture_rule.t}. *)
+module Device_posture_rule_device_posture : sig
+  type t = {
+    account_id : string option;
+        (** The ID of the account that owns the device posture integration.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    integration_uid : string;
+        (** The ID of a device posture integration.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Enforces a device posture rule has run successfully *)
+module Device_posture_rule : sig
+  type t = { device_posture : Device_posture_rule_device_posture.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [email_domain] member of {!Domain_rule.t}. *)
+module Domain_rule_email_domain : sig
+  type t = {
+    domain : string;  (** The email domain to match.
+
+Example: [example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Match an entire email domain. *)
+module Domain_rule : sig
+  type t = { email_domain : Domain_rule_email_domain.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [email_list] member of {!Email_list_rule.t}. *)
+module Email_list_rule_email_list : sig
+  type t = {
+    id : string;
+        (** The ID of a previously created email list.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an email address from a list. *)
+module Email_list_rule : sig
+  type t = { email_list : Email_list_rule_email_list.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [email] member of {!Email_rule.t}. *)
+module Email_rule_email : sig
+  type t = {
+    email : string;  (** The email of the user.
+
+Example: [test@example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific email. *)
+module Email_rule : sig
+  type t = { email : Email_rule_email.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches everyone. *)
+module Everyone_rule : sig
+  type t = {
+    everyone : Jsont.json;
+        (** An empty object which matches on all users.
+
+Example: [{}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [external_evaluation] member of {!External_evaluation_rule.t}. *)
+module External_evaluation_rule_external_evaluation : sig
+  type t = {
+    evaluate_url : string;
+        (** The API endpoint containing your business logic.
+
+Example: [https://eval.example.com]. *)
+    keys_url : string;
+        (** The API endpoint containing the key that Access uses to verify that the response came from your API.
+
+Example: [https://eval.example.com/keys]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Create Allow or Block policies which evaluate the user based on custom criteria. *)
+module External_evaluation_rule : sig
+  type t = {
+    external_evaluation : External_evaluation_rule_external_evaluation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [github-organization] member of {!Github_organization_rule.t}. *)
+module Github_organization_rule_github_organization : sig
+  type t = {
+    identity_provider_id : string;
+        (** The ID of your Github identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+    name : string;  (** The name of the organization.
+
+Example: [cloudflare]. *)
+    team : string option;  (** The name of the team
+
+Example: [api-team]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a Github organization. Requires a Github identity provider. *)
+module Github_organization_rule : sig
+  type t = {
+    github_organization : Github_organization_rule_github_organization.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [gsuite] member of {!Gsuite_group_rule.t}. *)
+module Gsuite_group_rule_gsuite : sig
+  type t = {
+    email : string;
+        (** The email of the Google Workspace group.
+
+Example: [devs@cloudflare.com]. *)
+    identity_provider_id : string;
+        (** The ID of your Google Workspace identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a group in Google Workspace. Requires a Google Workspace identity provider. *)
+module Gsuite_group_rule : sig
+  type t = { gsuite : Gsuite_group_rule_gsuite.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [login_method] member of {!Login_method_rule.t}. *)
+module Login_method_rule_login_method : sig
+  type t = {
+    id : string;
+        (** The ID of an identity provider.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific identity provider id. *)
+module Login_method_rule : sig
+  type t = { login_method : Login_method_rule_login_method.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [ip_list] member of {!Ip_list_rule.t}. *)
+module Ip_list_rule_ip_list : sig
+  type t = {
+    id : string;
+        (** The ID of a previously created IP list.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an IP address from a list. *)
+module Ip_list_rule : sig
+  type t = { ip_list : Ip_list_rule_ip_list.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [ip] member of {!Ip_rule.t}. *)
+module Ip_rule_ip : sig
+  type t = {
+    ip : string;
+        (** An IPv4 or IPv6 CIDR block.
+
+Example: [2400:cb00:21:10a::/64]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an IP address block. *)
+module Ip_rule : sig
+  type t = { ip : Ip_rule_ip.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [okta] member of {!Okta_group_rule.t}. *)
+module Okta_group_rule_okta : sig
+  type t = {
+    identity_provider_id : string;
+        (** The ID of your Okta identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+    name : string;  (** The name of the Okta group.
+
+Example: [devs]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Okta group. Requires an Okta identity provider. *)
+module Okta_group_rule : sig
+  type t = { okta : Okta_group_rule_okta.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [saml] member of {!Saml_group_rule.t}. *)
+module Saml_group_rule_saml : sig
+  type t = {
+    attribute_name : string;
+        (** The name of the SAML attribute.
+
+Example: [group]. *)
+    attribute_value : string;
+        (** The SAML attribute value to look for.
+
+Example: [devs@cloudflare.com]. *)
+    identity_provider_id : string;
+        (** The ID of your SAML identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a SAML group. Requires a SAML identity provider. *)
+module Saml_group_rule : sig
+  type t = { saml : Saml_group_rule_saml.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [oidc] member of {!Oidc_claim_rule.t}. *)
+module Oidc_claim_rule_oidc : sig
+  type t = {
+    claim_name : string;  (** The name of the OIDC claim.
+
+Example: [group]. *)
+    claim_value : string;
+        (** The OIDC claim value to look for.
+
+Example: [devs@cloudflare.com]. *)
+    identity_provider_id : string;
+        (** The ID of your OIDC identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an OIDC claim. Requires an OIDC identity provider. *)
+module Oidc_claim_rule : sig
+  type t = { oidc : Oidc_claim_rule_oidc.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [service_token] member of {!Service_token_rule.t}. *)
+module Service_token_rule_service_token : sig
+  type t = {
+    token_id : string;
+        (** The ID of a Service Token.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific Access Service Token *)
+module Service_token_rule : sig
+  type t = { service_token : Service_token_rule_service_token.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [service_token_tag] member of {!Service_token_tag_rule.t}. *)
+module Service_token_tag_rule_service_token_tag : sig
+  type t = {
+    key : string;
+        (** The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
+
+Example: [environment]. *)
+    value : string;
+        (** The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
+
+Example: [production]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Access service token with the specified tag key and value. Only compatible with non_identity decisions. *)
+module Service_token_tag_rule : sig
+  type t = { service_token_tag : Service_token_tag_rule_service_token_tag.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [linked_app_token] member of {!Linked_app_token_rule.t}. *)
+module Linked_app_token_rule_linked_app_token : sig
+  type t = {
+    app_uid : string;
+        (** The ID of an Access OIDC SaaS application
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches OAuth 2.0 access tokens issued by the specified Access OIDC SaaS application. Only compatible with non_identity and bypass decisions. *)
+module Linked_app_token_rule : sig
+  type t = { linked_app_token : Linked_app_token_rule_linked_app_token.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [user_risk_score] member of {!User_risk_score_rule_user_risk_score.t}. *)
+module User_risk_score_rule_user_risk_score_user_risk_score_item : sig
+  type t =
+    | Low
+    | Medium
+    | High
+    | Unscored
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [user_risk_score] member of {!User_risk_score_rule.t}. *)
+module User_risk_score_rule_user_risk_score : sig
+  type t = {
+    user_risk_score :
+      User_risk_score_rule_user_risk_score_user_risk_score_item.t list;
+        [@ocaml.doc
+          "A list of risk score levels to match. Values can be low, medium, \
+           high, or unscored.\n\n\
+           Example: [[\"low\",\"medium\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a user's risk score. *)
+module User_risk_score_rule : sig
+  type t = { user_risk_score : User_risk_score_rule_user_risk_score.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [cloudflare_account_member] member of {!Cloudflare_account_member_rule.t}. *)
+module Cloudflare_account_member_rule_cloudflare_account_member : sig
+  type t = {
+    account_id : string option;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches users who are members of a specific Cloudflare account. Requires a Cloudflare identity provider. *)
+module Cloudflare_account_member_rule : sig
+  type t = {
+    cloudflare_account_member :
+      Cloudflare_account_member_rule_cloudflare_account_member.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [exclude] member of {!Groups_2.t}. *)
 module Rule : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [access_group_rule], [any_valid_service_token_rule], [auth_context_rule], [authentication_method_rule], [azure_group_rule], [certificate_rule], [common_name_rule], [country_rule], [device_posture_rule], [domain_rule], [email_list_rule], [email_rule], [everyone_rule], [external_evaluation_rule], [github_organization_rule], [gsuite_group_rule], [login_method_rule], [ip_list_rule], [ip_rule], [okta_group_rule], [saml_group_rule], [oidc_claim_rule], [service_token_rule], [service_token_tag_rule], [linked_app_token_rule], [user_risk_score_rule], [cloudflare_account_member_rule]. *)
+  type t =
+    | Access_group_rule of Access_group_rule.t  (** Matches an Access group. *)
+    | Any_valid_service_token_rule of Any_valid_service_token_rule.t
+        (** Matches any valid Access Service Token *)
+    | Auth_context_rule of Auth_context_rule.t
+        (** Matches an Azure Authentication Context. Requires an Azure identity provider. *)
+    | Authentication_method_rule of Authentication_method_rule.t
+        (** Enforce different MFA options *)
+    | Azure_group_rule of Azure_group_rule.t
+        (** Matches an Azure group. Requires an Azure identity provider. *)
+    | Certificate_rule of Certificate_rule.t
+        (** Matches any valid client certificate. *)
+    | Common_name_rule of Common_name_rule.t
+        (** Matches a specific common name. *)
+    | Country_rule of Country_rule.t  (** Matches a specific country *)
+    | Device_posture_rule of Device_posture_rule.t
+        (** Enforces a device posture rule has run successfully *)
+    | Domain_rule of Domain_rule.t  (** Match an entire email domain. *)
+    | Email_list_rule of Email_list_rule.t
+        (** Matches an email address from a list. *)
+    | Email_rule of Email_rule.t  (** Matches a specific email. *)
+    | Everyone_rule of Everyone_rule.t  (** Matches everyone. *)
+    | External_evaluation_rule of External_evaluation_rule.t
+        (** Create Allow or Block policies which evaluate the user based on custom criteria. *)
+    | Github_organization_rule of Github_organization_rule.t
+        (** Matches a Github organization. Requires a Github identity provider. *)
+    | Gsuite_group_rule of Gsuite_group_rule.t
+        (** Matches a group in Google Workspace. Requires a Google Workspace identity provider. *)
+    | Login_method_rule of Login_method_rule.t
+        (** Matches a specific identity provider id. *)
+    | Ip_list_rule of Ip_list_rule.t  (** Matches an IP address from a list. *)
+    | Ip_rule of Ip_rule.t  (** Matches an IP address block. *)
+    | Okta_group_rule of Okta_group_rule.t
+        (** Matches an Okta group. Requires an Okta identity provider. *)
+    | Saml_group_rule of Saml_group_rule.t
+        (** Matches a SAML group. Requires a SAML identity provider. *)
+    | Oidc_claim_rule of Oidc_claim_rule.t
+        (** Matches an OIDC claim. Requires an OIDC identity provider. *)
+    | Service_token_rule of Service_token_rule.t
+        (** Matches a specific Access Service Token *)
+    | Service_token_tag_rule of Service_token_tag_rule.t
+        (** Matches an Access service token with the specified tag key and value. Only compatible with non_identity decisions. *)
+    | Linked_app_token_rule of Linked_app_token_rule.t
+        (** Matches OAuth 2.0 access tokens issued by the specified Access OIDC SaaS application. Only compatible with non_identity and bypass decisions. *)
+    | User_risk_score_rule of User_risk_score_rule.t
+        (** Matches a user's risk score. *)
+    | Cloudflare_account_member_rule of Cloudflare_account_member_rule.t
+        (** Matches users who are members of a specific Cloudflare account. Requires a Cloudflare identity provider. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

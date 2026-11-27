@@ -2,10 +2,88 @@
 
 [@@@warning "-30"]
 
-module App_types = struct
-  type t = Jsont.json
+module Application = struct
+  type t = {
+    application_type_id : int option;
+    created_at : string option;
+    id : int option;
+    name : string option;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Application"
+      (fun application_type_id created_at id name ->
+        { application_type_id; created_at; id; name })
+    |> Jsont.Object.mem "application_type_id" (Jsont.option Jsont.int)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.application_type_id)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.created_at)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Application_type = struct
+  type t = {
+    created_at : string option;
+    description : string option;
+    id : int option;
+    name : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Application_type"
+      (fun created_at description id name ->
+        { created_at; description; id; name })
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.created_at)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module App_types = struct
+  type t =
+    | Application of Application.t
+    | Application_type of Application_type.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "application_type_id"; "created_at"; "id"; "name" ], []))
+            Application.jsont
+            (fun x -> Application x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "created_at"; "description"; "id"; "name" ], []))
+            Application_type.jsont
+            (fun x -> Application_type x);
+        ]
+    in
+    let enc = function
+      | Application x -> Cloudflare_runtime.Untagged.encode Application.jsont x
+      | Application_type x ->
+          Cloudflare_runtime.Untagged.encode Application_type.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"App_types" ~dec ~enc Jsont.json
 end
 
 let list ~account_id () =

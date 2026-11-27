@@ -89,10 +89,25 @@ module List_search_item_op : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!List_search_item_value.t}. *)
+module List_search_item_value_4_item : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Value to compare against. Omit for 'exists' op. *)
 module List_search_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}], [{"items":{"anyOf":[{"type":"string"},{"type":"number"}]},"type":"array"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | List of List_search_item_value_4_item.t list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

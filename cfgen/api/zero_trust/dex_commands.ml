@@ -123,10 +123,124 @@ module List_status = struct
     Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_body_commands_item_args = struct
-  type t = Jsont.json
+module Create_body_commands_item_args_warp_diag_args = struct
+  type t = { test_all_routes : bool option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_commands_item_args_warp_diag_args"
+      (fun test_all_routes -> { test_all_routes })
+    |> Jsont.Object.mem "test-all-routes" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.test_all_routes)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_commands_item_args_pcap_args = struct
+  type t = {
+    max_file_size_mb : float option;
+    packet_size_bytes : float option;
+    time_limit_min : float option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_commands_item_args_pcap_args"
+      (fun max_file_size_mb packet_size_bytes time_limit_min ->
+        { max_file_size_mb; packet_size_bytes; time_limit_min })
+    |> Jsont.Object.mem "max-file-size-mb" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.max_file_size_mb)
+    |> Jsont.Object.mem "packet-size-bytes" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.packet_size_bytes)
+    |> Jsont.Object.mem "time-limit-min" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.time_limit_min)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_commands_item_args_speed_test_args_interfaces_item = struct
+  type t = Default | Tunnel | Other of string
+
+  let of_string = function
+    | "default" -> Default
+    | "tunnel" -> Tunnel
+    | s -> Other s
+
+  let to_string = function
+    | Default -> "default"
+    | Tunnel -> "tunnel"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"Create_body_commands_item_args_speed_test_args_interfaces_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_body_commands_item_args_speed_test_args = struct
+  type t = {
+    interfaces :
+      Create_body_commands_item_args_speed_test_args_interfaces_item.t list
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_commands_item_args_speed_test_args"
+      (fun interfaces -> { interfaces })
+    |> Jsont.Object.mem "interfaces"
+         (Jsont.option
+            (Jsont.list
+               Create_body_commands_item_args_speed_test_args_interfaces_item
+               .jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interfaces)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_commands_item_args = struct
+  type t =
+    | Create_body_commands_item_args_warp_diag_args of
+        Create_body_commands_item_args_warp_diag_args.t
+    | Create_body_commands_item_args_pcap_args of
+        Create_body_commands_item_args_pcap_args.t
+    | Create_body_commands_item_args_speed_test_args of
+        Create_body_commands_item_args_speed_test_args.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "test-all-routes" ], []))
+            Create_body_commands_item_args_warp_diag_args.jsont
+            (fun x -> Create_body_commands_item_args_warp_diag_args x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "max-file-size-mb"; "packet-size-bytes"; "time-limit-min" ],
+                 [] ))
+            Create_body_commands_item_args_pcap_args.jsont
+            (fun x -> Create_body_commands_item_args_pcap_args x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "interfaces" ], []))
+            Create_body_commands_item_args_speed_test_args.jsont
+            (fun x -> Create_body_commands_item_args_speed_test_args x);
+        ]
+    in
+    let enc = function
+      | Create_body_commands_item_args_warp_diag_args x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_commands_item_args_warp_diag_args.jsont x
+      | Create_body_commands_item_args_pcap_args x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_commands_item_args_pcap_args.jsont x
+      | Create_body_commands_item_args_speed_test_args x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_commands_item_args_speed_test_args.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body_commands_item_args" ~dec ~enc Jsont.json
 end
 
 module Create_body_commands_item_type = struct

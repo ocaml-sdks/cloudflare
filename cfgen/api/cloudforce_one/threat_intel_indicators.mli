@@ -31,10 +31,21 @@ module Bulk_create_body_indicators_item_related_events_item : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Bulk_create_body_indicators_item_tags_item.t}. *)
+module Bulk_create_body_indicators_item_tags_item_2 : sig
+  type t = { category_name : string option; value : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [tags] member of {!Bulk_create_body_indicators_item.t}. *)
 module Bulk_create_body_indicators_item_tags_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"properties":{"categoryName":{"type":"string"},"value":{"type":"string"}},"required":["value"],"type":"object"}]. *)
+  type t =
+    | String of string
+    | Bulk_create_body_indicators_item_tags_item_2 of
+        Bulk_create_body_indicators_item_tags_item_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -480,8 +491,10 @@ end
 
 (** Search value. String for most operators. Array of strings for 'in' operator (max 100 items). *)
 module List_search_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"example":"malicious","type":"string"}], [{"items":{"type":"string"},"type":"array"}]. *)
+  type t =
+    | String of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -562,9 +575,23 @@ end
   "Search operator. Use 'in' for bulk OR within a single field, e.g. \
    \\{field:\"originCountryISO\", op:\"in\", value:\\[\"IR\",\"CN\"\\]\\}."]
 
+(** An alternative of {!List_tag_search_item_value.t}. *)
+module List_tag_search_item_value_3_item : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module List_tag_search_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"example":"IR","type":"string"}], [{"example":5,"type":"number"}], [{"items":{"anyOf":[{"type":"string"},{"type":"number"}]},"type":"array"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | List of List_tag_search_item_value_3_item.t list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

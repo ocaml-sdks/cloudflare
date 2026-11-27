@@ -219,10 +219,67 @@ module Bulk_dismiss_body : sig
   (** JSON codec. *)
 end
 
+(** Type of the [results] member of {!Bulk_dismiss_response_1_result.t}. *)
+module Bulk_dismiss_response_1_result_results_item : sig
+  type t = {
+    domain_id : int;
+    error : string option;
+        (** Why this item failed, such as [Query not found] or [Match not found]. *)
+    query_id : int;
+    success : bool;
+        (** Whether this item succeeded. Items already in the requested state succeed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [result] member of {!Bulk_dismiss_response_1.t}. *)
+module Bulk_dismiss_response_1_result : sig
+  type t = { results : Bulk_dismiss_response_1_result_results_item.t list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_dismiss_response.t}. *)
+module Bulk_dismiss_response_1 : sig
+  type t = { result : Bulk_dismiss_response_1_result.t; success : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [results] member of {!Bulk_dismiss_response_2_result.t}. *)
+module Bulk_dismiss_response_2_result_results_item : sig
+  type t = { error : string option; match_id : int; success : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [result] member of {!Bulk_dismiss_response_2.t}. *)
+module Bulk_dismiss_response_2_result : sig
+  type t = { results : Bulk_dismiss_response_2_result_results_item.t list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_dismiss_response.t}. *)
+module Bulk_dismiss_response_2 : sig
+  type t = { result : Bulk_dismiss_response_2_result.t; success : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-bulk_dismiss}. *)
 module Bulk_dismiss_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"result":{"type":"object","properties":{"results":{"type":"array","items":{"properties":{"domain_id":{"type":"integer"},"error":{"description":"Why this item failed, such as `Query not found` or `Match not found`.","type":"string"},"query_id":{"type":"integer"},"success":{"description":"Whether this item succeeded. Items already in the requested state succeed.","type":"boolean"}},"required":["query_id","domain_id","success"],"type":"object"}}},"required":["results"]},"success":{"type":"boolean"}},"required":["success","result"],"type":"object"}], [{"properties":{"result":{"type":"object","properties":{"results":{"type":"array","items":{"properties":{"error":{"type":"string"},"match_id":{"type":"integer"},"success":{"type":"boolean"}},"required":["match_id","success"],"type":"object"}}},"required":["results"]},"success":{"type":"boolean"}},"required":["success","result"],"type":"object"}]. *)
+  type t =
+    | Bulk_dismiss_response_1 of Bulk_dismiss_response_1.t
+    | Bulk_dismiss_response_2 of Bulk_dismiss_response_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

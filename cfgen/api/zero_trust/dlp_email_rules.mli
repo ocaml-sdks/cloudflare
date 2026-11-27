@@ -64,8 +64,10 @@ end
 
 (** Type of the [value] member of {!Email_rule_condition.t}. *)
 module Email_rule_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"items":{"type":"string"},"type":"array"}], [{"type":"string"}]. *)
+  type t =
+    | List of string list
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

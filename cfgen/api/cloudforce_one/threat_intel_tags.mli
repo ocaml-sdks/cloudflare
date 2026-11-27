@@ -273,10 +273,24 @@ module List_filters_item_op : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!List_filters_item_value.t}. *)
+module List_filters_item_value_3_item : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Search value. String or number for most operators. Array for 'in' (max 100 items). *)
 module List_filters_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"example":"APT28","type":"string"}], [{"example":5,"type":"number"}], [{"items":{"anyOf":[{"type":"string"},{"type":"number"}]},"type":"array"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | List of List_filters_item_value_3_item.t list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -301,10 +315,36 @@ Example: [in]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Create_body_active_duration.t}. *)
+module Create_body_active_duration_2 : sig
+  type t = {
+    confidence : int option;
+    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    value : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [activeDuration] member of {!Create_body.t}. *)
 module Create_body_active_duration : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"properties":{"confidence":{"type":"integer","maximum":10,"minimum":1},"tlp":{"type":"string","enum":["red","amber","amber-strict","green","clear","purple","amber+strict"]},"value":{"type":"string"}},"required":["value"],"type":"object"}]. *)
+  type t =
+    | String of string
+    | Create_body_active_duration_2 of Create_body_active_duration_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body_priority.t}. *)
+module Create_body_priority_2 : sig
+  type t = {
+    confidence : int option;
+    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    value : float;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -312,8 +352,10 @@ end
 
 (** Type of the [priority] member of {!Create_body.t}. *)
 module Create_body_priority : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"number"}], [{"properties":{"confidence":{"type":"integer","maximum":10,"minimum":1},"tlp":{"type":"string","enum":["red","amber","amber-strict","green","clear","purple","amber+strict"]},"value":{"type":"number"}},"required":["value"],"type":"object"}]. *)
+  type t =
+    | Number of float
+    | Create_body_priority_2 of Create_body_priority_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

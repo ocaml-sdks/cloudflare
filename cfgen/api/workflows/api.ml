@@ -207,9 +207,26 @@ module Update_body_concurrency = struct
 end
 
 module Update_body_default_retention_error_retention = struct
-  type t = Jsont.json
+  type t = Int of int | String of string | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Update_body_default_retention_error_retention" ~dec ~enc
+      Jsont.json
 end
 
 module Update_body_default_retention = struct

@@ -351,10 +351,118 @@ module Account_resource_type : sig
   (** JSON codec. *)
 end
 
+(** Request body schema for setting tags on worker_version resources. *)
+module Set_tags_request_account_level_worker_version : sig
+  type t = {
+    resource_id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    resource_type : string;
+        (** Enum for worker_version resource type.
+
+Example: [worker_version]. *)
+    worker_id : string;
+        (** Worker ID is required only for worker_version resources
+
+Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
+    tags : string Cloudflare_runtime.String_map.t option;
+        [@ocaml.doc
+          "Contains key-value pairs of tags. Keys may contain at most 256 \
+           characters. Values may contain at most 1024 characters and may be \
+           empty for key-only tags.\n\n\
+           Example: \
+           [{\"environment\":\"production\",\"team\":\"engineering\"}]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Enum for base account-level resource types (those with no extra required fields). *)
+module Account_resource_type_base_enum : sig
+  type t =
+    | Access_application
+    | Access_group
+    | Access_service_token
+    | Account
+    | Account_ruleset
+    | Ai_gateway
+    | Ai_search_instance
+    | Ai_search_namespace
+    | Alerting_policy
+    | Alerting_webhook
+    | App_library_application
+    | Cloudflared_tunnel
+    | Cws_deployment
+    | Cws_policy
+    | Cws_policy_set
+    | Cws_workload
+    | D1_database
+    | Device
+    | Durable_object_namespace
+    | Gateway_list
+    | Gateway_rule
+    | Image
+    | Infrastructure_target
+    | Kv_namespace
+    | Load_balancer_monitor
+    | Load_balancer_pool
+    | Namespace_worker
+    | Pages_project
+    | Queue
+    | R2_bucket
+    | Resource_share
+    | Stream_live_input
+    | Stream_video
+    | Vectorize_index
+    | Worker
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body schema for setting tags on account-level resources with no extra requirements. *)
+module Set_tags_request_account_level_base : sig
+  type t = {
+    resource_id : string;
+        (** Identifies the unique resource.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    resource_type : Account_resource_type_base_enum.t;
+        (** Enum for base account-level resource types (those with no extra required fields).
+
+Example: [worker]. *)
+    tags : string Cloudflare_runtime.String_map.t option;
+        [@ocaml.doc
+          "Contains key-value pairs of tags. Keys may contain at most 256 \
+           characters. Values may contain at most 1024 characters and may be \
+           empty for key-only tags.\n\n\
+           Example: \
+           [{\"environment\":\"production\",\"team\":\"engineering\"}]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body schema for setting tags on account-level resources. *)
 module Set_tags_request_account_level : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [set_tags_request_account_level_worker_version], [set_tags_request_account_level_base]. *)
+  type t =
+    | Set_tags_request_account_level_worker_version of
+        Set_tags_request_account_level_worker_version.t
+        (** Request body schema for setting tags on worker_version resources. *)
+    | Set_tags_request_account_level_base of
+        Set_tags_request_account_level_base.t
+        (** Request body schema for setting tags on account-level resources with no extra requirements. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

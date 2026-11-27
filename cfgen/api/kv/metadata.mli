@@ -8,10 +8,18 @@
 
 (** {1 Types} *)
 
+module Any : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [any JSON value]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-get}. *)
 module List_metadata : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"integer"}], [{"type":"boolean"}], [{"additionalProperties":true,"nullable":true,"type":"object"}], [{"items":{"$ref":"#/components/schemas/workers-kv_any"},"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

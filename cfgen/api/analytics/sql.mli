@@ -8,10 +8,75 @@
 
 (** {1 Types} *)
 
+(** Type of the [statistics] member of {!Sql_query_response.t}. *)
+module Sql_query_statistics : sig
+  type t = {
+    bytes_read : int;
+        (** Number of source bytes read while executing the query. *)
+    elapsed_ms : int;  (** Backend execution time in milliseconds. *)
+    rows_read : int;
+        (** Number of source rows read while executing the query. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_response.t}. *)
+module Sql_query_response : sig
+  type t = {
+    data : Jsont.json list;
+        (** Query result rows keyed by the selected column names. *)
+    rows : int;  (** Number of rows in [data]. *)
+    statistics : Sql_query_statistics.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [meta] member of {!Click_house_json_query_response.t}. *)
+module Click_house_json_query_response_meta_item : sig
+  type t = { name : string; type_ : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_response.t}. *)
+module Click_house_json_query_response : sig
+  type t = {
+    data : Jsont.json list;
+    meta : Click_house_json_query_response_meta_item.t list;
+    rows : int;
+    rows_before_limit_at_least : int;
+        (** ClickHouse pre-limit count, or rows when unavailable. *)
+    statistics : Sql_query_statistics.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_response.t}. *)
+module Log_explorer_query_response : sig
+  type t = {
+    data : Jsont.json list;
+        (** Log Explorer query rows keyed by selected column names. *)
+    rows : int;  (** Number of rows in data. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-get}. *)
 module Get_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [SqlQueryResponse], [ClickHouseJsonQueryResponse], [LogExplorerQueryResponse]. *)
+  type t =
+    | Sql_query_response of Sql_query_response.t
+    | Click_house_json_query_response of Click_house_json_query_response.t
+    | Log_explorer_query_response of Log_explorer_query_response.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

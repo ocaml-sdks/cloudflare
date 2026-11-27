@@ -196,10 +196,62 @@ module List_search_item_op = struct
       Jsont.string
 end
 
-module List_search_item_value = struct
-  type t = Jsont.json
+module List_search_item_value_4_item = struct
+  type t = String of string | Number of float | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_search_item_value_4_item" ~dec ~enc Jsont.json
+end
+
+module List_search_item_value = struct
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | List of List_search_item_value_4_item.t list
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list List_search_item_value_4_item.jsont) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | List x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list List_search_item_value_4_item.jsont)
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_search_item_value" ~dec ~enc Jsont.json
 end
 
 module List_search_item = struct

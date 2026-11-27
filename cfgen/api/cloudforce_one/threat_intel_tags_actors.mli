@@ -273,10 +273,24 @@ module List_filters_item_op : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!List_filters_item_value.t}. *)
+module List_filters_item_value_3_item : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Search value. String or number for most operators. Array for 'in' (max 100 items). *)
 module List_filters_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"example":"APT28","type":"string"}], [{"example":5,"type":"number"}], [{"items":{"anyOf":[{"type":"string"},{"type":"number"}]},"type":"array"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | List of List_filters_item_value_3_item.t list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

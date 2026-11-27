@@ -85,10 +85,96 @@ module List_account_or_zone = struct
       Jsont.string
 end
 
-module New_scan_request = struct
-  type t = Jsont.json
+module Issue_type = struct
+  type t =
+    | Compliance_violation
+    | Email_security
+    | Exposed_infrastructure
+    | Insecure_configuration
+    | Weak_authentication
+    | Configuration_suggestion
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "compliance_violation" -> Compliance_violation
+    | "email_security" -> Email_security
+    | "exposed_infrastructure" -> Exposed_infrastructure
+    | "insecure_configuration" -> Insecure_configuration
+    | "weak_authentication" -> Weak_authentication
+    | "configuration_suggestion" -> Configuration_suggestion
+    | s -> Other s
+
+  let to_string = function
+    | Compliance_violation -> "compliance_violation"
+    | Email_security -> "email_security"
+    | Exposed_infrastructure -> "exposed_infrastructure"
+    | Insecure_configuration -> "insecure_configuration"
+    | Weak_authentication -> "weak_authentication"
+    | Configuration_suggestion -> "configuration_suggestion"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Issue_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module New_scan_request_1 = struct
+  type t = { issue_type : Issue_type.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"New_scan_request_1" (fun issue_type ->
+        { issue_type })
+    |> Jsont.Object.mem "issue_type" Issue_type.jsont ~enc:(fun (r : t) ->
+        r.issue_type)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module New_scan_request_2 = struct
+  type t = { issue_class : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"New_scan_request_2" (fun issue_class ->
+        { issue_class })
+    |> Jsont.Object.mem "issue_class"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.issue_class)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module New_scan_request = struct
+  type t =
+    | New_scan_request_1 of New_scan_request_1.t
+    | New_scan_request_2 of New_scan_request_2.t
+    | Json of Jsont.json
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "issue_type" ], [ "issue_type" ]))
+            New_scan_request_1.jsont
+            (fun x -> New_scan_request_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "issue_class" ], [ "issue_class" ]))
+            New_scan_request_2.jsont
+            (fun x -> New_scan_request_2 x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | New_scan_request_1 x ->
+          Cloudflare_runtime.Untagged.encode New_scan_request_1.jsont x
+      | New_scan_request_2 x ->
+          Cloudflare_runtime.Untagged.encode New_scan_request_2.jsont x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"New_scan_request" ~dec ~enc Jsont.json
 end
 
 module New_scan_response = struct

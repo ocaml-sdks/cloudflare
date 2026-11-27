@@ -246,10 +246,168 @@ module Domain_transfer_check_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Domain_transfer_check_result = struct
-  type t = Jsont.json
+module Domain_transfer_check_reason = struct
+  type t =
+    | Extension_not_supported_via_api
+    | Extension_not_supported
+    | Domain_premium
+    | Extension_disallows_transfer
+    | Domain_not_exists
+    | Domain_on_cloudflare
+    | Domain_locked
+    | Registry_status
+    | Domain_outside_transfer_window
+    | Domain_max_term
+    | Invalid_auth_code
+    | Invalid_auth_code_format
+    | Dnssec_enabled
+    | Zone_not_found
+    | Zone_status_invalid
+    | Invalid_zone_plan
+    | Domain_unsupported
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "extension_not_supported_via_api" -> Extension_not_supported_via_api
+    | "extension_not_supported" -> Extension_not_supported
+    | "domain_premium" -> Domain_premium
+    | "extension_disallows_transfer" -> Extension_disallows_transfer
+    | "domain_not_exists" -> Domain_not_exists
+    | "domain_on_cloudflare" -> Domain_on_cloudflare
+    | "domain_locked" -> Domain_locked
+    | "registry_status" -> Registry_status
+    | "domain_outside_transfer_window" -> Domain_outside_transfer_window
+    | "domain_max_term" -> Domain_max_term
+    | "invalid_auth_code" -> Invalid_auth_code
+    | "invalid_auth_code_format" -> Invalid_auth_code_format
+    | "dnssec_enabled" -> Dnssec_enabled
+    | "zone_not_found" -> Zone_not_found
+    | "zone_status_invalid" -> Zone_status_invalid
+    | "invalid_zone_plan" -> Invalid_zone_plan
+    | "domain_unsupported" -> Domain_unsupported
+    | s -> Other s
+
+  let to_string = function
+    | Extension_not_supported_via_api -> "extension_not_supported_via_api"
+    | Extension_not_supported -> "extension_not_supported"
+    | Domain_premium -> "domain_premium"
+    | Extension_disallows_transfer -> "extension_disallows_transfer"
+    | Domain_not_exists -> "domain_not_exists"
+    | Domain_on_cloudflare -> "domain_on_cloudflare"
+    | Domain_locked -> "domain_locked"
+    | Registry_status -> "registry_status"
+    | Domain_outside_transfer_window -> "domain_outside_transfer_window"
+    | Domain_max_term -> "domain_max_term"
+    | Invalid_auth_code -> "invalid_auth_code"
+    | Invalid_auth_code_format -> "invalid_auth_code_format"
+    | Dnssec_enabled -> "dnssec_enabled"
+    | Zone_not_found -> "zone_not_found"
+    | Zone_status_invalid -> "zone_status_invalid"
+    | Invalid_zone_plan -> "invalid_zone_plan"
+    | Domain_unsupported -> "domain_unsupported"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Domain_transfer_check_reason" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Domain_transfer_check_result_transferable_result_reasons_item = struct
+  type t = { code : Domain_transfer_check_reason.t }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Domain_transfer_check_result_transferable_result_reasons_item"
+      (fun code -> { code })
+    |> Jsont.Object.mem "code" Domain_transfer_check_reason.jsont
+         ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Domain_transfer_check_result_transferable_result = struct
+  type t = {
+    reasons :
+      Domain_transfer_check_result_transferable_result_reasons_item.t list
+      option;
+    transferable : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Domain_transfer_check_result_transferable_result"
+      (fun reasons transferable -> { reasons; transferable })
+    |> Jsont.Object.mem "reasons"
+         (Jsont.option
+            (Jsont.list
+               Domain_transfer_check_result_transferable_result_reasons_item
+               .jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reasons)
+    |> Jsont.Object.mem "transferable"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.transferable)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Domain_transfer_check_result_non_transferable_result = struct
+  type t = {
+    reasons :
+      Domain_transfer_check_result_transferable_result_reasons_item.t list
+      option;
+    transferable : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Domain_transfer_check_result_non_transferable_result"
+      (fun reasons transferable -> { reasons; transferable })
+    |> Jsont.Object.mem "reasons"
+         (Jsont.option
+            (Jsont.list
+               Domain_transfer_check_result_transferable_result_reasons_item
+               .jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reasons)
+    |> Jsont.Object.mem "transferable"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.transferable)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Domain_transfer_check_result = struct
+  type t =
+    | Domain_transfer_check_result_transferable_result of
+        Domain_transfer_check_result_transferable_result.t
+    | Domain_transfer_check_result_non_transferable_result of
+        Domain_transfer_check_result_non_transferable_result.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "reasons"; "transferable" ], [ "transferable" ]))
+            Domain_transfer_check_result_transferable_result.jsont
+            (fun x -> Domain_transfer_check_result_transferable_result x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "reasons"; "transferable" ], [ "transferable" ]))
+            Domain_transfer_check_result_non_transferable_result.jsont
+            (fun x -> Domain_transfer_check_result_non_transferable_result x);
+        ]
+    in
+    let enc = function
+      | Domain_transfer_check_result_transferable_result x ->
+          Cloudflare_runtime.Untagged.encode
+            Domain_transfer_check_result_transferable_result.jsont x
+      | Domain_transfer_check_result_non_transferable_result x ->
+          Cloudflare_runtime.Untagged.encode
+            Domain_transfer_check_result_non_transferable_result.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Domain_transfer_check_result" ~dec ~enc Jsont.json
 end
 
 module Transfer_check_result = struct

@@ -8,10 +8,51 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!Mesh_configuration_response_config.t}. *)
+module Mesh_aws_config : sig
+  type t = {
+    fnr_id : string;
+        (** Floating Network Resource ID — the secondary ENI that is moved between nodes on failover.
+
+Example: [eni-0123456789abcdef0]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [vips] member of {!Mesh_local_config.t}. *)
+module Mesh_vip_entry : sig
+  type t = {
+    address : string;
+        (** Virtual IP address (IPv4 or IPv6).
+
+Example: [10.0.0.1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Mesh_configuration_response_config.t}. *)
+module Mesh_local_config : sig
+  type t = {
+    vips : Mesh_vip_entry.t list;
+        (** VIPs to assign on the CloudflareWARP interface. *)
+    vips_previous : Mesh_vip_entry.t list option;
+        (** VIPs to clean up on demotion or version drift. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Provider-specific configuration. Present for [aws] and [local] modes. *)
 module Mesh_configuration_response_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [mesh_aws_config], [mesh_local_config]. *)
+  type t =
+    | Mesh_aws_config of Mesh_aws_config.t
+    | Mesh_local_config of Mesh_local_config.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -67,8 +108,11 @@ end
 
 (** Provider-specific configuration. Required shape depends on ha_mode. For [aws], must contain [fnr_id]. For [local], must contain [vips]. For [none] and [disabled], must be empty or omitted. *)
 module Mesh_configuration_request_body_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [mesh_aws_config], [mesh_local_config], [{"additionalProperties":false,"description":"Empty object for none/disabled modes.","type":"object"}]. *)
+  type t =
+    | Mesh_aws_config of Mesh_aws_config.t
+    | Mesh_local_config of Mesh_local_config.t
+    | Json of Jsont.json  (** Empty object for none/disabled modes. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

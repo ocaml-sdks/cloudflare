@@ -122,9 +122,40 @@ module Permission_group = struct
 end
 
 module Resources = struct
-  type t = Jsont.json
+  type t =
+    | Map of string Cloudflare_runtime.String_map.t
+    | Map_2 of
+        string Cloudflare_runtime.String_map.t Cloudflare_runtime.String_map.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object
+            (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object
+            (Jsont.Object.as_string_map
+               (Jsont.Object.as_string_map Jsont.string))
+            (fun x -> Map_2 x);
+        ]
+    in
+    let enc = function
+      | Map x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.Object.as_string_map Jsont.string)
+            x
+      | Map_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.Object.as_string_map
+               (Jsont.Object.as_string_map Jsont.string))
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Resources" ~dec ~enc Jsont.json
 end
 
 module Policy_with_permission_groups_and_resources = struct

@@ -203,9 +203,31 @@ module Scim_group_patch_operation_op = struct
 end
 
 module Scim_group_patch_operation_value = struct
-  type t = Jsont.json
+  type t =
+    | List of Scim_group_patch_member_value.t list
+    | String of string
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Scim_group_patch_member_value.jsont) (fun x -> List x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | List x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list Scim_group_patch_member_value.jsont)
+            x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Scim_group_patch_operation_value" ~dec ~enc Jsont.json
 end
 
 module Scim_group_patch_operation = struct

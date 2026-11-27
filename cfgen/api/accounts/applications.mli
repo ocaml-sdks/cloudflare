@@ -131,10 +131,46 @@ Example: [2025-01-01T00:00:00Z]. *)
   (** JSON codec. *)
 end
 
+(** Hostnames matched by the application. *)
+module Create_application_request_1_hostnames : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_application_request.t}. *)
+module Create_application_request_1 : sig
+  type t = { hostnames : Create_application_request_1_hostnames.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** IP subnets for this application. Custom application create and update requests accept IPv4 prefix lengths /8 through /32 and IPv6 prefix lengths /32 through /128. *)
+module Create_application_request_2_ip_subnets : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_application_request.t}. *)
+module Create_application_request_2 : sig
+  type t = { ip_subnets : Create_application_request_2_ip_subnets.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Defines a custom application. At least one hostname or IP subnet is required. Support domains and port/protocol pairs do not satisfy this requirement. A NUL character (U+0000) in any string value returns [400]. *)
 module Create_application_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"hostnames":{"allOf":[{"$ref":"#/components/schemas/alexandria_application_hostnames"},{"items":{"minLength":1,"pattern":".*\\\\S.*","type":"string"},"minItems":1,"type":"array"}]}},"required":["hostnames"],"type":"object"}], [{"properties":{"ip_subnets":{"allOf":[{"$ref":"#/components/schemas/alexandria_application_ip_subnets"},{"items":{"type":"string"},"minItems":1,"type":"array"}]}},"required":["ip_subnets"],"type":"object"}]. *)
+  type t =
+    | Create_application_request_1 of Create_application_request_1.t
+    | Create_application_request_2 of Create_application_request_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

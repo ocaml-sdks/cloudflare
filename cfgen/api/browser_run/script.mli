@@ -39,10 +39,22 @@ module Create_body : sig
   (** JSON codec. *)
 end
 
+module Create_result_5_item : sig
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them. *)
 module Create_result : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"nullable":true,"type":"number"}], [{"nullable":true,"type":"boolean"}], [{"additionalProperties":true,"nullable":true,"type":"object"}], [{"items":{"anyOf":[{"nullable":true,"type":"string"},{"nullable":true,"type":"number"},{"nullable":true,"type":"boolean"},{"additionalProperties":true,"nullable":true,"type":"object"}]},"nullable":true,"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

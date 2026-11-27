@@ -10,8 +10,12 @@
 
 (** Type of the [values] member of {!Filter.t}. *)
 module Filter_values_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"boolean"}], [{"type":"integer"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Bool of bool
+    | Int of int
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -239,9 +239,40 @@ module Update_body = struct
 end
 
 module Delete_result = struct
-  type t = Jsont.json
+  type t =
+    | Configuration of Configuration.t
+    | Json of Jsont.json
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "account_id";
+                   "config";
+                   "created_at";
+                   "source";
+                   "tunnel_id";
+                   "version";
+                 ],
+                 [] ))
+            Configuration.jsont
+            (fun x -> Configuration x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | Configuration x ->
+          Cloudflare_runtime.Untagged.encode Configuration.jsont x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Delete_result" ~dec ~enc Jsont.json
 end
 
 let get ~account_id ~tunnel_id () =

@@ -102,10 +102,61 @@ module Create_index_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Index_configuration = struct
-  type t = Jsont.json
+module Index_dimension_configuration = struct
+  type t = { dimensions : int; metric : Index_metric.t }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Index_dimension_configuration"
+      (fun dimensions metric -> { dimensions; metric })
+    |> Jsont.Object.mem "dimensions" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.dimensions)
+    |> Jsont.Object.mem "metric" Index_metric.jsont ~enc:(fun (r : t) ->
+        r.metric)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Index_preset_configuration = struct
+  type t = { preset : Index_preset.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Index_preset_configuration" (fun preset ->
+        { preset })
+    |> Jsont.Object.mem "preset" Index_preset.jsont ~enc:(fun (r : t) ->
+        r.preset)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Index_configuration = struct
+  type t =
+    | Index_dimension_configuration of Index_dimension_configuration.t
+    | Index_preset_configuration of Index_preset_configuration.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "dimensions"; "metric" ], [ "dimensions"; "metric" ]))
+            Index_dimension_configuration.jsont
+            (fun x -> Index_dimension_configuration x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "preset" ], [ "preset" ]))
+            Index_preset_configuration.jsont
+            (fun x -> Index_preset_configuration x);
+        ]
+    in
+    let enc = function
+      | Index_dimension_configuration x ->
+          Cloudflare_runtime.Untagged.encode Index_dimension_configuration.jsont
+            x
+      | Index_preset_configuration x ->
+          Cloudflare_runtime.Untagged.encode Index_preset_configuration.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Index_configuration" ~dec ~enc Jsont.json
 end
 
 module Create_index_request = struct

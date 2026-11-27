@@ -35,10 +35,126 @@ Example: [500]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Create_body.t}. *)
+module Create_body_1 : sig
+  type t = {
+    amount : int;
+        (** Auto top-up amount in cents (min 1000).
+
+Example: [5000]. *)
+    threshold : int;
+        (** Balance threshold in cents that triggers auto top-up (min 500).
+
+Example: [500]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_2 : sig
+  type t = {
+    amount : int;
+        (** Auto top-up amount in cents (min 1000).
+
+Example: [5000]. *)
+    consent_version : string;
+        (** Version of the off-session auto-top-up consent accepted by the user.
+
+Example: [auto-topup-v1]. *)
+    contract_version : float option;
+        (** Set to 2 to pin auto top-up to this card instead of the default. Read when card setup starts; completion follows the setup.
+
+Example: [2]. *)
+    payment_method_id : string;
+        (** Card to authenticate for future automatic top-ups.
+
+Example: [pm_123]. *)
+    setup_idempotency_key : string;
+        (** Client-generated UUID that makes payment-method setup safe to retry.
+
+Example: [f6af84c0-12d6-4c46-840d-2e4934df85e1]. *)
+    setup_intent_id : string option;
+        (** Successfully confirmed payment-method setup identifier.
+
+Example: [seti_123]. *)
+    threshold : int;
+        (** Balance threshold in cents that triggers auto top-up (min 500).
+
+Example: [500]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"amount":{"description":"Auto top-up amount in cents (min 1000).","type":"integer","example":5000,"minimum":1000},"threshold":{"description":"Balance threshold in cents that triggers auto top-up (min 500).","type":"integer","example":500,"minimum":500}},"required":["threshold","amount"],"type":"object"}], [{"additionalProperties":false,"properties":{"amount":{"description":"Auto top-up amount in cents (min 1000).","type":"integer","example":5000,"minimum":1000},"consent_version":{"description":"Version of the off-session auto-top-up consent accepted by the user.","type":"string","example":"auto-topup-v1","maxLength":100,"minLength":1},"contract_version":{"description":"Set to 2 to pin auto top-up to this card instead of the default. Read when card setup starts; completion follows the setup.","type":"number","example":2,"enum":[2]},"payment_method_id":{"description":"Card to authenticate for future automatic top-ups.","type":"string","example":"pm_123"},"setup_idempotency_key":{"description":"Client-generated UUID that makes payment-method setup safe to retry.","type":"string","format":"uuid","example":"f6af84c0-12d6-4c46-840d-2e4934df85e1"},"setup_intent_id":{"description":"Successfully confirmed payment-method setup identifier.","type":"string","example":"seti_123"},"threshold":{"description":"Balance threshold in cents that triggers auto top-up (min 500).","type":"integer","example":500,"minimum":500}},"required":["threshold","amount","payment_method_id","setup_idempotency_key","consent_version"],"type":"object"}]. *)
+  type t =
+    | Create_body_1 of Create_body_1.t
+    | Create_body_2 of Create_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Set_topup_config_result.t}. *)
+module Set_topup_config_result_1 : sig
+  type t = {
+    amount : float;
+        (** Auto top-up amount in cents from the request.
+
+Example: [5000]. *)
+    threshold : float;
+        (** Balance threshold in cents from the request.
+
+Example: [500]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Set_topup_config_result.t}. *)
+module Set_topup_config_result_2 : sig
+  type t = {
+    amount : float;
+        (** Auto top-up amount in cents from the request.
+
+Example: [5000]. *)
+    status : string;  (** Auto top-up is saved. *)
+    threshold : float;
+        (** Balance threshold in cents from the request.
+
+Example: [500]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Set_topup_config_result.t}. *)
+module Set_topup_config_result_3 : sig
+  type t = {
+    amount : float;
+        (** Auto top-up amount in cents from the request.
+
+Example: [5000]. *)
+    client_secret : string;
+        (** Client secret used to complete card authentication. *)
+    setup_intent_id : string;
+        (** Card setup identifier to send back as [setup_intent_id] once authenticated.
+
+Example: [seti_123]. *)
+    status : string;
+        (** The card must be authenticated with [client_secret] before auto top-up is saved. Then send the request again with [setup_intent_id]. *)
+    threshold : float;
+        (** Balance threshold in cents from the request.
+
+Example: [500]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -46,8 +162,11 @@ end
 
 (** Response of {!val-create}. *)
 module Set_topup_config_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"amount":{"description":"Auto top-up amount in cents from the request.","type":"number","example":5000},"threshold":{"description":"Balance threshold in cents from the request.","type":"number","example":500}},"required":["threshold","amount"],"type":"object"}], [{"additionalProperties":false,"properties":{"amount":{"description":"Auto top-up amount in cents from the request.","type":"number","example":5000},"status":{"description":"Auto top-up is saved.","type":"string","enum":["configured"]},"threshold":{"description":"Balance threshold in cents from the request.","type":"number","example":500}},"required":["threshold","amount","status"],"type":"object"}], [{"additionalProperties":false,"properties":{"amount":{"description":"Auto top-up amount in cents from the request.","type":"number","example":5000},"client_secret":{"description":"Client secret used to complete card authentication.","type":"string"},"setup_intent_id":{"description":"Card setup identifier to send back as `setup_intent_id` once authenticated.","type":"string","example":"seti_123"},"status":{"description":"The card must be authenticated with `client_secret` before auto top-up is saved. Then send the request again with `setup_intent_id`.","type":"string","enum":["requires_action"]},"threshold":{"description":"Balance threshold in cents from the request.","type":"number","example":500}},"required":["threshold","amount","status","setup_intent_id","client_secret"],"type":"object"}]. *)
+  type t =
+    | Set_topup_config_result_1 of Set_topup_config_result_1.t
+    | Set_topup_config_result_2 of Set_topup_config_result_2.t
+    | Set_topup_config_result_3 of Set_topup_config_result_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

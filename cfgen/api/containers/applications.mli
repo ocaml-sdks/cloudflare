@@ -105,10 +105,26 @@ module Application_constraints : sig
   (** JSON codec. *)
 end
 
+(** Durable object configuration using a namespace ID. *)
+module Durable_objects_configuration_namespace_id : sig
+  type t = {
+    namespace_id : string;
+        (** The namespace ID of the durable object namespace to use for this application.
+
+Example: [14758f1afd44c09b7992073ccf00b43d]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Durable object configuration stored on and returned from a Cloudchamber application. *)
 module Application_durable_objects_configuration : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [DurableObjectsConfigurationNamespaceId]. *)
+  type t =
+    | Durable_objects_configuration_namespace_id of
+        Durable_objects_configuration_namespace_id.t
+        (** Durable object configuration using a namespace ID. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -390,19 +406,6 @@ module Durable_object_application_constraints : sig
   (** JSON codec. *)
 end
 
-(** Durable object configuration using a namespace ID. *)
-module Durable_objects_configuration_namespace_id : sig
-  type t = {
-    namespace_id : string;
-        (** The namespace ID of the durable object namespace to use for this application.
-
-Example: [14758f1afd44c09b7992073ccf00b43d]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Counts of observed non-terminal instances. *)
 module Durable_object_application_health_instances : sig
   type t = {
@@ -496,10 +499,28 @@ Example: [2021-04-01T12:32:41.488Z]. *)
   (** JSON codec. *)
 end
 
+(** Durable object configuration using script and class names. *)
+module Durable_objects_configuration_script_and_class : sig
+  type t = {
+    class_name : string;  (** The class name of the durable object. *)
+    script_name : string;
+        (** The script name where the durable object class is defined. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Set of properties to configure a Durable Object-backed application. *)
 module Durable_objects_configuration : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [DurableObjectsConfigurationNamespaceId], [DurableObjectsConfigurationScriptAndClass]. *)
+  type t =
+    | Durable_objects_configuration_namespace_id of
+        Durable_objects_configuration_namespace_id.t
+        (** Durable object configuration using a namespace ID. *)
+    | Durable_objects_configuration_script_and_class of
+        Durable_objects_configuration_script_and_class.t
+        (** Durable object configuration using script and class names. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

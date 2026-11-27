@@ -3,9 +3,36 @@
 [@@@warning "-30"]
 
 module Filter_values_item = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Bool of bool
+    | Int of int
+    | Number of float
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Filter_values_item" ~dec ~enc Jsont.json
 end
 
 module Filter = struct

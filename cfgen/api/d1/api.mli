@@ -544,10 +544,37 @@ module Import_result : sig
   (** JSON codec. *)
 end
 
+(** A single query with or without parameters *)
+module Single_query : sig
+  type t = {
+    params : Jsont.json list option;
+        [@ocaml.doc "Example: [[\"firstParam\",\"secondParam\"]]."]
+    sql : string;
+        (** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.
+
+Example: [SELECT * FROM myTable WHERE field = ? OR field = ?;]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Batch_query.t}. *)
+module Batch_query_multiple_queries : sig
+  type t = { batch : Single_query.t list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A single query object or a batch query object *)
 module Batch_query : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [single-query], [{"properties":{"batch":{"type":"array","items":{"$ref":"#/components/schemas/d1_single-query"}}},"required":["batch"],"title":"multiple queries","type":"object"}]. *)
+  type t =
+    | Single_query of Single_query.t
+        (** A single query with or without parameters *)
+    | Batch_query_multiple_queries of Batch_query_multiple_queries.t
+        (** multiple queries *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -567,8 +594,11 @@ end
 
 (** Type of the [rows] member of {!Raw_result_response_results.t}. *)
 module Raw_result_response_results_rows_item_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"number"}], [{"type":"string"}], [{"type":"object"}]. *)
+  type t =
+    | Number of float
+    | String of string
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

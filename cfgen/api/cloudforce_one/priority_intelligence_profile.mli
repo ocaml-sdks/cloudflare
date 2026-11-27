@@ -8,10 +8,144 @@
 
 (** {1 Types} *)
 
+(** Type of the [key_suppliers] member of {!Pir_organization_profile_facts.t}. *)
+module Pir_organization_reference : sig
+  type t = { domains : string list option; name : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [protected_targets] member of {!Pir_organization_profile_facts.t}. *)
+module Pir_organization_profile_facts_protected_targets_item : sig
+  type t =
+    | Organization
+    | Customers
+    | Employees
+    | Executives
+    | Partners
+    | Events
+    | Products_infrastructure
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [sectors] member of {!Pir_organization_profile_facts.t}. *)
+module Pir_organization_profile_facts_sectors_item : sig
+  type t =
+    | Aerospace
+    | Agriculture
+    | Automotive
+    | Chemical
+    | Commercial
+    | Communications
+    | Construction
+    | Defense
+    | Education
+    | Energy
+    | Entertainment
+    | Financial_services
+    | Government_local
+    | Government_national
+    | Government_public_services
+    | Government_regional
+    | Healthcare
+    | Hospitality_leisure
+    | Infrastructure
+    | Insurance
+    | Manufacturing
+    | Mining
+    | Non_profit
+    | Pharmaceuticals
+    | Professional_services
+    | Retail
+    | Technology
+    | Telecommunications
+    | Transportation
+    | Utilities
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [facts] member of {!Pir_organization_profile.t}. *)
+module Pir_organization_profile_facts : sig
+  type t = {
+    brands : string list option;
+    domains : string list option;
+    key_suppliers : Pir_organization_reference.t list option;
+    operating_countries : string list option;
+    organization_name : string;
+    peers : Pir_organization_reference.t list option;
+    protected_targets :
+      Pir_organization_profile_facts_protected_targets_item.t list option;
+    sectors : Pir_organization_profile_facts_sectors_item.t list option;
+    technologies : string list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. *)
+module Pir_organization_profile : sig
+  type t = {
+    additional_context : string option;
+    facts : Pir_organization_profile_facts.t;
+    schema_version : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Update_body.t}. *)
+module Update_body_1 : sig
+  type t = {
+    organization : Pir_organization_profile.t;
+        (** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. *)
+    revision : int;
+        (** The [revision] the change is based on; 0 when the account has no profile yet. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Update_body.t}. *)
+module Update_body_2 : sig
+  type t = {
+    profile : string;
+        (** Who the organization is: its name, brands, domains, sector, regions, key systems and suppliers. Shared by all of the account's PIRs to judge how relevant intelligence is to the organization. *)
+    revision : int option;
+        (** The [revision] the change is based on; 0 when the account has no profile yet. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-update}. *)
 module Update_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"organization":{"$ref":"#/components/schemas/cloudforce-one-events_PirOrganizationProfile"},"revision":{"description":"The `revision` the change is based on; 0 when the account has no profile yet.","type":"integer","minimum":0}},"required":["organization","revision"],"type":"object"}], [{"additionalProperties":false,"properties":{"profile":{"description":"Who the organization is: its name, brands, domains, sector, regions, key systems and suppliers. Shared by all of the account's PIRs to judge how relevant intelligence is to the organization.","type":"string","maxLength":4000,"minLength":1},"revision":{"description":"The `revision` the change is based on; 0 when the account has no profile yet.","type":"integer","minimum":0}},"required":["profile"],"type":"object"}]. *)
+  type t =
+    | Update_body_1 of Update_body_1.t
+    | Update_body_2 of Update_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

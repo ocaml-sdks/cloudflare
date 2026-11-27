@@ -8,10 +8,115 @@
 
 (** {1 Types} *)
 
+(** Filename generation strategy. *)
+module R2_table_public_file_naming_strategy : sig
+  type t =
+    | Serial
+    | Uuid
+    | Uuid_v7
+    | Ulid
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Controls filename prefix/suffix and strategy. *)
+module R2_table_public_file_naming : sig
+  type t = {
+    prefix : string option;
+        (** The prefix to use in file name. i.e prefix-<uuid>.parquet *)
+    strategy : R2_table_public_file_naming_strategy.t option;
+        (** Filename generation strategy. *)
+    suffix : string option;
+        (** This will overwrite the default file suffix. i.e .parquet, use with caution *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Data-layout partitioning for sinks. *)
+module R2_table_public_partitioning : sig
+  type t = {
+    time_pattern : string option;
+        (** The pattern of the date string
+
+Example: [year=%Y/month=%m/day=%d/hour=%H]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+module Sink_rolling_policy : sig
+  type t = {
+    file_size_bytes : int option;
+        (** Files will be rolled after reaching this number of bytes *)
+    inactivity_seconds : int option;
+        (** Number of seconds of inactivity to wait before rolling over to a new file *)
+    interval_seconds : int option;
+        (** Number of seconds to wait before rolling over to a new file *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** R2 Sink public configuration. *)
+module R2_table_public : sig
+  type t = {
+    account_id : string;  (** Cloudflare Account ID for the bucket *)
+    bucket : string;  (** R2 Bucket to write to *)
+    file_naming : R2_table_public_file_naming.t option;
+        (** Controls filename prefix/suffix and strategy. *)
+    jurisdiction : string option;  (** Jurisdiction this bucket is hosted in *)
+    partitioning : R2_table_public_partitioning.t option;
+        (** Data-layout partitioning for sinks. *)
+    path : string option;  (** Subpath within the bucket to write to *)
+    rolling_policy : Sink_rolling_policy.t option;
+        (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** R2 Data Catalog Sink public configuration. *)
+module R2_data_catalog_table_public : sig
+  type t = {
+    account_id : string;
+        (** Cloudflare Account ID
+
+Example: [6791973bbe876d621f9e557f891e90b3]. *)
+    bucket : string;
+        (** The R2 Bucket that hosts this catalog
+
+Example: [my-bucket]. *)
+    namespace : string option;  (** Table namespace *)
+    rolling_policy : Sink_rolling_policy.t option;
+        (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+    table_name : string;  (** Table name *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Defines the configuration of the R2 Sink. *)
 module List_item_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [r2TablePublic], [r2_data_catalogTablePublic]. *)
+  type t =
+    | R2_table_public of R2_table_public.t  (** R2 Sink public configuration. *)
+    | R2_data_catalog_table_public of R2_data_catalog_table_public.t
+        (** R2 Data Catalog Sink public configuration. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -289,10 +394,67 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
+(** Type of the [credentials] member of {!R2_table.t}. *)
+module R2_table_credentials : sig
+  type t = {
+    access_key_id : string;  (** Cloudflare Account ID for the bucket *)
+    secret_access_key : string;  (** Cloudflare Account ID for the bucket *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body_config.t}. *)
+module R2_table : sig
+  type t = {
+    account_id : string;  (** Cloudflare Account ID for the bucket *)
+    bucket : string;  (** R2 Bucket to write to *)
+    credentials : R2_table_credentials.t;
+    file_naming : R2_table_public_file_naming.t option;
+        (** Controls filename prefix/suffix and strategy. *)
+    jurisdiction : string option;  (** Jurisdiction this bucket is hosted in *)
+    partitioning : R2_table_public_partitioning.t option;
+        (** Data-layout partitioning for sinks. *)
+    path : string option;  (** Subpath within the bucket to write to *)
+    rolling_policy : Sink_rolling_policy.t option;
+        (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** R2 Data Catalog Sink *)
+module R2_data_catalog_table : sig
+  type t = {
+    account_id : string;
+        (** Cloudflare Account ID
+
+Example: [6791973bbe876d621f9e557f891e90b3]. *)
+    bucket : string;
+        (** The R2 Bucket that hosts this catalog
+
+Example: [my-bucket]. *)
+    namespace : string option;  (** Table namespace *)
+    rolling_policy : Sink_rolling_policy.t option;
+        (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+    table_name : string;  (** Table name *)
+    token : string;
+        [@ocaml.doc "Authentication token\n\nExample: [\"asdfkj2h34kjhkj\"]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Defines the configuration of the R2 Sink. *)
 module Create_body_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [r2Table], [r2_data_catalogTable]. *)
+  type t =
+    | R2_table of R2_table.t  (** R2 Sink *)
+    | R2_data_catalog_table of R2_data_catalog_table.t
+        (** R2 Data Catalog Sink *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -321,8 +483,11 @@ end
 
 (** Type of the [config] member of {!Create_result.t}. *)
 module Create_result_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [r2Table], [r2_data_catalogTable]. *)
+  type t =
+    | R2_table of R2_table.t  (** R2 Sink *)
+    | R2_data_catalog_table of R2_data_catalog_table.t
+        (** R2 Data Catalog Sink *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -409,10 +574,51 @@ Example: [2]. *)
   (** JSON codec. *)
 end
 
+(** R2 credentials to change. Omitted fields keep their current values. *)
+module R2_table_update_credentials : sig
+  type t = {
+    access_key_id : string option;  (** R2 Access Key ID *)
+    secret_access_key : string option;  (** R2 Secret Access Key *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Mutable configuration of an R2 Sink. Omitted fields keep their current values. *)
+module R2_table_update : sig
+  type t = {
+    credentials : R2_table_update_credentials.t option;
+        (** R2 credentials to change. Omitted fields keep their current values. *)
+    rolling_policy : Sink_rolling_policy.t option;
+        (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Mutable configuration of a Basin Catalog Sink, including Sinks created with the legacy [r2_data_catalog] type. Omitted fields keep their current values. *)
+module Basin_catalog_table_update : sig
+  type t = {
+    rolling_policy : Sink_rolling_policy.t option;
+        (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
+    token : string option;
+        [@ocaml.doc "Authentication token\n\nExample: [\"asdfkj2h34kjhkj\"]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Defines the Sink configuration fields to change. At least one field is required; omitted fields keep their current values. *)
 module Update_body_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [r2TableUpdate], [basin_catalogTableUpdate]. *)
+  type t =
+    | R2_table_update of R2_table_update.t
+        (** Mutable configuration of an R2 Sink. Omitted fields keep their current values. *)
+    | Basin_catalog_table_update of Basin_catalog_table_update.t
+        (** Mutable configuration of a Basin Catalog Sink, including Sinks created with the legacy [r2_data_catalog] type. Omitted fields keep their current values. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

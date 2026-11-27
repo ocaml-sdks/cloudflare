@@ -2,6 +2,12 @@
 
 [@@@warning "-30"]
 
+module Any = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module List_metadata = struct
   type t = Jsont.json
 

@@ -114,6 +114,51 @@ let next_page op p =
       Some { op with query = set_query "page" (string_of_int (n + 1)) op.query }
   | _ -> None
 
+module Untagged = struct
+  type kind =
+    | Object of string list * string list
+    | Any_object
+    | String
+    | Enum of string list
+    | Number
+    | Integer
+    | Bool
+    | Array
+    | Any
+  type 'a case = Case : kind * 'b Jsont.t * ('b -> 'a) -> 'a case
+
+  let case kind codec f = Case (kind, codec, f)
+
+  (* Higher is tried first; None: not a candidate for this kind of value. *)
+  let score (j : Jsont.json) (Case (kind, _, _)) =
+    match (j, kind) with
+    | Jsont.Object (mems, _), Object (known, required) ->
+        let names = List.map (fun ((n, _), _) -> n) mems in
+        let has_required = List.for_all (fun r -> List.mem r names) required in
+        let overlap = List.length (List.filter (fun n -> List.mem n known) names) in
+        let exact = has_required && overlap = List.length names in
+        Some ((if exact then 3000000 else if has_required then 2000000 else 0) + overlap)
+    | Jsont.Object _, Any_object -> Some 1000000
+    | Jsont.String (s, _), Enum values -> if List.mem s values then Some 1000001 else None
+    | Jsont.String _, String | Jsont.Number _, (Number | Integer) | Jsont.Bool _, Bool | Jsont.Array _, Array -> Some 1000000
+    | _, Any -> Some 1
+    | _ -> None
+
+  let decode ~other cases j =
+    let candidates =
+      List.stable_sort (fun (a, _) (b, _) -> compare b a)
+        (List.filter_map (fun c -> Option.map (fun s -> (s, c)) (score j c)) cases)
+    in
+    let rec try_ = function
+      | [] -> other j
+      | (_, Case (_, codec, f)) :: rest -> (
+          match Jsont.Json.decode codec j with Ok v -> f v | Error _ -> try_ rest)
+    in
+    try_ candidates
+
+  let encode codec v = match Jsont.Json.encode codec v with Ok j -> j | Error e -> invalid_arg e
+end
+
 (* Errors *)
 
 type message = { code : int; message : string; documentation_url : string option }

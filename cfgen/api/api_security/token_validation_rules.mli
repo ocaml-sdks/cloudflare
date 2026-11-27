@@ -171,10 +171,49 @@ Example: [Example Token Validation Rule]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Position.t}. *)
+module Index : sig
+  type t = { index : int  (** Move rule to this position
+
+Example: [2]. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Move rule to after rule with ID. *)
+module Before : sig
+  type t = {
+    before : string option;
+        (** Move rule to before rule with this ID.
+
+Example: [0d9bf70c-92e1-4bb3-9411-34a3bcc59003]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Move rule to before rule with ID. *)
+module After : sig
+  type t = {
+    after : string option;
+        (** Move rule to after rule with this ID.
+
+Example: [0d9bf70c-92e1-4bb3-9411-34a3bcc59003]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Update rule order among zone rules. *)
 module Position : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [index], [before], [after]. *)
+  type t =
+    | Index of Index.t
+    | Before of Before.t  (** Move rule to after rule with ID. *)
+    | After of After.t  (** Move rule to before rule with ID. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -25,17 +25,8 @@ module List_result_item : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"columns":{"type":"array","items":{"properties":{"default":{"description":"Default value for the column (type depends on column type)","type":"object","nullable":true},"name":{"type":"string","maxLength":64,"minLength":1,"pattern":"^[a-zA-Z0-9_]+$"},"required":{"type":"boolean","default":false},"type":{"type":"string","enum":["text","number","boolean","date"]}},"required":["name","type"],"type":"object"},"maxItems":100,"minItems":1},"description":{"type":"string","maxLength":500},"metadata":{"type":"object","additionalProperties":true},"name":{"type":"string","maxLength":64,"minLength":1,"pattern":"^[a-zA-Z0-9_]+$"},"project_id":{"type":"string"},"tags":{"type":"array","items":{"type":"string"}}},"required":["name","columns"],"type":"object"}], [{"properties":{"description":{"type":"string","maxLength":500},"metadata":{"type":"object","additionalProperties":true},"name":{"type":"string","maxLength":64,"minLength":1,"pattern":"^[a-zA-Z0-9_]+$"},"project_id":{"type":"string"},"rows":{"type":"array","items":{"additionalProperties":true,"type":"object"},"maxItems":1000,"minItems":1},"tags":{"type":"array","items":{"type":"string"}}},"required":["name","rows"],"type":"object"}], [{"properties":{"columns":{"type":"array","items":{"properties":{"default":{"description":"Default value for the column (type depends on column type)","type":"object","nullable":true},"name":{"type":"string","maxLength":64,"minLength":1,"pattern":"^[a-zA-Z0-9_]+$"},"required":{"type":"boolean","default":false},"type":{"type":"string","enum":["text","number","boolean","date"]}},"required":["name","type"],"type":"object"},"maxItems":100,"minItems":1},"description":{"type":"string","maxLength":500},"metadata":{"type":"object","additionalProperties":true},"name":{"type":"string","maxLength":64,"minLength":1,"pattern":"^[a-zA-Z0-9_]+$"},"project_id":{"type":"string"},"rows":{"type":"array","items":{"additionalProperties":true,"type":"object"},"maxItems":1000,"minItems":1},"tags":{"type":"array","items":{"type":"string"}}},"required":["name","columns","rows"],"type":"object"}]. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [type] member of {!Create_result_columns_item.t}. *)
-module Create_result_columns_item_type : sig
+(** Type of the [type] member of {!Create_body_1_columns_item.t}. *)
+module Create_body_1_columns_item_type : sig
   type t =
     | Text
     | Number
@@ -53,6 +44,78 @@ module Create_result_columns_item_type : sig
   (** JSON codec. *)
 end
 
+(** Type of the [columns] member of {!Create_body_1.t}. *)
+module Create_body_1_columns_item : sig
+  type t = {
+    default : Jsont.json option;
+        (** Default value for the column (type depends on column type) *)
+    name : string;
+    required : bool option;
+    type_ : Create_body_1_columns_item_type.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_1 : sig
+  type t = {
+    columns : Create_body_1_columns_item.t list;
+    description : string option;
+    metadata : Jsont.json option;
+    name : string;
+    project_id : string option;
+    tags : string list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_2 : sig
+  type t = {
+    description : string option;
+    metadata : Jsont.json option;
+    name : string;
+    project_id : string option;
+    rows : Jsont.json list;
+    tags : string list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_3 : sig
+  type t = {
+    columns : Create_body_1_columns_item.t list;
+    description : string option;
+    metadata : Jsont.json option;
+    name : string;
+    project_id : string option;
+    rows : Jsont.json list;
+    tags : string list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body of {!val-create}. *)
+module Create_body : sig
+  type t =
+    | Create_body_1 of Create_body_1.t
+    | Create_body_2 of Create_body_2.t
+    | Create_body_3 of Create_body_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [columns] member of {!Create_result.t}. *)
 module Create_result_columns_item : sig
   type t = {
@@ -61,7 +124,7 @@ module Create_result_columns_item : sig
     name : string;
     position : int;
     required : bool;
-    type_ : Create_result_columns_item_type.t;
+    type_ : Create_body_1_columns_item_type.t;
   }
 
   val jsont : t Jsont.t

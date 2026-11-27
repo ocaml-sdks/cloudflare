@@ -361,8 +361,10 @@ end
 
 (** Copy upload request. Provide [input] (preferred) or [url] (deprecated). *)
 module Video_copy_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"required":["input"],"type":"object"}], [{"required":["url"],"type":"object"}]. *)
+  type t =
+    | Json of Jsont.json
+    | Json_2 of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

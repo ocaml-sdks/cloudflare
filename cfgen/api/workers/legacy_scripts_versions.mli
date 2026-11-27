@@ -147,10 +147,148 @@ Example: [api]. *)
   (** JSON codec. *)
 end
 
+(** CacheW configuration for a single [type: worker] entrypoint. When present it overrides the Worker's global [cache_options.enabled] for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. *)
+module Entrypoint_cache_options : sig
+  type t = {
+    enabled : bool;
+        (** Whether caching is enabled for this entrypoint.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
+module Worker_export : sig
+  type t = {
+    cache : Entrypoint_cache_options.t option;
+        (** Cache override for this entrypoint. Overrides the Worker's global [cache_options.enabled] for this entrypoint only. *)
+    state : string option;
+        (** Live export. May be omitted; defaults to [created]. *)
+    type_ : string;  (** Marks this entry as a Worker entrypoint export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+module Export_storage : sig
+  type t =
+    | Sqlite
+    | Legacy_kv
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
+module Durable_object_export : sig
+  type t = {
+    container : string option;
+        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries.
+
+Example: [my-container]. *)
+    state : string option;
+        (** Live export. May be omitted; defaults to [created]. *)
+    storage : Export_storage.t;
+        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
+module Durable_object_deleted_export : sig
+  type t = {
+    state : string;  (** Tombstone that deletes the namespace. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
+module Durable_object_renamed_export : sig
+  type t = {
+    renamed_to : string;
+        (** The destination class name. Must differ from the source class (the map key) and must be declared as a live ([created]) entry in the same [exports] map. Write-only: never present in GET responses.
+
+Example: [NewName]. *)
+    state : string;  (** Tombstone that renames the namespace's class. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
+module Durable_object_transferred_export : sig
+  type t = {
+    state : string;
+        (** Tombstone that transfers the namespace to another script. *)
+    transferred_to : string;
+        (** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses.
+
+Example: [target-worker]. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
+module Durable_object_expecting_transfer_export : sig
+  type t = {
+    container : string option;
+        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object once the transfer settles. Valid only on live entries.
+
+Example: [my-container]. *)
+    state : string;  (** Target side of a two-phase transfer. *)
+    storage : Export_storage.t;
+        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+    transfer_from : string;
+        (** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for [expecting-transfer] entries.
+
+Example: [source-worker]. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A single entry in the [exports] map, keyed by export name (a [WorkerEntrypoint] class name, a Durable Object class name, or [default] for the Worker's default export). The [type] discriminator selects the top-level shape: [worker] entrypoint entries may carry [cache] configuration, while [durable-object] entries are further refined by the optional [state] field (default [created]). Tombstone states ([deleted], [renamed], [transferred]) express destructive lifecycle operations declaratively; [expecting-transfer] is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. *)
 module Export_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [worker_export], [durable_object_export], [durable_object_deleted_export], [durable_object_renamed_export], [durable_object_transferred_export], [durable_object_expecting_transfer_export]. *)
+  type t =
+    | Worker_export of Worker_export.t
+        (** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
+    | Durable_object_export of Durable_object_export.t
+        (** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
+    | Durable_object_deleted_export of Durable_object_deleted_export.t
+        (** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
+    | Durable_object_renamed_export of Durable_object_renamed_export.t
+        (** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
+    | Durable_object_transferred_export of Durable_object_transferred_export.t
+        (** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
+    | Durable_object_expecting_transfer_export of
+        Durable_object_expecting_transfer_export.t
+        (** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

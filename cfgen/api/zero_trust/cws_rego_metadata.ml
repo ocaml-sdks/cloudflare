@@ -2,6 +2,12 @@
 
 [@@@warning "-30"]
 
+module Json_value = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module Json_document = struct
   type t = Jsont.json
 

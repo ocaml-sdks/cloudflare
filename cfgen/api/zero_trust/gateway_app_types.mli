@@ -8,10 +8,50 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!App_types.t}. *)
+module Application : sig
+  type t = {
+    application_type_id : int option;
+        (** Identify the type of this application. Multiple applications can share the same type. Refers to the [id] of a returned application type. *)
+    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    id : int option;
+        (** Identify this application. Only one application per ID. *)
+    name : string option;
+        (** Specify the name of the application or application type.
+
+Example: [Facebook]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_types.t}. *)
+module Application_type : sig
+  type t = {
+    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    description : string option;
+        (** Provide a short summary of applications with this type.
+
+Example: [Applications used to communicate or collaborate in a business setting.]. *)
+    id : int option;
+        (** Identify the type of this application. Multiple applications can share the same type. Refers to the [id] of a returned application type. *)
+    name : string option;
+        (** Specify the name of the application or application type.
+
+Example: [Facebook]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module App_types : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [application], [application_type]. *)
+  type t =
+    | Application of Application.t
+    | Application_type of Application_type.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

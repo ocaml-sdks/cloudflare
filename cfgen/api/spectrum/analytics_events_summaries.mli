@@ -10,8 +10,10 @@
 
 (** Type of the [metrics] member of {!Column.t}. *)
 module Column_metrics : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"items":{"type":"number"},"type":"array"}], [{"items":{"items":{"type":"number"},"type":"array"},"type":"array"}]. *)
+  type t =
+    | List of float list
+    | List_2 of float list list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

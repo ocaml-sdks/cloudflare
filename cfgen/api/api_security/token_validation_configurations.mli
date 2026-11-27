@@ -17,10 +17,113 @@ module Timestamp_2 : sig
   (** JSON codec. *)
 end
 
+(** Algorithm *)
+module Credentials_jwt_key_rsa_alg : sig
+  type t =
+    | RS256
+    | RS384
+    | RS512
+    | PS256
+    | PS384
+    | PS512
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** JSON representation of an RSA key. *)
+module Credentials_jwt_key_rsa : sig
+  type t = {
+    kid : string;  (** Key ID *)
+    alg : Credentials_jwt_key_rsa_alg.t;  (** Algorithm *)
+    e : string;  (** RSA exponent *)
+    kty : string;  (** Key Type *)
+    n : string;  (** RSA modulus *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** JSON representation of an ES256 key *)
+module Credentials_jwt_key_ec_es256 : sig
+  type t = {
+    kid : string;  (** Key ID *)
+    kty : string;  (** Key Type *)
+    x : string;  (** X EC coordinate *)
+    y : string;  (** Y EC coordinate *)
+    alg : string;  (** Algorithm *)
+    crv : string;  (** Curve *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** JSON representation of an ES384 key *)
+module Credentials_jwt_key_ec_es384 : sig
+  type t = {
+    kid : string;  (** Key ID *)
+    kty : string;  (** Key Type *)
+    x : string;  (** X EC coordinate *)
+    y : string;  (** Y EC coordinate *)
+    alg : string;  (** Algorithm *)
+    crv : string;  (** Curve *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Algorithm *)
+module Credentials_jwt_key_oct_response_alg : sig
+  type t =
+    | HS256
+    | HS384
+    | HS512
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** JSON representation of a symmetric verification key in API responses (secret material is redacted). *)
+module Credentials_jwt_key_oct_response : sig
+  type t = {
+    kid : string;  (** Key ID *)
+    alg : Credentials_jwt_key_oct_response_alg.t;  (** Algorithm *)
+    kty : string;  (** Key Type *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** JSON representation of a JWKS key. *)
 module Credentials_jwt_key_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [credentials-JWT-Key-RSA], [credentials-JWT-Key-EC-ES256], [credentials-JWT-Key-EC-ES384], [credentials-JWT-Key-oct-response]. *)
+  type t =
+    | Credentials_jwt_key_rsa of Credentials_jwt_key_rsa.t
+        (** JSON representation of an RSA key. *)
+    | Credentials_jwt_key_ec_es256 of Credentials_jwt_key_ec_es256.t
+        (** JSON representation of an ES256 key *)
+    | Credentials_jwt_key_ec_es384 of Credentials_jwt_key_ec_es384.t
+        (** JSON representation of an ES384 key *)
+    | Credentials_jwt_key_oct_response of Credentials_jwt_key_oct_response.t
+        (** JSON representation of a symmetric verification key in API responses (secret material is redacted). *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -73,10 +176,32 @@ module Identifier_2 : sig
   (** JSON codec. *)
 end
 
+(** JSON representation of a symmetric key for create/PUT requests. *)
+module Credentials_jwt_key_oct_request : sig
+  type t = {
+    kid : string;  (** Key ID *)
+    alg : Credentials_jwt_key_oct_response_alg.t;  (** Algorithm *)
+    k : string;
+        (** Symmetric key material. Required for create and PUT update requests. *)
+    kty : string;  (** Key Type *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** JSON representation of a JWKS key for create and PUT requests. *)
 module Credentials_jwt_key_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [credentials-JWT-Key-RSA], [credentials-JWT-Key-EC-ES256], [credentials-JWT-Key-EC-ES384], [credentials-JWT-Key-oct-request]. *)
+  type t =
+    | Credentials_jwt_key_rsa of Credentials_jwt_key_rsa.t
+        (** JSON representation of an RSA key. *)
+    | Credentials_jwt_key_ec_es256 of Credentials_jwt_key_ec_es256.t
+        (** JSON representation of an ES256 key *)
+    | Credentials_jwt_key_ec_es384 of Credentials_jwt_key_ec_es384.t
+        (** JSON representation of an ES384 key *)
+    | Credentials_jwt_key_oct_request of Credentials_jwt_key_oct_request.t
+        (** JSON representation of a symmetric key for create/PUT requests. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

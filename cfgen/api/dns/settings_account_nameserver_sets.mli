@@ -8,10 +8,124 @@
 
 (** {1 Types} *)
 
+(** Type of the [nameservers] member of {!Nameserver_set_standard_response.t}. *)
+module Nameserver_set_response_member : sig
+  type t = {
+    ipv4 : string list;  (** IPv4 addresses assigned to the nameserver. *)
+    ipv6 : string list;  (** IPv6 addresses assigned to the nameserver. *)
+    name : string;
+        (** A unique lowercase Punycode nameserver name within the set.
+
+Example: [ns1.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Nameserver_set_response.t}. *)
+module Nameserver_set_standard_response : sig
+  type t = {
+    created_on : string;
+        (** When the nameserver set was created.
+
+Example: [2026-09-01T12:00:00Z]. *)
+    id : string;
+        (** Identifier for a nameserver set.
+
+Example: [0123456789abcdef0123456789abcdef]. *)
+    ip_set : int;
+        (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
+
+Example: [1]. *)
+    name : string;
+        (** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses.
+
+Example: [Production nameservers]. *)
+    advanced : bool;
+        (** Whether the nameserver set uses Advanced anycast groups.
+
+Example: [false]. *)
+    nameservers : Nameserver_set_response_member.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [ipv4_groups] member of {!Nameserver_set_advanced_response_member.t}. *)
+module Nameserver_set_address_groups_item : sig
+  type t =
+    | A
+    | B
+    | C
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [nameservers] member of {!Nameserver_set_advanced_response.t}. *)
+module Nameserver_set_advanced_response_member : sig
+  type t = {
+    ipv4 : string list;  (** IPv4 addresses assigned to the nameserver. *)
+    ipv4_groups : Nameserver_set_address_groups_item.t list;
+        (** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. *)
+    ipv6 : string list;  (** IPv6 addresses assigned to the nameserver. *)
+    ipv6_groups : Nameserver_set_address_groups_item.t list;
+        (** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. *)
+    name : string;
+        (** A unique lowercase Punycode nameserver name within the set.
+
+Example: [ns1.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Nameserver_set_response.t}. *)
+module Nameserver_set_advanced_response : sig
+  type t = {
+    created_on : string;
+        (** When the nameserver set was created.
+
+Example: [2026-09-01T12:00:00Z]. *)
+    id : string;
+        (** Identifier for a nameserver set.
+
+Example: [0123456789abcdef0123456789abcdef]. *)
+    ip_set : int;
+        (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
+
+Example: [1]. *)
+    name : string;
+        (** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses.
+
+Example: [Production nameservers]. *)
+    advanced : bool;
+        (** Whether the nameserver set uses Advanced anycast groups.
+
+Example: [true]. *)
+    nameservers : Nameserver_set_advanced_response_member.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module Nameserver_set_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [nameserver-set-standard-response], [nameserver-set-advanced-response]. *)
+  type t =
+    | Nameserver_set_standard_response of Nameserver_set_standard_response.t
+    | Nameserver_set_advanced_response of Nameserver_set_advanced_response.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

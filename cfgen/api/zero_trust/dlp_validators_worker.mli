@@ -10,8 +10,10 @@
 
 (** Type of the [default] member of {!Worker_validator.t}. *)
 module Worker_default : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"number"}], [{"enum":["veto"],"type":"string"}]. *)
+  type t =
+    | Number of float
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

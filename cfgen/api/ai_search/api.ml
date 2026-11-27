@@ -2453,9 +2453,34 @@ module Chat_completions_body_ai_search_options_cache = struct
 end
 
 module Chat_completions_body_ai_search_options_custom_metadata_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map
+      ~kind:"Chat_completions_body_ai_search_options_custom_metadata_value" ~dec
+      ~enc Jsont.json
 end
 
 module Chat_completions_body_ai_search_options_query_rewrite = struct
@@ -2708,10 +2733,173 @@ module Chat_completions_body_ai_search_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Chat_completions_body_messages_item_content = struct
-  type t = Jsont.json
+module Chat_completions_body_messages_item_content_2_item_Text = struct
+  type t = { text : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Chat_completions_body_messages_item_content_2_item_Text"
+      (fun text -> { text })
+    |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Chat_completions_body_messages_item_content_2_item_Image_url_image_url =
+struct
+  type t = { url : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Chat_completions_body_messages_item_content_2_item_Image_url_image_url"
+      (fun url -> { url })
+    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Chat_completions_body_messages_item_content_2_item_Image_url = struct
+  type t = {
+    image_url :
+      Chat_completions_body_messages_item_content_2_item_Image_url_image_url.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Chat_completions_body_messages_item_content_2_item_Image_url"
+      (fun image_url -> { image_url })
+    |> Jsont.Object.mem "image_url"
+         Chat_completions_body_messages_item_content_2_item_Image_url_image_url
+         .jsont ~enc:(fun (r : t) -> r.image_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Chat_completions_body_messages_item_content_2_item_File_file = struct
+  type t = {
+    file_data : string option;
+    file_id : string option;
+    filename : string;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Chat_completions_body_messages_item_content_2_item_File_file"
+      (fun file_data file_id filename -> { file_data; file_id; filename })
+    |> Jsont.Object.mem "file_data" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.file_data)
+    |> Jsont.Object.mem "file_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.file_id)
+    |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Chat_completions_body_messages_item_content_2_item_File = struct
+  type t = {
+    file : Chat_completions_body_messages_item_content_2_item_File_file.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Chat_completions_body_messages_item_content_2_item_File"
+      (fun file -> { file })
+    |> Jsont.Object.mem "file"
+         Chat_completions_body_messages_item_content_2_item_File_file.jsont
+         ~enc:(fun (r : t) -> r.file)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Chat_completions_body_messages_item_content_2_item = struct
+  type case =
+    | Text of Chat_completions_body_messages_item_content_2_item_Text.t
+    | Image_url of
+        Chat_completions_body_messages_item_content_2_item_Image_url.t
+    | File of Chat_completions_body_messages_item_content_2_item_File.t
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let known = [ "text"; "image_url"; "file" ] in
+    let norm s = if Stdlib.List.mem s known then s else "" in
+    (* All unknown tags compare equal, so that [case_other] catches them. *)
+    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let case_Text =
+      Jsont.Object.Case.map "text"
+        Chat_completions_body_messages_item_content_2_item_Text.jsont
+        ~dec:(fun x -> Text x)
+    in
+    let case_Image_url =
+      Jsont.Object.Case.map "image_url"
+        Chat_completions_body_messages_item_content_2_item_Image_url.jsont
+        ~dec:(fun x -> Image_url x)
+    in
+    let case_File =
+      Jsont.Object.Case.map "file"
+        Chat_completions_body_messages_item_content_2_item_File.jsont
+        ~dec:(fun x -> File x)
+    in
+    let case_other =
+      Jsont.Object.Case.map ""
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other j)
+    in
+    Jsont.Object.map ~kind:"Chat_completions_body_messages_item_content_2_item"
+      (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Text x -> Jsont.Object.Case.value case_Text x
+           | Image_url x -> Jsont.Object.Case.value case_Image_url x
+           | File x -> Jsont.Object.Case.value case_File x
+           | Other j -> Jsont.Object.Case.value case_other j)
+         Jsont.Object.Case.
+           [
+             make case_Text;
+             make case_Image_url;
+             make case_File;
+             make case_other;
+           ]
+    |> Jsont.Object.finish
+end
+
+module Chat_completions_body_messages_item_content = struct
+  type t =
+    | String of string
+    | List of Chat_completions_body_messages_item_content_2_item.t list
+    | String_2 of string
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Chat_completions_body_messages_item_content_2_item.jsont)
+            (fun x -> List x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String_2 x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | List x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list Chat_completions_body_messages_item_content_2_item.jsont)
+            x
+      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Chat_completions_body_messages_item_content" ~dec ~enc
+      Jsont.json
 end
 
 module Chat_completions_body_messages_item_role = struct

@@ -25,10 +25,36 @@ Example: [deployment]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Deployment_code_update_strategy.t}. *)
+module Deployment_code_update_strategy_1 : sig
+  type t = {
+    mode : string;  (** Apply Durable Object code updates immediately. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Deployment_code_update_strategy.t}. *)
+module Deployment_code_update_strategy_2 : sig
+  type t = {
+    max_delay : float option;
+        (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies. *)
+    mode : string;
+        (** Allow active Durable Objects to hibernate before updating their code. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
 module Deployment_code_update_strategy : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"mode":{"description":"Apply Durable Object code updates immediately.","type":"string","enum":["immediate"]}},"required":["mode"],"type":"object"}], [{"additionalProperties":false,"properties":{"max_delay":{"description":"Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies.","type":"number","maximum":86400,"minimum":0,"multipleOf":0.001,"nullable":true},"mode":{"description":"Allow active Durable Objects to hibernate before updating their code.","type":"string","enum":["deferred"]}},"required":["mode"],"type":"object"}], [{"enum":[null],"nullable":true,"type":"object"}]. *)
+  type t =
+    | Deployment_code_update_strategy_1 of Deployment_code_update_strategy_1.t
+    | Deployment_code_update_strategy_2 of Deployment_code_update_strategy_2.t
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

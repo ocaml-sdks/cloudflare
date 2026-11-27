@@ -8,10 +8,278 @@
 
 (** {1 Types} *)
 
+(** Type of the [addScriptTag] member of {!Create_body_1.t}. *)
+module Create_body_1_add_script_tag_item : sig
+  type t = {
+    content : string option;
+    id : string option;
+    type_ : string option;
+    url : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [addStyleTag] member of {!Create_body_1.t}. *)
+module Create_body_1_add_style_tag_item : sig
+  type t = { content : string option; url : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Provide credentials for HTTP authentication. *)
+module Create_body_1_authenticate : sig
+  type t = { password : string; username : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [cookies] member of {!Create_body_1.t}. *)
+module Create_body_1_cookies_item : sig
+  type t = {
+    domain : string option;
+    expires : float option;
+    http_only : bool option;
+    name : string;  (** Cookie name. *)
+    partition_key : string option;
+    path : string option;
+    priority : string option;
+    same_party : bool option;
+    same_site : string option;
+    secure : bool option;
+    source_port : float option;
+    source_scheme : string option;
+    url : string option;
+    value : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [waitUntil] member of {!Create_body_1_goto_options.t}. *)
+module Create_body_1_goto_options_wait_until : sig
+  type t =
+    | String of string
+    | String_2 of string
+    | String_3 of string
+    | String_4 of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
+module Create_body_1_goto_options : sig
+  type t = {
+    referer : string option;
+    referrer_policy : string option;
+    timeout : float option;
+    wait_until : Create_body_1_goto_options_wait_until.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [custom_ai] member of {!Create_body_1_json_options.t}. *)
+module Create_body_1_json_options_custom_ai_item : sig
+  type t = {
+    authorization : string option;
+        (** Authorization token for the AI model: [Bearer <token>]. Not needed for workers-ai models. *)
+    model : string;
+        (** AI model to use for the request. Must be formed as [<provider>/<model_name>], e.g. [workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [response_format] member of {!Create_body_1_json_options.t}. *)
+module Create_body_1_json_options_response_format : sig
+  type t = {
+    json_schema : Jsont.json option;
+        (** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Options for JSON extraction. *)
+module Create_body_1_json_options : sig
+  type t = {
+    custom_ai : Create_body_1_json_options_custom_ai_item.t list option;
+        (** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. *)
+    prompt : string option;
+    response_format : Create_body_1_json_options_response_format.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Additional options for the crawler. *)
+module Create_body_1_options : sig
+  type t = {
+    exclude_patterns : string list option;
+        (** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. *)
+    include_external_links : bool option;
+        (** Include external links in the crawl job. If set to true, includeSubdomains is ignored. *)
+    include_patterns : string list option;
+        (** Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'. *)
+    include_subdomains : bool option;
+        (** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
+module Create_body_1_viewport : sig
+  type t = {
+    device_scale_factor : float option;
+    has_touch : bool option;
+    height : float;
+    is_landscape : bool option;
+    is_mobile : bool option;
+    width : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
+module Create_body_1_wait_for_selector : sig
+  type t = {
+    hidden : bool option;
+    selector : string;
+    timeout : float option;
+    visible : bool option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_1 : sig
+  type t = {
+    action_timeout : float option;
+        (** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. *)
+    add_script_tag : Create_body_1_add_script_tag_item.t list option;
+        (** Adds a script element into the page with the desired URL or content. *)
+    add_style_tag : Create_body_1_add_style_tag_item.t list option;
+        [@ocaml.doc
+          "Adds a [<link rel=\"stylesheet\">] tag into the page with the \
+           desired URL or a [<style type=\"text/css\">] tag with the content."]
+    allow_request_pattern : string list option;
+        (** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. *)
+    allow_resource_types : string list option;
+        (** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. *)
+    authenticate : Create_body_1_authenticate.t option;
+        (** Provide credentials for HTTP authentication. *)
+    best_attempt : bool option;
+        (** Attempt to proceed when 'awaited' events fail or timeout. *)
+    browser : string option;
+        (** Rendering backend for this crawl. Set to [kitesurf] to render pages with Kitesurf (beta). Only valid when [render] is [true]. *)
+    content_use : string option;
+        (** Intended content use level to respect the [use] Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared [use] level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. *)
+    cookies : Create_body_1_cookies_item.t list option;
+        (** Check {{:https://pptr.dev/api/puppeteer.page.setcookie} options}. *)
+    crawl_purposes : string list option;
+        (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
+    depth : float option;
+        (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
+    emulate_media_type : string option;
+    formats : string list option;  (** Formats to return. Default is [html]. *)
+    goto_options : Create_body_1_goto_options.t option;
+        (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
+    json_options : Create_body_1_json_options.t option;
+        (** Options for JSON extraction. *)
+    limit : float option;  (** Maximum number of URLs to crawl. *)
+    max_age : float option;
+        (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
+    modified_since : int option;
+        (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
+    options : Create_body_1_options.t option;
+        (** Additional options for the crawler. *)
+    reject_request_pattern : string list option;
+        (** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. *)
+    reject_resource_types : string list option;
+        (** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. *)
+    render : bool option;
+        (** Whether to render the page or fetch static content. True by default. *)
+    set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
+    set_java_script_enabled : bool option;
+    source : string option;
+        (** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). *)
+    url : string;  (** URL to navigate to, eg. [https://example.com]. *)
+    viewport : Create_body_1_viewport.t option;
+        (** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
+    wait_for_selector : Create_body_1_wait_for_selector.t option;
+        (** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
+    wait_for_timeout : float option;
+        (** Waits for a specified timeout before continuing. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_2 : sig
+  type t = {
+    content_use : string option;
+        (** Intended content use level to respect the [use] Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared [use] level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. *)
+    crawl_purposes : string list option;
+        (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
+    depth : float option;
+        (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
+    formats : string list option;  (** Formats to return. Default is [html]. *)
+    json_options : Create_body_1_json_options.t option;
+        (** Options for JSON extraction. *)
+    limit : float option;  (** Maximum number of URLs to crawl. *)
+    max_age : float option;
+        (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
+    modified_since : int option;
+        (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
+    options : Create_body_1_options.t option;
+        (** Additional options for the crawler. *)
+    render : bool;
+        (** Whether to render the page or fetch static content. True by default. *)
+    source : string option;
+        (** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). *)
+    url : string;  (** URL to navigate to, eg. [https://example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
+  type t =
+    | Create_body_1 of Create_body_1.t
+    | Create_body_2 of Create_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_result_records_item_json.t}. *)
+module Crawl_json_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":false,"properties":{"actionTimeout":{"description":"The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.","type":"number","maximum":120000},"addScriptTag":{"description":"Adds a script element into the page with the desired URL or content.","type":"array","items":{"additionalProperties":false,"properties":{"content":{"type":"string"},"id":{"type":"string"},"type":{"type":"string"},"url":{"type":"string","format":"uri","x-auditable":false}},"type":"object"}},"addStyleTag":{"description":"Adds a `<link rel=\\"stylesheet\\">` tag into the page with the desired URL or a `<style type=\\"text/css\\">` tag with the content.","type":"array","items":{"properties":{"content":{"type":"string"},"url":{"type":"string","format":"uri","x-auditable":false}},"type":"object"}},"allowRequestPattern":{"description":"Only allow requests that match the provided regex patterns, eg. '/^.*\\\\.(css)'. Reject rules are applied first.","type":"array","items":{"type":"string"}},"allowResourceTypes":{"description":"Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.","type":"array","items":{"anyOf":[{"enum":["document"],"type":"string"},{"enum":["stylesheet"],"type":"string"},{"enum":["image"],"type":"string"},{"enum":["media"],"type":"string"},{"enum":["font"],"type":"string"},{"enum":["script"],"type":"string"},{"enum":["texttrack"],"type":"string"},{"enum":["xhr"],"type":"string"},{"enum":["fetch"],"type":"string"},{"enum":["prefetch"],"type":"string"},{"enum":["eventsource"],"type":"string"},{"enum":["websocket"],"type":"string"},{"enum":["manifest"],"type":"string"},{"enum":["signedexchange"],"type":"string"},{"enum":["ping"],"type":"string"},{"enum":["cspviolationreport"],"type":"string"},{"enum":["preflight"],"type":"string"},{"enum":["other"],"type":"string"}]}},"authenticate":{"description":"Provide credentials for HTTP authentication.","type":"object","properties":{"password":{"type":"string","minLength":1,"x-auditable":false,"x-forge-sensitive":true,"x-sensitive":true},"username":{"type":"string","minLength":1,"x-auditable":false}},"required":["username","password"]},"bestAttempt":{"description":"Attempt to proceed when 'awaited' events fail or timeout.","type":"boolean"},"browser":{"description":"Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`.","type":"string","enum":["kitesurf"]},"contentUse":{"description":"Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.","default":"full","anyOf":[{"enum":["reference"],"type":"string"},{"enum":["full"],"type":"string"}]},"cookies":{"description":"Check [options](https://pptr.dev/api/puppeteer.page.setcookie).","type":"array","items":{"properties":{"domain":{"type":"string"},"expires":{"type":"number"},"httpOnly":{"type":"boolean"},"name":{"description":"Cookie name.","type":"string"},"partitionKey":{"type":"string"},"path":{"type":"string"},"priority":{"anyOf":[{"enum":["Low"],"type":"string"},{"enum":["Medium"],"type":"string"},{"enum":["High"],"type":"string"}]},"sameParty":{"type":"boolean"},"sameSite":{"anyOf":[{"enum":["Strict"],"type":"string"},{"enum":["Lax"],"type":"string"},{"enum":["None"],"type":"string"}]},"secure":{"type":"boolean"},"sourcePort":{"type":"number"},"sourceScheme":{"anyOf":[{"enum":["Unset"],"type":"string"},{"enum":["NonSecure"],"type":"string"},{"enum":["Secure"],"type":"string"}]},"url":{"type":"string"},"value":{"type":"string","x-auditable":false}},"required":["name","value"],"type":"object"}},"crawlPurposes":{"description":"List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train'].","type":"array","items":{"anyOf":[{"enum":["search"],"type":"string"},{"enum":["ai-input"],"type":"string"},{"enum":["ai-train"],"type":"string"}]},"default":["search","ai-input","ai-train"],"maxItems":3,"minItems":1},"depth":{"description":"Maximum number of levels deep the crawler will traverse from the starting URL.","type":"number","default":100000,"maximum":100000,"minimum":1},"emulateMediaType":{"type":"string"},"formats":{"description":"Formats to return. Default is `html`.","type":"array","items":{"anyOf":[{"enum":["html"],"type":"string"},{"enum":["markdown"],"type":"string"},{"enum":["json"],"type":"string"}]},"default":["html"]},"gotoOptions":{"description":"Check [options](https://pptr.dev/api/puppeteer.gotooptions).","type":"object","default":{},"properties":{"referer":{"type":"string","x-auditable":false},"referrerPolicy":{"type":"string"},"timeout":{"type":"number","default":30000,"maximum":60000},"waitUntil":{"default":"domcontentloaded","anyOf":[{"enum":["load"],"type":"string"},{"enum":["domcontentloaded"],"type":"string"},{"enum":["networkidle0"],"type":"string"},{"enum":["networkidle2"],"type":"string"},{"items":{"anyOf":[{"enum":["load"],"type":"string"},{"enum":["domcontentloaded"],"type":"string"},{"enum":["networkidle0"],"type":"string"},{"enum":["networkidle2"],"type":"string"}]},"type":"array"}]}}},"jsonOptions":{"description":"Options for JSON extraction.","type":"object","additionalProperties":false,"properties":{"custom_ai":{"description":"Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.","type":"array","items":{"properties":{"authorization":{"description":"Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.","type":"string"},"model":{"description":"AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.","type":"string"}},"required":["model"],"type":"object"}},"prompt":{"type":"string"},"response_format":{"type":"object","properties":{"json_schema":{"description":"Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/","type":"object","additionalProperties":true,"nullable":true},"type":{"type":"string"}},"required":["type"]}}},"limit":{"description":"Maximum number of URLs to crawl.","type":"number","default":10,"maximum":100000,"minimum":1},"maxAge":{"description":"Maximum age of a resource that can be returned from cache in seconds. Default is 1 day.","type":"number","default":86400,"maximum":604800,"minimum":0},"modifiedSince":{"description":"Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future.","type":"integer","exclusiveMinimum":true,"minimum":0},"options":{"description":"Additional options for the crawler.","type":"object","default":{"includeExternalLinks":false,"includeSubdomains":false},"properties":{"excludePatterns":{"description":"Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'.","type":"array","items":{"maxLength":500,"minLength":1,"type":"string"},"maxItems":100},"includeExternalLinks":{"description":"Include external links in the crawl job. If set to true, includeSubdomains is ignored.","type":"boolean","default":false},"includePatterns":{"description":"Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'.","type":"array","items":{"maxLength":500,"minLength":1,"type":"string"},"maxItems":100},"includeSubdomains":{"description":"Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.","type":"boolean","default":false}}},"rejectRequestPattern":{"description":"Block undesired requests that match the provided regex patterns, eg. '/^.*\\\\.(css)'.","type":"array","items":{"type":"string"}},"rejectResourceTypes":{"description":"Block undesired requests that match the provided resource types, eg. 'image' or 'script'.","type":"array","items":{"anyOf":[{"enum":["document"],"type":"string"},{"enum":["stylesheet"],"type":"string"},{"enum":["image"],"type":"string"},{"enum":["media"],"type":"string"},{"enum":["font"],"type":"string"},{"enum":["script"],"type":"string"},{"enum":["texttrack"],"type":"string"},{"enum":["xhr"],"type":"string"},{"enum":["fetch"],"type":"string"},{"enum":["prefetch"],"type":"string"},{"enum":["eventsource"],"type":"string"},{"enum":["websocket"],"type":"string"},{"enum":["manifest"],"type":"string"},{"enum":["signedexchange"],"type":"string"},{"enum":["ping"],"type":"string"},{"enum":["cspviolationreport"],"type":"string"},{"enum":["preflight"],"type":"string"},{"enum":["other"],"type":"string"}]}},"render":{"description":"Whether to render the page or fetch static content. True by default.","type":"boolean","default":true,"enum":[true]},"setExtraHTTPHeaders":{"type":"object","additionalProperties":{"type":"string","x-auditable":false}},"setJavaScriptEnabled":{"type":"boolean"},"source":{"description":"Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default).","default":"all","anyOf":[{"enum":["sitemaps"],"type":"string"},{"enum":["links"],"type":"string"},{"enum":["all"],"type":"string"}]},"url":{"description":"URL to navigate to, eg. `https://example.com`.","type":"string","format":"uri"},"viewport":{"description":"Check [options](https://pptr.dev/api/puppeteer.page.setviewport).","type":"object","default":{"height":1080,"width":1920},"properties":{"deviceScaleFactor":{"type":"number"},"hasTouch":{"type":"boolean"},"height":{"type":"number"},"isLandscape":{"type":"boolean"},"isMobile":{"type":"boolean"},"width":{"type":"number"}},"required":["width","height"]},"waitForSelector":{"description":"Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).","type":"object","properties":{"hidden":{"type":"boolean","enum":[true]},"selector":{"type":"string"},"timeout":{"type":"number","maximum":120000},"visible":{"type":"boolean","enum":[true]}},"required":["selector"]},"waitForTimeout":{"description":"Waits for a specified timeout before continuing.","type":"number","maximum":120000}},"required":["url"],"type":"object"}], [{"additionalProperties":false,"properties":{"contentUse":{"description":"Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.","default":"full","anyOf":[{"enum":["reference"],"type":"string"},{"enum":["full"],"type":"string"}]},"crawlPurposes":{"description":"List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train'].","type":"array","items":{"anyOf":[{"enum":["search"],"type":"string"},{"enum":["ai-input"],"type":"string"},{"enum":["ai-train"],"type":"string"}]},"default":["search","ai-input","ai-train"],"maxItems":3,"minItems":1},"depth":{"description":"Maximum number of levels deep the crawler will traverse from the starting URL.","type":"number","default":100000,"maximum":100000,"minimum":1},"formats":{"description":"Formats to return. Default is `html`.","type":"array","items":{"anyOf":[{"enum":["html"],"type":"string"},{"enum":["markdown"],"type":"string"},{"enum":["json"],"type":"string"}]},"default":["html"]},"jsonOptions":{"description":"Options for JSON extraction.","type":"object","additionalProperties":false,"properties":{"custom_ai":{"description":"Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.","type":"array","items":{"properties":{"authorization":{"description":"Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.","type":"string"},"model":{"description":"AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.","type":"string"}},"required":["model"],"type":"object"}},"prompt":{"type":"string"},"response_format":{"type":"object","properties":{"json_schema":{"description":"Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/","type":"object","additionalProperties":true,"nullable":true},"type":{"type":"string"}},"required":["type"]}}},"limit":{"description":"Maximum number of URLs to crawl.","type":"number","default":10,"maximum":100000,"minimum":1},"maxAge":{"description":"Maximum age of a resource that can be returned from cache in seconds. Default is 1 day.","type":"number","default":86400,"maximum":604800,"minimum":0},"modifiedSince":{"description":"Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future.","type":"integer","exclusiveMinimum":true,"minimum":0},"options":{"description":"Additional options for the crawler.","type":"object","default":{"includeExternalLinks":false,"includeSubdomains":false},"properties":{"excludePatterns":{"description":"Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'.","type":"array","items":{"maxLength":500,"minLength":1,"type":"string"},"maxItems":100},"includeExternalLinks":{"description":"Include external links in the crawl job. If set to true, includeSubdomains is ignored.","type":"boolean","default":false},"includePatterns":{"description":"Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'.","type":"array","items":{"maxLength":500,"minLength":1,"type":"string"},"maxItems":100},"includeSubdomains":{"description":"Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.","type":"boolean","default":false}}},"render":{"description":"Whether to render the page or fetch static content. True by default.","type":"boolean","enum":[false]},"source":{"description":"Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default).","default":"all","anyOf":[{"enum":["sitemaps"],"type":"string"},{"enum":["links"],"type":"string"},{"enum":["all"],"type":"string"}]},"url":{"description":"URL to navigate to, eg. `https://example.com`.","type":"string","format":"uri"}},"required":["url","render"],"type":"object"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +287,11 @@ end
 
 (** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable. *)
 module Get_result_records_item_json : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":{"$ref":"#/components/schemas/brapi_CrawlJsonValue"},"nullable":true,"type":"object"}], [{"items":{"$ref":"#/components/schemas/brapi_CrawlJsonValue"},"nullable":true,"type":"array"}], [{"nullable":true,"type":"string"}]. *)
+  type t =
+    | Map of Crawl_json_value.t Cloudflare_runtime.String_map.t
+    | List of Crawl_json_value.t list
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

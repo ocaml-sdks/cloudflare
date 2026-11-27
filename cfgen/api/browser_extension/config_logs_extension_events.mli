@@ -63,8 +63,12 @@ end
 
 (** Type of the [value] member of {!Extension_event_filter.t}. *)
 module Extension_event_filter_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"maxLength":2048,"minLength":1,"type":"string"}], [{"format":"int64","minimum":0,"type":"integer"}], [{"items":{"maxLength":2048,"minLength":1,"type":"string"},"maxItems":20,"minItems":1,"type":"array"}], [{"items":{"format":"int64","minimum":0,"type":"integer"},"maxItems":20,"minItems":1,"type":"array"}]. *)
+  type t =
+    | String of string
+    | Int of int
+    | List of string list
+    | List_2 of int list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

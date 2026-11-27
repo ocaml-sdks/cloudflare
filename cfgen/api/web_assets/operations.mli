@@ -50,10 +50,241 @@ module Uuid_2 : sig
   (** JSON codec. *)
 end
 
+(** Type of the [thresholds] member of {!Operation_feature_thresholds.t}. *)
+module Operation_feature_thresholds_thresholds : sig
+  type t = {
+    auth_id_tokens : int option;
+        (** The total number of auth-ids seen across this calculation. *)
+    data_points : int option;
+        (** The number of data points used for the threshold suggestion calculation. *)
+    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    p50 : int option;  (** The p50 quantile of requests (in period_seconds). *)
+    p90 : int option;  (** The p90 quantile of requests (in period_seconds). *)
+    p99 : int option;  (** The p99 quantile of requests (in period_seconds). *)
+    period_seconds : int option;
+        (** The period over which this threshold is suggested. *)
+    requests : int option;
+        (** The estimated number of requests covered by these calculations. *)
+    suggested_threshold : int option;
+        (** The suggested threshold in requests done by the same auth_id or period_seconds. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Operation_features.t}. *)
+module Operation_feature_thresholds : sig
+  type t = { thresholds : Operation_feature_thresholds_thresholds.t option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An operation schema object containing a response. *)
+module Parameter_schemas_definition : sig
+  type t = {
+    parameters : Jsont.json list option;
+        (** An array containing the learned parameter schemas. *)
+    responses : Jsont.json option;
+        (** An empty response object. This field is required to yield a valid operation schema. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [parameter_schemas] member of {!Operation_feature_parameter_schemas.t}. *)
+module Operation_feature_parameter_schemas_parameter_schemas : sig
+  type t = {
+    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    parameter_schemas : Parameter_schemas_definition.t option;
+        (** An operation schema object containing a response. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Operation_features.t}. *)
+module Operation_feature_parameter_schemas : sig
+  type t = {
+    parameter_schemas : Operation_feature_parameter_schemas_parameter_schemas.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** API Routing settings on endpoint. *)
+module Operation_feature_api_routing_api_routing : sig
+  type t = {
+    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    route : string option;
+        (** Target route.
+
+Example: [https://api.example.com/api/service]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Operation_features.t}. *)
+module Operation_feature_api_routing : sig
+  type t = {
+    api_routing : Operation_feature_api_routing_api_routing.t option;
+        (** API Routing settings on endpoint. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Upper and lower bound for percentile estimate *)
+module Confidence_intervals_bounds : sig
+  type t = {
+    lower : float option;
+        (** Lower bound for percentile estimate
+
+Example: [20.5]. *)
+    upper : float option;
+        (** Upper bound for percentile estimate
+
+Example: [30.4]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [confidence_intervals] member of {!Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold.t}. *)
+module
+  Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold_confidence_intervals : sig
+  type t = {
+    p90 : Confidence_intervals_bounds.t option;
+        (** Upper and lower bound for percentile estimate *)
+    p95 : Confidence_intervals_bounds.t option;
+        (** Upper and lower bound for percentile estimate *)
+    p99 : Confidence_intervals_bounds.t option;
+        (** Upper and lower bound for percentile estimate *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [suggested_threshold] member of {!Operation_feature_confidence_intervals_confidence_intervals.t}. *)
+module
+  Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold : sig
+  type t = {
+    confidence_intervals :
+      Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold_confidence_intervals
+      .t
+      option;
+    mean : float option;  (** Suggested threshold.
+
+Example: [25.5]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [confidence_intervals] member of {!Operation_feature_confidence_intervals.t}. *)
+module Operation_feature_confidence_intervals_confidence_intervals : sig
+  type t = {
+    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    suggested_threshold :
+      Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Operation_features.t}. *)
+module Operation_feature_confidence_intervals : sig
+  type t = {
+    confidence_intervals :
+      Operation_feature_confidence_intervals_confidence_intervals.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Schema active on endpoint. *)
+module Operation_feature_schema_info_schema_info_active_schema : sig
+  type t = {
+    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    id : Uuid_2.t option;
+    name : string option;
+        (** Schema file name.
+
+Example: [api-endpoints-8694824bf5c04d019edcbf399c03c103-api-discovery.example.com-thresholds.json]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Action taken on requests failing validation. *)
+module Operation_feature_schema_info_schema_info_mitigation_action : sig
+  type t =
+    | None
+    | Log
+    | Block
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [schema_info] member of {!Operation_feature_schema_info.t}. *)
+module Operation_feature_schema_info_schema_info : sig
+  type t = {
+    active_schema :
+      Operation_feature_schema_info_schema_info_active_schema.t option;
+        (** Schema active on endpoint. *)
+    mitigation_action :
+      Operation_feature_schema_info_schema_info_mitigation_action.t option;
+        (** Action taken on requests failing validation.
+
+Example: [block]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Operation_features.t}. *)
+module Operation_feature_schema_info : sig
+  type t = { schema_info : Operation_feature_schema_info_schema_info.t option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [features] member of {!Operation.t}. *)
 module Operation_features : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [operation_feature_thresholds], [operation_feature_parameter_schemas], [operation_feature_api_routing], [operation_feature_confidence_intervals], [operation_feature_schema_info]. *)
+  type t =
+    | Operation_feature_thresholds of Operation_feature_thresholds.t
+    | Operation_feature_parameter_schemas of
+        Operation_feature_parameter_schemas.t
+    | Operation_feature_api_routing of Operation_feature_api_routing.t
+    | Operation_feature_confidence_intervals of
+        Operation_feature_confidence_intervals.t
+    | Operation_feature_schema_info of Operation_feature_schema_info.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -154,10 +154,243 @@ module List_cf_r2_jurisdiction = struct
       Jsont.string
 end
 
-module Bulk_delete_response = struct
-  type t = Jsont.json
+module Errors_item = struct
+  type t = { code : int; message : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Errors_item" (fun code message -> { code; message })
+    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module R2_delete_object_result = struct
+  type t = { key : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"R2_delete_object_result" (fun key -> { key })
+    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_delete_response_all_keys_deleted = struct
+  type t = {
+    errors : Errors_item.t list;
+    messages : string list;
+    result : R2_delete_object_result.t list;
+    success : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_delete_response_all_keys_deleted"
+      (fun errors messages result success ->
+        { errors; messages; result; success })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Errors_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "result"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list R2_delete_object_result.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module V4_response_failure = struct
+  type t = {
+    errors : Errors_item.t list;
+    messages : string list;
+    result : Jsont.json option;
+    success : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"V4_response_failure"
+      (fun errors messages result success ->
+        { errors; messages; result; success })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Errors_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "result" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Prefix_delete_job_prefix_delete = struct
+  type t = {
+    deleted_objects : int;
+    is_bucket_clear : bool option;
+    prefix : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Prefix_delete_job_prefix_delete"
+      (fun deleted_objects is_bucket_clear prefix ->
+        { deleted_objects; is_bucket_clear; prefix })
+    |> Jsont.Object.mem "deletedObjects"
+         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.deleted_objects)
+    |> Jsont.Object.mem "isBucketClear" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.is_bucket_clear)
+    |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module R2_bucket_job_status = struct
+  type t =
+    | ENQUEUED
+    | RUNNING
+    | COMPLETED
+    | FAILED
+    | CANCELLED
+    | Other of string
+
+  let of_string = function
+    | "ENQUEUED" -> ENQUEUED
+    | "RUNNING" -> RUNNING
+    | "COMPLETED" -> COMPLETED
+    | "FAILED" -> FAILED
+    | "CANCELLED" -> CANCELLED
+    | s -> Other s
+
+  let to_string = function
+    | ENQUEUED -> "ENQUEUED"
+    | RUNNING -> "RUNNING"
+    | COMPLETED -> "COMPLETED"
+    | FAILED -> "FAILED"
+    | CANCELLED -> "CANCELLED"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"R2_bucket_job_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Prefix_delete_job = struct
+  type t = {
+    end_time : string option;
+    id : string;
+    job_type : string;
+    prefix_delete : Prefix_delete_job_prefix_delete.t;
+    start_time : string;
+    status : R2_bucket_job_status.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Prefix_delete_job"
+      (fun end_time id job_type prefix_delete start_time status ->
+        { end_time; id; job_type; prefix_delete; start_time; status })
+    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.end_time)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "jobType" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.job_type)
+    |> Jsont.Object.mem "prefixDelete" Prefix_delete_job_prefix_delete.jsont
+         ~enc:(fun (r : t) -> r.prefix_delete)
+    |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "status" R2_bucket_job_status.jsont ~enc:(fun (r : t) ->
+        r.status)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_delete_response_prefix_delete_job_created_deprecated = struct
+  type t = {
+    errors : Errors_item.t list;
+    messages : string list;
+    result : Prefix_delete_job.t;
+    success : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Bulk_delete_response_prefix_delete_job_created_deprecated"
+      (fun errors messages result success ->
+        { errors; messages; result; success })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Errors_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "result" Prefix_delete_job.jsont ~enc:(fun (r : t) ->
+        r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_delete_response = struct
+  type t =
+    | Bulk_delete_response_all_keys_deleted of
+        Bulk_delete_response_all_keys_deleted.t
+    | V4_response_failure of V4_response_failure.t
+    | Bulk_delete_response_prefix_delete_job_created_deprecated of
+        Bulk_delete_response_prefix_delete_job_created_deprecated.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "result"; "success" ],
+                 [ "success"; "errors"; "messages"; "result" ] ))
+            Bulk_delete_response_all_keys_deleted.jsont
+            (fun x -> Bulk_delete_response_all_keys_deleted x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "result"; "success" ],
+                 [ "success"; "errors"; "messages"; "result" ] ))
+            V4_response_failure.jsont
+            (fun x -> V4_response_failure x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "result"; "success" ],
+                 [ "success"; "errors"; "messages"; "result" ] ))
+            Bulk_delete_response_prefix_delete_job_created_deprecated.jsont
+            (fun x ->
+              Bulk_delete_response_prefix_delete_job_created_deprecated x);
+        ]
+    in
+    let enc = function
+      | Bulk_delete_response_all_keys_deleted x ->
+          Cloudflare_runtime.Untagged.encode
+            Bulk_delete_response_all_keys_deleted.jsont x
+      | V4_response_failure x ->
+          Cloudflare_runtime.Untagged.encode V4_response_failure.jsont x
+      | Bulk_delete_response_prefix_delete_job_created_deprecated x ->
+          Cloudflare_runtime.Untagged.encode
+            Bulk_delete_response_prefix_delete_job_created_deprecated.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Bulk_delete_response" ~dec ~enc Jsont.json
 end
 
 module R2_put_object_result = struct
@@ -192,17 +425,6 @@ module R2_put_object_result = struct
     |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module R2_delete_object_result = struct
-  type t = { key : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"R2_delete_object_result" (fun key -> { key })
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

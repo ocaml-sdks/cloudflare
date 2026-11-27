@@ -23,9 +23,32 @@ module Rule_meta_entry_type = struct
 end
 
 module Rule_meta_entry_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Bool of bool
+    | Number of float
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Rule_meta_entry_value" ~dec ~enc Jsont.json
 end
 
 module Rule_meta_entry = struct
@@ -252,9 +275,32 @@ module Email_rule_scalar_condition_operator = struct
 end
 
 module Email_rule_scalar_condition_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Email_rule_scalar_condition_value" ~dec ~enc Jsont.json
 end
 
 module Email_rule_scalar_condition = struct
@@ -355,9 +401,25 @@ module Email_rule_header_condition_match_type = struct
 end
 
 module Email_rule_header_condition_value = struct
-  type t = Jsont.json
+  type t = String of string | Number of float | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Email_rule_header_condition_value" ~dec ~enc Jsont.json
 end
 
 module Email_rule_header_condition = struct
@@ -494,9 +556,32 @@ module Email_rule_condition_group = struct
 end
 
 module Meta_input_entry_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Meta_input_entry_value" ~dec ~enc Jsont.json
 end
 
 module Meta_input_entry = struct

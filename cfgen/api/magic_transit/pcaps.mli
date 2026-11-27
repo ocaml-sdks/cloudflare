@@ -8,10 +8,244 @@
 
 (** {1 Types} *)
 
+(** The packet capture filter. When this field is empty, all packets are captured. *)
+module Pcaps_filter_v1 : sig
+  type t = {
+    destination_address : string option;
+        (** The destination IP address of the packet.
+
+Example: [1.2.3.4]. *)
+    destination_port : float option;
+        (** The destination port of the packet.
+
+Example: [80]. *)
+    protocol : float option;
+        (** The protocol number of the packet.
+
+Example: [6]. *)
+    source_address : string option;
+        (** The source IP address of the packet.
+
+Example: [1.2.3.4]. *)
+    source_port : float option;
+        (** The source port of the packet.
+
+Example: [123]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The status of the packet capture request. *)
+module Pcaps_status : sig
+  type t =
+    | Unknown
+    | Success
+    | Pending
+    | Running
+    | Conversion_pending
+    | Conversion_running
+    | Complete
+    | Failed
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The type of packet capture. [Simple] captures sampled packets, and [full] captures entire payloads and non-sampled packets. *)
+module Pcaps_type : sig
+  type t =
+    | Simple
+    | Full
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Pcaps_response_simple : sig
+  type t = {
+    filter_v1 : Pcaps_filter_v1.t option;
+        (** The packet capture filter. When this field is empty, all packets are captured. *)
+    id : string option;
+        (** The ID for the packet capture.
+
+Example: [66802ca5668e47a2b82c2e6746e45037]. *)
+    offset_time : string option;
+        (** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request.
+
+Example: [2020-01-01T08:00:00Z]. *)
+    status : Pcaps_status.t option;
+        (** The status of the packet capture request.
+
+Example: [success]. *)
+    submitted : string option;
+        (** The RFC 3339 timestamp when the packet capture was created.
+
+Example: [2020-01-01T08:00:00Z]. *)
+    system : string option;
+        (** The system used to collect packet captures.
+
+Example: [magic-transit]. *)
+    time_limit : float option;
+        (** The packet capture duration in seconds.
+
+Example: [300]. *)
+    type_ : Pcaps_type.t option;
+        (** The type of packet capture. [Simple] captures sampled packets, and [full] captures entire payloads and non-sampled packets.
+
+Example: [simple]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Pcaps_response_full : sig
+  type t = {
+    byte_limit : float option;
+        (** The maximum number of bytes to capture. This field only applies to [full] packet captures.
+
+Example: [500000]. *)
+    colo_name : string option;
+        (** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to [full] packet captures.
+
+Example: [ord02]. *)
+    destination_conf : string option;
+        (** The full URI for the bucket. This field only applies to [full] packet captures.
+
+Example: [s3://pcaps-bucket?region=us-east-1]. *)
+    error_message : string option;
+        (** An error message that describes why the packet capture failed. This field only applies to [full] packet captures.
+
+Example: [No packets matched the filter in the time limit given. Please modify the filter or try again.]. *)
+    filter_v1 : Pcaps_filter_v1.t option;
+        (** The packet capture filter. When this field is empty, all packets are captured. *)
+    id : string option;
+        (** The ID for the packet capture.
+
+Example: [66802ca5668e47a2b82c2e6746e45037]. *)
+    packets_captured : int option;  (** The number of packets captured. *)
+    status : Pcaps_status.t option;
+        (** The status of the packet capture request.
+
+Example: [success]. *)
+    stop_requested : string option;
+        (** The RFC 3339 timestamp when stopping the packet capture was requested. This field only applies to [full] packet captures. *)
+    submitted : string option;
+        (** The RFC 3339 timestamp when the packet capture was created.
+
+Example: [2020-01-01T08:00:00Z]. *)
+    system : string option;
+        (** The system used to collect packet captures.
+
+Example: [magic-transit]. *)
+    time_limit : float option;
+        (** The packet capture duration in seconds.
+
+Example: [86400]. *)
+    type_ : Pcaps_type.t option;
+        (** The type of packet capture. [Simple] captures sampled packets, and [full] captures entire payloads and non-sampled packets.
+
+Example: [simple]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [pcaps_response_simple], [pcaps_response_full]. *)
+  type t =
+    | Pcaps_response_simple of Pcaps_response_simple.t
+    | Pcaps_response_full of Pcaps_response_full.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Pcaps_request_pcap.t}. *)
+module Pcaps_request_simple : sig
+  type t = {
+    filter_v1 : Pcaps_filter_v1.t option;
+        (** The packet capture filter. When this field is empty, all packets are captured. *)
+    offset_time : string option;
+        (** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request.
+
+Example: [2020-01-01T08:00:00Z]. *)
+    packet_limit : float;
+        (** The limit of packets contained in a packet capture.
+
+Example: [10000]. *)
+    system : string;
+        (** The system used to collect packet captures.
+
+Example: [magic-transit]. *)
+    time_limit : float;
+        (** The packet capture duration in seconds.
+
+Example: [300]. *)
+    type_ : Pcaps_type.t;
+        (** The type of packet capture. [Simple] captures sampled packets, and [full] captures entire payloads and non-sampled packets.
+
+Example: [simple]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Pcaps_request_pcap.t}. *)
+module Pcaps_request_full : sig
+  type t = {
+    byte_limit : float option;
+        (** The maximum number of bytes to capture. This field only applies to [full] packet captures.
+
+Example: [500000]. *)
+    colo_name : string;
+        (** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to [full] packet captures.
+
+Example: [ord02]. *)
+    destination_conf : string;
+        (** The full URI for the bucket. This field only applies to [full] packet captures.
+
+Example: [s3://pcaps-bucket?region=us-east-1]. *)
+    filter_v1 : Pcaps_filter_v1.t option;
+        (** The packet capture filter. When this field is empty, all packets are captured. *)
+    packet_limit : float option;
+        (** The limit of packets contained in a packet capture.
+
+Example: [10000]. *)
+    system : string;
+        (** The system used to collect packet captures.
+
+Example: [magic-transit]. *)
+    time_limit : float;
+        (** The packet capture duration in seconds.
+
+Example: [86400]. *)
+    type_ : Pcaps_type.t;
+        (** The type of packet capture. [Simple] captures sampled packets, and [full] captures entire payloads and non-sampled packets.
+
+Example: [simple]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +253,10 @@ end
 
 (** Request body of {!val-create}. *)
 module Pcaps_request_pcap : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [pcaps_request_simple], [pcaps_request_full]. *)
+  type t =
+    | Pcaps_request_simple of Pcaps_request_simple.t
+    | Pcaps_request_full of Pcaps_request_full.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -2,10 +2,287 @@
 
 [@@@warning "-30"]
 
-module Rule = struct
-  type t = Jsont.json
+module Anomaly_rule_group = struct
+  type t = { id : string option; name : string option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Anomaly_rule_group" (fun id name -> { id; name })
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.id)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Mode_anomaly = struct
+  type t = On | Off | Other of string
+
+  let of_string = function "on" -> On | "off" -> Off | s -> Other s
+  let to_string = function On -> "on" | Off -> "off" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Mode_anomaly" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Anomaly_rule = struct
+  type t = {
+    description : string;
+    group : Anomaly_rule_group.t;
+    id : string;
+    package_id : string;
+    priority : string;
+    allowed_modes : Mode_anomaly.t list;
+    mode : Mode_anomaly.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Anomaly_rule"
+      (fun description group id package_id priority allowed_modes mode ->
+        { description; group; id; package_id; priority; allowed_modes; mode })
+    |> Jsont.Object.mem "description"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "group" Anomaly_rule_group.jsont ~enc:(fun (r : t) ->
+        r.group)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "package_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.package_id)
+    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "allowed_modes"
+         (Cloudflare_runtime.lenient [] (Jsont.list Mode_anomaly.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.allowed_modes)
+    |> Jsont.Object.mem "mode" Mode_anomaly.jsont ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Mode_deny_traditional = struct
+  type t = Default | Disable | Simulate | Block | Challenge | Other of string
+
+  let of_string = function
+    | "default" -> Default
+    | "disable" -> Disable
+    | "simulate" -> Simulate
+    | "block" -> Block
+    | "challenge" -> Challenge
+    | s -> Other s
+
+  let to_string = function
+    | Default -> "default"
+    | Disable -> "disable"
+    | Simulate -> "simulate"
+    | Block -> "block"
+    | Challenge -> "challenge"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Mode_deny_traditional" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Traditional_deny_rule = struct
+  type t = {
+    description : string;
+    group : Anomaly_rule_group.t;
+    id : string;
+    package_id : string;
+    priority : string;
+    allowed_modes : Mode_deny_traditional.t list;
+    default_mode : Jsont.json;
+    mode : Mode_deny_traditional.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Traditional_deny_rule"
+      (fun
+        description
+        group
+        id
+        package_id
+        priority
+        allowed_modes
+        default_mode
+        mode
+      ->
+        {
+          description;
+          group;
+          id;
+          package_id;
+          priority;
+          allowed_modes;
+          default_mode;
+          mode;
+        })
+    |> Jsont.Object.mem "description"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "group" Anomaly_rule_group.jsont ~enc:(fun (r : t) ->
+        r.group)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "package_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.package_id)
+    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "allowed_modes"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Mode_deny_traditional.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.allowed_modes)
+    |> Jsont.Object.mem "default_mode" Jsont.json ~enc:(fun (r : t) ->
+        r.default_mode)
+    |> Jsont.Object.mem "mode" Mode_deny_traditional.jsont ~enc:(fun (r : t) ->
+        r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Mode_allow_traditional = struct
+  type t = On | Off | Other of string
+
+  let of_string = function "on" -> On | "off" -> Off | s -> Other s
+  let to_string = function On -> "on" | Off -> "off" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Mode_allow_traditional" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Traditional_allow_rule = struct
+  type t = {
+    description : string;
+    group : Anomaly_rule_group.t;
+    id : string;
+    package_id : string;
+    priority : string;
+    allowed_modes : Mode_allow_traditional.t list;
+    mode : Mode_allow_traditional.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Traditional_allow_rule"
+      (fun description group id package_id priority allowed_modes mode ->
+        { description; group; id; package_id; priority; allowed_modes; mode })
+    |> Jsont.Object.mem "description"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "group" Anomaly_rule_group.jsont ~enc:(fun (r : t) ->
+        r.group)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "package_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.package_id)
+    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "allowed_modes"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Mode_allow_traditional.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.allowed_modes)
+    |> Jsont.Object.mem "mode" Mode_allow_traditional.jsont ~enc:(fun (r : t) ->
+        r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rule = struct
+  type t =
+    | Anomaly_rule of Anomaly_rule.t
+    | Traditional_deny_rule of Traditional_deny_rule.t
+    | Traditional_allow_rule of Traditional_allow_rule.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "group";
+                   "id";
+                   "package_id";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                 ],
+                 [
+                   "id";
+                   "description";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                   "group";
+                   "package_id";
+                 ] ))
+            Anomaly_rule.jsont
+            (fun x -> Anomaly_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "group";
+                   "id";
+                   "package_id";
+                   "priority";
+                   "allowed_modes";
+                   "default_mode";
+                   "mode";
+                 ],
+                 [
+                   "id";
+                   "description";
+                   "priority";
+                   "allowed_modes";
+                   "default_mode";
+                   "mode";
+                   "group";
+                   "package_id";
+                 ] ))
+            Traditional_deny_rule.jsont
+            (fun x -> Traditional_deny_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "group";
+                   "id";
+                   "package_id";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                 ],
+                 [
+                   "id";
+                   "description";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                   "group";
+                   "package_id";
+                 ] ))
+            Traditional_allow_rule.jsont
+            (fun x -> Traditional_allow_rule x);
+        ]
+    in
+    let enc = function
+      | Anomaly_rule x ->
+          Cloudflare_runtime.Untagged.encode Anomaly_rule.jsont x
+      | Traditional_deny_rule x ->
+          Cloudflare_runtime.Untagged.encode Traditional_deny_rule.jsont x
+      | Traditional_allow_rule x ->
+          Cloudflare_runtime.Untagged.encode Traditional_allow_rule.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Rule" ~dec ~enc Jsont.json
 end
 
 module List_mode = struct
@@ -115,9 +392,97 @@ module Edit_body = struct
 end
 
 module Edit_result = struct
-  type t = Jsont.json
+  type t =
+    | Anomaly_rule of Anomaly_rule.t
+    | Traditional_deny_rule of Traditional_deny_rule.t
+    | Traditional_allow_rule of Traditional_allow_rule.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "group";
+                   "id";
+                   "package_id";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                 ],
+                 [
+                   "id";
+                   "description";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                   "group";
+                   "package_id";
+                 ] ))
+            Anomaly_rule.jsont
+            (fun x -> Anomaly_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "group";
+                   "id";
+                   "package_id";
+                   "priority";
+                   "allowed_modes";
+                   "default_mode";
+                   "mode";
+                 ],
+                 [
+                   "id";
+                   "description";
+                   "priority";
+                   "allowed_modes";
+                   "default_mode";
+                   "mode";
+                   "group";
+                   "package_id";
+                 ] ))
+            Traditional_deny_rule.jsont
+            (fun x -> Traditional_deny_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "group";
+                   "id";
+                   "package_id";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                 ],
+                 [
+                   "id";
+                   "description";
+                   "priority";
+                   "allowed_modes";
+                   "mode";
+                   "group";
+                   "package_id";
+                 ] ))
+            Traditional_allow_rule.jsont
+            (fun x -> Traditional_allow_rule x);
+        ]
+    in
+    let enc = function
+      | Anomaly_rule x ->
+          Cloudflare_runtime.Untagged.encode Anomaly_rule.jsont x
+      | Traditional_deny_rule x ->
+          Cloudflare_runtime.Untagged.encode Traditional_deny_rule.jsont x
+      | Traditional_allow_rule x ->
+          Cloudflare_runtime.Untagged.encode Traditional_allow_rule.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Edit_result" ~dec ~enc Jsont.json
 end
 
 let list ~package_id ~zone_id ?mode ?group_id ?page ?per_page ?order ?direction

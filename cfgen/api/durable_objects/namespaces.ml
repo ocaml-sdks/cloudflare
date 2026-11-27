@@ -51,10 +51,113 @@ module Export_jurisdiction = struct
       Jsont.string
 end
 
-module Query_body = struct
-  type t = Jsont.json
+module Query_param = struct
+  type t = String of string | Number of float | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Query_param" ~dec ~enc Jsont.json
+end
+
+module Query = struct
+  type t = { params : Query_param.t list option; sql : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Query" (fun params sql -> { params; sql })
+    |> Jsont.Object.mem "params"
+         (Jsont.option (Jsont.list Query_param.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.params)
+    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Query_by_id = struct
+  type t = { durable_object_id : string; queries : Query.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Query_by_id" (fun durable_object_id queries ->
+        { durable_object_id; queries })
+    |> Jsont.Object.mem "durable_object_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.durable_object_id)
+    |> Jsont.Object.mem "queries"
+         (Cloudflare_runtime.lenient [] (Jsont.list Query.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.queries)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Query_by_name = struct
+  type t = {
+    durable_object_name : string;
+    jurisdiction : Export_jurisdiction.t;
+    queries : Query.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Query_by_name"
+      (fun durable_object_name jurisdiction queries ->
+        { durable_object_name; jurisdiction; queries })
+    |> Jsont.Object.mem "durable_object_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.durable_object_name)
+    |> Jsont.Object.mem "jurisdiction" Export_jurisdiction.jsont
+         ~enc:(fun (r : t) -> r.jurisdiction)
+    |> Jsont.Object.mem "queries"
+         (Cloudflare_runtime.lenient [] (Jsont.list Query.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.queries)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Query_body = struct
+  type t =
+    | Query_by_id of Query_by_id.t
+    | Query_by_name of Query_by_name.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "durable_object_id"; "queries" ],
+                 [ "durable_object_id"; "queries" ] ))
+            Query_by_id.jsont
+            (fun x -> Query_by_id x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "durable_object_name"; "jurisdiction"; "queries" ],
+                 [ "durable_object_name"; "jurisdiction"; "queries" ] ))
+            Query_by_name.jsont
+            (fun x -> Query_by_name x);
+        ]
+    in
+    let enc = function
+      | Query_by_id x -> Cloudflare_runtime.Untagged.encode Query_by_id.jsont x
+      | Query_by_name x ->
+          Cloudflare_runtime.Untagged.encode Query_by_name.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Query_body" ~dec ~enc Jsont.json
 end
 
 module Query_result_results_item_meta = struct
@@ -73,9 +176,32 @@ module Query_result_results_item_meta = struct
 end
 
 module Query_value = struct
-  type t = Jsont.json
+  type t =
+    | String of string
+    | Number of float
+    | List of int list
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.int) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.int) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Query_value" ~dec ~enc Jsont.json
 end
 
 module Query_result_results_item = struct

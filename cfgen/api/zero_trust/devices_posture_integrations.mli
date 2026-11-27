@@ -8,10 +8,33 @@
 
 (** {1 Types} *)
 
+(** The Workspace One Config Response. *)
+module Workspace_one_config_response : sig
+  type t = {
+    api_url : string;
+        (** The Workspace One API URL provided in the Workspace One Admin Dashboard.
+
+Example: [https://as123.awmdm.com/API]. *)
+    auth_url : string;
+        (** The Workspace One Authorization URL depending on your region.
+
+Example: [https://na.uemauth.workspaceone.com/connect/token]. *)
+    client_id : string;
+        (** The Workspace One client ID provided in the Workspace One Admin Dashboard.
+
+Example: [example client id]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The configuration object containing third-party integration information. *)
 module Config_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [workspace_one_config_response]. *)
+  type t =
+    | Workspace_one_config_response of Workspace_one_config_response.t
+        (** The Workspace One Config Response. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -67,10 +90,197 @@ Example: [workspace_one]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Config_request.t}. *)
+module Workspace_one_config_request : sig
+  type t = {
+    api_url : string;
+        (** The Workspace One API URL provided in the Workspace One Admin Dashboard.
+
+Example: [https://as123.awmdm.com/API]. *)
+    auth_url : string;
+        (** The Workspace One Authorization URL depending on your region.
+
+Example: [https://na.uemauth.workspaceone.com/connect/token]. *)
+    client_id : string;
+        (** The Workspace One client ID provided in the Workspace One Admin Dashboard.
+
+Example: [example client id]. *)
+    client_secret : string;
+        (** The Workspace One client secret provided in the Workspace One Admin Dashboard.
+
+Example: [example client secret]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Crowdstrike_config_request : sig
+  type t = {
+    api_url : string;
+        (** The Crowdstrike API URL.
+
+Example: [https://api.us-2.crowdstrike.com]. *)
+    client_id : string;
+        (** The Crowdstrike client ID.
+
+Example: [example client id]. *)
+    client_secret : string;
+        (** The Crowdstrike client secret.
+
+Example: [example client secret]. *)
+    customer_id : string;
+        (** The Crowdstrike customer ID.
+
+Example: [example customer id]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Uptycs_config_request : sig
+  type t = {
+    api_url : string;  (** The Uptycs API URL.
+
+Example: [rnd.uptycs.io]. *)
+    client_key : string;
+        (** The Uptycs client secret.
+
+Example: [example client key]. *)
+    client_secret : string;
+        (** The Uptycs client secret.
+
+Example: [example client secret]. *)
+    customer_id : string;
+        (** The Uptycs customer ID.
+
+Example: [example customer id]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Intune_config_request : sig
+  type t = {
+    client_id : string;
+        (** The Intune client ID.
+
+Example: [example client id]. *)
+    client_secret : string;
+        (** The Intune client secret.
+
+Example: [example client secret]. *)
+    customer_id : string;
+        (** The Intune customer ID.
+
+Example: [example customer id]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Kolide_config_request : sig
+  type t = {
+    client_id : string;
+        (** The Kolide client ID.
+
+Example: [example client id]. *)
+    client_secret : string;
+        (** The Kolide client secret.
+
+Example: [example client secret]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Tanium_config_request : sig
+  type t = {
+    access_client_id : string option;
+        (** If present, this id will be passed in the [CF-Access-Client-ID] header when hitting the [api_url].
+
+Example: [88bf3b6d86161464f6509f7219099e57.access]. *)
+    access_client_secret : string option;
+        (** If present, this secret will be passed in the [CF-Access-Client-Secret] header when hitting the [api_url].
+
+Example: [bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5]. *)
+    api_url : string;
+        (** The Tanium API URL.
+
+Example: [https://dummy-tanium-api.cloudflare.com/plugin/products/gateway/graphql]. *)
+    client_secret : string;
+        (** The Tanium client secret.
+
+Example: [example client secret]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Sentinelone_s2s_config_request : sig
+  type t = {
+    api_url : string;
+        (** The SentinelOne S2S API URL.
+
+Example: [https://example.sentinelone.net]. *)
+    client_secret : string;
+        (** The SentinelOne S2S client secret.
+
+Example: [example client secret]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Config_request.t}. *)
+module Custom_s2s_config_request : sig
+  type t = {
+    access_client_id : string;
+        (** This id will be passed in the [CF-Access-Client-ID] header when hitting the [api_url].
+
+Example: [88bf3b6d86161464f6509f7219099e57.access]. *)
+    access_client_secret : string;
+        (** This secret will be passed in the [CF-Access-Client-Secret] header when hitting the [api_url].
+
+Example: [bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5]. *)
+    api_url : string;
+        (** The Custom Device Posture Integration  API URL.
+
+Example: [https://example.custom-s2s.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The configuration object containing third-party integration information. *)
 module Config_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [workspace_one_config_request], [crowdstrike_config_request], [uptycs_config_request], [intune_config_request], [kolide_config_request], [tanium_config_request], [sentinelone_s2s_config_request], [custom_s2s_config_request]. *)
+  type t =
+    | Workspace_one_config_request of Workspace_one_config_request.t
+        (** Workspace One Config *)
+    | Crowdstrike_config_request of Crowdstrike_config_request.t
+        (** Crowdstrike Config *)
+    | Uptycs_config_request of Uptycs_config_request.t  (** Uptycs Config *)
+    | Intune_config_request of Intune_config_request.t  (** Intune Config *)
+    | Kolide_config_request of Kolide_config_request.t  (** Kolide Config *)
+    | Tanium_config_request of Tanium_config_request.t  (** Tanium Config *)
+    | Sentinelone_s2s_config_request of Sentinelone_s2s_config_request.t
+        (** SentinelOne S2S Config *)
+    | Custom_s2s_config_request of Custom_s2s_config_request.t
+        (** Custom Device Posture Integration Config *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

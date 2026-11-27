@@ -2,10 +2,141 @@
 
 [@@@warning "-30"]
 
-module Ai_search_body_filters = struct
-  type t = Jsont.json
+module Ai_search_body_filters_1_type = struct
+  type t = Eq | Ne | Gt | Gte | Lt | Lte | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "eq" -> Eq
+    | "ne" -> Ne
+    | "gt" -> Gt
+    | "gte" -> Gte
+    | "lt" -> Lt
+    | "lte" -> Lte
+    | s -> Other s
+
+  let to_string = function
+    | Eq -> "eq"
+    | Ne -> "ne"
+    | Gt -> "gt"
+    | Gte -> "gte"
+    | Lt -> "lt"
+    | Lte -> "lte"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Ai_search_body_filters_1_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Ai_search_body_filters_1_value = struct
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Ai_search_body_filters_1_value" ~dec ~enc Jsont.json
+end
+
+module Ai_search_body_filters_1 = struct
+  type t = {
+    key : string;
+    type_ : Ai_search_body_filters_1_type.t;
+    value : Ai_search_body_filters_1_value.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ai_search_body_filters_1" (fun key type_ value ->
+        { key; type_; value })
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "type" Ai_search_body_filters_1_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "value" Ai_search_body_filters_1_value.jsont
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ai_search_body_filters_2_type = struct
+  type t = And | Or | Other of string
+
+  let of_string = function "and" -> And | "or" -> Or | s -> Other s
+  let to_string = function And -> "and" | Or -> "or" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Ai_search_body_filters_2_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Ai_search_body_filters_2 = struct
+  type t = {
+    filters : Ai_search_body_filters_1.t list;
+    type_ : Ai_search_body_filters_2_type.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ai_search_body_filters_2" (fun filters type_ ->
+        { filters; type_ })
+    |> Jsont.Object.mem "filters"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Ai_search_body_filters_1.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.filters)
+    |> Jsont.Object.mem "type" Ai_search_body_filters_2_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ai_search_body_filters = struct
+  type t =
+    | Ai_search_body_filters_1 of Ai_search_body_filters_1.t
+    | Ai_search_body_filters_2 of Ai_search_body_filters_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "key"; "type"; "value" ], [ "key"; "type"; "value" ]))
+            Ai_search_body_filters_1.jsont
+            (fun x -> Ai_search_body_filters_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "filters"; "type" ], [ "type"; "filters" ]))
+            Ai_search_body_filters_2.jsont
+            (fun x -> Ai_search_body_filters_2 x);
+        ]
+    in
+    let enc = function
+      | Ai_search_body_filters_1 x ->
+          Cloudflare_runtime.Untagged.encode Ai_search_body_filters_1.jsont x
+      | Ai_search_body_filters_2 x ->
+          Cloudflare_runtime.Untagged.encode Ai_search_body_filters_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Ai_search_body_filters" ~dec ~enc Jsont.json
 end
 
 module Ai_search_body_ranking_options = struct

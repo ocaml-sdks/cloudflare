@@ -8,10 +8,870 @@ module Created_at = struct
   let jsont = Jsont.json
 end
 
-module Rule = struct
-  type t = Jsont.json
+module Access_group_rule_group = struct
+  type t = { id : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Access_group_rule_group" (fun id -> { id })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Access_group_rule = struct
+  type t = { group : Access_group_rule_group.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Access_group_rule" (fun group -> { group })
+    |> Jsont.Object.mem "group" Access_group_rule_group.jsont
+         ~enc:(fun (r : t) -> r.group)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Any_valid_service_token_rule = struct
+  type t = { any_valid_service_token : Jsont.json }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Any_valid_service_token_rule"
+      (fun any_valid_service_token -> { any_valid_service_token })
+    |> Jsont.Object.mem "any_valid_service_token" Jsont.json
+         ~enc:(fun (r : t) -> r.any_valid_service_token)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Auth_context_rule_auth_context = struct
+  type t = { ac_id : string; id : string; identity_provider_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Auth_context_rule_auth_context"
+      (fun ac_id id identity_provider_id -> { ac_id; id; identity_provider_id })
+    |> Jsont.Object.mem "ac_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ac_id)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Auth_context_rule = struct
+  type t = { auth_context : Auth_context_rule_auth_context.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Auth_context_rule" (fun auth_context ->
+        { auth_context })
+    |> Jsont.Object.mem "auth_context" Auth_context_rule_auth_context.jsont
+         ~enc:(fun (r : t) -> r.auth_context)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Authentication_method_rule_auth_method = struct
+  type t = { auth_method : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Authentication_method_rule_auth_method"
+      (fun auth_method -> { auth_method })
+    |> Jsont.Object.mem "auth_method"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.auth_method)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Authentication_method_rule = struct
+  type t = { auth_method : Authentication_method_rule_auth_method.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Authentication_method_rule" (fun auth_method ->
+        { auth_method })
+    |> Jsont.Object.mem "auth_method"
+         Authentication_method_rule_auth_method.jsont ~enc:(fun (r : t) ->
+           r.auth_method)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Azure_group_rule_azure_ad = struct
+  type t = { id : string; identity_provider_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Azure_group_rule_azure_ad"
+      (fun id identity_provider_id -> { id; identity_provider_id })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Azure_group_rule = struct
+  type t = { azure_ad : Azure_group_rule_azure_ad.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Azure_group_rule" (fun azure_ad -> { azure_ad })
+    |> Jsont.Object.mem "azureAD" Azure_group_rule_azure_ad.jsont
+         ~enc:(fun (r : t) -> r.azure_ad)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Certificate_rule = struct
+  type t = { certificate : Jsont.json }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Certificate_rule" (fun certificate ->
+        { certificate })
+    |> Jsont.Object.mem "certificate" Jsont.json ~enc:(fun (r : t) ->
+        r.certificate)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Common_name_rule_common_name = struct
+  type t = { common_name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Common_name_rule_common_name" (fun common_name ->
+        { common_name })
+    |> Jsont.Object.mem "common_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.common_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Common_name_rule = struct
+  type t = { common_name : Common_name_rule_common_name.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Common_name_rule" (fun common_name ->
+        { common_name })
+    |> Jsont.Object.mem "common_name" Common_name_rule_common_name.jsont
+         ~enc:(fun (r : t) -> r.common_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Country_rule_geo = struct
+  type t = { country_code : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Country_rule_geo" (fun country_code ->
+        { country_code })
+    |> Jsont.Object.mem "country_code"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.country_code)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Country_rule = struct
+  type t = { geo : Country_rule_geo.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Country_rule" (fun geo -> { geo })
+    |> Jsont.Object.mem "geo" Country_rule_geo.jsont ~enc:(fun (r : t) -> r.geo)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Device_posture_rule_device_posture = struct
+  type t = { account_id : string option; integration_uid : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Device_posture_rule_device_posture"
+      (fun account_id integration_uid -> { account_id; integration_uid })
+    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_id)
+    |> Jsont.Object.mem "integration_uid"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.integration_uid)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Device_posture_rule = struct
+  type t = { device_posture : Device_posture_rule_device_posture.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Device_posture_rule" (fun device_posture ->
+        { device_posture })
+    |> Jsont.Object.mem "device_posture"
+         Device_posture_rule_device_posture.jsont ~enc:(fun (r : t) ->
+           r.device_posture)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Domain_rule_email_domain = struct
+  type t = { domain : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Domain_rule_email_domain" (fun domain -> { domain })
+    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Domain_rule = struct
+  type t = { email_domain : Domain_rule_email_domain.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Domain_rule" (fun email_domain -> { email_domain })
+    |> Jsont.Object.mem "email_domain" Domain_rule_email_domain.jsont
+         ~enc:(fun (r : t) -> r.email_domain)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Email_list_rule_email_list = struct
+  type t = { id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Email_list_rule_email_list" (fun id -> { id })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Email_list_rule = struct
+  type t = { email_list : Email_list_rule_email_list.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Email_list_rule" (fun email_list -> { email_list })
+    |> Jsont.Object.mem "email_list" Email_list_rule_email_list.jsont
+         ~enc:(fun (r : t) -> r.email_list)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Email_rule_email = struct
+  type t = { email : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Email_rule_email" (fun email -> { email })
+    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Email_rule = struct
+  type t = { email : Email_rule_email.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Email_rule" (fun email -> { email })
+    |> Jsont.Object.mem "email" Email_rule_email.jsont ~enc:(fun (r : t) ->
+        r.email)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Everyone_rule = struct
+  type t = { everyone : Jsont.json }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Everyone_rule" (fun everyone -> { everyone })
+    |> Jsont.Object.mem "everyone" Jsont.json ~enc:(fun (r : t) -> r.everyone)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module External_evaluation_rule_external_evaluation = struct
+  type t = { evaluate_url : string; keys_url : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"External_evaluation_rule_external_evaluation"
+      (fun evaluate_url keys_url -> { evaluate_url; keys_url })
+    |> Jsont.Object.mem "evaluate_url"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.evaluate_url)
+    |> Jsont.Object.mem "keys_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module External_evaluation_rule = struct
+  type t = {
+    external_evaluation : External_evaluation_rule_external_evaluation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"External_evaluation_rule"
+      (fun external_evaluation -> { external_evaluation })
+    |> Jsont.Object.mem "external_evaluation"
+         External_evaluation_rule_external_evaluation.jsont ~enc:(fun (r : t) ->
+           r.external_evaluation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Github_organization_rule_github_organization = struct
+  type t = {
+    identity_provider_id : string;
+    name : string;
+    team : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Github_organization_rule_github_organization"
+      (fun identity_provider_id name team ->
+        { identity_provider_id; name; team })
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "team" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.team)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Github_organization_rule = struct
+  type t = {
+    github_organization : Github_organization_rule_github_organization.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Github_organization_rule"
+      (fun github_organization -> { github_organization })
+    |> Jsont.Object.mem "github-organization"
+         Github_organization_rule_github_organization.jsont ~enc:(fun (r : t) ->
+           r.github_organization)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Gsuite_group_rule_gsuite = struct
+  type t = { email : string; identity_provider_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Gsuite_group_rule_gsuite"
+      (fun email identity_provider_id -> { email; identity_provider_id })
+    |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Gsuite_group_rule = struct
+  type t = { gsuite : Gsuite_group_rule_gsuite.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Gsuite_group_rule" (fun gsuite -> { gsuite })
+    |> Jsont.Object.mem "gsuite" Gsuite_group_rule_gsuite.jsont
+         ~enc:(fun (r : t) -> r.gsuite)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Login_method_rule_login_method = struct
+  type t = { id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Login_method_rule_login_method" (fun id -> { id })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Login_method_rule = struct
+  type t = { login_method : Login_method_rule_login_method.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Login_method_rule" (fun login_method ->
+        { login_method })
+    |> Jsont.Object.mem "login_method" Login_method_rule_login_method.jsont
+         ~enc:(fun (r : t) -> r.login_method)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ip_list_rule_ip_list = struct
+  type t = { id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ip_list_rule_ip_list" (fun id -> { id })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ip_list_rule = struct
+  type t = { ip_list : Ip_list_rule_ip_list.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ip_list_rule" (fun ip_list -> { ip_list })
+    |> Jsont.Object.mem "ip_list" Ip_list_rule_ip_list.jsont
+         ~enc:(fun (r : t) -> r.ip_list)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ip_rule_ip = struct
+  type t = { ip : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ip_rule_ip" (fun ip -> { ip })
+    |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ip_rule = struct
+  type t = { ip : Ip_rule_ip.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ip_rule" (fun ip -> { ip })
+    |> Jsont.Object.mem "ip" Ip_rule_ip.jsont ~enc:(fun (r : t) -> r.ip)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Okta_group_rule_okta = struct
+  type t = { identity_provider_id : string; name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Okta_group_rule_okta"
+      (fun identity_provider_id name -> { identity_provider_id; name })
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Okta_group_rule = struct
+  type t = { okta : Okta_group_rule_okta.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Okta_group_rule" (fun okta -> { okta })
+    |> Jsont.Object.mem "okta" Okta_group_rule_okta.jsont ~enc:(fun (r : t) ->
+        r.okta)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Saml_group_rule_saml = struct
+  type t = {
+    attribute_name : string;
+    attribute_value : string;
+    identity_provider_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Saml_group_rule_saml"
+      (fun attribute_name attribute_value identity_provider_id ->
+        { attribute_name; attribute_value; identity_provider_id })
+    |> Jsont.Object.mem "attribute_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.attribute_name)
+    |> Jsont.Object.mem "attribute_value"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.attribute_value)
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Saml_group_rule = struct
+  type t = { saml : Saml_group_rule_saml.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Saml_group_rule" (fun saml -> { saml })
+    |> Jsont.Object.mem "saml" Saml_group_rule_saml.jsont ~enc:(fun (r : t) ->
+        r.saml)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Oidc_claim_rule_oidc = struct
+  type t = {
+    claim_name : string;
+    claim_value : string;
+    identity_provider_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Oidc_claim_rule_oidc"
+      (fun claim_name claim_value identity_provider_id ->
+        { claim_name; claim_value; identity_provider_id })
+    |> Jsont.Object.mem "claim_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.claim_name)
+    |> Jsont.Object.mem "claim_value"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.claim_value)
+    |> Jsont.Object.mem "identity_provider_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.identity_provider_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Oidc_claim_rule = struct
+  type t = { oidc : Oidc_claim_rule_oidc.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Oidc_claim_rule" (fun oidc -> { oidc })
+    |> Jsont.Object.mem "oidc" Oidc_claim_rule_oidc.jsont ~enc:(fun (r : t) ->
+        r.oidc)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Service_token_rule_service_token = struct
+  type t = { token_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Service_token_rule_service_token" (fun token_id ->
+        { token_id })
+    |> Jsont.Object.mem "token_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.token_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Service_token_rule = struct
+  type t = { service_token : Service_token_rule_service_token.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Service_token_rule" (fun service_token ->
+        { service_token })
+    |> Jsont.Object.mem "service_token" Service_token_rule_service_token.jsont
+         ~enc:(fun (r : t) -> r.service_token)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Service_token_tag_rule_service_token_tag = struct
+  type t = { key : string; value : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Service_token_tag_rule_service_token_tag"
+      (fun key value -> { key; value })
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Service_token_tag_rule = struct
+  type t = { service_token_tag : Service_token_tag_rule_service_token_tag.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Service_token_tag_rule" (fun service_token_tag ->
+        { service_token_tag })
+    |> Jsont.Object.mem "service_token_tag"
+         Service_token_tag_rule_service_token_tag.jsont ~enc:(fun (r : t) ->
+           r.service_token_tag)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Linked_app_token_rule_linked_app_token = struct
+  type t = { app_uid : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Linked_app_token_rule_linked_app_token"
+      (fun app_uid -> { app_uid })
+    |> Jsont.Object.mem "app_uid" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.app_uid)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Linked_app_token_rule = struct
+  type t = { linked_app_token : Linked_app_token_rule_linked_app_token.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Linked_app_token_rule" (fun linked_app_token ->
+        { linked_app_token })
+    |> Jsont.Object.mem "linked_app_token"
+         Linked_app_token_rule_linked_app_token.jsont ~enc:(fun (r : t) ->
+           r.linked_app_token)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module User_risk_score_rule_user_risk_score_user_risk_score_item = struct
+  type t = Low | Medium | High | Unscored | Other of string
+
+  let of_string = function
+    | "low" -> Low
+    | "medium" -> Medium
+    | "high" -> High
+    | "unscored" -> Unscored
+    | s -> Other s
+
+  let to_string = function
+    | Low -> "low"
+    | Medium -> "medium"
+    | High -> "high"
+    | Unscored -> "unscored"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"User_risk_score_rule_user_risk_score_user_risk_score_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module User_risk_score_rule_user_risk_score = struct
+  type t = {
+    user_risk_score :
+      User_risk_score_rule_user_risk_score_user_risk_score_item.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"User_risk_score_rule_user_risk_score"
+      (fun user_risk_score -> { user_risk_score })
+    |> Jsont.Object.mem "user_risk_score"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list
+               User_risk_score_rule_user_risk_score_user_risk_score_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.user_risk_score)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module User_risk_score_rule = struct
+  type t = { user_risk_score : User_risk_score_rule_user_risk_score.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"User_risk_score_rule" (fun user_risk_score ->
+        { user_risk_score })
+    |> Jsont.Object.mem "user_risk_score"
+         User_risk_score_rule_user_risk_score.jsont ~enc:(fun (r : t) ->
+           r.user_risk_score)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Cloudflare_account_member_rule_cloudflare_account_member = struct
+  type t = { account_id : string option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Cloudflare_account_member_rule_cloudflare_account_member"
+      (fun account_id -> { account_id })
+    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Cloudflare_account_member_rule = struct
+  type t = {
+    cloudflare_account_member :
+      Cloudflare_account_member_rule_cloudflare_account_member.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Cloudflare_account_member_rule"
+      (fun cloudflare_account_member -> { cloudflare_account_member })
+    |> Jsont.Object.mem "cloudflare_account_member"
+         Cloudflare_account_member_rule_cloudflare_account_member.jsont
+         ~enc:(fun (r : t) -> r.cloudflare_account_member)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rule = struct
+  type t =
+    | Access_group_rule of Access_group_rule.t
+    | Any_valid_service_token_rule of Any_valid_service_token_rule.t
+    | Auth_context_rule of Auth_context_rule.t
+    | Authentication_method_rule of Authentication_method_rule.t
+    | Azure_group_rule of Azure_group_rule.t
+    | Certificate_rule of Certificate_rule.t
+    | Common_name_rule of Common_name_rule.t
+    | Country_rule of Country_rule.t
+    | Device_posture_rule of Device_posture_rule.t
+    | Domain_rule of Domain_rule.t
+    | Email_list_rule of Email_list_rule.t
+    | Email_rule of Email_rule.t
+    | Everyone_rule of Everyone_rule.t
+    | External_evaluation_rule of External_evaluation_rule.t
+    | Github_organization_rule of Github_organization_rule.t
+    | Gsuite_group_rule of Gsuite_group_rule.t
+    | Login_method_rule of Login_method_rule.t
+    | Ip_list_rule of Ip_list_rule.t
+    | Ip_rule of Ip_rule.t
+    | Okta_group_rule of Okta_group_rule.t
+    | Saml_group_rule of Saml_group_rule.t
+    | Oidc_claim_rule of Oidc_claim_rule.t
+    | Service_token_rule of Service_token_rule.t
+    | Service_token_tag_rule of Service_token_tag_rule.t
+    | Linked_app_token_rule of Linked_app_token_rule.t
+    | User_risk_score_rule of User_risk_score_rule.t
+    | Cloudflare_account_member_rule of Cloudflare_account_member_rule.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "group" ], [ "group" ]))
+            Access_group_rule.jsont
+            (fun x -> Access_group_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "any_valid_service_token" ], [ "any_valid_service_token" ]))
+            Any_valid_service_token_rule.jsont
+            (fun x -> Any_valid_service_token_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "auth_context" ], [ "auth_context" ]))
+            Auth_context_rule.jsont
+            (fun x -> Auth_context_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "auth_method" ], [ "auth_method" ]))
+            Authentication_method_rule.jsont
+            (fun x -> Authentication_method_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "azureAD" ], [ "azureAD" ]))
+            Azure_group_rule.jsont
+            (fun x -> Azure_group_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "certificate" ], [ "certificate" ]))
+            Certificate_rule.jsont
+            (fun x -> Certificate_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "common_name" ], [ "common_name" ]))
+            Common_name_rule.jsont
+            (fun x -> Common_name_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "geo" ], [ "geo" ]))
+            Country_rule.jsont
+            (fun x -> Country_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "device_posture" ], [ "device_posture" ]))
+            Device_posture_rule.jsont
+            (fun x -> Device_posture_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "email_domain" ], [ "email_domain" ]))
+            Domain_rule.jsont
+            (fun x -> Domain_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "email_list" ], [ "email_list" ]))
+            Email_list_rule.jsont
+            (fun x -> Email_list_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "email" ], [ "email" ]))
+            Email_rule.jsont
+            (fun x -> Email_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "everyone" ], [ "everyone" ]))
+            Everyone_rule.jsont
+            (fun x -> Everyone_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "external_evaluation" ], [ "external_evaluation" ]))
+            External_evaluation_rule.jsont
+            (fun x -> External_evaluation_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "github-organization" ], [ "github-organization" ]))
+            Github_organization_rule.jsont
+            (fun x -> Github_organization_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "gsuite" ], [ "gsuite" ]))
+            Gsuite_group_rule.jsont
+            (fun x -> Gsuite_group_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "login_method" ], [ "login_method" ]))
+            Login_method_rule.jsont
+            (fun x -> Login_method_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "ip_list" ], [ "ip_list" ]))
+            Ip_list_rule.jsont
+            (fun x -> Ip_list_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "ip" ], [ "ip" ]))
+            Ip_rule.jsont
+            (fun x -> Ip_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "okta" ], [ "okta" ]))
+            Okta_group_rule.jsont
+            (fun x -> Okta_group_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "saml" ], [ "saml" ]))
+            Saml_group_rule.jsont
+            (fun x -> Saml_group_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "oidc" ], [ "oidc" ]))
+            Oidc_claim_rule.jsont
+            (fun x -> Oidc_claim_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "service_token" ], [ "service_token" ]))
+            Service_token_rule.jsont
+            (fun x -> Service_token_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "service_token_tag" ], [ "service_token_tag" ]))
+            Service_token_tag_rule.jsont
+            (fun x -> Service_token_tag_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "linked_app_token" ], [ "linked_app_token" ]))
+            Linked_app_token_rule.jsont
+            (fun x -> Linked_app_token_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "user_risk_score" ], [ "user_risk_score" ]))
+            User_risk_score_rule.jsont
+            (fun x -> User_risk_score_rule x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "cloudflare_account_member" ], [ "cloudflare_account_member" ]))
+            Cloudflare_account_member_rule.jsont
+            (fun x -> Cloudflare_account_member_rule x);
+        ]
+    in
+    let enc = function
+      | Access_group_rule x ->
+          Cloudflare_runtime.Untagged.encode Access_group_rule.jsont x
+      | Any_valid_service_token_rule x ->
+          Cloudflare_runtime.Untagged.encode Any_valid_service_token_rule.jsont
+            x
+      | Auth_context_rule x ->
+          Cloudflare_runtime.Untagged.encode Auth_context_rule.jsont x
+      | Authentication_method_rule x ->
+          Cloudflare_runtime.Untagged.encode Authentication_method_rule.jsont x
+      | Azure_group_rule x ->
+          Cloudflare_runtime.Untagged.encode Azure_group_rule.jsont x
+      | Certificate_rule x ->
+          Cloudflare_runtime.Untagged.encode Certificate_rule.jsont x
+      | Common_name_rule x ->
+          Cloudflare_runtime.Untagged.encode Common_name_rule.jsont x
+      | Country_rule x ->
+          Cloudflare_runtime.Untagged.encode Country_rule.jsont x
+      | Device_posture_rule x ->
+          Cloudflare_runtime.Untagged.encode Device_posture_rule.jsont x
+      | Domain_rule x -> Cloudflare_runtime.Untagged.encode Domain_rule.jsont x
+      | Email_list_rule x ->
+          Cloudflare_runtime.Untagged.encode Email_list_rule.jsont x
+      | Email_rule x -> Cloudflare_runtime.Untagged.encode Email_rule.jsont x
+      | Everyone_rule x ->
+          Cloudflare_runtime.Untagged.encode Everyone_rule.jsont x
+      | External_evaluation_rule x ->
+          Cloudflare_runtime.Untagged.encode External_evaluation_rule.jsont x
+      | Github_organization_rule x ->
+          Cloudflare_runtime.Untagged.encode Github_organization_rule.jsont x
+      | Gsuite_group_rule x ->
+          Cloudflare_runtime.Untagged.encode Gsuite_group_rule.jsont x
+      | Login_method_rule x ->
+          Cloudflare_runtime.Untagged.encode Login_method_rule.jsont x
+      | Ip_list_rule x ->
+          Cloudflare_runtime.Untagged.encode Ip_list_rule.jsont x
+      | Ip_rule x -> Cloudflare_runtime.Untagged.encode Ip_rule.jsont x
+      | Okta_group_rule x ->
+          Cloudflare_runtime.Untagged.encode Okta_group_rule.jsont x
+      | Saml_group_rule x ->
+          Cloudflare_runtime.Untagged.encode Saml_group_rule.jsont x
+      | Oidc_claim_rule x ->
+          Cloudflare_runtime.Untagged.encode Oidc_claim_rule.jsont x
+      | Service_token_rule x ->
+          Cloudflare_runtime.Untagged.encode Service_token_rule.jsont x
+      | Service_token_tag_rule x ->
+          Cloudflare_runtime.Untagged.encode Service_token_tag_rule.jsont x
+      | Linked_app_token_rule x ->
+          Cloudflare_runtime.Untagged.encode Linked_app_token_rule.jsont x
+      | User_risk_score_rule x ->
+          Cloudflare_runtime.Untagged.encode User_risk_score_rule.jsont x
+      | Cloudflare_account_member_rule x ->
+          Cloudflare_runtime.Untagged.encode
+            Cloudflare_account_member_rule.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Rule" ~dec ~enc Jsont.json
 end
 
 module Updated_at = struct

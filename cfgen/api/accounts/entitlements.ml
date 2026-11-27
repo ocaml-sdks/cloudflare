@@ -25,6 +25,18 @@ module Allocation_type = struct
     Jsont.map ~kind:"Allocation_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Allocation_value_5 = struct
+  type t = { max : int; min : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Allocation_value_5" (fun max min -> { max; min })
+    |> Jsont.Object.mem "max" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.max)
+    |> Jsont.Object.mem "min" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.min)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
 module Allocation_value = struct
   type t = Jsont.json
 

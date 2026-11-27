@@ -10,8 +10,11 @@
 
 (** Type of the [filter] member of {!Get_result_triggers_item.t}. *)
 module Get_result_triggers_item_filter_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"maxLength":1024,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

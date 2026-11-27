@@ -8,10 +8,905 @@
 
 (** {1 Types} *)
 
+(** Operating system. *)
+module File_input_request_operating_system : sig
+  type t =
+    | Windows
+    | Linux
+    | Mac
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module File_input_request : sig
+  type t = {
+    exists : bool option;  (** Whether or not file exists.
+
+Example: [true]. *)
+    operating_system : File_input_request_operating_system.t;
+        (** Operating system.
+
+Example: [mac]. *)
+    path : string;  (** File path.
+
+Example: [/bin/cat]. *)
+    sha256 : string option;
+        (** SHA-256.
+
+Example: [https://api.us-2.crowdstrike.com]. *)
+    thumbprint : string option;
+        (** Signing certificate thumbprint.
+
+Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operating System. *)
+module Unique_client_id_input_request_operating_system : sig
+  type t =
+    | Android
+    | Ios
+    | Chromeos
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Unique_client_id_input_request : sig
+  type t = {
+    id : string;
+        (** List ID.
+
+Example: [da3de859-8f6e-47ea-a2b5-b2433858471f]. *)
+    operating_system : Unique_client_id_input_request_operating_system.t;
+        (** Operating System.
+
+Example: [android]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Domain_joined_input_request : sig
+  type t = {
+    domain : string option;  (** Domain.
+
+Example: [example.com]. *)
+    operating_system : string;  (** Operating System.
+
+Example: [windows]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operator. *)
+module Os_version_input_request_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Os_version_input_request : sig
+  type t = {
+    operating_system : string;  (** Operating System.
+
+Example: [windows]. *)
+    operator : Os_version_input_request_operator.t;
+        (** Operator.
+
+Example: [13.3.0]. *)
+    os_distro_name : string option;
+        (** Operating System Distribution Name (linux only).
+
+Example: [ubuntu]. *)
+    os_distro_revision : string option;
+        (** Version of OS Distribution (linux only).
+
+Example: [11.3.1]. *)
+    os_version_extra : string option;
+        (** Additional operating system version details. For Windows, the UBR (Update Build Revision). For Mac or iOS, the Product Version Extra. For Linux, the distribution name and version.
+
+Example: [(a) or 6889 or Ubuntu 24.04]. *)
+    version : string;  (** Version of OS.
+
+Example: [13.3.0]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operating System. *)
+module Firewall_input_request_operating_system : sig
+  type t =
+    | Windows
+    | Mac
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Firewall_input_request : sig
+  type t = {
+    enabled : bool;  (** Enabled.
+
+Example: [true]. *)
+    operating_system : Firewall_input_request_operating_system.t;
+        (** Operating System.
+
+Example: [windows]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Sentinelone_input_request : sig
+  type t = {
+    operating_system : File_input_request_operating_system.t;
+        (** Operating system.
+
+Example: [mac]. *)
+    path : string;  (** File path.
+
+Example: [/bin/cat]. *)
+    sha256 : string option;
+        (** SHA-256.
+
+Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
+    thumbprint : string option;
+        (** Signing certificate thumbprint.
+
+Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Carbonblack_input_request : sig
+  type t = {
+    operating_system : File_input_request_operating_system.t;
+        (** Operating system.
+
+Example: [mac]. *)
+    path : string;  (** File path.
+
+Example: [/bin/cat]. *)
+    sha256 : string option;
+        (** SHA-256.
+
+Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
+    thumbprint : string option;
+        (** Signing certificate thumbprint.
+
+Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Access_serial_number_list_input_request : sig
+  type t = {
+    id : string;
+        (** UUID of Access List.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Disk_encryption_input_request : sig
+  type t = {
+    check_disks : string list option;
+        [@ocaml.doc
+          "List of volume names to be checked for encryption.\n\n\
+           Example: [[\"C\",\"D\",\"G\"]]."]
+    require_all : bool option;
+        (** Whether to check all disks for encryption.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Application_input_request : sig
+  type t = {
+    operating_system : File_input_request_operating_system.t;
+        (** Operating system.
+
+Example: [mac]. *)
+    path : string;  (** Path for the application.
+
+Example: [/bin/cat]. *)
+    sha256 : string option;
+        (** SHA-256.
+
+Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
+    thumbprint : string option;
+        (** Signing certificate thumbprint.
+
+Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Client_certificate_input_request : sig
+  type t = {
+    certificate_id : string;
+        (** UUID of Cloudflare managed certificate.
+
+Example: [b14ddcc4-bcd2-4df4-bd4f-eb27d5a50c30]. *)
+    cn : string;
+        (** Common Name that is protected by the certificate.
+
+Example: [example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [extended_key_usage] member of {!Client_certificate_v2_input_request.t}. *)
+module Extended_key_usage_enum : sig
+  type t =
+    | Client_auth
+    | Email_protection
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [trust_stores] member of {!Client_certificate_v2_input_request_locations.t}. *)
+module Trust_stores_enum : sig
+  type t =
+    | System
+    | User
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [locations] member of {!Client_certificate_v2_input_request.t}. *)
+module Client_certificate_v2_input_request_locations : sig
+  type t = {
+    paths : string list option;
+        [@ocaml.doc
+          "List of paths to check for client certificate on linux.\n\n\
+           Example: [[\"/path1\",\"/path2\"]]."]
+    trust_stores : Trust_stores_enum.t list option;
+        [@ocaml.doc
+          "List of trust stores to check for client certificate.\n\n\
+           Example: [[\"system\",\"user\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operating System. *)
+module Client_certificate_v2_input_request_operating_system : sig
+  type t =
+    | Windows
+    | Mac
+    | Linux
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Client_certificate_v2_input_request : sig
+  type t = {
+    certificate_id : string;
+        (** UUID of Cloudflare managed certificate.
+
+Example: [b14ddcc4-bcd2-4df4-bd4f-eb27d5a50c30]. *)
+    check_private_key : bool;
+        (** Confirm the certificate was not imported from another device. We recommend keeping this enabled unless the certificate was deployed without a private key.
+
+Example: [true]. *)
+    cn : string option;
+        (** Certificate Common Name. This may include one or more variables in the $\{ \} notation. Only $\{serial_number\} and $\{hostname\} are valid variables.
+
+Example: [${hostname}.com.${serial_number}]. *)
+    extended_key_usage : Extended_key_usage_enum.t list option;
+        [@ocaml.doc
+          "List of values indicating purposes for which the certificate public \
+           key can be used.\n\n\
+           Example: [[\"clientAuth\",\"emailProtection\"]]."]
+    locations : Client_certificate_v2_input_request_locations.t option;
+    operating_system : Client_certificate_v2_input_request_operating_system.t;
+        (** Operating System.
+
+Example: [windows]. *)
+    subject_alternative_names : string list option;
+        [@ocaml.doc
+          "List of certificate Subject Alternative Names.\n\n\
+           Example: [[\"example.com\",\"sample.com\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Antivirus_input_request : sig
+  type t = {
+    update_window_days : float option;
+        (** Number of days that the antivirus should be updated within.
+
+Example: [7]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Compliance Status. *)
+module Workspace_one_input_request_compliance_status : sig
+  type t =
+    | Compliant
+    | Noncompliant
+    | Unknown
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Workspace_one_input_request : sig
+  type t = {
+    compliance_status : Workspace_one_input_request_compliance_status.t;
+        (** Compliance Status.
+
+Example: [compliant]. *)
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operator. *)
+module Crowdstrike_input_request_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** For more details on state, please refer to the Crowdstrike documentation. *)
+module Crowdstrike_input_request_state : sig
+  type t =
+    | Online
+    | Offline
+    | Unknown
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Version Operator. *)
+module Crowdstrike_input_request_version_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Crowdstrike_input_request : sig
+  type t = {
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+    last_seen : string option;
+        (** For more details on last seen, please refer to the Crowdstrike documentation.
+
+Example: [15d3h20m4s]. *)
+    operator : Crowdstrike_input_request_operator.t option;
+        (** Operator.
+
+Example: [>]. *)
+    os : string option;  (** Os Version.
+
+Example: [13.3.0]. *)
+    overall : string option;  (** Overall.
+
+Example: [90]. *)
+    sensor_config : string option;  (** SensorConfig.
+
+Example: [90]. *)
+    state : Crowdstrike_input_request_state.t option;
+        (** For more details on state, please refer to the Crowdstrike documentation.
+
+Example: [online]. *)
+    version : string option;  (** Version.
+
+Example: [13.3.0]. *)
+    version_operator : Crowdstrike_input_request_version_operator.t option;
+        (** Version Operator.
+
+Example: [>]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Compliance Status. *)
+module Intune_input_request_compliance_status : sig
+  type t =
+    | Compliant
+    | Noncompliant
+    | Unknown
+    | Notapplicable
+    | Ingraceperiod
+    | Error
+    | Conflict
+    | Configmanager
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Intune_input_request : sig
+  type t = {
+    compliance_status : Intune_input_request_compliance_status.t;
+        (** Compliance Status.
+
+Example: [compliant]. *)
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [auth_state] member of {!Kolide_input_request.t}. *)
+module Kolide_input_request_auth_state_item : sig
+  type t =
+    | Good
+    | Notified
+    | Will_block
+    | Blocked
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Count Operator. *)
+module Kolide_input_request_count_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Kolide_input_request : sig
+  type t = {
+    auth_state : Kolide_input_request_auth_state_item.t list option;
+        [@ocaml.doc
+          "The set of Kolide device authentication states that pass the \
+           posture check. Device must match one of the specified states.\n\n\
+           Example: [[\"Good\",\"Notified\"]]."]
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+    count_operator : Kolide_input_request_count_operator.t option;
+        (** Count Operator.
+
+Example: [>]. *)
+    issue_count : string option;  (** The Number of Issues.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operator to evaluate risk_level or eid_last_seen. *)
+module Tanium_input_request_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** For more details on risk level, refer to the Tanium documentation. *)
+module Tanium_input_request_risk_level : sig
+  type t =
+    | Low
+    | Medium
+    | High
+    | Critical
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Score Operator. *)
+module Tanium_input_request_score_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Tanium_input_request : sig
+  type t = {
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+    eid_last_seen : string option;
+        (** For more details on eid last seen, refer to the Tanium documentation.
+
+Example: [2023-07-20T23:16:32Z]. *)
+    operator : Tanium_input_request_operator.t option;
+        (** Operator to evaluate risk_level or eid_last_seen.
+
+Example: [>]. *)
+    risk_level : Tanium_input_request_risk_level.t option;
+        (** For more details on risk level, refer to the Tanium documentation.
+
+Example: [low]. *)
+    score_operator : Tanium_input_request_score_operator.t option;
+        (** Score Operator.
+
+Example: [>]. *)
+    total_score : float option;
+        (** For more details on total score, refer to the Tanium documentation.
+
+Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Network status of device. *)
+module Sentinelone_s2s_input_request_network_status : sig
+  type t =
+    | Connected
+    | Disconnected
+    | Disconnecting
+    | Connecting
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Agent operational state. *)
+module Sentinelone_s2s_input_request_operational_state : sig
+  type t =
+    | Na
+    | Partially_disabled
+    | Auto_fully_disabled
+    | Fully_disabled
+    | Auto_partially_disabled
+    | Disabled_error
+    | Db_corruption
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Operator. *)
+module Sentinelone_s2s_input_request_operator : sig
+  type t =
+    | M
+    | M_2
+    | M_3
+    | M_4
+    | M_5
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Sentinelone_s2s_input_request : sig
+  type t = {
+    active_threats : float option;
+        (** The Number of active threats.
+
+Example: [1]. *)
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+    infected : bool option;
+        (** Whether device is infected.
+
+Example: [true]. *)
+    is_active : bool option;  (** Whether device is active.
+
+Example: [true]. *)
+    network_status : Sentinelone_s2s_input_request_network_status.t option;
+        (** Network status of device.
+
+Example: [connected]. *)
+    operational_state :
+      Sentinelone_s2s_input_request_operational_state.t option;
+        (** Agent operational state. *)
+    operator : Sentinelone_s2s_input_request_operator.t option;
+        (** Operator.
+
+Example: [>]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Input.t}. *)
+module Custom_s2s_input_request : sig
+  type t = {
+    connection_id : string;
+        (** Posture Integration ID.
+
+Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
+    operator : Sentinelone_s2s_input_request_operator.t;
+        (** Operator.
+
+Example: [>]. *)
+    score : float;
+        (** A value between 0-100 assigned to devices set by the 3rd party posture provider.
+
+Example: [100]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The value to be checked against. *)
 module Input : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [file_input_request], [unique_client_id_input_request], [domain_joined_input_request], [os_version_input_request], [firewall_input_request], [sentinelone_input_request], [carbonblack_input_request], [access_serial_number_list_input_request], [disk_encryption_input_request], [application_input_request], [client_certificate_input_request], [client_certificate_v2_input_request], [antivirus_input_request], [workspace_one_input_request], [crowdstrike_input_request], [intune_input_request], [kolide_input_request], [tanium_input_request], [sentinelone_s2s_input_request], [custom_s2s_input_request]. *)
+  type t =
+    | File_input_request of File_input_request.t  (** File Check *)
+    | Unique_client_id_input_request of Unique_client_id_input_request.t
+        (** Unique Client ID *)
+    | Domain_joined_input_request of Domain_joined_input_request.t
+        (** Domain Joined *)
+    | Os_version_input_request of Os_version_input_request.t  (** OS Version *)
+    | Firewall_input_request of Firewall_input_request.t  (** Firewall *)
+    | Sentinelone_input_request of Sentinelone_input_request.t
+        (** Sentinelone *)
+    | Carbonblack_input_request of Carbonblack_input_request.t
+        (** Carbonblack *)
+    | Access_serial_number_list_input_request of
+        Access_serial_number_list_input_request.t  (** Serial Number *)
+    | Disk_encryption_input_request of Disk_encryption_input_request.t
+        (** Disk Encryption *)
+    | Application_input_request of Application_input_request.t
+        (** Application *)
+    | Client_certificate_input_request of Client_certificate_input_request.t
+        (** Client Certificate *)
+    | Client_certificate_v2_input_request of
+        Client_certificate_v2_input_request.t  (** Client Certificate V2 *)
+    | Antivirus_input_request of Antivirus_input_request.t  (** Antivirus *)
+    | Workspace_one_input_request of Workspace_one_input_request.t
+        (** Workspace One S2S Input *)
+    | Crowdstrike_input_request of Crowdstrike_input_request.t
+        (** Crowdstrike S2S Input *)
+    | Intune_input_request of Intune_input_request.t  (** Intune S2S Input *)
+    | Kolide_input_request of Kolide_input_request.t  (** Kolide S2S Input *)
+    | Tanium_input_request of Tanium_input_request.t  (** Tanium S2S Input *)
+    | Sentinelone_s2s_input_request of Sentinelone_s2s_input_request.t
+        (** SentinelOne S2S Input *)
+    | Custom_s2s_input_request of Custom_s2s_input_request.t
+        (** Custom Device Posture Integration Input *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

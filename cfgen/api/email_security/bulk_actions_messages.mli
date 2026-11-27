@@ -307,10 +307,45 @@ module Message_details_properties : sig
   (** JSON codec. *)
 end
 
+(** Type of the [dkim] member of {!Validation.t}. *)
+module Validation_status : sig
+  type t =
+    | Pass
+    | Neutral
+    | Fail
+    | Error
+    | None
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Message_details_validation.t}. *)
+module Validation : sig
+  type t = {
+    comment : string option;
+    dkim : Validation_status.t option;
+    dmarc : Validation_status.t option;
+    spf : Validation_status.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [validation] member of {!Message_details.t}. *)
 module Message_details_validation : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [Validation], [{"enum":[null],"nullable":true,"type":"object"}]. *)
+  type t =
+    | Validation of Validation.t
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

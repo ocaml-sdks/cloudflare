@@ -28,8 +28,11 @@ end
 
 (** Type of the [value] member of {!Rule_meta_entry.t}. *)
 module Rule_meta_entry_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"boolean"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Bool of bool
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -126,8 +129,10 @@ end
 
 (** Selects namespaces. Repeat the parameter to select multiple namespaces (for example, namespace=foo&namespace=bar). *)
 module List_namespace : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"items":{"type":"string"},"maxItems":50,"type":"array"}]. *)
+  type t =
+    | String of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -135,8 +140,10 @@ end
 
 (** Selects paths with exact-match semantics. Omit the parameter to return rules from all paths. Pass an empty string (path=) to return only rules with an empty or uncategorized path. Pass a value (for example, path=yara) to match that exact path. Repeat the parameter (for example, path=yara&path=expr) to OR-match multiple paths with SQL [IN (...)] semantics. The [recursive] flag affects only customer-account namespace selection. *)
 module List_path : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"items":{"type":"string"},"maxItems":50,"type":"array"}]. *)
+  type t =
+    | String of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -179,7 +186,7 @@ end
 (** Type of the [action_config] member of {!Rule_action.t}. *)
 module Rule_action_action_config_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}], [{"items":{"type":"string"},"type":"array"}], [{"additionalProperties":{"type":"string"},"type":"object"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -224,8 +231,11 @@ end
 
 (** Type of the [value] member of {!Meta_input_entry.t}. *)
 module Meta_input_entry_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"maxLength":10000,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

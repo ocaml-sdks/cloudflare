@@ -152,10 +152,139 @@ module Telemetry_event_metadata : sig
   (** JSON codec. *)
 end
 
+(** Type of the [eventType] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_event_type : sig
+  type t =
+    | Fetch
+    | Scheduled
+    | Alarm
+    | Cron
+    | Queue
+    | Email
+    | Tail
+    | Rpc
+    | Jsrpc
+    | Websocket
+    | Workflow
+    | Unknown
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [executionModel] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_execution_model : sig
+  type t =
+    | Durable_object
+    | Stateless
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [gateway] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_gateway : sig
+  type t = { request_id : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [preview] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_preview : sig
+  type t = { id : string option; name : string option; slug : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [scriptVersion] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_script_version : sig
+  type t = { id : string option; message : string option; tag : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Telemetry_event_workers.t}. *)
+module Telemetry_event_workers_1 : sig
+  type t = {
+    durable_object_id : string option;
+    entrypoint : string option;
+    event : Jsont.json option;
+    event_type : Telemetry_event_workers_1_event_type.t;
+    execution_model : Telemetry_event_workers_1_execution_model.t option;
+    gateway : Telemetry_event_workers_1_gateway.t option;
+    outcome : string option;
+    preview : Telemetry_event_workers_1_preview.t option;
+    request_id : string option;
+    script_name : string;
+    script_version : Telemetry_event_workers_1_script_version.t option;
+    span_id : string option;
+    trace_id : string option;
+    truncated : bool option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [diagnosticsChannelEvents] member of {!Telemetry_event_workers_2.t}. *)
+module Telemetry_event_workers_2_diagnostics_channel_events_item : sig
+  type t = { channel : string; message : string; timestamp : float }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Telemetry_event_workers.t}. *)
+module Telemetry_event_workers_2 : sig
+  type t = {
+    cpu_time_ms : float;
+    diagnostics_channel_events :
+      Telemetry_event_workers_2_diagnostics_channel_events_item.t list option;
+    dispatch_namespace : string option;
+    durable_object_id : string option;
+    entrypoint : string option;
+    event : Jsont.json option;
+    event_type : Telemetry_event_workers_1_event_type.t;
+    execution_model : Telemetry_event_workers_1_execution_model.t option;
+    gateway : Telemetry_event_workers_1_gateway.t option;
+    outcome : string;
+    preview : Telemetry_event_workers_1_preview.t option;
+    request_id : string option;
+    script_name : string;
+    script_version : Telemetry_event_workers_1_script_version.t option;
+    span_id : string option;
+    trace_id : string option;
+    truncated : bool option;
+    wall_time_ms : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. *)
 module Telemetry_event_workers : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"durableObjectId":{"type":"string"},"entrypoint":{"type":"string"},"event":{"type":"object","additionalProperties":true},"eventType":{"type":"string","enum":["fetch","scheduled","alarm","cron","queue","email","tail","rpc","jsrpc","websocket","workflow","unknown"]},"executionModel":{"type":"string","enum":["durableObject","stateless"]},"gateway":{"type":"object","additionalProperties":true,"properties":{"requestId":{"type":"string"}},"required":["requestId"]},"outcome":{"type":"string"},"preview":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"slug":{"type":"string"}}},"requestId":{"type":"string"},"scriptName":{"type":"string"},"scriptVersion":{"type":"object","properties":{"id":{"type":"string"},"message":{"type":"string"},"tag":{"type":"string"}}},"spanId":{"type":"string"},"traceId":{"type":"string"},"truncated":{"type":"boolean"}},"required":["scriptName","eventType"],"type":"object"}], [{"properties":{"cpuTimeMs":{"type":"number"},"diagnosticsChannelEvents":{"type":"array","items":{"properties":{"channel":{"type":"string"},"message":{"type":"string"},"timestamp":{"type":"number"}},"required":["timestamp","channel","message"],"type":"object"}},"dispatchNamespace":{"type":"string"},"durableObjectId":{"type":"string"},"entrypoint":{"type":"string"},"event":{"type":"object","additionalProperties":true},"eventType":{"type":"string","enum":["fetch","scheduled","alarm","cron","queue","email","tail","rpc","jsrpc","websocket","workflow","unknown"]},"executionModel":{"type":"string","enum":["durableObject","stateless"]},"gateway":{"type":"object","additionalProperties":true,"properties":{"requestId":{"type":"string"}},"required":["requestId"]},"outcome":{"type":"string"},"preview":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"slug":{"type":"string"}}},"requestId":{"type":"string"},"scriptName":{"type":"string"},"scriptVersion":{"type":"object","properties":{"id":{"type":"string"},"message":{"type":"string"},"tag":{"type":"string"}}},"spanId":{"type":"string"},"traceId":{"type":"string"},"truncated":{"type":"boolean"},"wallTimeMs":{"type":"number"}},"required":["scriptName","outcome","eventType","wallTimeMs","cpuTimeMs"],"type":"object"}]. *)
+  type t =
+    | Telemetry_event_workers_1 of Telemetry_event_workers_1.t
+    | Telemetry_event_workers_2 of Telemetry_event_workers_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -163,8 +292,10 @@ end
 
 (** Raw log payload. May be a string or a structured object depending on how the log was emitted. *)
 module Telemetry_event_source : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"additionalProperties":true,"type":"object"}]. *)
+  type t =
+    | String of string
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

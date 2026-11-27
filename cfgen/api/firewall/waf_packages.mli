@@ -8,20 +8,61 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
-module Package_response_collection : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [api-response-collection], [{"properties":{"result":{"type":"array","items":{"$ref":"#/components/schemas/firewall_package"}}},"type":"object"}]. *)
+(** Type of the [errors] member of {!Api_response_collection.t}. *)
+module Messages_item : sig
+  type t = { code : int; message : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** The direction used to sort returned packages. *)
-module List_direction : sig
+(** Type of the [result_info] member of {!Api_response_collection.t}. *)
+module Result_info : sig
+  type t = {
+    count : float option;
+        (** Defines the total number of results for the requested service.
+
+Example: [1]. *)
+    page : float option;
+        (** Defines the current page within paginated list of results.
+
+Example: [1]. *)
+    per_page : float option;
+        (** Defines the number of results per page of results.
+
+Example: [20]. *)
+    total_count : float option;
+        (** Defines the total results available without any search parameters.
+
+Example: [2000]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Package_response_collection.t}. *)
+module Api_response_collection : sig
+  type t = {
+    errors : Messages_item.t list;  (** Example: [[]]. *)
+    messages : Messages_item.t list;  (** Example: [[]]. *)
+    result : Jsont.json list option;
+    success : bool;
+        (** Defines whether the API call was successful.
+
+Example: [true]. *)
+    result_info : Result_info.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode ([anomaly] value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode ([traditional] value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). *)
+module Detection_mode : sig
   type t =
-    | Asc
-    | Desc
+    | Anomaly
+    | Traditional
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -34,18 +75,31 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** When set to [all], all the search requirements must match. When set to [any], only one of the search requirements has to match. *)
-module List_match : sig
-  type t =
-    | Any
-    | All
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
+(** An alternative of {!Package.t}. *)
+module Package_definition : sig
+  type t = {
+    description : string;
+        (** A summary of the purpose/function of the WAF package.
 
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
+Example: [null]. *)
+    detection_mode : Detection_mode.t;
+        (** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode ([anomaly] value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode ([traditional] value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action).
 
-  val of_string : string -> t
+Example: [traditional]. *)
+    id : string;
+        (** Defines an identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    name : string;  (** The name of the WAF package.
+
+Example: [USER]. *)
+    status : string option;
+        (** When set to [active], indicates that the WAF package will be applied to the zone. *)
+    zone_id : string;
+        (** Defines an identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -88,19 +142,6 @@ module Sensitivity : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-edit}. *)
-module Edit_body : sig
-  type t = {
-    action_mode : Action_mode.t option;
-        (** The default action performed by the rules in the WAF package. *)
-    sensitivity : Sensitivity.t option;
-        (** The sensitivity of the WAF package. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-edit}. *)
 module Anomaly_package : sig
   type t = {
@@ -129,6 +170,84 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     action_mode : Action_mode.t;
         (** The default action performed by the rules in the WAF package. *)
     sensitivity : Sensitivity.t;  (** The sensitivity of the WAF package. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [result] member of {!Package_response_collection_2.t}. *)
+module Package : sig
+  type t =
+    | Package_definition of Package_definition.t  (** Traditional WAF package *)
+    | Anomaly_package of Anomaly_package.t
+        (** Anomaly detection WAF package (OWASP) *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Package_response_collection.t}. *)
+module Package_response_collection_2 : sig
+  type t = { result : Package.t list option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Response of {!val-list}. *)
+module Package_response_collection : sig
+  type t =
+    | Api_response_collection of Api_response_collection.t
+    | Package_response_collection_2 of Package_response_collection_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The direction used to sort returned packages. *)
+module List_direction : sig
+  type t =
+    | Asc
+    | Desc
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** When set to [all], all the search requirements must match. When set to [any], only one of the search requirements has to match. *)
+module List_match : sig
+  type t =
+    | Any
+    | All
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
+  type t = {
+    action_mode : Action_mode.t option;
+        (** The default action performed by the rules in the WAF package. *)
+    sensitivity : Sensitivity.t option;
+        (** The sensitivity of the WAF package. *)
   }
 
   val jsont : t Jsont.t

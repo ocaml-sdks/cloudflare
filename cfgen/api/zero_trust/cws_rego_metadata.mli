@@ -8,10 +8,18 @@
 
 (** {1 Types} *)
 
+module Json_value : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [any JSON value]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [data] member of {!Rego_metadata.t}. *)
 module Json_document : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":{"$ref":"#/components/schemas/cws_JSONValue"},"type":"object"}], [{"items":{"$ref":"#/components/schemas/cws_JSONValue"},"type":"array"}], [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

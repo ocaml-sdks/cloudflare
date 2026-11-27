@@ -121,10 +121,173 @@ module Livestreaming_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Storage_config = struct
-  type t = Jsont.json
+module Storage_config_1 = struct
+  type t = { type_ : Jsont.json option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Storage_config_1" (fun type_ -> { type_ })
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Storage_config_2 = struct
+  type t = {
+    access_key : Jsont.json;
+    region : Jsont.json;
+    secret : Jsont.json;
+    type_ : Jsont.json option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Storage_config_2"
+      (fun access_key region secret type_ ->
+        { access_key; region; secret; type_ })
+    |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
+        r.access_key)
+    |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Storage_config_3 = struct
+  type t = {
+    access_key : Jsont.json;
+    region : Jsont.json;
+    type_ : Jsont.json option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Storage_config_3" (fun access_key region type_ ->
+        { access_key; region; type_ })
+    |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
+        r.access_key)
+    |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Storage_config_4 = struct
+  type case = KEY | PASSWORD | Other of Jsont.json
+
+  type t = {
+    access_key : Jsont.json;
+    region : Jsont.json;
+    type_ : Jsont.json option;
+    auth_method : case;
+  }
+
+  let jsont =
+    let known = [ "KEY"; "PASSWORD" ] in
+    let norm s = if Stdlib.List.mem s known then s else "" in
+    (* All unknown tags compare equal, so that [case_other] catches them. *)
+    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let case_KEY =
+      Jsont.Object.Case.map "KEY"
+        (Jsont.Object.map ~kind:"KEY" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> KEY)
+    in
+    let case_PASSWORD =
+      Jsont.Object.Case.map "PASSWORD"
+        (Jsont.Object.map ~kind:"PASSWORD" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> PASSWORD)
+    in
+    let case_other =
+      Jsont.Object.Case.map ""
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other j)
+    in
+    Jsont.Object.map ~kind:"Storage_config_4"
+      (fun access_key region type_ auth_method ->
+        { access_key; region; type_; auth_method })
+    |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
+        r.access_key)
+    |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.case_mem "auth_method" Jsont.string ~tag_compare
+         ~enc:(fun (r : t) -> r.auth_method)
+         ~enc_case:(function
+           | KEY -> Jsont.Object.Case.value case_KEY ()
+           | PASSWORD -> Jsont.Object.Case.value case_PASSWORD ()
+           | Other j -> Jsont.Object.Case.value case_other j)
+         Jsont.Object.Case.
+           [ make case_KEY; make case_PASSWORD; make case_other ]
+    |> Jsont.Object.finish
+end
+
+module Storage_config_5 = struct
+  type t = { type_ : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Storage_config_5" (fun type_ -> { type_ })
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Storage_config = struct
+  type t =
+    | Storage_config_1 of Storage_config_1.t
+    | Storage_config_2 of Storage_config_2.t
+    | Storage_config_3 of Storage_config_3.t
+    | Storage_config_4 of Storage_config_4.t
+    | Storage_config_5 of Storage_config_5.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "type" ], []))
+            Storage_config_1.jsont
+            (fun x -> Storage_config_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "access_key"; "region"; "secret"; "type" ],
+                 [ "access_key"; "secret"; "region" ] ))
+            Storage_config_2.jsont
+            (fun x -> Storage_config_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "access_key"; "region"; "type" ], [ "access_key"; "region" ]))
+            Storage_config_3.jsont
+            (fun x -> Storage_config_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "access_key"; "region"; "type" ], [ "access_key"; "region" ]))
+            Storage_config_4.jsont
+            (fun x -> Storage_config_4 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "type" ], []))
+            Storage_config_5.jsont
+            (fun x -> Storage_config_5 x);
+        ]
+    in
+    let enc = function
+      | Storage_config_1 x ->
+          Cloudflare_runtime.Untagged.encode Storage_config_1.jsont x
+      | Storage_config_2 x ->
+          Cloudflare_runtime.Untagged.encode Storage_config_2.jsont x
+      | Storage_config_3 x ->
+          Cloudflare_runtime.Untagged.encode Storage_config_3.jsont x
+      | Storage_config_4 x ->
+          Cloudflare_runtime.Untagged.encode Storage_config_4.jsont x
+      | Storage_config_5 x ->
+          Cloudflare_runtime.Untagged.encode Storage_config_5.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Storage_config" ~dec ~enc Jsont.json
 end
 
 module Video_config_codec = struct

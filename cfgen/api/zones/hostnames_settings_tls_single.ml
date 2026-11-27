@@ -2,10 +2,68 @@
 
 [@@@warning "-30"]
 
-module Value = struct
-  type t = Jsont.json
+module Value_2 = struct
+  type t = M1_0 | M1_1 | M1_2 | M1_3 | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "1.0" -> M1_0
+    | "1.1" -> M1_1
+    | "1.2" -> M1_2
+    | "1.3" -> M1_3
+    | s -> Other s
+
+  let to_string = function
+    | M1_0 -> "1.0"
+    | M1_1 -> "1.1"
+    | M1_2 -> "1.2"
+    | M1_3 -> "1.3"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Value_2" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Value_3 = struct
+  type t = On | Off | Other of string
+
+  let of_string = function "on" -> On | "off" -> Off | s -> Other s
+  let to_string = function On -> "on" | Off -> "off" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Value_3" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Value = struct
+  type t =
+    | List of string list
+    | Value_2 of Value_2.t
+    | Value_3 of Value_3.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "1.0"; "1.1"; "1.2"; "1.3" ])
+            Value_2.jsont
+            (fun x -> Value_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Value_3.jsont
+            (fun x -> Value_3 x);
+        ]
+    in
+    let enc = function
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Value_2 x -> Cloudflare_runtime.Untagged.encode Value_2.jsont x
+      | Value_3 x -> Cloudflare_runtime.Untagged.encode Value_3.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Value" ~dec ~enc Jsont.json
 end
 
 module Setting_object = struct

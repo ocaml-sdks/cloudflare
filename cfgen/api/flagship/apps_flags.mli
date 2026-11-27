@@ -11,7 +11,7 @@
 (** Type of the [context] member of {!Evaluate_body.t}. *)
 module Json_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}], [{"additionalProperties":{"$ref":"#/components/schemas/flagship_JsonValue"},"type":"object"}], [{"items":{"$ref":"#/components/schemas/flagship_JsonValue"},"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -31,8 +31,11 @@ end
 
 (** Type of the [metadata] member of {!Evaluation_result.t}. *)
 module Evaluation_result_metadata_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"boolean"}], [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | Bool of bool
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -76,10 +79,168 @@ module Evaluation_result : sig
   (** JSON codec. *)
 end
 
+(** Type of the [operator] member of {!Base_condition.t}. *)
+module Base_condition_operator : sig
+  type t =
+    | Equals
+    | Not_equals
+    | Greater_than
+    | Less_than
+    | Greater_than_or_equals
+    | Less_than_or_equals
+    | Contains
+    | Starts_with
+    | Ends_with
+    | In
+    | Not_in
+    | Has
+    | Not_has
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [clauses] member of {!Logical_condition4.t}. *)
+module Base_condition : sig
+  type t = {
+    attribute : string;
+    operator : Base_condition_operator.t;
+    value : Json_value.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [logical_operator] member of {!Logical_condition4.t}. *)
+module Logical_condition4_logical_operator : sig
+  type t =
+    | AND
+    | OR
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Condition4.t}. *)
+module Logical_condition4 : sig
+  type t = {
+    clauses : Base_condition.t list;
+    logical_operator : Logical_condition4_logical_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [clauses] member of {!Logical_condition3.t}. *)
+module Condition4 : sig
+  type t =
+    | Base_condition of Base_condition.t
+    | Logical_condition4 of Logical_condition4.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Condition3.t}. *)
+module Logical_condition3 : sig
+  type t = {
+    clauses : Condition4.t list;
+    logical_operator : Logical_condition4_logical_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [clauses] member of {!Logical_condition2.t}. *)
+module Condition3 : sig
+  type t =
+    | Base_condition of Base_condition.t
+    | Logical_condition3 of Logical_condition3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Condition2.t}. *)
+module Logical_condition2 : sig
+  type t = {
+    clauses : Condition3.t list;
+    logical_operator : Logical_condition4_logical_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [clauses] member of {!Logical_condition1.t}. *)
+module Condition2 : sig
+  type t =
+    | Base_condition of Base_condition.t
+    | Logical_condition2 of Logical_condition2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Condition1.t}. *)
+module Logical_condition1 : sig
+  type t = {
+    clauses : Condition2.t list;
+    logical_operator : Logical_condition4_logical_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [clauses] member of {!Logical_condition.t}. *)
+module Condition1 : sig
+  type t =
+    | Base_condition of Base_condition.t
+    | Logical_condition1 of Logical_condition1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Condition.t}. *)
+module Logical_condition : sig
+  type t = {
+    clauses : Condition1.t list;
+    logical_operator : Logical_condition4_logical_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [conditions] member of {!Rule.t}. *)
 module Condition : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [BaseCondition], [LogicalCondition]. *)
+  type t =
+    | Base_condition of Base_condition.t
+    | Logical_condition of Logical_condition.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

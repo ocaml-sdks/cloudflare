@@ -40,10 +40,55 @@ module Export_jurisdiction : sig
   (** JSON codec. *)
 end
 
+(** Type of the [params] member of {!Query.t}. *)
+module Query_param : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [queries] member of {!Query_by_id.t}. *)
+module Query : sig
+  type t = {
+    params : Query_param.t list option;
+        (** Values bound to the [?] placeholders in [sql], in order. *)
+    sql : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Query_body.t}. *)
+module Query_by_id : sig
+  type t = { durable_object_id : string; queries : Query.t list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Query_body.t}. *)
+module Query_by_name : sig
+  type t = {
+    durable_object_name : string;
+    jurisdiction : Export_jurisdiction.t;
+    queries : Query.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-query}. *)
 module Query_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [query-by-id], [query-by-name]. *)
+  type t =
+    | Query_by_id of Query_by_id.t
+    | Query_by_name of Query_by_name.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -59,8 +104,11 @@ end
 
 (** A SQLite value. Blobs are returned as arrays of byte values. *)
 module Query_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"type":"number"}], [{"items":{"type":"integer"},"type":"array"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | List of int list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

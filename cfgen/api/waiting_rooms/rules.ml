@@ -65,10 +65,74 @@ module Create_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Rule_position = struct
-  type t = Jsont.json
+module Rule_position_1 = struct
+  type t = { index : int option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Rule_position_1" (fun index -> { index })
+    |> Jsont.Object.mem "index" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rule_position_2 = struct
+  type t = { before : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rule_position_2" (fun before -> { before })
+    |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.before)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rule_position_3 = struct
+  type t = { after : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rule_position_3" (fun after -> { after })
+    |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.after)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rule_position = struct
+  type t =
+    | Rule_position_1 of Rule_position_1.t
+    | Rule_position_2 of Rule_position_2.t
+    | Rule_position_3 of Rule_position_3.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "index" ], []))
+            Rule_position_1.jsont
+            (fun x -> Rule_position_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "before" ], []))
+            Rule_position_2.jsont
+            (fun x -> Rule_position_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "after" ], []))
+            Rule_position_3.jsont
+            (fun x -> Rule_position_3 x);
+        ]
+    in
+    let enc = function
+      | Rule_position_1 x ->
+          Cloudflare_runtime.Untagged.encode Rule_position_1.jsont x
+      | Rule_position_2 x ->
+          Cloudflare_runtime.Untagged.encode Rule_position_2.jsont x
+      | Rule_position_3 x ->
+          Cloudflare_runtime.Untagged.encode Rule_position_3.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Rule_position" ~dec ~enc Jsont.json
 end
 
 module Patch_rule = struct

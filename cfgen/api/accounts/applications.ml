@@ -178,10 +178,74 @@ module Application_list_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Create_application_request = struct
+module Create_application_request_1_hostnames = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Create_application_request_1 = struct
+  type t = { hostnames : Create_application_request_1_hostnames.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_application_request_1" (fun hostnames ->
+        { hostnames })
+    |> Jsont.Object.mem "hostnames" Create_application_request_1_hostnames.jsont
+         ~enc:(fun (r : t) -> r.hostnames)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_application_request_2_ip_subnets = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Create_application_request_2 = struct
+  type t = { ip_subnets : Create_application_request_2_ip_subnets.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_application_request_2" (fun ip_subnets ->
+        { ip_subnets })
+    |> Jsont.Object.mem "ip_subnets"
+         Create_application_request_2_ip_subnets.jsont ~enc:(fun (r : t) ->
+           r.ip_subnets)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_application_request = struct
+  type t =
+    | Create_application_request_1 of Create_application_request_1.t
+    | Create_application_request_2 of Create_application_request_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "hostnames" ], [ "hostnames" ]))
+            Create_application_request_1.jsont
+            (fun x -> Create_application_request_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "ip_subnets" ], [ "ip_subnets" ]))
+            Create_application_request_2.jsont
+            (fun x -> Create_application_request_2 x);
+        ]
+    in
+    let enc = function
+      | Create_application_request_1 x ->
+          Cloudflare_runtime.Untagged.encode Create_application_request_1.jsont
+            x
+      | Create_application_request_2 x ->
+          Cloudflare_runtime.Untagged.encode Create_application_request_2.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_application_request" ~dec ~enc Jsont.json
 end
 
 module Application = struct

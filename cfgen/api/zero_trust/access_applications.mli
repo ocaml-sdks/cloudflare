@@ -8,10 +8,3143 @@
 
 (** {1 Types} *)
 
+(** Type of the [created_at] member of {!App_response_end_user_application.t}. *)
+module Created_at : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [updated_at] member of {!App_response_end_user_application.t}. *)
+module Updated_at : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [overrides] member of {!End_user_destinations_item.t}. *)
+module Destination_overrides_item : sig
+  type t = {
+    behavior : string;  (** The behavior to apply to matching requests. *)
+    path_pattern : string;
+        (** The request path pattern to match. Wildcards ([*]) are supported, but each path segment may have at most one wildcard. Unlike the [uri] in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
+
+Example: [/health/*]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module End_user_public_destination : sig
+  type t = {
+    uri : string;  (** The public hostname and optional path to secure. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"public\"] in {!End_user_destinations_item.t}."]
+
+module End_user_worker_destination : sig
+  type t = {
+    worker_id : string;  (** The ID of the Cloudflare Worker to secure. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"worker\"] in {!End_user_destinations_item.t}."]
+
+module End_user_preview_worker_destination : sig
+  type t = {
+    worker_id : string;
+        (** The ID of the Cloudflare Worker whose previews to secure. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"preview_worker\"] in \
+   {!End_user_destinations_item.t}."]
+
+(** Type of the [destinations] member of {!App_response_end_user_application.t}. *)
+module End_user_destinations_item : sig
+  type case =
+    | Public of End_user_public_destination.t
+    | Worker of End_user_worker_destination.t
+    | Preview_worker of End_user_preview_worker_destination.t
+    | All_workers
+    | All_preview_workers
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated. Holds
+            the object's other members; the [type] value itself is not kept. *)
+
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    type_ : case;  (** The member [type] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Settings for OAuth dynamic client registration. *)
+module End_user_oauth_configuration_dynamic_client_registration : sig
+  type t = {
+    allow_any_on_localhost : bool option;
+        (** Allows any client with redirect URIs on localhost. *)
+    allow_any_on_loopback : bool option;
+        (** Allows any client with redirect URIs on 127.0.0.1. *)
+    allowed_uris : string list option;
+        [@ocaml.doc
+          "The URIs that are allowed as redirect URIs for dynamically \
+           registered clients. HTTP and HTTPS paths may end in [/*] to match \
+           all sub-paths. Custom-scheme URIs must be explicitly configured and \
+           match exactly.\n\n\
+           Example: \
+           [[\"https://example.com/callback\",\"com.example.app:/oauth/callback\"]]."]
+    enabled : bool option;
+        (** Whether dynamic client registration is enabled. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Settings for OAuth grant behavior. *)
+module End_user_oauth_configuration_grant : sig
+  type t = {
+    access_token_lifetime : string option;
+        (** The lifetime of the access token. Must be in the format [300ms] or [2h45m]. Valid time units are ns, us (or µs), ms, s, m, h.
+
+Example: [5m]. *)
+    session_duration : string option;
+        (** The duration of the OAuth session. Must be in the format [300ms] or [2h45m]. Valid time units are ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+module End_user_oauth_configuration : sig
+  type t = {
+    dynamic_client_registration :
+      End_user_oauth_configuration_dynamic_client_registration.t option;
+        (** Settings for OAuth dynamic client registration. *)
+    enabled : bool option;
+        (** Managed OAuth is required for end user applications and cannot be disabled. *)
+    grant : End_user_oauth_configuration_grant.t option;
+        (** Settings for OAuth grant behavior. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_end_user_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An end user application is a public self-hosted application backed by exactly one organization-owned user population. End user applications use a canonical allow-everyone policy and do not support custom policies, SCIM configuration, MFA configuration, or private destinations. *)
+module App_response_end_user_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    destinations : End_user_destinations_item.t list option;
+        (** Public hostname and Workers destinations secured by Access. *)
+    domain : string option;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : End_user_oauth_configuration.t;
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    type_ : App_response_end_user_application_type.t;
+    user_populations : string list;
+        (** The single user population associated with this application. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [allowed_methods] member of {!Cors_headers.t}. *)
+module Allowed_methods_item : sig
+  type t =
+    | GET
+    | POST
+    | HEAD
+    | PUT
+    | DELETE
+    | CONNECT
+    | OPTIONS
+    | TRACE
+    | PATCH
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [cors_headers] member of {!App_response_self_hosted_application.t}. *)
+module Cors_headers : sig
+  type t = {
+    allow_all_headers : bool option;
+        (** Allows all HTTP request headers.
+
+Example: [true]. *)
+    allow_all_methods : bool option;  (** Allows all HTTP request methods. *)
+    allow_all_origins : bool option;  (** Allows all origins. *)
+    allow_credentials : bool option;
+        (** When set to [true], includes credentials (cookies, authorization headers, or TLS client certificates) with requests. *)
+    allowed_headers : string list option;  (** Allowed HTTP request headers. *)
+    allowed_methods : Allowed_methods_item.t list option;
+        [@ocaml.doc "Allowed HTTP request methods.\n\nExample: [[\"GET\"]]."]
+    allowed_origins : string list option;
+        [@ocaml.doc "Allowed origins.\n\nExample: [[\"https://example.com\"]]."]
+    max_age : float option;
+        (** The maximum number of seconds the results of a preflight request can be cached.
+
+Example: [-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A public hostname that Access will secure. Public destinations support sub-domain and path. Wildcard '*' can be used in the definition. *)
+module Destinations_item_Public : sig
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    uri : string option;
+        (** The URI of the destination. Public destinations' URIs can include a domain and path with {{:https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/} wildcards}. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. *)
+module Destinations_item_Private_l4_protocol : sig
+  type t =
+    | Tcp
+    | Udp
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Private destination *)
+module Destinations_item_Private : sig
+  type t = {
+    cidr : string option;
+        (** The CIDR range of the destination. Single IPs will be computed as /32. *)
+    hostname : string option;
+        (** The hostname of the destination. Matches a valid SNI served by an HTTPS origin. *)
+    l4_protocol : Destinations_item_Private_l4_protocol.t option;
+        (** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. *)
+    port_range : string option;
+        (** The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match. *)
+    vnet_id : string option;
+        (** The VNET ID to match the destination. When omitted, all VNETs will match. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal. *)
+module Destinations_item_Via_mcp_server_portal : sig
+  type t = {
+    mcp_server_id : string option;
+        (** The MCP server id configured in ai-controls. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A specific Cloudflare Worker that Access will secure. All requests routed to the specified Worker, including its preview deployments, will be protected. The [preview_worker] and [public] destination types takes precedence, so you can create separate applications to override the policies for the Worker's previews or specific paths. *)
+module Destinations_item_Worker : sig
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    worker_id : string;
+        (** The ID of the Cloudflare Worker to protect with Access. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A specific Cloudflare Worker whose preview deployments Access will secure. Only requests routed to the preview deployments of the specified Worker will be protected. The [public] destination type takes precedence, so you can create separate applications to override the policies for specific paths. *)
+module Destinations_item_Preview_worker : sig
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+    worker_id : string;
+        (** The ID of the Cloudflare Worker whose preview deployments to protect with Access. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Protects all Cloudflare Workers on the account with Access, including their preview deployments. At most one destination of this type can exist per account. The [worker], [preview_worker], [all_preview_workers], and [public] destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. *)
+module Destinations_item_All_workers : sig
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Protects the preview deployments of all Cloudflare Workers on the account with Access. At most one destination of this type can exist per account. The [worker], [preview_worker], and [public] destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. *)
+module Destinations_item_All_preview_workers : sig
+  type t = {
+    overrides : Destination_overrides_item.t list option;
+        (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [destinations] member of {!App_response_self_hosted_application.t}. *)
+module Destinations_item : sig
+  type case =
+    | Public of Destinations_item_Public.t
+    | Private of Destinations_item_Private.t
+    | Via_mcp_server_portal of Destinations_item_Via_mcp_server_portal.t
+    | Worker of Destinations_item_Worker.t
+    | Preview_worker of Destinations_item_Preview_worker.t
+    | All_workers of Destinations_item_All_workers.t
+    | All_preview_workers of Destinations_item_All_preview_workers.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated. Holds
+            the object's other members; the [type] value itself is not kept. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [allowed_authenticators] member of {!Mfa_config.t}. *)
+module Mfa_config_allowed_authenticators_item : sig
+  type t =
+    | Totp
+    | Biometrics
+    | Security_key
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configures multi-factor authentication (MFA) settings. *)
+module Mfa_config : sig
+  type t = {
+    allowed_authenticators :
+      Mfa_config_allowed_authenticators_item.t list option;
+        [@ocaml.doc
+          "Lists the MFA methods that users can authenticate with.\n\n\
+           Example: [[\"totp\",\"biometrics\",\"security_key\"]]."]
+    mfa_disabled : bool option;
+        (** Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
+
+Example: [false]. *)
+    session_duration : string option;
+        (** Defines the duration of an MFA session. Must be in minutes (m) or hours (h). Minimum: 0m. Maximum: 720h (30 days). Examples:[5m] or [24h].
+
+Example: [24h]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+module Oauth_configuration : sig
+  type t = {
+    dynamic_client_registration :
+      End_user_oauth_configuration_dynamic_client_registration.t option;
+        (** Settings for OAuth dynamic client registration. *)
+    enabled : bool option;
+        (** Whether the OAuth configuration is enabled for this application. When set to [false], Access will not handle OAuth for this application. Defaults to [true] if omitted. *)
+    grant : End_user_oauth_configuration_grant.t option;
+        (** Settings for OAuth grant behavior. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_http_basic : sig
+  type t = {
+    password : string;
+        (** Password used to authenticate with the remote SCIM service. *)
+    scheme : string;
+        (** The authentication scheme to use when making SCIM requests to this application. *)
+    user : string;
+        (** User name used to authenticate with the remote SCIM service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring OAuth Bearer Token authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_oauth_bearer_token : sig
+  type t = {
+    scheme : string;
+        (** The authentication scheme to use when making SCIM requests to this application. *)
+    token : string;
+        (** Token used to authenticate with the remote SCIM service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring OAuth 2 authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_oauth2 : sig
+  type t = {
+    authorization_url : string;
+        (** URL used to generate the auth code used during token generation. *)
+    client_id : string;
+        (** Client ID used to authenticate when generating a token for authenticating with the remote SCIM service. *)
+    client_secret : string;
+        (** Secret used to authenticate when generating a token for authenticating with the remove SCIM service. *)
+    scheme : string;
+        (** The authentication scheme to use when making SCIM requests to this application. *)
+    scopes : string list option;
+        (** The authorization scopes to request when generating the token used to authenticate with the remove SCIM service. *)
+    token_url : string;
+        (** URL used to generate the token used to authenticate with the remote SCIM service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring Access Service Token authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_access_service_token : sig
+  type t = {
+    client_id : string;
+        (** Client ID of the Access service token used to authenticate with the remote service. *)
+    client_secret : string;
+        (** Client secret of the Access service token used to authenticate with the remote service. *)
+    scheme : string;
+        (** The authentication scheme to use when making SCIM requests to this application. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_http_basic_2 : sig
+  type t = {
+    password : string;
+        (** Password used to authenticate with the remote SCIM service. *)
+    user : string;
+        (** User name used to authenticate with the remote SCIM service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring OAuth Bearer Token authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_oauth_bearer_token_2 : sig
+  type t = {
+    token : string;
+        (** Token used to authenticate with the remote SCIM service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring OAuth 2 authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_oauth2_2 : sig
+  type t = {
+    authorization_url : string;
+        (** URL used to generate the auth code used during token generation. *)
+    client_id : string;
+        (** Client ID used to authenticate when generating a token for authenticating with the remote SCIM service. *)
+    client_secret : string;
+        (** Secret used to authenticate when generating a token for authenticating with the remove SCIM service. *)
+    scopes : string list option;
+        (** The authorization scopes to request when generating the token used to authenticate with the remove SCIM service. *)
+    token_url : string;
+        (** URL used to generate the token used to authenticate with the remote SCIM service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Attributes for configuring Access Service Token authentication scheme for SCIM provisioning to an application. *)
+module Scim_config_authentication_access_service_token_2 : sig
+  type t = {
+    client_id : string;
+        (** Client ID of the Access service token used to authenticate with the remote service. *)
+    client_secret : string;
+        (** Client secret of the Access service token used to authenticate with the remote service. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Scim_config_authentication.t}. *)
+module Scim_config_single_authentication : sig
+  type case =
+    | Httpbasic of Scim_config_authentication_http_basic_2.t
+    | Oauthbearertoken of Scim_config_authentication_oauth_bearer_token_2.t
+    | Oauth2 of Scim_config_authentication_oauth2_2.t
+    | Access_service_token of
+        Scim_config_authentication_access_service_token_2.t
+    | Other of Jsont.json
+        (** A [scheme] that was not known when these bindings were generated. Holds
+            the object's other members; the [scheme] value itself is not kept. *)
+
+  type t = { scheme : case  (** The member [scheme] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [authentication] member of {!Scim_config.t}. *)
+module Scim_config_authentication : sig
+  type t =
+    | Scim_config_authentication_http_basic of
+        Scim_config_authentication_http_basic.t
+        (** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. *)
+    | Scim_config_authentication_oauth_bearer_token of
+        Scim_config_authentication_oauth_bearer_token.t
+        (** Attributes for configuring OAuth Bearer Token authentication scheme for SCIM provisioning to an application. *)
+    | Scim_config_authentication_oauth2 of Scim_config_authentication_oauth2.t
+        (** Attributes for configuring OAuth 2 authentication scheme for SCIM provisioning to an application. *)
+    | Scim_config_authentication_access_service_token of
+        Scim_config_authentication_access_service_token.t
+        (** Attributes for configuring Access Service Token authentication scheme for SCIM provisioning to an application. *)
+    | List of Scim_config_single_authentication.t list
+        (** Multiple authentication schemes *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Whether or not this mapping applies to creates, updates, or deletes. *)
+module Scim_config_mapping_operations : sig
+  type t = {
+    create : bool option;
+        (** Whether or not this mapping applies to create (POST) operations. *)
+    delete : bool option;
+        (** Whether or not this mapping applies to DELETE operations. *)
+    update : bool option;
+        (** Whether or not this mapping applies to update (PATCH/PUT) operations. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The level of adherence to outbound resource schemas when provisioning to this mapping. ‘Strict’ removes unknown values, while ‘passthrough’ passes unknown values to the target. *)
+module Scim_config_mapping_strictness : sig
+  type t =
+    | Strict
+    | Passthrough
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Transformations and filters applied to resources before they are provisioned in the remote SCIM service. *)
+module Scim_config_mapping : sig
+  type t = {
+    enabled : bool option;  (** Whether or not this mapping is enabled. *)
+    filter : string option;
+        [@ocaml.doc
+          "A {{:https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2.2} \
+           SCIM filter expression} that matches resources that should be \
+           provisioned to this application.\n\n\
+           Example: [title pr or userType eq \"Intern\"]."]
+    operations : Scim_config_mapping_operations.t option;
+        (** Whether or not this mapping applies to creates, updates, or deletes. *)
+    schema : string;
+        (** Which SCIM resource type this mapping applies to.
+
+Example: [urn:ietf:params:scim:schemas:core:2.0:User]. *)
+    strictness : Scim_config_mapping_strictness.t option;
+        (** The level of adherence to outbound resource schemas when provisioning to this mapping. ‘Strict’ removes unknown values, while ‘passthrough’ passes unknown values to the target. *)
+    transform_jsonata : string option;
+        (** A {{:https://jsonata.org/} JSONata} expression that transforms the resource before provisioning it in the application.
+
+Example: [$merge([$, {'userName': $substringBefore($.userName, '@') & '+test@' & $substringAfter($.userName, '@')}])]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+module Scim_config : sig
+  type t = {
+    authentication : Scim_config_authentication.t option;
+    deactivate_on_delete : bool option;
+        (** If false, propagates DELETE requests to the target application for SCIM resources. If true, sets 'active' to false on the SCIM resource. Note: Some targets do not support DELETE operations. *)
+    enabled : bool option;
+        (** Whether SCIM provisioning is turned on for this application. *)
+    idp_uid : string;
+        (** The UID of the IdP to use as the source for SCIM resources to provision to this application. *)
+    mappings : Scim_config_mapping.t list option;
+        (** A list of mappings to apply to SCIM resources before provisioning them in this application. These can transform or filter the resources to be provisioned. *)
+    remote_uri : string;
+        (** The base URI for the application's SCIM-compatible API. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_self_hosted_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A group of email addresses that can approve a temporary authentication request. *)
+module Approval_group : sig
+  type t = {
+    approvals_needed : float;
+        (** The number of approvals needed to obtain access.
+
+Example: [1]. *)
+    email_addresses : string list option;
+        [@ocaml.doc
+          "A list of emails that can approve the access request.\n\n\
+           Example: [[\"test@cloudflare.com\",\"test2@cloudflare.com\"]]."]
+    email_list_uuid : string option;  (** The UUID of an re-usable email list. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Clipboard format for RDP connections. *)
+module Rdp_clipboard_format : sig
+  type t =
+    | Text
+    | File
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The RDP-specific rules that define clipboard behavior for RDP connections. *)
+module Connection_rules_rdp : sig
+  type t = {
+    allowed_clipboard_local_to_remote_formats :
+      Rdp_clipboard_format.t list option;
+        [@ocaml.doc
+          "Clipboard formats allowed when copying from local machine to remote \
+           RDP session.\n\n\
+           Example: [[\"text\",\"file\"]]."]
+    allowed_clipboard_remote_to_local_formats :
+      Rdp_clipboard_format.t list option;
+        [@ocaml.doc
+          "Clipboard formats allowed when copying from remote RDP session to \
+           local machine.\n\n\
+           Example: [[\"text\",\"file\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The rules that define how users may connect to targets secured by your application. *)
+module Connection_rules : sig
+  type t = {
+    rdp : Connection_rules_rdp.t option;
+        (** The RDP-specific rules that define clipboard behavior for RDP connections. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action. *)
+module Decision : sig
+  type t =
+    | Allow
+    | Deny
+    | Non_identity
+    | Bypass
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [group] member of {!Access_group_rule.t}. *)
+module Access_group_rule_group : sig
+  type t = {
+    id : string;
+        (** The ID of a previously created Access group.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Access group. *)
+module Access_group_rule : sig
+  type t = { group : Access_group_rule_group.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches any valid Access Service Token *)
+module Any_valid_service_token_rule : sig
+  type t = {
+    any_valid_service_token : Jsont.json;
+        (** An empty object which matches on all service tokens.
+
+Example: [{}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [auth_context] member of {!Auth_context_rule.t}. *)
+module Auth_context_rule_auth_context : sig
+  type t = {
+    ac_id : string;
+        (** The ACID of an Authentication context.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+    id : string;
+        (** The ID of an Authentication context.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+    identity_provider_id : string;
+        (** The ID of your Azure identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Azure Authentication Context. Requires an Azure identity provider. *)
+module Auth_context_rule : sig
+  type t = { auth_context : Auth_context_rule_auth_context.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [auth_method] member of {!Authentication_method_rule.t}. *)
+module Authentication_method_rule_auth_method : sig
+  type t = {
+    auth_method : string;
+        (** The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
+
+Example: [mfa]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Enforce different MFA options *)
+module Authentication_method_rule : sig
+  type t = { auth_method : Authentication_method_rule_auth_method.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [azureAD] member of {!Azure_group_rule.t}. *)
+module Azure_group_rule_azure_ad : sig
+  type t = {
+    id : string;
+        (** The ID of an Azure group.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+    identity_provider_id : string;
+        (** The ID of your Azure identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Azure group. Requires an Azure identity provider. *)
+module Azure_group_rule : sig
+  type t = { azure_ad : Azure_group_rule_azure_ad.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches any valid client certificate. *)
+module Certificate_rule : sig
+  type t = { certificate : Jsont.json  (** Example: [{}]. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [common_name] member of {!Common_name_rule.t}. *)
+module Common_name_rule_common_name : sig
+  type t = {
+    common_name : string;
+        (** The common name to match.
+
+Example: [james@example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific common name. *)
+module Common_name_rule : sig
+  type t = { common_name : Common_name_rule_common_name.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [geo] member of {!Country_rule.t}. *)
+module Country_rule_geo : sig
+  type t = {
+    country_code : string;
+        (** The country code that should be matched.
+
+Example: [US]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific country *)
+module Country_rule : sig
+  type t = { geo : Country_rule_geo.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [device_posture] member of {!Device_posture_rule.t}. *)
+module Device_posture_rule_device_posture : sig
+  type t = {
+    account_id : string option;
+        (** The ID of the account that owns the device posture integration.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    integration_uid : string;
+        (** The ID of a device posture integration.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Enforces a device posture rule has run successfully *)
+module Device_posture_rule : sig
+  type t = { device_posture : Device_posture_rule_device_posture.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [email_domain] member of {!Domain_rule.t}. *)
+module Domain_rule_email_domain : sig
+  type t = {
+    domain : string;  (** The email domain to match.
+
+Example: [example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Match an entire email domain. *)
+module Domain_rule : sig
+  type t = { email_domain : Domain_rule_email_domain.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [email_list] member of {!Email_list_rule.t}. *)
+module Email_list_rule_email_list : sig
+  type t = {
+    id : string;
+        (** The ID of a previously created email list.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an email address from a list. *)
+module Email_list_rule : sig
+  type t = { email_list : Email_list_rule_email_list.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [email] member of {!Email_rule.t}. *)
+module Email_rule_email : sig
+  type t = {
+    email : string;  (** The email of the user.
+
+Example: [test@example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific email. *)
+module Email_rule : sig
+  type t = { email : Email_rule_email.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches everyone. *)
+module Everyone_rule : sig
+  type t = {
+    everyone : Jsont.json;
+        (** An empty object which matches on all users.
+
+Example: [{}]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [external_evaluation] member of {!External_evaluation_rule.t}. *)
+module External_evaluation_rule_external_evaluation : sig
+  type t = {
+    evaluate_url : string;
+        (** The API endpoint containing your business logic.
+
+Example: [https://eval.example.com]. *)
+    keys_url : string;
+        (** The API endpoint containing the key that Access uses to verify that the response came from your API.
+
+Example: [https://eval.example.com/keys]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Create Allow or Block policies which evaluate the user based on custom criteria. *)
+module External_evaluation_rule : sig
+  type t = {
+    external_evaluation : External_evaluation_rule_external_evaluation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [github-organization] member of {!Github_organization_rule.t}. *)
+module Github_organization_rule_github_organization : sig
+  type t = {
+    identity_provider_id : string;
+        (** The ID of your Github identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+    name : string;  (** The name of the organization.
+
+Example: [cloudflare]. *)
+    team : string option;  (** The name of the team
+
+Example: [api-team]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a Github organization. Requires a Github identity provider. *)
+module Github_organization_rule : sig
+  type t = {
+    github_organization : Github_organization_rule_github_organization.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [gsuite] member of {!Gsuite_group_rule.t}. *)
+module Gsuite_group_rule_gsuite : sig
+  type t = {
+    email : string;
+        (** The email of the Google Workspace group.
+
+Example: [devs@cloudflare.com]. *)
+    identity_provider_id : string;
+        (** The ID of your Google Workspace identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a group in Google Workspace. Requires a Google Workspace identity provider. *)
+module Gsuite_group_rule : sig
+  type t = { gsuite : Gsuite_group_rule_gsuite.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [login_method] member of {!Login_method_rule.t}. *)
+module Login_method_rule_login_method : sig
+  type t = {
+    id : string;
+        (** The ID of an identity provider.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific identity provider id. *)
+module Login_method_rule : sig
+  type t = { login_method : Login_method_rule_login_method.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [ip_list] member of {!Ip_list_rule.t}. *)
+module Ip_list_rule_ip_list : sig
+  type t = {
+    id : string;
+        (** The ID of a previously created IP list.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an IP address from a list. *)
+module Ip_list_rule : sig
+  type t = { ip_list : Ip_list_rule_ip_list.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [ip] member of {!Ip_rule.t}. *)
+module Ip_rule_ip : sig
+  type t = {
+    ip : string;
+        (** An IPv4 or IPv6 CIDR block.
+
+Example: [2400:cb00:21:10a::/64]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an IP address block. *)
+module Ip_rule : sig
+  type t = { ip : Ip_rule_ip.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [okta] member of {!Okta_group_rule.t}. *)
+module Okta_group_rule_okta : sig
+  type t = {
+    identity_provider_id : string;
+        (** The ID of your Okta identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+    name : string;  (** The name of the Okta group.
+
+Example: [devs]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Okta group. Requires an Okta identity provider. *)
+module Okta_group_rule : sig
+  type t = { okta : Okta_group_rule_okta.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [saml] member of {!Saml_group_rule.t}. *)
+module Saml_group_rule_saml : sig
+  type t = {
+    attribute_name : string;
+        (** The name of the SAML attribute.
+
+Example: [group]. *)
+    attribute_value : string;
+        (** The SAML attribute value to look for.
+
+Example: [devs@cloudflare.com]. *)
+    identity_provider_id : string;
+        (** The ID of your SAML identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a SAML group. Requires a SAML identity provider. *)
+module Saml_group_rule : sig
+  type t = { saml : Saml_group_rule_saml.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [oidc] member of {!Oidc_claim_rule.t}. *)
+module Oidc_claim_rule_oidc : sig
+  type t = {
+    claim_name : string;  (** The name of the OIDC claim.
+
+Example: [group]. *)
+    claim_value : string;
+        (** The OIDC claim value to look for.
+
+Example: [devs@cloudflare.com]. *)
+    identity_provider_id : string;
+        (** The ID of your OIDC identity provider.
+
+Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an OIDC claim. Requires an OIDC identity provider. *)
+module Oidc_claim_rule : sig
+  type t = { oidc : Oidc_claim_rule_oidc.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [service_token] member of {!Service_token_rule.t}. *)
+module Service_token_rule_service_token : sig
+  type t = {
+    token_id : string;
+        (** The ID of a Service Token.
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a specific Access Service Token *)
+module Service_token_rule : sig
+  type t = { service_token : Service_token_rule_service_token.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [service_token_tag] member of {!Service_token_tag_rule.t}. *)
+module Service_token_tag_rule_service_token_tag : sig
+  type t = {
+    key : string;
+        (** The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
+
+Example: [environment]. *)
+    value : string;
+        (** The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
+
+Example: [production]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches an Access service token with the specified tag key and value. Only compatible with non_identity decisions. *)
+module Service_token_tag_rule : sig
+  type t = { service_token_tag : Service_token_tag_rule_service_token_tag.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [linked_app_token] member of {!Linked_app_token_rule.t}. *)
+module Linked_app_token_rule_linked_app_token : sig
+  type t = {
+    app_uid : string;
+        (** The ID of an Access OIDC SaaS application
+
+Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches OAuth 2.0 access tokens issued by the specified Access OIDC SaaS application. Only compatible with non_identity and bypass decisions. *)
+module Linked_app_token_rule : sig
+  type t = { linked_app_token : Linked_app_token_rule_linked_app_token.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [user_risk_score] member of {!User_risk_score_rule_user_risk_score.t}. *)
+module User_risk_score_rule_user_risk_score_user_risk_score_item : sig
+  type t =
+    | Low
+    | Medium
+    | High
+    | Unscored
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [user_risk_score] member of {!User_risk_score_rule.t}. *)
+module User_risk_score_rule_user_risk_score : sig
+  type t = {
+    user_risk_score :
+      User_risk_score_rule_user_risk_score_user_risk_score_item.t list;
+        [@ocaml.doc
+          "A list of risk score levels to match. Values can be low, medium, \
+           high, or unscored.\n\n\
+           Example: [[\"low\",\"medium\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches a user's risk score. *)
+module User_risk_score_rule : sig
+  type t = { user_risk_score : User_risk_score_rule_user_risk_score.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [cloudflare_account_member] member of {!Cloudflare_account_member_rule.t}. *)
+module Cloudflare_account_member_rule_cloudflare_account_member : sig
+  type t = {
+    account_id : string option;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Matches users who are members of a specific Cloudflare account. Requires a Cloudflare identity provider. *)
+module Cloudflare_account_member_rule : sig
+  type t = {
+    cloudflare_account_member :
+      Cloudflare_account_member_rule_cloudflare_account_member.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [exclude] member of {!App_policy_response.t}. *)
+module Rule : sig
+  type t =
+    | Access_group_rule of Access_group_rule.t  (** Matches an Access group. *)
+    | Any_valid_service_token_rule of Any_valid_service_token_rule.t
+        (** Matches any valid Access Service Token *)
+    | Auth_context_rule of Auth_context_rule.t
+        (** Matches an Azure Authentication Context. Requires an Azure identity provider. *)
+    | Authentication_method_rule of Authentication_method_rule.t
+        (** Enforce different MFA options *)
+    | Azure_group_rule of Azure_group_rule.t
+        (** Matches an Azure group. Requires an Azure identity provider. *)
+    | Certificate_rule of Certificate_rule.t
+        (** Matches any valid client certificate. *)
+    | Common_name_rule of Common_name_rule.t
+        (** Matches a specific common name. *)
+    | Country_rule of Country_rule.t  (** Matches a specific country *)
+    | Device_posture_rule of Device_posture_rule.t
+        (** Enforces a device posture rule has run successfully *)
+    | Domain_rule of Domain_rule.t  (** Match an entire email domain. *)
+    | Email_list_rule of Email_list_rule.t
+        (** Matches an email address from a list. *)
+    | Email_rule of Email_rule.t  (** Matches a specific email. *)
+    | Everyone_rule of Everyone_rule.t  (** Matches everyone. *)
+    | External_evaluation_rule of External_evaluation_rule.t
+        (** Create Allow or Block policies which evaluate the user based on custom criteria. *)
+    | Github_organization_rule of Github_organization_rule.t
+        (** Matches a Github organization. Requires a Github identity provider. *)
+    | Gsuite_group_rule of Gsuite_group_rule.t
+        (** Matches a group in Google Workspace. Requires a Google Workspace identity provider. *)
+    | Login_method_rule of Login_method_rule.t
+        (** Matches a specific identity provider id. *)
+    | Ip_list_rule of Ip_list_rule.t  (** Matches an IP address from a list. *)
+    | Ip_rule of Ip_rule.t  (** Matches an IP address block. *)
+    | Okta_group_rule of Okta_group_rule.t
+        (** Matches an Okta group. Requires an Okta identity provider. *)
+    | Saml_group_rule of Saml_group_rule.t
+        (** Matches a SAML group. Requires a SAML identity provider. *)
+    | Oidc_claim_rule of Oidc_claim_rule.t
+        (** Matches an OIDC claim. Requires an OIDC identity provider. *)
+    | Service_token_rule of Service_token_rule.t
+        (** Matches a specific Access Service Token *)
+    | Service_token_tag_rule of Service_token_tag_rule.t
+        (** Matches an Access service token with the specified tag key and value. Only compatible with non_identity decisions. *)
+    | Linked_app_token_rule of Linked_app_token_rule.t
+        (** Matches OAuth 2.0 access tokens issued by the specified Access OIDC SaaS application. Only compatible with non_identity and bypass decisions. *)
+    | User_risk_score_rule of User_risk_score_rule.t
+        (** Matches a user's risk score. *)
+    | Cloudflare_account_member_rule of Cloudflare_account_member_rule.t
+        (** Matches users who are members of a specific Cloudflare account. Requires a Cloudflare identity provider. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [policies] member of {!App_response_self_hosted_application.t}. *)
+module App_policy_response : sig
+  type t = {
+    approval_groups : Approval_group.t list option;
+        (** Administrators who can approve a temporary authentication request. *)
+    approval_required : bool option;
+        (** Requires the user to request access from an administrator at the start of each session.
+
+Example: [true]. *)
+    connection_rules : Connection_rules.t option;
+        (** The rules that define how users may connect to targets secured by your application. *)
+    isolation_required : bool option;
+        (** Require this application to be served in an isolated browser for users matching this policy. 'Client Web Isolation' must be on for the account in order to use this feature.
+
+Example: [false]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    purpose_justification_prompt : string option;
+        (** A custom message that will appear on the purpose justification screen.
+
+Example: [Please enter a justification for entering this protected domain.]. *)
+    purpose_justification_required : bool option;
+        (** Require users to enter a justification when they log in to the application.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for the application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    decision : Decision.t option;
+        (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
+
+Example: [allow]. *)
+    exclude : Rule.t list option;
+        (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
+    id : string option;
+        (** The UUID of the policy
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    include_ : Rule.t list option;
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+    name : string option;
+        (** The name of the Access policy.
+
+Example: [Allow devs]. *)
+    policy_resolution_account_id : string option;
+        (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
+    require : Rule.t list option;
+        (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
+    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    account_id : string option;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    precedence : int option;
+        (** The order of execution for this policy. Must be unique for each policy within an app. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_self_hosted_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_self_hosted_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Saml_saas_app_auth_type : sig
+  type t =
+    | Saml
+    | Oidc
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Optional identifier indicating the authentication protocol used for the \
+   saas app. Required for OIDC. Default if unset is \"saml\""]
+
+(** A globally unique name for an identity or service provider. *)
+module Saml_saas_app_custom_attributes_item_name_format : sig
+  type t =
+    | Urn_oasis_names_tc_saml_2_0_attrname_format_unspecified
+    | Urn_oasis_names_tc_saml_2_0_attrname_format_basic
+    | Urn_oasis_names_tc_saml_2_0_attrname_format_uri
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [name_by_idp] member of {!Saml_saas_app_custom_attributes_item_source.t}. *)
+module Saml_saas_app_custom_attributes_item_source_name_by_idp_item : sig
+  type t = {
+    idp_id : string option;
+        (** The UID of the IdP.
+
+Example: [exampleIdPID1]. *)
+    source_name : string option;
+        (** The name of the IdP provided attribute.
+
+Example: [AttributeName1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [source] member of {!Saml_saas_app_custom_attributes_item.t}. *)
+module Saml_saas_app_custom_attributes_item_source : sig
+  type t = {
+    name : string option;
+        (** The name of the IdP attribute.
+
+Example: [last_name]. *)
+    name_by_idp :
+      Saml_saas_app_custom_attributes_item_source_name_by_idp_item.t list option;
+        (** A mapping from IdP ID to attribute name. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [custom_attributes] member of {!Saml_saas_app.t}. *)
+module Saml_saas_app_custom_attributes_item : sig
+  type t = {
+    friendly_name : string option;
+        (** The SAML FriendlyName of the attribute.
+
+Example: [Last Name]. *)
+    name : string option;
+        (** The name of the attribute.
+
+Example: [family_name]. *)
+    name_format : Saml_saas_app_custom_attributes_item_name_format.t option;
+        (** A globally unique name for an identity or service provider.
+
+Example: [urn:oasis:names:tc:SAML:2.0:attrname-format:basic]. *)
+    required : bool option;
+        (** If the attribute is required when building a SAML assertion.
+
+Example: [true]. *)
+    source : Saml_saas_app_custom_attributes_item_source.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The format of the name identifier sent to the SaaS application. *)
+module Saml_saas_app_name_id_format : sig
+  type t =
+    | Id
+    | Email
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_response_saa_s_application_saas_app.t}. *)
+module Saml_saas_app : sig
+  type t = {
+    auth_type : Saml_saas_app_auth_type.t option;
+        [@ocaml.doc
+          "Optional identifier indicating the authentication protocol used for \
+           the saas app. Required for OIDC. Default if unset is \"saml\"\n\n\
+           Example: [saml]."]
+    consumer_service_url : string option;
+        (** The service provider's endpoint that is responsible for receiving and parsing a SAML assertion.
+
+Example: [https://example.com]. *)
+    created_at : Created_at.t option;
+    custom_attributes : Saml_saas_app_custom_attributes_item.t list option;
+    default_relay_state : string option;
+        (** The URL that the user will be redirected to after a successful login for IDP initiated logins.
+
+Example: [https://example.com]. *)
+    idp_entity_id : string option;
+        (** The unique identifier for your SaaS application.
+
+Example: [https://example.cloudflareaccess.com]. *)
+    name_id_format : Saml_saas_app_name_id_format.t option;
+        (** The format of the name identifier sent to the SaaS application.
+
+Example: [id]. *)
+    name_id_transform_jsonata : string option;
+        (** A {{:https://jsonata.org/} JSONata} expression that transforms an application's user identities into a NameID value for its SAML assertion. This expression should evaluate to a singular string. The output of this expression can override the [name_id_format] setting.
+
+Example: [$substringBefore(email, '@') & '+sandbox@' & $substringAfter(email, '@')]. *)
+    public_key : string option;
+        (** The Access public certificate that will be used to verify your identity.
+
+Example: [example unique name]. *)
+    saml_attribute_transform_jsonata : string option;
+        (** A \[JSONata\] (https://jsonata.org/) expression that transforms an application's user identities into attribute assertions in the SAML response. The expression can transform id, email, name, and groups values. It can also transform fields listed in the saml_attributes or oidc_fields of the identity provider used to authenticate. The output of this expression must be a JSON object.
+
+Example: [$ ~>| groups | {'group_name': name} |]. *)
+    sp_entity_id : string option;
+        (** A globally unique name for an identity or service provider.
+
+Example: [example unique name]. *)
+    sso_endpoint : string option;
+        (** The endpoint where your SaaS application will send login requests. *)
+    updated_at : Updated_at.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Identifier of the authentication protocol used for the saas app. Required for OIDC. *)
+module Oidc_saas_app_auth_type : sig
+  type t =
+    | Saml
+    | Oidc
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The scope of the claim. *)
+module Oidc_saas_app_custom_claims_item_scope : sig
+  type t =
+    | Groups
+    | Profile
+    | Email
+    | Openid
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [source] member of {!Oidc_saas_app_custom_claims_item.t}. *)
+module Oidc_saas_app_custom_claims_item_source : sig
+  type t = {
+    name : string option;
+        (** The name of the IdP claim.
+
+Example: [last_name]. *)
+    name_by_idp : string Cloudflare_runtime.String_map.t option;
+        [@ocaml.doc
+          "A mapping from IdP ID to claim name.\n\n\
+           Example: \
+           [{\"exampleIdPID1\":\"ClaimName1\",\"exampleIdPID2\":\"ClaimName2\"}]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [custom_claims] member of {!Oidc_saas_app.t}. *)
+module Oidc_saas_app_custom_claims_item : sig
+  type t = {
+    name : string option;
+        (** The name of the claim.
+
+Example: [family_name]. *)
+    required : bool option;
+        (** If the claim is required when building an OIDC token.
+
+Example: [true]. *)
+    scope : Oidc_saas_app_custom_claims_item_scope.t option;
+        (** The scope of the claim.
+
+Example: [profile]. *)
+    source : Oidc_saas_app_custom_claims_item_source.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [grant_types] member of {!Oidc_saas_app.t}. *)
+module Oidc_saas_app_grant_types_item : sig
+  type t =
+    | Authorization_code
+    | Authorization_code_with_pkce
+    | Refresh_tokens
+    | Hybrid
+    | Implicit
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [hybrid_and_implicit_options] member of {!Oidc_saas_app.t}. *)
+module Oidc_saas_app_hybrid_and_implicit_options : sig
+  type t = {
+    return_access_token_from_authorization_endpoint : bool option;
+        (** If an Access Token should be returned from the OIDC Authorization endpoint *)
+    return_id_token_from_authorization_endpoint : bool option;
+        (** If an ID Token should be returned from the OIDC Authorization endpoint *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [refresh_token_options] member of {!Oidc_saas_app.t}. *)
+module Oidc_saas_app_refresh_token_options : sig
+  type t = {
+    lifetime : string option;
+        (** How long a refresh token will be valid for after creation. Valid units are m,h,d. Must be longer than 1m.
+
+Example: [30d]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [scopes] member of {!Oidc_saas_app.t}. *)
+module Oidc_saas_app_scopes_item : sig
+  type t =
+    | Openid
+    | Groups
+    | Email
+    | Profile
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_response_saa_s_application_saas_app.t}. *)
+module Oidc_saas_app : sig
+  type t = {
+    access_token_lifetime : string option;
+        (** The lifetime of the OIDC Access Token after creation. Valid units are m,h. Must be greater than or equal to 1m and less than or equal to 24h.
+
+Example: [5m]. *)
+    allow_pkce_without_client_secret : bool option;
+        (** If client secret should be required on the token endpoint when authorization_code_with_pkce grant is used.
+
+Example: [true]. *)
+    app_launcher_url : string option;
+        (** The URL where this applications tile redirects users
+
+Example: [https://example.com/login]. *)
+    auth_type : Oidc_saas_app_auth_type.t option;
+        (** Identifier of the authentication protocol used for the saas app. Required for OIDC.
+
+Example: [oidc]. *)
+    client_id : string option;
+        (** The application client id
+
+Example: [oidc client id]. *)
+    client_secret : string option;
+        (** The application client secret, only returned on POST request.
+
+Example: [oidc client secret]. *)
+    created_at : Created_at.t option;
+    custom_claims : Oidc_saas_app_custom_claims_item.t list option;
+    grant_types : Oidc_saas_app_grant_types_item.t list option;
+        [@ocaml.doc
+          "The OIDC flows supported by this application\n\n\
+           Example: [[\"authorization_code\"]]."]
+    group_filter_regex : string option;
+        (** A regex to filter Cloudflare groups returned in ID token and userinfo endpoint
+
+Example: [^GROUP_FILTER-*$]. *)
+    hybrid_and_implicit_options :
+      Oidc_saas_app_hybrid_and_implicit_options.t option;
+    public_key : string option;
+        (** The Access public certificate that will be used to verify your identity.
+
+Example: [example unique name]. *)
+    redirect_uris : string list option;
+        [@ocaml.doc
+          "The permitted URL's for Cloudflare to return Authorization codes \
+           and Access/ID tokens\n\n\
+           Example: [[\"https://example.com\"]]."]
+    refresh_token_options : Oidc_saas_app_refresh_token_options.t option;
+    scopes : Oidc_saas_app_scopes_item.t list option;
+        [@ocaml.doc
+          "Define the user information shared with access, \"offline_access\" \
+           scope will be automatically enabled if refresh tokens are enabled\n\n\
+           Example: [[\"openid\",\"groups\",\"email\",\"profile\"]]."]
+    updated_at : Updated_at.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [saas_app] member of {!App_response_saa_s_application.t}. *)
+module App_response_saa_s_application_saas_app : sig
+  type t =
+    | Saml_saas_app of Saml_saas_app.t  (** SAML SaaS App *)
+    | Oidc_saas_app of Oidc_saas_app.t  (** OIDC SaaS App *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_saa_s_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_saa_s_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    saas_app : App_response_saa_s_application_saas_app.t option;
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_saa_s_application_type.t option;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_browser_ssh_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_browser_ssh_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_browser_ssh_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_browser_vnc_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_browser_vnc_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_browser_vnc_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_app_launcher_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [footer_links] member of {!App_response_app_launcher_application.t}. *)
+module Footer_links_item : sig
+  type t = {
+    name : string;
+        (** The hypertext in the footer link.
+
+Example: [Cloudflare's Privacy Policy]. *)
+    url : string;
+        (** the hyperlink in the footer link.
+
+Example: [https://www.cloudflare.com/privacypolicy/]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The design of the App Launcher landing page shown to users when they log in. *)
+module Landing_page_design : sig
+  type t = {
+    button_color : string option;
+        (** The background color of the log in button on the landing page.
+
+Example: [#ff0000]. *)
+    button_text_color : string option;
+        (** The color of the text in the log in button on the landing page.
+
+Example: [#ff0000]. *)
+    image_url : string option;
+        (** The URL of the image shown on the landing page.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    message : string option;
+        (** The message shown on the landing page.
+
+Example: [Log in below to reach your applications behind Access.]. *)
+    title : string option;
+        (** The title shown on the landing page.
+
+Example: [Welcome back!]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_app_launcher_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;  (** Example: [authdomain.cloudflareaccess.com]. *)
+    name : string option;  (** Example: [App Launcher]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_app_launcher_application_type.t;
+    app_launcher_logo_url : string option;
+        (** The image URL of the logo shown in the App Launcher header.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    bg_color : string option;
+        (** The background color of the App Launcher page.
+
+Example: [#ff0000]. *)
+    footer_links : Footer_links_item.t list option;
+        [@ocaml.doc
+          "The links in the App Launcher footer.\n\n\
+           Example: [[{\"name\":\"Cloudflare's Privacy \
+           Policy\",\"url\":\"https://www.cloudflare.com/privacypolicy/\"}]]."]
+    header_bg_color : string option;
+        (** The background color of the App Launcher header.
+
+Example: [#ff0000]. *)
+    landing_page_design : Landing_page_design.t option;
+        (** The design of the App Launcher landing page shown to users when they log in. *)
+    skip_app_launcher_login_page : bool option;
+        (** Determines when to skip the App Launcher landing page.
+
+Example: [true]. *)
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_device_enrollment_permissions_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_device_enrollment_permissions_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;
+        (** Example: [authdomain.cloudflareaccess.com/warp]. *)
+    name : string option;  (** Example: [Warp Login App]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_device_enrollment_permissions_application_type.t;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_browser_isolation_permissions_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_browser_isolation_permissions_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;
+        (** Example: [authdomain.cloudflareaccess.com/browser]. *)
+    name : string option;  (** Example: [Clientless Web Isolation]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_browser_isolation_permissions_application_type.t;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_gateway_identity_proxy_endpoint_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_gateway_identity_proxy_endpoint_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;
+        (** The proxy endpoint domain in the format: 10 alphanumeric characters followed by .proxy.cloudflare-gateway.com
+
+Example: [abcd123456.proxy.cloudflare-gateway.com]. *)
+    name : string option;  (** Example: [Gateway Proxy]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_gateway_identity_proxy_endpoint_application_type.t;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_bookmark_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_bookmark_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    domain : string option;
+        (** The URL or domain of the bookmark.
+
+Example: [https://mybookmark.com]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_bookmark_application_type.t option;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [allowed_authenticators] member of {!Infra_mfa_config.t}. *)
+module Infra_mfa_config_allowed_authenticators_item : sig
+  type t =
+    | Piv_key
+    | Ssh_fido2_key
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
+module Infra_mfa_config : sig
+  type t = {
+    allowed_authenticators :
+      Infra_mfa_config_allowed_authenticators_item.t list option;
+        [@ocaml.doc
+          "Lists the MFA methods that users can authenticate with. For \
+           infrastructure applications, supported values are [piv_key] and \
+           [ssh_fido2_key].\n\n\
+           Example: [[\"piv_key\",\"ssh_fido2_key\"]]."]
+    mfa_disabled : bool option;
+        (** Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
+
+Example: [false]. *)
+    session_duration : string option;
+        (** Defines the duration of an MFA session. Must be in minutes (m) or hours (h). Minimum: 0m. Maximum: 720h (30 days). Examples: [5m] or [24h].
+
+Example: [24h]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_infrastructure_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Defines targets covered by the application. Use either the legacy top-level target_attributes format or the rule format, but not both. The rule format requires include; require and exclude are optional. *)
+module Target_criteria_infra_app : sig
+  type t =
+    | Json of Jsont.json
+    | Json_2 of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The SSH-specific rules that define how users may connect to the targets secured by your application. *)
+module Connection_rules_ssh : sig
+  type t = {
+    allow_email_alias : bool option;
+        (** Enables using Identity Provider email alias as SSH username. *)
+    usernames : string list;
+        [@ocaml.doc
+          "Contains the Unix usernames that may be used when connecting over \
+           SSH.\n\n\
+           Example: [[\"root\",\"ubuntu\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The rules that define how users may connect to the targets secured by your application. *)
+module Connection_rules_infra : sig
+  type t = {
+    ssh : Connection_rules_ssh.t option;
+        (** The SSH-specific rules that define how users may connect to the targets secured by your application. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [policies] member of {!App_response_infrastructure_application.t}. *)
+module Infra_policy_resp : sig
+  type t = {
+    connection_rules : Connection_rules_infra.t option;
+        (** The rules that define how users may connect to the targets secured by your application. *)
+    mfa_config : Infra_mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
+    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    decision : Decision.t option;
+        (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
+
+Example: [allow]. *)
+    exclude : Rule.t list option;
+        (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
+    id : string option;
+        (** The UUID of the policy
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    include_ : Rule.t list option;
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+    name : string option;
+        (** The name of the Access policy.
+
+Example: [Allow devs]. *)
+    policy_resolution_account_id : string option;
+        (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
+    require : Rule.t list option;
+        (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
+    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Contains the targets secured by the application. *)
+module App_response_infrastructure_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    mfa_config : Infra_mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    session_duration : string option;
+        (** The maximum duration of a connection to this application's targets. Connections are terminated once it elapses. Must be in the format [30m] or [2h45m], in whole seconds. Valid time units are: s, m, h.
+
+Example: [8h]. *)
+    type_ : App_response_infrastructure_application_type.t;
+    target_criteria : Target_criteria_infra_app.t list;
+    policies : Infra_policy_resp.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Defines targets covered by the application. Use either the legacy top-level target_attributes format or the rule format, but not both. The rule format requires include; require and exclude are optional. *)
+module Target_criteria_self_hosted_app : sig
+  type t =
+    | Json of Jsont.json
+    | Json_2 of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_browser_rdp_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Contains the targets secured by the application. *)
+module App_response_browser_rdp_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    target_criteria : Target_criteria_self_hosted_app.t list;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_browser_rdp_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_mcp_server_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_mcp_server_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_mcp_server_application_type.t;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The application type. *)
+module App_response_mcp_server_portal_application_type : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The policies that Access applies to the application. *)
+module App_response_mcp_server_portal_application : sig
+  type t = {
+    aud : string option;
+        (** Audience tag.
+
+Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
+    created_at : Created_at.t option;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    updated_at : Updated_at.t option;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string option;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_mcp_server_portal_application_type.t;
+    policies : App_policy_response.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module App_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_end_user_props"}],"title":"End User Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_self_hosted_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Self Hosted Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_saas_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"SaaS Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_ssh_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Browser SSH Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_vnc_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Browser VNC Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_app_launcher_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"App Launcher Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_warp_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Device Enrollment Permissions Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_biso_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Browser Isolation Permissions Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_proxy_endpoint_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Gateway Identity Proxy Endpoint Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_bookmark_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Bookmark application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_infra_props"},{"$ref":"#/components/schemas/access_infra_app_resp_embedded_policies"}],"title":"Infrastructure application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_rdp_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"Browser RDP Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_mcp_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"MCP Server Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_basic_app_response_props"},{"$ref":"#/components/schemas/access_mcp_portal_props"},{"$ref":"#/components/schemas/access_app_resp_embedded_policies"}],"title":"MCP Server Portal Application","type":"object"}]. *)
+  type t =
+    | App_response_end_user_application of App_response_end_user_application.t
+        (** End User Application *)
+    | App_response_self_hosted_application of
+        App_response_self_hosted_application.t  (** Self Hosted Application *)
+    | App_response_saa_s_application of App_response_saa_s_application.t
+        (** SaaS Application *)
+    | App_response_browser_ssh_application of
+        App_response_browser_ssh_application.t  (** Browser SSH Application *)
+    | App_response_browser_vnc_application of
+        App_response_browser_vnc_application.t  (** Browser VNC Application *)
+    | App_response_app_launcher_application of
+        App_response_app_launcher_application.t  (** App Launcher Application *)
+    | App_response_device_enrollment_permissions_application of
+        App_response_device_enrollment_permissions_application.t
+        (** Device Enrollment Permissions Application *)
+    | App_response_browser_isolation_permissions_application of
+        App_response_browser_isolation_permissions_application.t
+        (** Browser Isolation Permissions Application *)
+    | App_response_gateway_identity_proxy_endpoint_application of
+        App_response_gateway_identity_proxy_endpoint_application.t
+        (** Gateway Identity Proxy Endpoint Application *)
+    | App_response_bookmark_application of App_response_bookmark_application.t
+        (** Bookmark application *)
+    | App_response_infrastructure_application of
+        App_response_infrastructure_application.t
+        (** Infrastructure application *)
+    | App_response_browser_rdp_application of
+        App_response_browser_rdp_application.t  (** Browser RDP Application *)
+    | App_response_mcp_server_application of
+        App_response_mcp_server_application.t  (** MCP Server Application *)
+    | App_response_mcp_server_portal_application of
+        App_response_mcp_server_portal_application.t
+        (** MCP Server Portal Application *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -34,10 +3167,1031 @@ module List_account_or_zone : sig
   (** JSON codec. *)
 end
 
+(** An end user application is a public self-hosted application backed by exactly one organization-owned user population. End user applications use a canonical allow-everyone policy and do not support custom policies, SCIM configuration, MFA configuration, or private destinations. *)
+module End_user_props : sig
+  type t = {
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    destinations : End_user_destinations_item.t list option;
+        (** Public hostname and Workers destinations secured by Access. *)
+    domain : string option;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : End_user_oauth_configuration.t;
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    type_ : App_response_end_user_application_type.t;
+    user_populations : string list;
+        (** The single user population associated with this application. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A JSON that links a reusable policy to an application. *)
+module App_policy_link : sig
+  type t = {
+    account_id : string option;
+        (** Identifier.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    id : string option;
+        (** The UUID of the policy
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    precedence : int option;
+        (** The order of execution for this policy. Must be unique for each policy within an app. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A policy UID to link to this application. *)
+module App_request_self_hosted_application_policies_item_2 : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An application-scoped policy JSON. If the policy does not yet exist, it will be created. *)
+module App_request_self_hosted_application_policies_item_3 : sig
+  type t = {
+    id : string option;
+        (** The UUID of the policy
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    precedence : int option;
+        (** The order of execution for this policy. Must be unique for each policy within an app. *)
+    approval_groups : Approval_group.t list option;
+        (** Administrators who can approve a temporary authentication request. *)
+    approval_required : bool option;
+        (** Requires the user to request access from an administrator at the start of each session.
+
+Example: [true]. *)
+    connection_rules : Connection_rules.t option;
+        (** The rules that define how users may connect to targets secured by your application. *)
+    isolation_required : bool option;
+        (** Require this application to be served in an isolated browser for users matching this policy. 'Client Web Isolation' must be on for the account in order to use this feature.
+
+Example: [false]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    purpose_justification_prompt : string option;
+        (** A custom message that will appear on the purpose justification screen.
+
+Example: [Please enter a justification for entering this protected domain.]. *)
+    purpose_justification_required : bool option;
+        (** Require users to enter a justification when they log in to the application.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for the application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    decision : Decision.t;
+        (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
+
+Example: [allow]. *)
+    exclude : Rule.t list option;
+        (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
+    include_ : Rule.t list;
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+    name : string;
+        (** The name of the Access policy.
+
+Example: [Allow devs]. *)
+    policy_resolution_account_id : string option;
+        (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
+    require : Rule.t list option;
+        (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [policies] member of {!App_request_self_hosted_application.t}. *)
+module App_request_self_hosted_application_policies_item : sig
+  type t =
+    | App_policy_link of App_policy_link.t
+        (** A JSON that links a reusable policy to an application. *)
+    | App_request_self_hosted_application_policies_item_2 of
+        App_request_self_hosted_application_policies_item_2.t
+    | App_request_self_hosted_application_policies_item_3 of
+        App_request_self_hosted_application_policies_item_3.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_self_hosted_application : sig
+  type t = {
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_self_hosted_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_saa_s_application : sig
+  type t = {
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    saas_app : App_response_saa_s_application_saas_app.t option;
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_saa_s_application_type.t option;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_browser_ssh_application : sig
+  type t = {
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_browser_ssh_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_browser_vnc_application : sig
+  type t = {
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_browser_vnc_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_app_launcher_application : sig
+  type t = {
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;  (** Example: [authdomain.cloudflareaccess.com]. *)
+    name : string option;  (** Example: [App Launcher]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_app_launcher_application_type.t;
+    app_launcher_logo_url : string option;
+        (** The image URL of the logo shown in the App Launcher header.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    bg_color : string option;
+        (** The background color of the App Launcher page.
+
+Example: [#ff0000]. *)
+    footer_links : Footer_links_item.t list option;
+        [@ocaml.doc
+          "The links in the App Launcher footer.\n\n\
+           Example: [[{\"name\":\"Cloudflare's Privacy \
+           Policy\",\"url\":\"https://www.cloudflare.com/privacypolicy/\"}]]."]
+    header_bg_color : string option;
+        (** The background color of the App Launcher header.
+
+Example: [#ff0000]. *)
+    landing_page_design : Landing_page_design.t option;
+        (** The design of the App Launcher landing page shown to users when they log in. *)
+    skip_app_launcher_login_page : bool option;
+        (** Determines when to skip the App Launcher landing page.
+
+Example: [true]. *)
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_device_enrollment_permissions_application : sig
+  type t = {
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;
+        (** Example: [authdomain.cloudflareaccess.com/warp]. *)
+    name : string option;  (** Example: [Warp Login App]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_device_enrollment_permissions_application_type.t;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_browser_isolation_permissions_application : sig
+  type t = {
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;
+        (** Example: [authdomain.cloudflareaccess.com/browser]. *)
+    name : string option;  (** Example: [Clientless Web Isolation]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_browser_isolation_permissions_application_type.t;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_gateway_identity_proxy_endpoint_application : sig
+  type t = {
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    domain : string option;
+        (** The proxy endpoint domain in the format: 10 alphanumeric characters followed by .proxy.cloudflare-gateway.com
+
+Example: [abcd123456.proxy.cloudflare-gateway.com]. *)
+    name : string option;  (** Example: [Gateway Proxy]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    type_ : App_response_gateway_identity_proxy_endpoint_application_type.t;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_bookmark_application : sig
+  type t = {
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    domain : string option;
+        (** The URL or domain of the bookmark.
+
+Example: [https://mybookmark.com]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_bookmark_application_type.t option;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [policies] member of {!App_request_infrastructure_application.t}. *)
+module Infra_policy_req : sig
+  type t = {
+    connection_rules : Connection_rules_infra.t option;
+        (** The rules that define how users may connect to the targets secured by your application. *)
+    mfa_config : Infra_mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
+    decision : Decision.t;
+        (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
+
+Example: [allow]. *)
+    exclude : Rule.t list option;
+        (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
+    include_ : Rule.t list;
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+    name : string;
+        (** The name of the Access policy.
+
+Example: [Allow devs]. *)
+    policy_resolution_account_id : string option;
+        (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
+    require : Rule.t list option;
+        (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Contains the targets secured by the application. *)
+module App_request_infrastructure_application : sig
+  type t = {
+    mfa_config : Infra_mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    session_duration : string option;
+        (** The maximum duration of a connection to this application's targets. Connections are terminated once it elapses. Must be in the format [30m] or [2h45m], in whole seconds. Valid time units are: s, m, h.
+
+Example: [8h]. *)
+    type_ : App_response_infrastructure_application_type.t;
+    target_criteria : Target_criteria_infra_app.t list;
+    policies : Infra_policy_req.t list option;
+        (** The policies that Access applies to the application. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Contains the targets secured by the application. *)
+module App_request_browser_rdp_application : sig
+  type t = {
+    target_criteria : Target_criteria_self_hosted_app.t list;
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allow_iframe : bool option;
+        (** Enables loading application content in an iFrame.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    app_launcher_visible : bool option;
+        (** Displays the application in the App Launcher.
+
+Example: [true]. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    cors_headers : Cors_headers.t option;
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    eager_redirect_cookie_setting : bool option;
+        (** Preemptively sets the Access session cookie on every hostname in a multi-hostname self-hosted application during the initial redirect chain, rather than setting it lazily on first visit. Defaults to true. Set to false to disable the eager redirect cookie behavior.
+
+Example: [true]. *)
+    enable_binding_cookie : bool option;
+        (** Enables the binding cookie, which increases security against compromised authorization tokens and CSRF attacks. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    mfa_config : Mfa_config.t option;
+        (** Configures multi-factor authentication (MFA) settings. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    path_cookie_attribute : bool option;
+        (** Enables cookie paths to scope an application's JWT to the application path. If disabled, the JWT will scope to the hostname by default
+
+Example: [true]. *)
+    read_service_tokens_from_header : string option;
+        [@ocaml.doc
+          "Allows matching Access Service Tokens passed HTTP in a single \
+           header with this name. This works as an alternative to the \
+           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
+           header value will be interpreted as a json object similar to: \\{ \
+           \"cf-access-client-id\": \
+           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
+           \"cf-access-client-secret\": \
+           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
+           \\}\n\n\
+           Example: [Authorization]."]
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    self_hosted_domains : string list option;
+        [@ocaml.doc
+          "List of public domains that Access will secure. This field is \
+           deprecated in favor of [destinations] and will be supported until \
+           {b November 21, 2025.} If [destinations] are provided, then \
+           [self_hosted_domains] will be ignored.\n\n\
+           Example: \
+           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
+           {b Deprecated.}"]
+    service_auth_401_redirect : bool option;
+        (** Returns a 401 status code when the request is blocked by a Service Auth policy.
+
+Example: [true]. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    skip_interstitial : bool option;
+        (** Enables automatic authentication through cloudflared.
+
+Example: [true]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_browser_rdp_application_type.t;
+    use_clientless_isolation_app_launcher_url : bool option;
+        (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
+
+Example: [false]. *)
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_mcp_server_application : sig
+  type t = {
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_mcp_server_application_type.t;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!App_request.t}. *)
+module App_request_mcp_server_portal_application : sig
+  type t = {
+    allow_authenticate_via_warp : bool option;
+        (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
+
+Example: [true]. *)
+    allowed_idps : string list option;
+        (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    auto_redirect_to_identity : bool option;
+        (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
+    custom_deny_message : string option;
+        (** The custom error message shown to a user when they are denied access to the application. *)
+    custom_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. *)
+    custom_non_identity_deny_url : string option;
+        (** The custom URL a user is redirected to when they are denied access to the application when failing non-identity rules. *)
+    custom_pages : string list option;
+        (** The custom pages that will be displayed when applicable for this application *)
+    destinations : Destinations_item.t list option;
+        (** List of destinations secured by Access. This supersedes [self_hosted_domains] to allow for more flexibility in defining different types of domains. If [destinations] are provided, then [self_hosted_domains] will be ignored. *)
+    domain : string option;
+        (** The primary hostname and path secured by Access. This domain will be displayed if the app is visible in the App Launcher.
+
+Example: [test.example.com/admin]. *)
+    http_only_cookie_attribute : bool option;
+        (** Enables the HttpOnly cookie attribute, which increases security against XSS attacks.
+
+Example: [true]. *)
+    logo_url : string option;
+        (** The image URL for the logo shown in the App Launcher dashboard.
+
+Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg]. *)
+    name : string option;
+        (** The name of the application.
+
+Example: [Admin Site]. *)
+    oauth_configuration : Oauth_configuration.t option;
+        (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
+    options_preflight_bypass : bool option;
+        (** Allows options preflight requests to bypass Access authentication and go directly to the origin. Cannot turn on if cors_headers is set.
+
+Example: [true]. *)
+    same_site_cookie_attribute : string option;
+        (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
+
+Example: [strict]. *)
+    scim_config : Scim_config.t option;
+        (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
+    session_duration : string option;
+        (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
+
+Example: [24h]. *)
+    tags : string list option;
+        (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
+    type_ : App_response_mcp_server_portal_application_type.t;
+    policies : App_request_self_hosted_application_policies_item.t list option;
+        (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module App_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [end_user_props], [{"allOf":[{"$ref":"#/components/schemas/access_self_hosted_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"},{"$ref":"#/components/schemas/access_app_req_embedded_scim_config"}],"title":"Self Hosted Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_saas_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"},{"$ref":"#/components/schemas/access_app_req_embedded_scim_config"}],"title":"SaaS Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_ssh_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"},{"$ref":"#/components/schemas/access_app_req_embedded_scim_config"}],"title":"Browser SSH Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_vnc_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"},{"$ref":"#/components/schemas/access_app_req_embedded_scim_config"}],"title":"Browser VNC Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_app_launcher_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"App Launcher Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_warp_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"Device Enrollment Permissions Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_biso_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"Browser Isolation Permissions Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_proxy_endpoint_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"Gateway Identity Proxy Endpoint Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_bookmark_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"Bookmark application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_infra_props"},{"$ref":"#/components/schemas/access_infra_app_req_embedded_policies"}],"title":"Infrastructure application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_rdp_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"Browser RDP Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_mcp_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"MCP Server Application","type":"object"}], [{"allOf":[{"$ref":"#/components/schemas/access_mcp_portal_props"},{"$ref":"#/components/schemas/access_app_req_embedded_policies"}],"title":"MCP Server Portal Application","type":"object"}]. *)
+  type t =
+    | End_user_props of End_user_props.t
+        (** An end user application is a public self-hosted application backed by exactly one organization-owned user population. End user applications use a canonical allow-everyone policy and do not support custom policies, SCIM configuration, MFA configuration, or private destinations. *)
+    | App_request_self_hosted_application of
+        App_request_self_hosted_application.t  (** Self Hosted Application *)
+    | App_request_saa_s_application of App_request_saa_s_application.t
+        (** SaaS Application *)
+    | App_request_browser_ssh_application of
+        App_request_browser_ssh_application.t  (** Browser SSH Application *)
+    | App_request_browser_vnc_application of
+        App_request_browser_vnc_application.t  (** Browser VNC Application *)
+    | App_request_app_launcher_application of
+        App_request_app_launcher_application.t  (** App Launcher Application *)
+    | App_request_device_enrollment_permissions_application of
+        App_request_device_enrollment_permissions_application.t
+        (** Device Enrollment Permissions Application *)
+    | App_request_browser_isolation_permissions_application of
+        App_request_browser_isolation_permissions_application.t
+        (** Browser Isolation Permissions Application *)
+    | App_request_gateway_identity_proxy_endpoint_application of
+        App_request_gateway_identity_proxy_endpoint_application.t
+        (** Gateway Identity Proxy Endpoint Application *)
+    | App_request_bookmark_application of App_request_bookmark_application.t
+        (** Bookmark application *)
+    | App_request_infrastructure_application of
+        App_request_infrastructure_application.t
+        (** Infrastructure application *)
+    | App_request_browser_rdp_application of
+        App_request_browser_rdp_application.t  (** Browser RDP Application *)
+    | App_request_mcp_server_application of App_request_mcp_server_application.t
+        (** MCP Server Application *)
+    | App_request_mcp_server_portal_application of
+        App_request_mcp_server_portal_application.t
+        (** MCP Server Portal Application *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -126,8 +126,10 @@ end
 
 (** Duration as milliseconds (number) or human-readable string. *)
 module Graph_result_graph_workflow_nodes_item_Step_sleep_duration : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"number"}], [{"type":"string"}]. *)
+  type t =
+    | Number of float
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

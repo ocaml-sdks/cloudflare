@@ -99,10 +99,751 @@ Example: [openai/gpt-5.5]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_text_classification : sig
+  type t = { text : string  (** The text that you want to classify *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_text_to_image : sig
+  type t = {
+    guidance : float option;
+        (** Controls how closely the generated image should adhere to the prompt; higher values make the image more aligned with the prompt *)
+    height : int option;  (** The height of the generated image in pixels *)
+    image : float list option;
+        (** For use with img2img tasks. An array of integers that represent the image data constrained to 8-bit unsigned integer values *)
+    image_b64 : string option;
+        (** For use with img2img tasks. A base64-encoded string of the input image *)
+    mask : float list option;
+        (** An array representing An array of integers that represent mask image data for inpainting constrained to 8-bit unsigned integer values *)
+    negative_prompt : string option;
+        (** Text describing elements to avoid in the generated image *)
+    num_steps : int option;
+        (** The number of diffusion steps; higher values can improve quality but take longer *)
+    prompt : string;
+        (** A text description of the image you want to generate *)
+    seed : int option;
+        (** Random seed for reproducibility of the image generation *)
+    strength : float option;
+        (** A value between 0 and 1 indicating how strongly to apply the transformation during img2img tasks; lower values make the output closer to the input image *)
+    width : int option;  (** The width of the generated image in pixels *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_text_to_speech : sig
+  type t = {
+    lang : string option;
+        (** The speech language (e.g., 'en' for English, 'fr' for French). Defaults to 'en' if not specified *)
+    prompt : string;  (** A text description of the audio you want to generate *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [text] member of {!Run_model_body_text_embeddings.t}. *)
+module Run_model_body_text_embeddings_text : sig
+  type t =
+    | String of string  (** The text to embed *)
+    | List of string list  (** Batch of text values to embed *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_text_embeddings : sig
+  type t = { text : Run_model_body_text_embeddings_text.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_6 : sig
+  type t = {
+    audio : float list;
+        (** An array of integers that represent the audio data constrained to 8-bit unsigned integer values *)
+    source_lang : string option;  (** The language of the recorded audio *)
+    target_lang : string option;
+        (** The language to translate the transcription into. Currently only English is supported. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_8 : sig
+  type t = {
+    image : float list;
+        (** An array of integers that represent the image data constrained to 8-bit unsigned integer values *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_10 : sig
+  type t = {
+    image : float list option;
+        (** An array of integers that represent the image data constrained to 8-bit unsigned integer values *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Run_model_body_prompt_response_format.t}. *)
+module Run_model_body_prompt_response_format_type : sig
+  type t =
+    | Json_object
+    | Json_schema
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [response_format] member of {!Run_model_body_prompt.t}. *)
+module Run_model_body_prompt_response_format : sig
+  type t = {
+    json_schema : Jsont.json option;
+    type_ : Run_model_body_prompt_response_format_type.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_prompt : sig
+  type t = {
+    frequency_penalty : float option;
+        (** Decreases the likelihood of the model repeating the same lines verbatim. *)
+    lora : string option;
+        (** Name of the LoRA (Low-Rank Adaptation) model to fine-tune the base model. *)
+    max_tokens : int option;
+        (** The maximum number of tokens to generate in the response. *)
+    presence_penalty : float option;
+        (** Increases the likelihood of the model introducing new topics. *)
+    prompt : string;
+        (** The input text prompt for the model to generate a response. *)
+    raw : bool option;
+        (** If true, a chat template is not applied and you must adhere to the specific model's expected formatting. *)
+    repetition_penalty : float option;
+        (** Penalty for repeated tokens; higher values discourage repetition. *)
+    response_format : Run_model_body_prompt_response_format.t option;
+    seed : int option;
+        (** Random seed for reproducibility of the generation. *)
+    stream : bool option;
+        (** If true, the response will be streamed back incrementally using SSE, Server Sent Events. *)
+    temperature : float option;
+        (** Controls the randomness of the output; higher values produce more random results. *)
+    top_k : int option;
+        (** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. *)
+    top_p : float option;
+        (** Adjusts the creativity of the AI's responses by controlling how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [functions] member of {!Run_model_body_messages.t}. *)
+module Run_model_body_messages_functions_item : sig
+  type t = { code : string; name : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body_messages_messages_item_content.t}. *)
+module Run_model_body_messages_messages_item_content_2_item : sig
+  type t = {
+    text : string option;  (** Text content *)
+    type_ : string option;  (** Type of the content (text) *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [content] member of {!Run_model_body_messages_messages_item.t}. *)
+module Run_model_body_messages_messages_item_content : sig
+  type t =
+    | String of string  (** The content of the message as a string. *)
+    | List of Run_model_body_messages_messages_item_content_2_item.t list
+        (** Array of text content parts. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [messages] member of {!Run_model_body_messages.t}. *)
+module Run_model_body_messages_messages_item : sig
+  type t = {
+    content : Run_model_body_messages_messages_item_content.t;
+    role : string;
+        (** The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool'). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [properties] member of {!Run_model_body_messages_tools_item_1_parameters.t}. *)
+module Run_model_body_messages_tools_item_1_parameters_properties_value : sig
+  type t = {
+    description : string;  (** A description of the expected parameter. *)
+    type_ : string;  (** The data type of the parameter. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Schema defining the parameters accepted by the tool. *)
+module Run_model_body_messages_tools_item_1_parameters : sig
+  type t = {
+    properties :
+      Run_model_body_messages_tools_item_1_parameters_properties_value.t
+      Cloudflare_runtime.String_map.t;
+        (** Definitions of each parameter. *)
+    required : string list option;  (** List of required parameter names. *)
+    type_ : string;  (** The type of the parameters object (usually 'object'). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body_messages_tools_item.t}. *)
+module Run_model_body_messages_tools_item_1 : sig
+  type t = {
+    description : string;  (** A brief description of what the tool does. *)
+    name : string;  (** The name of the tool. More descriptive the better. *)
+    parameters : Run_model_body_messages_tools_item_1_parameters.t;
+        (** Schema defining the parameters accepted by the tool. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Schema defining the parameters accepted by the function. *)
+module Run_model_body_messages_tools_item_2_function_parameters : sig
+  type t = {
+    properties :
+      Run_model_body_messages_tools_item_1_parameters_properties_value.t
+      Cloudflare_runtime.String_map.t;
+        (** Definitions of each parameter. *)
+    required : string list option;  (** List of required parameter names. *)
+    type_ : string;  (** The type of the parameters object (usually 'object'). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Details of the function tool. *)
+module Run_model_body_messages_tools_item_2_function : sig
+  type t = {
+    description : string;  (** A brief description of what the function does. *)
+    name : string;  (** The name of the function. *)
+    parameters : Run_model_body_messages_tools_item_2_function_parameters.t;
+        (** Schema defining the parameters accepted by the function. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body_messages_tools_item.t}. *)
+module Run_model_body_messages_tools_item_2 : sig
+  type t = {
+    function_ : Run_model_body_messages_tools_item_2_function.t;
+        (** Details of the function tool. *)
+    type_ : string;  (** Specifies the type of tool (e.g., 'function'). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [tools] member of {!Run_model_body_messages.t}. *)
+module Run_model_body_messages_tools_item : sig
+  type t =
+    | Run_model_body_messages_tools_item_1 of
+        Run_model_body_messages_tools_item_1.t
+    | Run_model_body_messages_tools_item_2 of
+        Run_model_body_messages_tools_item_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_messages : sig
+  type t = {
+    frequency_penalty : float option;
+        (** Decreases the likelihood of the model repeating the same lines verbatim. *)
+    functions : Run_model_body_messages_functions_item.t list option;
+    max_tokens : int option;
+        (** The maximum number of tokens to generate in the response. *)
+    messages : Run_model_body_messages_messages_item.t list;
+        (** An array of message objects representing the conversation history. *)
+    presence_penalty : float option;
+        (** Increases the likelihood of the model introducing new topics. *)
+    raw : bool option;
+        (** If true, a chat template is not applied and you must adhere to the specific model's expected formatting. *)
+    repetition_penalty : float option;
+        (** Penalty for repeated tokens; higher values discourage repetition. *)
+    response_format : Run_model_body_prompt_response_format.t option;
+    seed : int option;
+        (** Random seed for reproducibility of the generation. *)
+    stream : bool option;
+        (** If true, the response will be streamed back incrementally using SSE, Server Sent Events. *)
+    temperature : float option;
+        (** Controls the randomness of the output; higher values produce more random results. *)
+    tools : Run_model_body_messages_tools_item.t list option;
+        (** A list of tools available for the assistant to use. *)
+    top_k : int option;
+        (** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. *)
+    top_p : float option;
+        (** Adjusts the creativity of the AI's responses by controlling how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_translation : sig
+  type t = {
+    source_lang : string option;
+        (** The language code of the source text (e.g., 'en' for English). Defaults to 'en' if not specified *)
+    target_lang : string;
+        (** The language code to translate the text into (e.g., 'es' for Spanish) *)
+    text : string;  (** The text to be translated *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_summarization : sig
+  type t = {
+    input_text : string;  (** The text that you want the model to summarize *)
+    max_length : int option;
+        (** The maximum length of the generated summary in tokens *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [image] member of {!Run_model_body_16.t}. *)
+module Run_model_body_16_image : sig
+  type t =
+    | List of float list
+        (** An array of integers that represent the image data constrained to 8-bit unsigned integer values *)
+    | String of string  (** Binary string representing the image contents. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_16 : sig
+  type t = {
+    frequency_penalty : float option;
+        (** Decreases the likelihood of the model repeating the same lines verbatim. *)
+    image : Run_model_body_16_image.t;
+    max_tokens : int option;
+        (** The maximum number of tokens to generate in the response. *)
+    presence_penalty : float option;
+        (** Increases the likelihood of the model introducing new topics. *)
+    prompt : string option;
+        (** The input text prompt for the model to generate a response. *)
+    raw : bool option;
+        (** If true, a chat template is not applied and you must adhere to the specific model's expected formatting. *)
+    repetition_penalty : float option;
+        (** Penalty for repeated tokens; higher values discourage repetition. *)
+    seed : float option;
+        (** Random seed for reproducibility of the generation. *)
+    temperature : float option;
+        (** Controls the randomness of the output; higher values produce more random results. *)
+    top_k : float option;
+        (** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. *)
+    top_p : float option;
+        (** Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_17 : sig
+  type t = {
+    frequency_penalty : float option;
+        (** Decreases the likelihood of the model repeating the same lines verbatim. *)
+    ignore_eos : bool option;
+        (** Whether to ignore the EOS token and continue generating tokens after the EOS token is generated. *)
+    image : string;  (** Image in base64 encoded format. *)
+    max_tokens : int option;
+        (** The maximum number of tokens to generate in the response. *)
+    presence_penalty : float option;
+        (** Increases the likelihood of the model introducing new topics. *)
+    prompt : string;
+        (** The input text prompt for the model to generate a response. *)
+    repetition_penalty : float option;
+        (** Penalty for repeated tokens; higher values discourage repetition. *)
+    seed : float option;
+        (** Random seed for reproducibility of the generation. *)
+    temperature : float option;
+        (** Controls the randomness of the output; higher values produce more random results. *)
+    top_k : float option;
+        (** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. *)
+    top_p : float option;
+        (** Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Image URL object (when type is 'image_url'). *)
+module Run_model_body_18_messages_item_content_2_item_image_url : sig
+  type t = {
+    url : string;
+        (** Image URI with data (e.g. data:image/jpeg;base64,/9j/...). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body_18_messages_item_content.t}. *)
+module Run_model_body_18_messages_item_content_2_item : sig
+  type t = {
+    image_url :
+      Run_model_body_18_messages_item_content_2_item_image_url.t option;
+        (** Image URL object (when type is 'image_url'). *)
+    text : string option;  (** Text content (when type is 'text'). *)
+    type_ : string;  (** Type of the content part (e.g. 'text', 'image_url'). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [content] member of {!Run_model_body_18_messages_item.t}. *)
+module Run_model_body_18_messages_item_content : sig
+  type t =
+    | String of string  (** The content of the message as a string. *)
+    | List of Run_model_body_18_messages_item_content_2_item.t list
+        (** Array of content parts (text, image_url, etc.). *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [messages] member of {!Run_model_body_18.t}. *)
+module Run_model_body_18_messages_item : sig
+  type t = {
+    content : Run_model_body_18_messages_item_content.t;
+    role : string;
+        (** The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool'). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_18 : sig
+  type t = {
+    frequency_penalty : float option;
+        (** Decreases the likelihood of the model repeating the same lines verbatim. *)
+    ignore_eos : bool option;
+        (** Whether to ignore the EOS token and continue generating tokens after the EOS token is generated. *)
+    image : string;  (** Image in base64 encoded format. *)
+    max_tokens : int option;
+        (** The maximum number of tokens to generate in the response. *)
+    messages : Run_model_body_18_messages_item.t list;
+        (** An array of message objects representing the conversation history. *)
+    presence_penalty : float option;
+        (** Increases the likelihood of the model introducing new topics. *)
+    repetition_penalty : float option;
+        (** Penalty for repeated tokens; higher values discourage repetition. *)
+    seed : float option;
+        (** Random seed for reproducibility of the generation. *)
+    temperature : float option;
+        (** Controls the randomness of the output; higher values produce more random results. *)
+    top_k : float option;
+        (** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. *)
+    top_p : float option;
+        (** Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_body.t}. *)
+module Run_model_body_multimodal_embeddings : sig
+  type t = {
+    image : string option;  (** Image in base64 encoded format. *)
+    text : string list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-run_model}. *)
 module Run_model_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"text":{"description":"The text that you want to classify","type":"string","minLength":1}},"required":["text"],"title":"Text Classification","type":"object"}], [{"properties":{"guidance":{"description":"Controls how closely the generated image should adhere to the prompt; higher values make the image more aligned with the prompt","type":"number","default":7.5},"height":{"description":"The height of the generated image in pixels","type":"integer","maximum":2048,"minimum":256},"image":{"description":"For use with img2img tasks. An array of integers that represent the image data constrained to 8-bit unsigned integer values","type":"array","items":{"description":"A value between 0 and 255","type":"number"}},"image_b64":{"description":"For use with img2img tasks. A base64-encoded string of the input image","type":"string"},"mask":{"description":"An array representing An array of integers that represent mask image data for inpainting constrained to 8-bit unsigned integer values","type":"array","items":{"description":"A value between 0 and 255","type":"number"}},"negative_prompt":{"description":"Text describing elements to avoid in the generated image","type":"string"},"num_steps":{"description":"The number of diffusion steps; higher values can improve quality but take longer","type":"integer","default":20,"maximum":20},"prompt":{"description":"A text description of the image you want to generate","type":"string","minLength":1},"seed":{"description":"Random seed for reproducibility of the image generation","type":"integer"},"strength":{"description":"A value between 0 and 1 indicating how strongly to apply the transformation during img2img tasks; lower values make the output closer to the input image","type":"number","default":1},"width":{"description":"The width of the generated image in pixels","type":"integer","maximum":2048,"minimum":256}},"required":["prompt"],"title":"Text To Image","type":"object"}], [{"properties":{"lang":{"description":"The speech language (e.g., 'en' for English, 'fr' for French). Defaults to 'en' if not specified","type":"string","default":"en"},"prompt":{"description":"A text description of the audio you want to generate","type":"string","minLength":1}},"required":["prompt"],"title":"Text To Speech","type":"object"}], [{"properties":{"text":{"oneOf":[{"description":"The text to embed","minLength":1,"type":"string"},{"description":"Batch of text values to embed","items":{"description":"The text to embed","minLength":1,"type":"string"},"maxItems":100,"type":"array"}]}},"required":["text"],"title":"Text Embeddings","type":"object"}], [{"format":"binary","type":"string"}], [{"properties":{"audio":{"description":"An array of integers that represent the audio data constrained to 8-bit unsigned integer values","type":"array","items":{"description":"A value between 0 and 255","type":"number"}},"source_lang":{"description":"The language of the recorded audio","type":"string"},"target_lang":{"description":"The language to translate the transcription into. Currently only English is supported.","type":"string"}},"required":["audio"],"type":"object"}], [{"description":"The image to classify","format":"binary","type":"string"}], [{"properties":{"image":{"description":"An array of integers that represent the image data constrained to 8-bit unsigned integer values","type":"array","items":{"description":"A value between 0 and 255 (unsigned 8bit)","type":"number"}}},"required":["image"],"type":"object"}], [{"description":"The image to use for detection","format":"binary","type":"string"}], [{"properties":{"image":{"description":"An array of integers that represent the image data constrained to 8-bit unsigned integer values","type":"array","items":{"description":"A value between 0 and 255 (unsigned 8bit)","type":"number"}}},"type":"object"}], [{"properties":{"frequency_penalty":{"description":"Decreases the likelihood of the model repeating the same lines verbatim.","type":"number","maximum":2,"minimum":-2},"lora":{"description":"Name of the LoRA (Low-Rank Adaptation) model to fine-tune the base model.","type":"string"},"max_tokens":{"description":"The maximum number of tokens to generate in the response.","type":"integer","default":256},"presence_penalty":{"description":"Increases the likelihood of the model introducing new topics.","type":"number","maximum":2,"minimum":-2},"prompt":{"description":"The input text prompt for the model to generate a response.","type":"string","minLength":1},"raw":{"description":"If true, a chat template is not applied and you must adhere to the specific model's expected formatting.","type":"boolean","default":false},"repetition_penalty":{"description":"Penalty for repeated tokens; higher values discourage repetition.","type":"number","maximum":2,"minimum":0},"response_format":{"type":"object","properties":{"json_schema":{"type":"object"},"type":{"type":"string","enum":["json_object","json_schema"]}},"title":"JSON Mode"},"seed":{"description":"Random seed for reproducibility of the generation.","type":"integer","maximum":9999999999,"minimum":1},"stream":{"description":"If true, the response will be streamed back incrementally using SSE, Server Sent Events.","type":"boolean","default":false},"temperature":{"description":"Controls the randomness of the output; higher values produce more random results.","type":"number","default":0.6,"maximum":5,"minimum":0},"top_k":{"description":"Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises.","type":"integer","maximum":50,"minimum":1},"top_p":{"description":"Adjusts the creativity of the AI's responses by controlling how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses.","type":"number","maximum":1,"minimum":0.001}},"required":["prompt"],"title":"Prompt","type":"object"}], [{"properties":{"frequency_penalty":{"description":"Decreases the likelihood of the model repeating the same lines verbatim.","type":"number","maximum":2,"minimum":-2},"functions":{"type":"array","items":{"properties":{"code":{"type":"string"},"name":{"type":"string"}},"required":["name","code"],"type":"object"}},"max_tokens":{"description":"The maximum number of tokens to generate in the response.","type":"integer","default":256},"messages":{"description":"An array of message objects representing the conversation history.","type":"array","items":{"properties":{"content":{"oneOf":[{"description":"The content of the message as a string.","type":"string"},{"description":"Array of text content parts.","items":{"properties":{"text":{"description":"Text content","type":"string"},"type":{"description":"Type of the content (text)","type":"string"}},"type":"object"},"type":"array"}]},"role":{"description":"The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool').","type":"string"}},"required":["role","content"],"type":"object"}},"presence_penalty":{"description":"Increases the likelihood of the model introducing new topics.","type":"number","maximum":2,"minimum":-2},"raw":{"description":"If true, a chat template is not applied and you must adhere to the specific model's expected formatting.","type":"boolean","default":false},"repetition_penalty":{"description":"Penalty for repeated tokens; higher values discourage repetition.","type":"number","maximum":2,"minimum":0},"response_format":{"type":"object","properties":{"json_schema":{"type":"object"},"type":{"type":"string","enum":["json_object","json_schema"]}},"title":"JSON Mode"},"seed":{"description":"Random seed for reproducibility of the generation.","type":"integer","maximum":9999999999,"minimum":1},"stream":{"description":"If true, the response will be streamed back incrementally using SSE, Server Sent Events.","type":"boolean","default":false},"temperature":{"description":"Controls the randomness of the output; higher values produce more random results.","type":"number","default":0.6,"maximum":5,"minimum":0},"tools":{"description":"A list of tools available for the assistant to use.","type":"array","items":{"oneOf":[{"properties":{"description":{"description":"A brief description of what the tool does.","type":"string"},"name":{"description":"The name of the tool. More descriptive the better.","type":"string"},"parameters":{"description":"Schema defining the parameters accepted by the tool.","required":["type","properties"],"properties":{"properties":{"description":"Definitions of each parameter.","type":"object","additionalProperties":{"properties":{"description":{"description":"A description of the expected parameter.","type":"string"},"type":{"description":"The data type of the parameter.","type":"string"}},"required":["type","description"],"type":"object"}},"required":{"description":"List of required parameter names.","type":"array","items":{"type":"string"}},"type":{"description":"The type of the parameters object (usually 'object').","type":"string"}},"type":"object"}},"required":["name","description","parameters"],"type":"object"},{"properties":{"function":{"description":"Details of the function tool.","type":"object","properties":{"description":{"description":"A brief description of what the function does.","type":"string"},"name":{"description":"The name of the function.","type":"string"},"parameters":{"description":"Schema defining the parameters accepted by the function.","required":["type","properties"],"properties":{"properties":{"description":"Definitions of each parameter.","type":"object","additionalProperties":{"properties":{"description":{"description":"A description of the expected parameter.","type":"string"},"type":{"description":"The data type of the parameter.","type":"string"}},"required":["type","description"],"type":"object"}},"required":{"description":"List of required parameter names.","type":"array","items":{"type":"string"}},"type":{"description":"The type of the parameters object (usually 'object').","type":"string"}},"type":"object"}},"required":["name","description","parameters"]},"type":{"description":"Specifies the type of tool (e.g., 'function').","type":"string"}},"required":["type","function"],"type":"object"}],"type":"object"}},"top_k":{"description":"Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises.","type":"integer","maximum":50,"minimum":1},"top_p":{"description":"Adjusts the creativity of the AI's responses by controlling how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses.","type":"number","maximum":1,"minimum":0.001}},"required":["messages"],"title":"Messages","type":"object"}], [{"properties":{"source_lang":{"description":"The language code of the source text (e.g., 'en' for English). Defaults to 'en' if not specified","type":"string","default":"en"},"target_lang":{"description":"The language code to translate the text into (e.g., 'es' for Spanish)","type":"string"},"text":{"description":"The text to be translated","type":"string","minLength":1}},"required":["text","target_lang"],"title":"Translation","type":"object"}], [{"properties":{"input_text":{"description":"The text that you want the model to summarize","type":"string","minLength":1},"max_length":{"description":"The maximum length of the generated summary in tokens","type":"integer","default":1024}},"required":["input_text"],"title":"Summarization","type":"object"}], [{"description":"Binary string representing the image contents.","format":"binary","type":"string"}], [{"properties":{"frequency_penalty":{"description":"Decreases the likelihood of the model repeating the same lines verbatim.","type":"number"},"image":{"oneOf":[{"description":"An array of integers that represent the image data constrained to 8-bit unsigned integer values","items":{"description":"A value between 0 and 255","type":"number"},"type":"array"},{"description":"Binary string representing the image contents.","format":"binary","type":"string"}]},"max_tokens":{"description":"The maximum number of tokens to generate in the response.","type":"integer","default":512},"presence_penalty":{"description":"Increases the likelihood of the model introducing new topics.","type":"number"},"prompt":{"description":"The input text prompt for the model to generate a response.","type":"string"},"raw":{"description":"If true, a chat template is not applied and you must adhere to the specific model's expected formatting.","type":"boolean","default":false},"repetition_penalty":{"description":"Penalty for repeated tokens; higher values discourage repetition.","type":"number"},"seed":{"description":"Random seed for reproducibility of the generation.","type":"number"},"temperature":{"description":"Controls the randomness of the output; higher values produce more random results.","type":"number"},"top_k":{"description":"Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises.","type":"number"},"top_p":{"description":"Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses.","type":"number"}},"required":["image"],"type":"object"}], [{"properties":{"frequency_penalty":{"description":"Decreases the likelihood of the model repeating the same lines verbatim.","type":"number"},"ignore_eos":{"description":"Whether to ignore the EOS token and continue generating tokens after the EOS token is generated.","type":"boolean"},"image":{"description":"Image in base64 encoded format.","type":"string"},"max_tokens":{"description":"The maximum number of tokens to generate in the response.","type":"integer","default":512},"presence_penalty":{"description":"Increases the likelihood of the model introducing new topics.","type":"number"},"prompt":{"description":"The input text prompt for the model to generate a response.","type":"string","minLength":1},"repetition_penalty":{"description":"Penalty for repeated tokens; higher values discourage repetition.","type":"number"},"seed":{"description":"Random seed for reproducibility of the generation.","type":"number"},"temperature":{"description":"Controls the randomness of the output; higher values produce more random results.","type":"number"},"top_k":{"description":"Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises.","type":"number"},"top_p":{"description":"Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses.","type":"number"}},"required":["prompt","image"],"type":"object"}], [{"properties":{"frequency_penalty":{"description":"Decreases the likelihood of the model repeating the same lines verbatim.","type":"number"},"ignore_eos":{"description":"Whether to ignore the EOS token and continue generating tokens after the EOS token is generated.","type":"boolean"},"image":{"description":"Image in base64 encoded format.","type":"string"},"max_tokens":{"description":"The maximum number of tokens to generate in the response.","type":"integer","default":512},"messages":{"description":"An array of message objects representing the conversation history.","type":"array","items":{"properties":{"content":{"anyOf":[{"description":"The content of the message as a string.","type":"string"},{"description":"Array of content parts (text, image_url, etc.).","items":{"properties":{"image_url":{"description":"Image URL object (when type is 'image_url').","type":"object","properties":{"url":{"description":"Image URI with data (e.g. data:image/jpeg;base64,/9j/...).","type":"string"}},"required":["url"]},"text":{"description":"Text content (when type is 'text').","type":"string"},"type":{"description":"Type of the content part (e.g. 'text', 'image_url').","type":"string"}},"required":["type"],"type":"object"},"type":"array"}]},"role":{"description":"The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool').","type":"string"}},"required":["role","content"],"type":"object"}},"presence_penalty":{"description":"Increases the likelihood of the model introducing new topics.","type":"number"},"repetition_penalty":{"description":"Penalty for repeated tokens; higher values discourage repetition.","type":"number"},"seed":{"description":"Random seed for reproducibility of the generation.","type":"number"},"temperature":{"description":"Controls the randomness of the output; higher values produce more random results.","type":"number"},"top_k":{"description":"Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises.","type":"number"},"top_p":{"description":"Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses.","type":"number"}},"required":["messages","image"],"type":"object"}], [{"properties":{"image":{"description":"Image in base64 encoded format.","type":"string","minLength":1},"text":{"type":"array","items":{"minLength":1,"type":"string"}}},"title":"Multimodal Embeddings","type":"object"}]. *)
+  type t =
+    | Run_model_body_text_classification of Run_model_body_text_classification.t
+        (** Text Classification *)
+    | Run_model_body_text_to_image of Run_model_body_text_to_image.t
+        (** Text To Image *)
+    | Run_model_body_text_to_speech of Run_model_body_text_to_speech.t
+        (** Text To Speech *)
+    | Run_model_body_text_embeddings of Run_model_body_text_embeddings.t
+        (** Text Embeddings *)
+    | String of string
+    | Run_model_body_6 of Run_model_body_6.t
+    | String_2 of string  (** The image to classify *)
+    | Run_model_body_8 of Run_model_body_8.t
+    | String_3 of string  (** The image to use for detection *)
+    | Run_model_body_10 of Run_model_body_10.t
+    | Run_model_body_prompt of Run_model_body_prompt.t  (** Prompt *)
+    | Run_model_body_messages of Run_model_body_messages.t  (** Messages *)
+    | Run_model_body_translation of Run_model_body_translation.t
+        (** Translation *)
+    | Run_model_body_summarization of Run_model_body_summarization.t
+        (** Summarization *)
+    | String_4 of string  (** Binary string representing the image contents. *)
+    | Run_model_body_16 of Run_model_body_16.t
+    | Run_model_body_17 of Run_model_body_17.t
+    | Run_model_body_18 of Run_model_body_18.t
+    | Run_model_body_multimodal_embeddings of
+        Run_model_body_multimodal_embeddings.t  (** Multimodal Embeddings *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_text_classification_item : sig
+  type t = {
+    label : string option;
+        (** The classification label assigned to the text (e.g., 'POSITIVE' or 'NEGATIVE') *)
+    score : float option;
+        (** Confidence score indicating the likelihood that the text belongs to the specified label *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_3 : sig
+  type t = {
+    audio : string option;
+        (** The generated audio in MP3 format, base64-encoded *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_text_embeddings : sig
+  type t = {
+    data : float list list option;
+        (** Embeddings of the requested text values *)
+    shape : float list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [words] member of {!Run_model_response_result_automatic_speech_recognition.t}. *)
+module Run_model_response_result_automatic_speech_recognition_words_item : sig
+  type t = {
+    end_ : float option;  (** The ending second when the word completes *)
+    start : float option;  (** The second this word begins in the recording *)
+    word : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_automatic_speech_recognition : sig
+  type t = {
+    text : string;  (** The transcription *)
+    vtt : string option;
+    word_count : float option;
+    words :
+      Run_model_response_result_automatic_speech_recognition_words_item.t list
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_image_classification_item : sig
+  type t = {
+    label : string option;
+        (** The predicted category or class for the input image based on analysis *)
+    score : float option;
+        (** A confidence value, between 0 and 1, indicating how certain the model is about the predicted label *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Coordinates defining the bounding box around the detected object *)
+module Run_model_response_result_object_detection_item_box : sig
+  type t = {
+    xmax : float option;
+        (** The x-coordinate of the bottom-right corner of the bounding box *)
+    xmin : float option;
+        (** The x-coordinate of the top-left corner of the bounding box *)
+    ymax : float option;
+        (** The y-coordinate of the bottom-right corner of the bounding box *)
+    ymin : float option;
+        (** The y-coordinate of the top-left corner of the bounding box *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_object_detection_item : sig
+  type t = {
+    box : Run_model_response_result_object_detection_item_box.t option;
+        (** Coordinates defining the bounding box around the detected object *)
+    label : string option;
+        (** The class label or name of the detected object *)
+    score : float option;
+        (** Confidence score indicating the likelihood that the detection is correct *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [tool_calls] member of {!Run_model_response_result_9.t}. *)
+module Run_model_response_result_9_tool_calls_item : sig
+  type t = {
+    arguments : Jsont.json option;
+        (** The arguments passed to be passed to the tool call request *)
+    name : string option;  (** The name of the tool to be called *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Usage statistics for the inference request *)
+module Run_model_response_result_9_usage : sig
+  type t = {
+    completion_tokens : float option;  (** Total number of tokens in output *)
+    prompt_tokens : float option;  (** Total number of tokens in input *)
+    total_tokens : float option;  (** Total number of input and output tokens *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_9 : sig
+  type t = {
+    response : string;  (** The generated text response from the model *)
+    tool_calls : Run_model_response_result_9_tool_calls_item.t list option;
+        (** An array of tool calls requests made during the response generation *)
+    usage : Run_model_response_result_9_usage.t option;
+        (** Usage statistics for the inference request *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_translation : sig
+  type t = {
+    translated_text : string option;
+        (** The translated text in the target language *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_summarization : sig
+  type t = {
+    summary : string option;  (** The summarized version of the input text *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_image_to_text : sig
+  type t = { description : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_image_text_to_text : sig
+  type t = { description : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Run_model_response_result.t}. *)
+module Run_model_response_result_multimodal_embeddings : sig
+  type t = { data : float list list option; shape : float list option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -110,8 +851,36 @@ end
 
 (** Type of the [result] member of {!Run_model_response.t}. *)
 module Run_model_response_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"An array of classification results for the input text","items":{"properties":{"label":{"description":"The classification label assigned to the text (e.g., 'POSITIVE' or 'NEGATIVE')","type":"string"},"score":{"description":"Confidence score indicating the likelihood that the text belongs to the specified label","type":"number"}},"type":"object"},"title":"Text Classification","type":"array"}], [{"description":"The generated image in PNG format","format":"binary","title":"Text To Image","type":"string"}], [{"properties":{"audio":{"description":"The generated audio in MP3 format, base64-encoded","type":"string"}},"type":"object"}], [{"description":"The generated audio in MP3 format","format":"binary","type":"string"}], [{"properties":{"data":{"description":"Embeddings of the requested text values","type":"array","items":{"description":"Floating point embedding representation shaped by the embedding model","items":{"type":"number"},"type":"array"}},"shape":{"type":"array","items":{"type":"number"}}},"title":"Text Embeddings","type":"object"}], [{"properties":{"text":{"description":"The transcription","type":"string"},"vtt":{"type":"string"},"word_count":{"type":"number"},"words":{"type":"array","items":{"properties":{"end":{"description":"The ending second when the word completes","type":"number"},"start":{"description":"The second this word begins in the recording","type":"number"},"word":{"type":"string"}},"type":"object"}}},"required":["text"],"title":"Automatic Speech Recognition","type":"object"}], [{"items":{"properties":{"label":{"description":"The predicted category or class for the input image based on analysis","type":"string"},"score":{"description":"A confidence value, between 0 and 1, indicating how certain the model is about the predicted label","type":"number"}},"type":"object"},"title":"Image Classification","type":"array"}], [{"description":"An array of detected objects within the input image","items":{"properties":{"box":{"description":"Coordinates defining the bounding box around the detected object","type":"object","properties":{"xmax":{"description":"The x-coordinate of the bottom-right corner of the bounding box","type":"number"},"xmin":{"description":"The x-coordinate of the top-left corner of the bounding box","type":"number"},"ymax":{"description":"The y-coordinate of the bottom-right corner of the bounding box","type":"number"},"ymin":{"description":"The y-coordinate of the top-left corner of the bounding box","type":"number"}}},"label":{"description":"The class label or name of the detected object","type":"string"},"score":{"description":"Confidence score indicating the likelihood that the detection is correct","type":"number"}},"type":"object"},"title":"Object Detection","type":"array"}], [{"properties":{"response":{"description":"The generated text response from the model","type":"string"},"tool_calls":{"description":"An array of tool calls requests made during the response generation","type":"array","items":{"properties":{"arguments":{"description":"The arguments passed to be passed to the tool call request","type":"object"},"name":{"description":"The name of the tool to be called","type":"string"}},"type":"object"}},"usage":{"description":"Usage statistics for the inference request","type":"object","properties":{"completion_tokens":{"description":"Total number of tokens in output","type":"number","default":0},"prompt_tokens":{"description":"Total number of tokens in input","type":"number","default":0},"total_tokens":{"description":"Total number of input and output tokens","type":"number","default":0}}}},"required":["response"],"type":"object"}], [{"format":"binary","type":"string"}], [{"properties":{"translated_text":{"description":"The translated text in the target language","type":"string"}},"title":"Translation","type":"object"}], [{"properties":{"summary":{"description":"The summarized version of the input text","type":"string"}},"title":"Summarization","type":"object"}], [{"properties":{"description":{"type":"string"}},"title":"Image To Text","type":"object"}], [{"properties":{"description":{"type":"string"}},"title":"Image Text To Text","type":"object"}], [{"properties":{"data":{"type":"array","items":{"items":{"type":"number"},"type":"array"}},"shape":{"type":"array","items":{"type":"number"}}},"title":"Multimodal Embeddings","type":"object"}]. *)
+  type t =
+    | List of Run_model_response_result_text_classification_item.t list
+        (** An array of classification results for the input text *)
+    | String of string  (** The generated image in PNG format *)
+    | Run_model_response_result_3 of Run_model_response_result_3.t
+    | String_2 of string  (** The generated audio in MP3 format *)
+    | Run_model_response_result_text_embeddings of
+        Run_model_response_result_text_embeddings.t  (** Text Embeddings *)
+    | Run_model_response_result_automatic_speech_recognition of
+        Run_model_response_result_automatic_speech_recognition.t
+        (** Automatic Speech Recognition *)
+    | List_2 of Run_model_response_result_image_classification_item.t list
+        (** Image Classification *)
+    | List_3 of Run_model_response_result_object_detection_item.t list
+        (** An array of detected objects within the input image *)
+    | Run_model_response_result_9 of Run_model_response_result_9.t
+    | String_3 of string
+    | Run_model_response_result_translation of
+        Run_model_response_result_translation.t  (** Translation *)
+    | Run_model_response_result_summarization of
+        Run_model_response_result_summarization.t  (** Summarization *)
+    | Run_model_response_result_image_to_text of
+        Run_model_response_result_image_to_text.t  (** Image To Text *)
+    | Run_model_response_result_image_text_to_text of
+        Run_model_response_result_image_text_to_text.t
+        (** Image Text To Text *)
+    | Run_model_response_result_multimodal_embeddings of
+        Run_model_response_result_multimodal_embeddings.t
+        (** Multimodal Embeddings *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

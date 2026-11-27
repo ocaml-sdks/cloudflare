@@ -31,10 +31,50 @@ module Bulk_create_body_indicators_item_related_events_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Bulk_create_body_indicators_item_tags_item = struct
-  type t = Jsont.json
+module Bulk_create_body_indicators_item_tags_item_2 = struct
+  type t = { category_name : string option; value : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_create_body_indicators_item_tags_item_2"
+      (fun category_name value -> { category_name; value })
+    |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.category_name)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_create_body_indicators_item_tags_item = struct
+  type t =
+    | String of string
+    | Bulk_create_body_indicators_item_tags_item_2 of
+        Bulk_create_body_indicators_item_tags_item_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "categoryName"; "value" ], [ "value" ]))
+            Bulk_create_body_indicators_item_tags_item_2.jsont
+            (fun x -> Bulk_create_body_indicators_item_tags_item_2 x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Bulk_create_body_indicators_item_tags_item_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Bulk_create_body_indicators_item_tags_item_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Bulk_create_body_indicators_item_tags_item" ~dec ~enc
+      Jsont.json
 end
 
 module Bulk_create_body_indicators_item = struct
@@ -839,9 +879,25 @@ module List_search_item_op = struct
 end
 
 module List_search_item_value = struct
-  type t = Jsont.json
+  type t = String of string | List of string list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_search_item_value" ~dec ~enc Jsont.json
 end
 
 module List_search_item = struct
@@ -965,10 +1021,59 @@ module List_tag_search_item_op = struct
       Jsont.string
 end
 
-module List_tag_search_item_value = struct
-  type t = Jsont.json
+module List_tag_search_item_value_3_item = struct
+  type t = String of string | Number of float | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_tag_search_item_value_3_item" ~dec ~enc Jsont.json
+end
+
+module List_tag_search_item_value = struct
+  type t =
+    | String of string
+    | Number of float
+    | List of List_tag_search_item_value_3_item.t list
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list List_tag_search_item_value_3_item.jsont) (fun x ->
+              List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | List x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list List_tag_search_item_value_3_item.jsont)
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_tag_search_item_value" ~dec ~enc Jsont.json
 end
 
 module List_tag_search_item = struct

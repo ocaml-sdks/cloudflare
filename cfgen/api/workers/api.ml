@@ -270,10 +270,245 @@ module Observability = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Placement_info_no_status = struct
-  type t = Jsont.json
+module Placement_info_no_status_1 = struct
+  type t = { mode : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_1" (fun mode -> { mode })
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status_2 = struct
+  type t = { region : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_2" (fun region ->
+        { region })
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status_3 = struct
+  type t = { hostname : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_3" (fun hostname ->
+        { hostname })
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status_4 = struct
+  type t = { host : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_4" (fun host -> { host })
+    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status_5 = struct
+  type t = { mode : string; region : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_5" (fun mode region ->
+        { mode; region })
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status_6 = struct
+  type t = { hostname : string; mode : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_6" (fun hostname mode ->
+        { hostname; mode })
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status_7 = struct
+  type t = { host : string; mode : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_7" (fun host mode ->
+        { host; mode })
+    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_target_1 = struct
+  type t = { region : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_target_1" (fun region -> { region })
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_target_2 = struct
+  type t = { hostname : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_target_2" (fun hostname -> { hostname })
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_target_3 = struct
+  type t = { host : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_target_3" (fun host -> { host })
+    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_target = struct
+  type t =
+    | Placement_target_1 of Placement_target_1.t
+    | Placement_target_2 of Placement_target_2.t
+    | Placement_target_3 of Placement_target_3.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "region" ], [ "region" ]))
+            Placement_target_1.jsont
+            (fun x -> Placement_target_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "hostname" ], [ "hostname" ]))
+            Placement_target_2.jsont
+            (fun x -> Placement_target_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "host" ], [ "host" ]))
+            Placement_target_3.jsont
+            (fun x -> Placement_target_3 x);
+        ]
+    in
+    let enc = function
+      | Placement_target_1 x ->
+          Cloudflare_runtime.Untagged.encode Placement_target_1.jsont x
+      | Placement_target_2 x ->
+          Cloudflare_runtime.Untagged.encode Placement_target_2.jsont x
+      | Placement_target_3 x ->
+          Cloudflare_runtime.Untagged.encode Placement_target_3.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Placement_target" ~dec ~enc Jsont.json
+end
+
+module Placement_info_no_status_8 = struct
+  type t = { mode : string; target : Placement_target.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Placement_info_no_status_8" (fun mode target ->
+        { mode; target })
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "target"
+         (Cloudflare_runtime.lenient [] (Jsont.list Placement_target.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.target)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Placement_info_no_status = struct
+  type t =
+    | Placement_info_no_status_1 of Placement_info_no_status_1.t
+    | Placement_info_no_status_2 of Placement_info_no_status_2.t
+    | Placement_info_no_status_3 of Placement_info_no_status_3.t
+    | Placement_info_no_status_4 of Placement_info_no_status_4.t
+    | Placement_info_no_status_5 of Placement_info_no_status_5.t
+    | Placement_info_no_status_6 of Placement_info_no_status_6.t
+    | Placement_info_no_status_7 of Placement_info_no_status_7.t
+    | Placement_info_no_status_8 of Placement_info_no_status_8.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
+            Placement_info_no_status_1.jsont
+            (fun x -> Placement_info_no_status_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "region" ], [ "region" ]))
+            Placement_info_no_status_2.jsont
+            (fun x -> Placement_info_no_status_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "hostname" ], [ "hostname" ]))
+            Placement_info_no_status_3.jsont
+            (fun x -> Placement_info_no_status_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "host" ], [ "host" ]))
+            Placement_info_no_status_4.jsont
+            (fun x -> Placement_info_no_status_4 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "mode"; "region" ], [ "mode"; "region" ]))
+            Placement_info_no_status_5.jsont
+            (fun x -> Placement_info_no_status_5 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "hostname"; "mode" ], [ "mode"; "hostname" ]))
+            Placement_info_no_status_6.jsont
+            (fun x -> Placement_info_no_status_6 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "host"; "mode" ], [ "mode"; "host" ]))
+            Placement_info_no_status_7.jsont
+            (fun x -> Placement_info_no_status_7 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "mode"; "target" ], [ "mode"; "target" ]))
+            Placement_info_no_status_8.jsont
+            (fun x -> Placement_info_no_status_8 x);
+        ]
+    in
+    let enc = function
+      | Placement_info_no_status_1 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_1.jsont x
+      | Placement_info_no_status_2 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_2.jsont x
+      | Placement_info_no_status_3 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_3.jsont x
+      | Placement_info_no_status_4 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_4.jsont x
+      | Placement_info_no_status_5 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_5.jsont x
+      | Placement_info_no_status_6 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_6.jsont x
+      | Placement_info_no_status_7 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_7.jsont x
+      | Placement_info_no_status_8 x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_no_status_8.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Placement_info_no_status" ~dec ~enc Jsont.json
 end
 
 module Previews_base_config_tail_consumers_item = struct

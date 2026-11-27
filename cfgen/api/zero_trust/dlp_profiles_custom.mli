@@ -301,10 +301,33 @@ Example: [5]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Entry_of_new_profile.t}. *)
+module New_custom_entry : sig
+  type t = {
+    description : string option;
+    enabled : bool;
+    name : string;
+    pattern : Pattern.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Entry_of_new_profile.t}. *)
+module New_word_list_entry : sig
+  type t = { enabled : bool; name : string; words : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [entries] member of {!New_custom_profile.t}. *)
 module Entry_of_new_profile : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [NewCustomEntry], [NewWordListEntry]. *)
+  type t =
+    | New_custom_entry of New_custom_entry.t
+    | New_word_list_entry of New_word_list_entry.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -437,10 +460,26 @@ module Profile : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Profile_entry_update.t}. *)
+module New_custom_entry_with_id : sig
+  type t = {
+    description : string option;
+    enabled : bool;
+    name : string;
+    pattern : Pattern.t;
+    entry_id : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [entries] member of {!Custom_profile_update.t}. *)
 module Profile_entry_update : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [NewCustomEntryWithId], [NewCustomEntry]. *)
+  type t =
+    | New_custom_entry_with_id of New_custom_entry_with_id.t
+    | New_custom_entry of New_custom_entry.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

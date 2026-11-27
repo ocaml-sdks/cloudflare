@@ -11,7 +11,7 @@
 (** Type of the [metadata] member of {!Category_version_summary.t}. *)
 module Json_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":{"$ref":"#/components/schemas/cws_JSONValue"},"nullable":true,"type":"object"}], [{"items":{"$ref":"#/components/schemas/cws_JSONValue"},"type":"array"}], [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

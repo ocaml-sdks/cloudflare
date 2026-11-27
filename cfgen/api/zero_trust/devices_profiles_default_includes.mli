@@ -8,10 +8,80 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!Split_tunnel_include.t}. *)
+module Include_split_tunnel_with_address : sig
+  type t = {
+    address : string;
+        (** The address in CIDR format to include in the tunnel. If [address] is present, [host] must not be present.
+
+Example: [192.0.2.0/24]. *)
+    description : string option;
+        (** A description of the Split Tunnel item, displayed in the client UI.
+
+Example: [Include testing domains in the tunnel]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Split_tunnel_include.t}. *)
+module Include_split_tunnel_with_host : sig
+  type t = {
+    description : string option;
+        (** A description of the Split Tunnel item, displayed in the client UI.
+
+Example: [Include testing domains in the tunnel]. *)
+    host : string;
+        (** The domain name to include in the tunnel. If [host] is present, [address] must not be present.
+
+Example: [*.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-get}. *)
 module Split_tunnel_include : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [include_split_tunnel_with_address], [include_split_tunnel_with_host]. *)
+  type t =
+    | Include_split_tunnel_with_address of Include_split_tunnel_with_address.t
+    | Include_split_tunnel_with_host of Include_split_tunnel_with_host.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Split_tunnel_include_request.t}. *)
+module Include_split_tunnel_with_address_request : sig
+  type t = {
+    address : string;
+        (** The address in CIDR format to include in the tunnel. If [address] is present, [host] must not be present.
+
+Example: [192.0.2.0/24]. *)
+    description : string option;
+        (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+
+Example: [Include testing domains in the tunnel]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Split_tunnel_include_request.t}. *)
+module Include_split_tunnel_with_host_request : sig
+  type t = {
+    description : string option;
+        (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+
+Example: [Include testing domains in the tunnel]. *)
+    host : string;
+        (** The domain name to include in the tunnel. If [host] is present, [address] must not be present.
+
+Example: [*.example.com]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +89,12 @@ end
 
 (** Request body of {!val-update}. *)
 module Split_tunnel_include_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [include_split_tunnel_with_address_request], [include_split_tunnel_with_host_request]. *)
+  type t =
+    | Include_split_tunnel_with_address_request of
+        Include_split_tunnel_with_address_request.t
+    | Include_split_tunnel_with_host_request of
+        Include_split_tunnel_with_host_request.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

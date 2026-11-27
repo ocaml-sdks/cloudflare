@@ -142,10 +142,30 @@ module Dataset_new_version : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!New_dataset_column.t}. *)
+module New_dataset_column_existing_column : sig
+  type t = { entry_id : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!New_dataset_column.t}. *)
+module New_dataset_column_new_column : sig
+  type t = { entry_name : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-define_columns}. *)
 module New_dataset_column : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"entry_id":{"type":"string","format":"uuid"}},"required":["entry_id"],"title":"Existing Column","type":"object"}], [{"properties":{"entry_name":{"type":"string"}},"required":["entry_name"],"title":"New Column","type":"object"}]. *)
+  type t =
+    | New_dataset_column_existing_column of New_dataset_column_existing_column.t
+        (** Existing Column *)
+    | New_dataset_column_new_column of New_dataset_column_new_column.t
+        (** New Column *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -12,10 +12,132 @@ module Tag_patch = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Delete_response = struct
-  type t = Jsont.json
+module Messages_item_source = struct
+  type t = { pointer : string option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Messages_item_source" (fun pointer -> { pointer })
+    |> Jsont.Object.mem "pointer" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.pointer)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Messages_item = struct
+  type t = {
+    code : int;
+    documentation_url : string option;
+    message : string;
+    source : Messages_item_source.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Messages_item"
+      (fun code documentation_url message source ->
+        { code; documentation_url; message; source })
+    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "documentation_url" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.documentation_url)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "source" (Jsont.option Messages_item_source.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Tags_kv_response = struct
+  type t = {
+    errors : Messages_item.t list;
+    messages : Messages_item.t list;
+    success : bool;
+    result : string Cloudflare_runtime.String_map.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Tags_kv_response"
+      (fun errors messages success result ->
+        { errors; messages; success; result })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "result"
+         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+            (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:Cloudflare_runtime.String_map.empty
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Api_response_null_result = struct
+  type t = {
+    errors : Messages_item.t list;
+    messages : Messages_item.t list;
+    success : bool;
+    result : Jsont.json option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Api_response_null_result"
+      (fun errors messages success result ->
+        { errors; messages; success; result })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "result" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Delete_response = struct
+  type t =
+    | Tags_kv_response of Tags_kv_response.t
+    | Api_response_null_result of Api_response_null_result.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "success"; "result" ],
+                 [ "success"; "errors"; "messages"; "result" ] ))
+            Tags_kv_response.jsont
+            (fun x -> Tags_kv_response x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "success"; "result" ],
+                 [ "success"; "errors"; "messages" ] ))
+            Api_response_null_result.jsont
+            (fun x -> Api_response_null_result x);
+        ]
+    in
+    let enc = function
+      | Tags_kv_response x ->
+          Cloudflare_runtime.Untagged.encode Tags_kv_response.jsont x
+      | Api_response_null_result x ->
+          Cloudflare_runtime.Untagged.encode Api_response_null_result.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Delete_response" ~dec ~enc Jsont.json
 end
 
 let list ~account_id ~dispatch_namespace ~script_name () =

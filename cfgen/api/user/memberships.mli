@@ -8,63 +8,47 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
-module List_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [collection_membership_response], [collection_membership_response_with_policies]. *)
+(** Type of the [source] member of {!Messages_item.t}. *)
+module Messages_item_source : sig
+  type t = { pointer : string option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Field to order memberships by. *)
-module List_order : sig
-  type t =
-    | Id
-    | Account_name
-    | Status
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
+(** Type of the [errors] member of {!Collection_membership_response.t}. *)
+module Messages_item : sig
+  type t = {
+    code : int;
+    documentation_url : string option;
+    message : string;
+    source : Messages_item_source.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Direction to order memberships. *)
-module List_direction : sig
-  type t =
-    | Asc
-    | Desc
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
+(** Type of the [result_info] member of {!Collection_membership_response.t}. *)
+module Result_info : sig
+  type t = {
+    count : float option;
+        (** Total number of results for the requested service
 
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
+Example: [1]. *)
+    page : float option;
+        (** Current page within paginated list of results
 
-  val of_string : string -> t
+Example: [1]. *)
+    per_page : float option;
+        (** Number of results per page of results
 
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
+Example: [20]. *)
+    total_count : float option;
+        (** Total results available without any search parameters
 
-(** Status of this membership. *)
-module List_status : sig
-  type t =
-    | Accepted
-    | Pending
-    | Rejected
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
+Example: [2000]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -141,7 +125,7 @@ module Schemas_account_settings : sig
   (** JSON codec. *)
 end
 
-(** Type of the [account] member of {!Membership_with_policies.t}. *)
+(** Type of the [account] member of {!Membership.t}. *)
 module Schemas_account : sig
   type t = {
     created_on : string option;
@@ -179,7 +163,7 @@ module Grants : sig
   (** JSON codec. *)
 end
 
-(** Type of the [permissions] member of {!Membership_with_policies.t}. *)
+(** Type of the [permissions] member of {!Membership.t}. *)
 module Permissions : sig
   type t = {
     analytics : Grants.t option;
@@ -206,6 +190,70 @@ module Permissions : sig
         [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
     zones : Grants.t option;
         [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Status of this membership. *)
+module Schemas_status : sig
+  type t =
+    | Accepted
+    | Pending
+    | Rejected
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [result] member of {!Collection_membership_response.t}. *)
+module Membership : sig
+  type t = {
+    account : Schemas_account.t option;
+    api_access_enabled : bool option;
+        (** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account.
+
+Example: [true]. *)
+    id : string option;
+        (** Membership identifier tag.
+
+Example: [4536bcfad5faccb111b47003c79917fa]. *)
+    permissions : Permissions.t option;
+        [@ocaml.doc
+          "All access permissions for the user at the account.\n\n\
+           Example: \
+           [{\"analytics\":{\"read\":true,\"write\":false},\"zones\":{\"read\":true,\"write\":true}}]."]
+    roles : string list option;
+        (** List of role names the membership has for this account. *)
+    status : Schemas_status.t option;
+        (** Status of this membership.
+
+Example: [accepted]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_response.t}. *)
+module Collection_membership_response : sig
+  type t = {
+    errors : Messages_item.t list;  (** Example: [[]]. *)
+    messages : Messages_item.t list;  (** Example: [[]]. *)
+    success : bool;
+        (** Whether the API call was successful.
+
+Example: [true]. *)
+    result_info : Result_info.t option;
+    result : Membership.t list option;
   }
 
   val jsont : t Jsont.t
@@ -354,24 +402,6 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
   (** JSON codec. *)
 end
 
-(** Status of this membership. *)
-module Schemas_status : sig
-  type t =
-    | Accepted
-    | Pending
-    | Rejected
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get_legacy}. *)
 module Membership_with_policies : sig
   type t = {
@@ -398,6 +428,90 @@ Example: [4536bcfad5faccb111b47003c79917fa]. *)
 
 Example: [accepted]. *)
   }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_response.t}. *)
+module Collection_membership_response_with_policies : sig
+  type t = {
+    errors : Messages_item.t list;  (** Example: [[]]. *)
+    messages : Messages_item.t list;  (** Example: [[]]. *)
+    success : bool;
+        (** Whether the API call was successful.
+
+Example: [true]. *)
+    result_info : Result_info.t option;
+    result : Membership_with_policies.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Response of {!val-list}. *)
+module List_response : sig
+  type t =
+    | Collection_membership_response of Collection_membership_response.t
+        (** memberships_with_roles *)
+    | Collection_membership_response_with_policies of
+        Collection_membership_response_with_policies.t
+        (** memberships_with_policies *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Field to order memberships by. *)
+module List_order : sig
+  type t =
+    | Id
+    | Account_name
+    | Status
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Direction to order memberships. *)
+module List_direction : sig
+  type t =
+    | Asc
+    | Desc
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Status of this membership. *)
+module List_status : sig
+  type t =
+    | Accepted
+    | Pending
+    | Rejected
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)

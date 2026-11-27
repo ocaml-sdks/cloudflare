@@ -8,10 +8,190 @@
 
 (** {1 Types} *)
 
+(** Type of the [network] member of {!I_pv4_host.t}. *)
+module Network : sig
+  type t = {
+    tunnel_id : string;  (** Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Service_host.t}. *)
+module I_pv4_host : sig
+  type t = { ipv4 : string;  (** Example: [10.0.0.1]. *) network : Network.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Service_host.t}. *)
+module I_pv6_host : sig
+  type t = { ipv6 : string;  (** Example: [fe80::1]. *) network : Network.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Service_host.t}. *)
+module Dual_stack_host : sig
+  type t = {
+    ipv4 : string;  (** Example: [10.0.0.1]. *)
+    ipv6 : string;  (** Example: [fe80::1]. *)
+    network : Network.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [resolver_network] member of {!Hostname_host.t}. *)
+module Resolver_network : sig
+  type t = {
+    resolver_ips : string list option;
+    tunnel_id : string;  (** Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Service_host.t}. *)
+module Hostname_host : sig
+  type t = {
+    hostname : string;  (** Example: [example.com]. *)
+    resolver_network : Resolver_network.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [host] member of {!Http_service_config.t}. *)
+module Service_host : sig
+  type t =
+    | I_pv4_host of I_pv4_host.t
+    | I_pv6_host of I_pv6_host.t
+    | Dual_stack_host of Dual_stack_host.t
+    | Hostname_host of Hostname_host.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** TLS settings for a connectivity service. *)
+module Api_tls_settings : sig
+  type t = {
+    cert_verification_mode : string;
+        [@ocaml.doc
+          "TLS certificate verification mode for the connection to the origin.\n\n\
+           {ul\n\
+           {- [\"verify_full\"] \226\128\148 verify certificate chain and \
+           hostname (default)}\n\
+           {- [\"verify_ca\"] \226\128\148 verify certificate chain only, skip \
+           hostname check}\n\
+           {- [\"disabled\"] \226\128\148 do not verify the server certificate \
+           at all}}\n\n\
+           [disabled] cannot be combined with [certificate_authority]: a \
+           custom CA is only used to verify the server certificate.\n\n\
+           Example: [verify_full]."]
+    certificate_authority : string option;
+        (** UUID of the custom CA certificate or chain.
+
+Example: [705db030-8247-489b-80dd-0d6256e5950d]. *)
+    client_certificate : string option;
+        (** UUID of the mTLS client certificate and private key.
+
+Example: [a493fbb4-34bc-4218-a63c-61a9323ac725]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Http_service_config.t}. *)
+module Service_type : sig
+  type t =
+    | Tcp
+    | Http
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Service_config.t}. *)
+module Http_service_config : sig
+  type t = {
+    created_at : string option;  (** Example: [2024-01-15T09:30:00Z]. *)
+    host : Service_host.t;
+    name : string;  (** Example: [web-server]. *)
+    service_id : string option;
+        (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
+    tls_settings : Api_tls_settings.t option;
+        (** TLS settings for a connectivity service. *)
+    type_ : Service_type.t;
+    updated_at : string option;  (** Example: [2024-01-15T10:45:00Z]. *)
+    http_port : int option;  (** Example: [8080]. *)
+    https_port : int option;  (** Example: [8443]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [app_protocol] member of {!Tcp_service_config.t}. *)
+module Tcp_service_config_app_protocol : sig
+  type t =
+    | Postgresql
+    | Mysql
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Service_config.t}. *)
+module Tcp_service_config : sig
+  type t = {
+    created_at : string option;  (** Example: [2024-01-15T09:30:00Z]. *)
+    host : Service_host.t;
+    name : string;  (** Example: [web-server]. *)
+    service_id : string option;
+        (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
+    tls_settings : Api_tls_settings.t option;
+        (** TLS settings for a connectivity service. *)
+    type_ : Service_type.t;
+    updated_at : string option;  (** Example: [2024-01-15T10:45:00Z]. *)
+    app_protocol : Tcp_service_config_app_protocol.t option;
+        (** Example: [postgresql]. *)
+    tcp_port : int option;  (** Example: [5432]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module Service_config : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [HttpServiceConfig], [TcpServiceConfig]. *)
+  type t =
+    | Http_service_config of Http_service_config.t
+    | Tcp_service_config of Tcp_service_config.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

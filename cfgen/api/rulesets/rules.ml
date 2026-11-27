@@ -2,10 +2,74 @@
 
 [@@@warning "-30"]
 
-module Create_body_position = struct
-  type t = Jsont.json
+module Create_body_position_1 = struct
+  type t = { before : string option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_position_1" (fun before -> { before })
+    |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.before)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_position_2 = struct
+  type t = { after : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_position_2" (fun after -> { after })
+    |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.after)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_position_3 = struct
+  type t = { index : int option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_position_3" (fun index -> { index })
+    |> Jsont.Object.mem "index" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_position = struct
+  type t =
+    | Create_body_position_1 of Create_body_position_1.t
+    | Create_body_position_2 of Create_body_position_2.t
+    | Create_body_position_3 of Create_body_position_3.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "before" ], []))
+            Create_body_position_1.jsont
+            (fun x -> Create_body_position_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "after" ], []))
+            Create_body_position_2.jsont
+            (fun x -> Create_body_position_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "index" ], []))
+            Create_body_position_3.jsont
+            (fun x -> Create_body_position_3 x);
+        ]
+    in
+    let enc = function
+      | Create_body_position_1 x ->
+          Cloudflare_runtime.Untagged.encode Create_body_position_1.jsont x
+      | Create_body_position_2 x ->
+          Cloudflare_runtime.Untagged.encode Create_body_position_2.jsont x
+      | Create_body_position_3 x ->
+          Cloudflare_runtime.Untagged.encode Create_body_position_3.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body_position" ~dec ~enc Jsont.json
 end
 
 module Create_body_enabled = struct
@@ -778,16 +842,252 @@ module Redirect_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Rewrite_headers_value = struct
+module Rewrite_headers_value_add_static_header_operation = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
 end
 
-module Rewrite_uri = struct
+module Rewrite_headers_value_add_static_header = struct
+  type t = {
+    operation : Rewrite_headers_value_add_static_header_operation.t;
+    value : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_headers_value_add_static_header"
+      (fun operation value -> { operation; value })
+    |> Jsont.Object.mem "operation"
+         Rewrite_headers_value_add_static_header_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_headers_value_add_dynamic_header = struct
+  type t = {
+    expression : string;
+    operation : Rewrite_headers_value_add_static_header_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_headers_value_add_dynamic_header"
+      (fun expression operation -> { expression; operation })
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "operation"
+         Rewrite_headers_value_add_static_header_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_headers_value_set_static_header_operation = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Rewrite_headers_value_set_static_header = struct
+  type t = {
+    operation : Rewrite_headers_value_set_static_header_operation.t;
+    value : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_headers_value_set_static_header"
+      (fun operation value -> { operation; value })
+    |> Jsont.Object.mem "operation"
+         Rewrite_headers_value_set_static_header_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_headers_value_set_dynamic_header = struct
+  type t = {
+    expression : string;
+    operation : Rewrite_headers_value_set_static_header_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_headers_value_set_dynamic_header"
+      (fun expression operation -> { expression; operation })
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "operation"
+         Rewrite_headers_value_set_static_header_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_headers_value_remove_header_operation = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Rewrite_headers_value_remove_header = struct
+  type t = { operation : Rewrite_headers_value_remove_header_operation.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_headers_value_remove_header"
+      (fun operation -> { operation })
+    |> Jsont.Object.mem "operation"
+         Rewrite_headers_value_remove_header_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_headers_value = struct
+  type t =
+    | Rewrite_headers_value_add_static_header of
+        Rewrite_headers_value_add_static_header.t
+    | Rewrite_headers_value_add_dynamic_header of
+        Rewrite_headers_value_add_dynamic_header.t
+    | Rewrite_headers_value_set_static_header of
+        Rewrite_headers_value_set_static_header.t
+    | Rewrite_headers_value_set_dynamic_header of
+        Rewrite_headers_value_set_dynamic_header.t
+    | Rewrite_headers_value_remove_header of
+        Rewrite_headers_value_remove_header.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "operation"; "value" ], [ "operation"; "value" ]))
+            Rewrite_headers_value_add_static_header.jsont
+            (fun x -> Rewrite_headers_value_add_static_header x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "expression"; "operation" ], [ "operation"; "expression" ]))
+            Rewrite_headers_value_add_dynamic_header.jsont
+            (fun x -> Rewrite_headers_value_add_dynamic_header x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "operation"; "value" ], [ "operation"; "value" ]))
+            Rewrite_headers_value_set_static_header.jsont
+            (fun x -> Rewrite_headers_value_set_static_header x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "expression"; "operation" ], [ "operation"; "expression" ]))
+            Rewrite_headers_value_set_dynamic_header.jsont
+            (fun x -> Rewrite_headers_value_set_dynamic_header x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "operation" ], [ "operation" ]))
+            Rewrite_headers_value_remove_header.jsont
+            (fun x -> Rewrite_headers_value_remove_header x);
+        ]
+    in
+    let enc = function
+      | Rewrite_headers_value_add_static_header x ->
+          Cloudflare_runtime.Untagged.encode
+            Rewrite_headers_value_add_static_header.jsont x
+      | Rewrite_headers_value_add_dynamic_header x ->
+          Cloudflare_runtime.Untagged.encode
+            Rewrite_headers_value_add_dynamic_header.jsont x
+      | Rewrite_headers_value_set_static_header x ->
+          Cloudflare_runtime.Untagged.encode
+            Rewrite_headers_value_set_static_header.jsont x
+      | Rewrite_headers_value_set_dynamic_header x ->
+          Cloudflare_runtime.Untagged.encode
+            Rewrite_headers_value_set_dynamic_header.jsont x
+      | Rewrite_headers_value_remove_header x ->
+          Cloudflare_runtime.Untagged.encode
+            Rewrite_headers_value_remove_header.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Rewrite_headers_value" ~dec ~enc Jsont.json
+end
+
+module Rewrite_uri_path = struct
+  type t = { expression : string option; value : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_uri_path" (fun expression value ->
+        { expression; value })
+    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.expression)
+    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_uri_uri_path = struct
+  type t = { path : Rewrite_uri_path.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_uri_uri_path" (fun path -> { path })
+    |> Jsont.Object.mem "path" Rewrite_uri_path.jsont ~enc:(fun (r : t) ->
+        r.path)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_uri_query = struct
+  type t = { expression : string option; value : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_uri_query" (fun expression value ->
+        { expression; value })
+    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.expression)
+    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_uri_uri_query = struct
+  type t = { query : Rewrite_uri_query.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rewrite_uri_uri_query" (fun query -> { query })
+    |> Jsont.Object.mem "query" Rewrite_uri_query.jsont ~enc:(fun (r : t) ->
+        r.query)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Rewrite_uri = struct
+  type t =
+    | Rewrite_uri_uri_path of Rewrite_uri_uri_path.t
+    | Rewrite_uri_uri_query of Rewrite_uri_uri_query.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "path" ], [ "path" ]))
+            Rewrite_uri_uri_path.jsont
+            (fun x -> Rewrite_uri_uri_path x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "query" ], [ "query" ]))
+            Rewrite_uri_uri_query.jsont
+            (fun x -> Rewrite_uri_uri_query x);
+        ]
+    in
+    let enc = function
+      | Rewrite_uri_uri_path x ->
+          Cloudflare_runtime.Untagged.encode Rewrite_uri_uri_path.jsont x
+      | Rewrite_uri_uri_query x ->
+          Cloudflare_runtime.Untagged.encode Rewrite_uri_uri_query.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Rewrite_uri" ~dec ~enc Jsont.json
 end
 
 module Rewrite_rule_action_parameters = struct
@@ -922,10 +1222,67 @@ module Score_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Serve_error_rule_action_parameters = struct
-  type t = Jsont.json
+module Serve_error_rule_action_parameters_action_parameters_content = struct
+  type t = { content : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Serve_error_rule_action_parameters_action_parameters_content"
+      (fun content -> { content })
+    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Serve_error_rule_action_parameters_action_parameters_asset = struct
+  type t = { asset_name : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Serve_error_rule_action_parameters_action_parameters_asset"
+      (fun asset_name -> { asset_name })
+    |> Jsont.Object.mem "asset_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.asset_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Serve_error_rule_action_parameters = struct
+  type t =
+    | Serve_error_rule_action_parameters_action_parameters_content of
+        Serve_error_rule_action_parameters_action_parameters_content.t
+    | Serve_error_rule_action_parameters_action_parameters_asset of
+        Serve_error_rule_action_parameters_action_parameters_asset.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "content" ], [ "content" ]))
+            Serve_error_rule_action_parameters_action_parameters_content.jsont
+            (fun x ->
+              Serve_error_rule_action_parameters_action_parameters_content x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "asset_name" ], [ "asset_name" ]))
+            Serve_error_rule_action_parameters_action_parameters_asset.jsont
+            (fun x ->
+              Serve_error_rule_action_parameters_action_parameters_asset x);
+        ]
+    in
+    let enc = function
+      | Serve_error_rule_action_parameters_action_parameters_content x ->
+          Cloudflare_runtime.Untagged.encode
+            Serve_error_rule_action_parameters_action_parameters_content.jsont x
+      | Serve_error_rule_action_parameters_action_parameters_asset x ->
+          Cloudflare_runtime.Untagged.encode
+            Serve_error_rule_action_parameters_action_parameters_asset.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Serve_error_rule_action_parameters" ~dec ~enc Jsont.json
 end
 
 module Serve_error_rule = struct
@@ -947,22 +1304,216 @@ module Serve_error_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Set_cache_control_directive = struct
+module Set_cache_control_directive_set_directive_operation = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Set_cache_control_directive_set_directive = struct
+  type t = {
+    cloudflare_only : bool option;
+    operation : Set_cache_control_directive_set_directive_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Set_cache_control_directive_set_directive"
+      (fun cloudflare_only operation -> { cloudflare_only; operation })
+    |> Jsont.Object.mem "cloudflare_only" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.cloudflare_only)
+    |> Jsont.Object.mem "operation"
+         Set_cache_control_directive_set_directive_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_control_directive_remove_directive_operation = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Set_cache_control_directive_remove_directive = struct
+  type t = {
+    cloudflare_only : bool option;
+    operation : Set_cache_control_directive_remove_directive_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Set_cache_control_directive_remove_directive"
+      (fun cloudflare_only operation -> { cloudflare_only; operation })
+    |> Jsont.Object.mem "cloudflare_only" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.cloudflare_only)
+    |> Jsont.Object.mem "operation"
+         Set_cache_control_directive_remove_directive_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_control_directive = struct
+  type t =
+    | Set_cache_control_directive_set_directive of
+        Set_cache_control_directive_set_directive.t
+    | Set_cache_control_directive_remove_directive of
+        Set_cache_control_directive_remove_directive.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "cloudflare_only"; "operation" ], [ "operation" ]))
+            Set_cache_control_directive_set_directive.jsont
+            (fun x -> Set_cache_control_directive_set_directive x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "cloudflare_only"; "operation" ], [ "operation" ]))
+            Set_cache_control_directive_remove_directive.jsont
+            (fun x -> Set_cache_control_directive_remove_directive x);
+        ]
+    in
+    let enc = function
+      | Set_cache_control_directive_set_directive x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_control_directive_set_directive.jsont x
+      | Set_cache_control_directive_remove_directive x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_control_directive_remove_directive.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Set_cache_control_directive" ~dec ~enc Jsont.json
+end
+
+module Set_cache_control_directive_with_value_set_directive = struct
+  type t = {
+    cloudflare_only : bool option;
+    operation : Set_cache_control_directive_set_directive_operation.t;
+    value : int;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_control_directive_with_value_set_directive"
+      (fun cloudflare_only operation value ->
+        { cloudflare_only; operation; value })
+    |> Jsont.Object.mem "cloudflare_only" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.cloudflare_only)
+    |> Jsont.Object.mem "operation"
+         Set_cache_control_directive_set_directive_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Set_cache_control_directive_with_value = struct
-  type t = Jsont.json
+  type t =
+    | Set_cache_control_directive_with_value_set_directive of
+        Set_cache_control_directive_with_value_set_directive.t
+    | Set_cache_control_directive_remove_directive of
+        Set_cache_control_directive_remove_directive.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "cloudflare_only"; "operation"; "value" ],
+                 [ "operation"; "value" ] ))
+            Set_cache_control_directive_with_value_set_directive.jsont
+            (fun x -> Set_cache_control_directive_with_value_set_directive x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "cloudflare_only"; "operation" ], [ "operation" ]))
+            Set_cache_control_directive_remove_directive.jsont
+            (fun x -> Set_cache_control_directive_remove_directive x);
+        ]
+    in
+    let enc = function
+      | Set_cache_control_directive_with_value_set_directive x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_control_directive_with_value_set_directive.jsont x
+      | Set_cache_control_directive_remove_directive x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_control_directive_remove_directive.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Set_cache_control_directive_with_value" ~dec ~enc
+      Jsont.json
+end
+
+module Set_cache_control_directive_with_qualifiers_set_directive = struct
+  type t = {
+    cloudflare_only : bool option;
+    operation : Set_cache_control_directive_set_directive_operation.t;
+    qualifiers : string list option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_control_directive_with_qualifiers_set_directive"
+      (fun cloudflare_only operation qualifiers ->
+        { cloudflare_only; operation; qualifiers })
+    |> Jsont.Object.mem "cloudflare_only" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.cloudflare_only)
+    |> Jsont.Object.mem "operation"
+         Set_cache_control_directive_set_directive_operation.jsont
+         ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "qualifiers"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.qualifiers)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Set_cache_control_directive_with_qualifiers = struct
-  type t = Jsont.json
+  type t =
+    | Set_cache_control_directive_with_qualifiers_set_directive of
+        Set_cache_control_directive_with_qualifiers_set_directive.t
+    | Set_cache_control_directive_remove_directive of
+        Set_cache_control_directive_remove_directive.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "cloudflare_only"; "operation"; "qualifiers" ],
+                 [ "operation" ] ))
+            Set_cache_control_directive_with_qualifiers_set_directive.jsont
+            (fun x ->
+              Set_cache_control_directive_with_qualifiers_set_directive x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "cloudflare_only"; "operation" ], [ "operation" ]))
+            Set_cache_control_directive_remove_directive.jsont
+            (fun x -> Set_cache_control_directive_remove_directive x);
+        ]
+    in
+    let enc = function
+      | Set_cache_control_directive_with_qualifiers_set_directive x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_control_directive_with_qualifiers_set_directive.jsont x
+      | Set_cache_control_directive_remove_directive x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_control_directive_remove_directive.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Set_cache_control_directive_with_qualifiers" ~dec ~enc
+      Jsont.json
 end
 
 module Set_cache_control_rule_action_parameters = struct
@@ -1704,10 +2255,240 @@ module Set_cache_settings_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Set_cache_tags_rule_action_parameters = struct
+module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation =
+struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Set_cache_tags_rule_action_parameters_add_cache_tags_values = struct
+  type t = {
+    operation :
+      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+    values : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_tags_rule_action_parameters_add_cache_tags_values"
+      (fun operation values -> { operation; values })
+    |> Jsont.Object.mem "operation"
+         Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation
+         .jsont ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "values"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.values)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_tags_rule_action_parameters_add_cache_tags_expression = struct
+  type t = {
+    expression : string;
+    operation :
+      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_tags_rule_action_parameters_add_cache_tags_expression"
+      (fun expression operation -> { expression; operation })
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "operation"
+         Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation
+         .jsont ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation =
+struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Set_cache_tags_rule_action_parameters_remove_cache_tags_values = struct
+  type t = {
+    operation :
+      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+    values : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_tags_rule_action_parameters_remove_cache_tags_values"
+      (fun operation values -> { operation; values })
+    |> Jsont.Object.mem "operation"
+         Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation
+         .jsont ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "values"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.values)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_tags_rule_action_parameters_remove_cache_tags_expression =
+struct
+  type t = {
+    expression : string;
+    operation :
+      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_tags_rule_action_parameters_remove_cache_tags_expression"
+      (fun expression operation -> { expression; operation })
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "operation"
+         Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation
+         .jsont ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation =
+struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Set_cache_tags_rule_action_parameters_set_cache_tags_values = struct
+  type t = {
+    operation :
+      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+    values : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_tags_rule_action_parameters_set_cache_tags_values"
+      (fun operation values -> { operation; values })
+    |> Jsont.Object.mem "operation"
+         Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation
+         .jsont ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.mem "values"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.values)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_tags_rule_action_parameters_set_cache_tags_expression = struct
+  type t = {
+    expression : string;
+    operation :
+      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Set_cache_tags_rule_action_parameters_set_cache_tags_expression"
+      (fun expression operation -> { expression; operation })
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "operation"
+         Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation
+         .jsont ~enc:(fun (r : t) -> r.operation)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_cache_tags_rule_action_parameters = struct
+  type t =
+    | Set_cache_tags_rule_action_parameters_add_cache_tags_values of
+        Set_cache_tags_rule_action_parameters_add_cache_tags_values.t
+    | Set_cache_tags_rule_action_parameters_add_cache_tags_expression of
+        Set_cache_tags_rule_action_parameters_add_cache_tags_expression.t
+    | Set_cache_tags_rule_action_parameters_remove_cache_tags_values of
+        Set_cache_tags_rule_action_parameters_remove_cache_tags_values.t
+    | Set_cache_tags_rule_action_parameters_remove_cache_tags_expression of
+        Set_cache_tags_rule_action_parameters_remove_cache_tags_expression.t
+    | Set_cache_tags_rule_action_parameters_set_cache_tags_values of
+        Set_cache_tags_rule_action_parameters_set_cache_tags_values.t
+    | Set_cache_tags_rule_action_parameters_set_cache_tags_expression of
+        Set_cache_tags_rule_action_parameters_set_cache_tags_expression.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "operation"; "values" ], [ "operation"; "values" ]))
+            Set_cache_tags_rule_action_parameters_add_cache_tags_values.jsont
+            (fun x ->
+              Set_cache_tags_rule_action_parameters_add_cache_tags_values x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "expression"; "operation" ], [ "operation"; "expression" ]))
+            Set_cache_tags_rule_action_parameters_add_cache_tags_expression
+            .jsont
+            (fun x ->
+              Set_cache_tags_rule_action_parameters_add_cache_tags_expression x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "operation"; "values" ], [ "operation"; "values" ]))
+            Set_cache_tags_rule_action_parameters_remove_cache_tags_values.jsont
+            (fun x ->
+              Set_cache_tags_rule_action_parameters_remove_cache_tags_values x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "expression"; "operation" ], [ "operation"; "expression" ]))
+            Set_cache_tags_rule_action_parameters_remove_cache_tags_expression
+            .jsont
+            (fun x ->
+              Set_cache_tags_rule_action_parameters_remove_cache_tags_expression
+                x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "operation"; "values" ], [ "operation"; "values" ]))
+            Set_cache_tags_rule_action_parameters_set_cache_tags_values.jsont
+            (fun x ->
+              Set_cache_tags_rule_action_parameters_set_cache_tags_values x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "expression"; "operation" ], [ "operation"; "expression" ]))
+            Set_cache_tags_rule_action_parameters_set_cache_tags_expression
+            .jsont
+            (fun x ->
+              Set_cache_tags_rule_action_parameters_set_cache_tags_expression x);
+        ]
+    in
+    let enc = function
+      | Set_cache_tags_rule_action_parameters_add_cache_tags_values x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_tags_rule_action_parameters_add_cache_tags_values.jsont x
+      | Set_cache_tags_rule_action_parameters_add_cache_tags_expression x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_tags_rule_action_parameters_add_cache_tags_expression
+            .jsont x
+      | Set_cache_tags_rule_action_parameters_remove_cache_tags_values x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_tags_rule_action_parameters_remove_cache_tags_values.jsont
+            x
+      | Set_cache_tags_rule_action_parameters_remove_cache_tags_expression x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_tags_rule_action_parameters_remove_cache_tags_expression
+            .jsont x
+      | Set_cache_tags_rule_action_parameters_set_cache_tags_values x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_tags_rule_action_parameters_set_cache_tags_values.jsont x
+      | Set_cache_tags_rule_action_parameters_set_cache_tags_expression x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_cache_tags_rule_action_parameters_set_cache_tags_expression
+            .jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Set_cache_tags_rule_action_parameters" ~dec ~enc Jsont.json
 end
 
 module Set_cache_tags_rule = struct
@@ -2465,10 +3246,481 @@ module Create_body = struct
     |> Jsont.Object.finish
 end
 
-module Create_result = struct
+module Create_result_1_id = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
+end
+
+module Create_result_1_version = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Ruleset_kind = struct
+  type t = Managed | Custom | Root | Zone | Other of string
+
+  let of_string = function
+    | "managed" -> Managed
+    | "custom" -> Custom
+    | "root" -> Root
+    | "zone" -> Zone
+    | s -> Other s
+
+  let to_string = function
+    | Managed -> "managed"
+    | Custom -> "custom"
+    | Root -> "root"
+    | Zone -> "zone"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Ruleset_kind" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Ruleset_phase = struct
+  type t =
+    | Ddos_l4
+    | Ddos_l7
+    | Http_config_settings
+    | Http_custom_errors
+    | Http_log_custom_fields
+    | Http_ratelimit
+    | Http_request_cache_settings
+    | Http_request_dynamic_redirect
+    | Http_request_firewall_custom
+    | Http_request_firewall_managed
+    | Http_request_late_transform
+    | Http_request_origin
+    | Http_request_redirect
+    | Http_request_sanitize
+    | Http_request_sbfm
+    | Http_request_transform
+    | Http_response_cache_settings
+    | Http_response_compression
+    | Http_response_firewall_custom
+    | Http_response_firewall_managed
+    | Http_response_headers_transform
+    | Magic_transit
+    | Magic_transit_ids_managed
+    | Magic_transit_managed
+    | Magic_transit_ratelimit
+    | Other of string
+
+  let of_string = function
+    | "ddos_l4" -> Ddos_l4
+    | "ddos_l7" -> Ddos_l7
+    | "http_config_settings" -> Http_config_settings
+    | "http_custom_errors" -> Http_custom_errors
+    | "http_log_custom_fields" -> Http_log_custom_fields
+    | "http_ratelimit" -> Http_ratelimit
+    | "http_request_cache_settings" -> Http_request_cache_settings
+    | "http_request_dynamic_redirect" -> Http_request_dynamic_redirect
+    | "http_request_firewall_custom" -> Http_request_firewall_custom
+    | "http_request_firewall_managed" -> Http_request_firewall_managed
+    | "http_request_late_transform" -> Http_request_late_transform
+    | "http_request_origin" -> Http_request_origin
+    | "http_request_redirect" -> Http_request_redirect
+    | "http_request_sanitize" -> Http_request_sanitize
+    | "http_request_sbfm" -> Http_request_sbfm
+    | "http_request_transform" -> Http_request_transform
+    | "http_response_cache_settings" -> Http_response_cache_settings
+    | "http_response_compression" -> Http_response_compression
+    | "http_response_firewall_custom" -> Http_response_firewall_custom
+    | "http_response_firewall_managed" -> Http_response_firewall_managed
+    | "http_response_headers_transform" -> Http_response_headers_transform
+    | "magic_transit" -> Magic_transit
+    | "magic_transit_ids_managed" -> Magic_transit_ids_managed
+    | "magic_transit_managed" -> Magic_transit_managed
+    | "magic_transit_ratelimit" -> Magic_transit_ratelimit
+    | s -> Other s
+
+  let to_string = function
+    | Ddos_l4 -> "ddos_l4"
+    | Ddos_l7 -> "ddos_l7"
+    | Http_config_settings -> "http_config_settings"
+    | Http_custom_errors -> "http_custom_errors"
+    | Http_log_custom_fields -> "http_log_custom_fields"
+    | Http_ratelimit -> "http_ratelimit"
+    | Http_request_cache_settings -> "http_request_cache_settings"
+    | Http_request_dynamic_redirect -> "http_request_dynamic_redirect"
+    | Http_request_firewall_custom -> "http_request_firewall_custom"
+    | Http_request_firewall_managed -> "http_request_firewall_managed"
+    | Http_request_late_transform -> "http_request_late_transform"
+    | Http_request_origin -> "http_request_origin"
+    | Http_request_redirect -> "http_request_redirect"
+    | Http_request_sanitize -> "http_request_sanitize"
+    | Http_request_sbfm -> "http_request_sbfm"
+    | Http_request_transform -> "http_request_transform"
+    | Http_response_cache_settings -> "http_response_cache_settings"
+    | Http_response_compression -> "http_response_compression"
+    | Http_response_firewall_custom -> "http_response_firewall_custom"
+    | Http_response_firewall_managed -> "http_response_firewall_managed"
+    | Http_response_headers_transform -> "http_response_headers_transform"
+    | Magic_transit -> "magic_transit"
+    | Magic_transit_ids_managed -> "magic_transit_ids_managed"
+    | Magic_transit_managed -> "magic_transit_managed"
+    | Magic_transit_ratelimit -> "magic_transit_ratelimit"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Ruleset_phase" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Response_rule = struct
+  type case =
+    | Block of Block_rule.t
+    | Challenge of Challenge_rule.t
+    | Compress_response of Compress_response_rule.t
+    | Ddos_dynamic of D_do_s_dynamic_rule.t
+    | Execute of Execute_rule.t
+    | Force_connection_close of Force_connection_close_rule.t
+    | Js_challenge of Js_challenge_rule.t
+    | Log of Log_rule.t
+    | Log_custom_field of Log_custom_field_rule.t
+    | Managed_challenge of Managed_challenge_rule.t
+    | Redirect of Redirect_rule.t
+    | Rewrite of Rewrite_rule.t
+    | Route of Route_rule.t
+    | Score of Score_rule.t
+    | Serve_error of Serve_error_rule.t
+    | Set_cache_control of Set_cache_control_rule.t
+    | Set_cache_settings of Set_cache_settings_rule.t
+    | Set_cache_tags of Set_cache_tags_rule.t
+    | Set_config of Set_config_rule.t
+    | Skip of Skip_rule.t
+    | Transform_response_html of Transform_response_html_rule.t
+    | Other of Jsont.json
+
+  type t = {
+    enabled : bool;
+    expression : string;
+    id : string;
+    ref : string;
+    categories : string list option;
+    exposed_credential_check : Rule_exposed_credential_check.t option;
+    last_updated : string;
+    logging : Rule_logging.t option;
+    ratelimit : Rule_ratelimit.t option;
+    version : string;
+    action : case;
+  }
+
+  let jsont =
+    let known =
+      [
+        "block";
+        "challenge";
+        "compress_response";
+        "ddos_dynamic";
+        "execute";
+        "force_connection_close";
+        "js_challenge";
+        "log";
+        "log_custom_field";
+        "managed_challenge";
+        "redirect";
+        "rewrite";
+        "route";
+        "score";
+        "serve_error";
+        "set_cache_control";
+        "set_cache_settings";
+        "set_cache_tags";
+        "set_config";
+        "skip";
+        "transform_response_html";
+      ]
+    in
+    let norm s = if Stdlib.List.mem s known then s else "" in
+    (* All unknown tags compare equal, so that [case_other] catches them. *)
+    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let case_Block =
+      Jsont.Object.Case.map "block" Block_rule.jsont ~dec:(fun x -> Block x)
+    in
+    let case_Challenge =
+      Jsont.Object.Case.map "challenge" Challenge_rule.jsont ~dec:(fun x ->
+          Challenge x)
+    in
+    let case_Compress_response =
+      Jsont.Object.Case.map "compress_response" Compress_response_rule.jsont
+        ~dec:(fun x -> Compress_response x)
+    in
+    let case_Ddos_dynamic =
+      Jsont.Object.Case.map "ddos_dynamic" D_do_s_dynamic_rule.jsont
+        ~dec:(fun x -> Ddos_dynamic x)
+    in
+    let case_Execute =
+      Jsont.Object.Case.map "execute" Execute_rule.jsont ~dec:(fun x ->
+          Execute x)
+    in
+    let case_Force_connection_close =
+      Jsont.Object.Case.map "force_connection_close"
+        Force_connection_close_rule.jsont ~dec:(fun x ->
+          Force_connection_close x)
+    in
+    let case_Js_challenge =
+      Jsont.Object.Case.map "js_challenge" Js_challenge_rule.jsont
+        ~dec:(fun x -> Js_challenge x)
+    in
+    let case_Log =
+      Jsont.Object.Case.map "log" Log_rule.jsont ~dec:(fun x -> Log x)
+    in
+    let case_Log_custom_field =
+      Jsont.Object.Case.map "log_custom_field" Log_custom_field_rule.jsont
+        ~dec:(fun x -> Log_custom_field x)
+    in
+    let case_Managed_challenge =
+      Jsont.Object.Case.map "managed_challenge" Managed_challenge_rule.jsont
+        ~dec:(fun x -> Managed_challenge x)
+    in
+    let case_Redirect =
+      Jsont.Object.Case.map "redirect" Redirect_rule.jsont ~dec:(fun x ->
+          Redirect x)
+    in
+    let case_Rewrite =
+      Jsont.Object.Case.map "rewrite" Rewrite_rule.jsont ~dec:(fun x ->
+          Rewrite x)
+    in
+    let case_Route =
+      Jsont.Object.Case.map "route" Route_rule.jsont ~dec:(fun x -> Route x)
+    in
+    let case_Score =
+      Jsont.Object.Case.map "score" Score_rule.jsont ~dec:(fun x -> Score x)
+    in
+    let case_Serve_error =
+      Jsont.Object.Case.map "serve_error" Serve_error_rule.jsont ~dec:(fun x ->
+          Serve_error x)
+    in
+    let case_Set_cache_control =
+      Jsont.Object.Case.map "set_cache_control" Set_cache_control_rule.jsont
+        ~dec:(fun x -> Set_cache_control x)
+    in
+    let case_Set_cache_settings =
+      Jsont.Object.Case.map "set_cache_settings" Set_cache_settings_rule.jsont
+        ~dec:(fun x -> Set_cache_settings x)
+    in
+    let case_Set_cache_tags =
+      Jsont.Object.Case.map "set_cache_tags" Set_cache_tags_rule.jsont
+        ~dec:(fun x -> Set_cache_tags x)
+    in
+    let case_Set_config =
+      Jsont.Object.Case.map "set_config" Set_config_rule.jsont ~dec:(fun x ->
+          Set_config x)
+    in
+    let case_Skip =
+      Jsont.Object.Case.map "skip" Skip_rule.jsont ~dec:(fun x -> Skip x)
+    in
+    let case_Transform_response_html =
+      Jsont.Object.Case.map "transform_response_html"
+        Transform_response_html_rule.jsont ~dec:(fun x ->
+          Transform_response_html x)
+    in
+    let case_other =
+      Jsont.Object.Case.map ""
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other j)
+    in
+    Jsont.Object.map ~kind:"Response_rule"
+      (fun
+        enabled
+        expression
+        id
+        ref
+        categories
+        exposed_credential_check
+        last_updated
+        logging
+        ratelimit
+        version
+        action
+      ->
+        {
+          enabled;
+          expression;
+          id;
+          ref;
+          categories;
+          exposed_credential_check;
+          last_updated;
+          logging;
+          ratelimit;
+          version;
+          action;
+        })
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "expression"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.expression)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+    |> Jsont.Object.mem "categories"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.categories)
+    |> Jsont.Object.mem "exposed_credential_check"
+         (Jsont.option Rule_exposed_credential_check.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.exposed_credential_check)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
+    |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.logging)
+    |> Jsont.Object.mem "ratelimit" (Jsont.option Rule_ratelimit.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.ratelimit)
+    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.case_mem "action" Jsont.string ~tag_compare
+         ~enc:(fun (r : t) -> r.action)
+         ~enc_case:(function
+           | Block x -> Jsont.Object.Case.value case_Block x
+           | Challenge x -> Jsont.Object.Case.value case_Challenge x
+           | Compress_response x ->
+               Jsont.Object.Case.value case_Compress_response x
+           | Ddos_dynamic x -> Jsont.Object.Case.value case_Ddos_dynamic x
+           | Execute x -> Jsont.Object.Case.value case_Execute x
+           | Force_connection_close x ->
+               Jsont.Object.Case.value case_Force_connection_close x
+           | Js_challenge x -> Jsont.Object.Case.value case_Js_challenge x
+           | Log x -> Jsont.Object.Case.value case_Log x
+           | Log_custom_field x ->
+               Jsont.Object.Case.value case_Log_custom_field x
+           | Managed_challenge x ->
+               Jsont.Object.Case.value case_Managed_challenge x
+           | Redirect x -> Jsont.Object.Case.value case_Redirect x
+           | Rewrite x -> Jsont.Object.Case.value case_Rewrite x
+           | Route x -> Jsont.Object.Case.value case_Route x
+           | Score x -> Jsont.Object.Case.value case_Score x
+           | Serve_error x -> Jsont.Object.Case.value case_Serve_error x
+           | Set_cache_control x ->
+               Jsont.Object.Case.value case_Set_cache_control x
+           | Set_cache_settings x ->
+               Jsont.Object.Case.value case_Set_cache_settings x
+           | Set_cache_tags x -> Jsont.Object.Case.value case_Set_cache_tags x
+           | Set_config x -> Jsont.Object.Case.value case_Set_config x
+           | Skip x -> Jsont.Object.Case.value case_Skip x
+           | Transform_response_html x ->
+               Jsont.Object.Case.value case_Transform_response_html x
+           | Other j -> Jsont.Object.Case.value case_other j)
+         Jsont.Object.Case.
+           [
+             make case_Block;
+             make case_Challenge;
+             make case_Compress_response;
+             make case_Ddos_dynamic;
+             make case_Execute;
+             make case_Force_connection_close;
+             make case_Js_challenge;
+             make case_Log;
+             make case_Log_custom_field;
+             make case_Managed_challenge;
+             make case_Redirect;
+             make case_Rewrite;
+             make case_Route;
+             make case_Score;
+             make case_Serve_error;
+             make case_Set_cache_control;
+             make case_Set_cache_settings;
+             make case_Set_cache_tags;
+             make case_Set_config;
+             make case_Skip;
+             make case_Transform_response_html;
+             make case_other;
+           ]
+    |> Jsont.Object.finish
+end
+
+module Create_result_1 = struct
+  type t = {
+    description : string option;
+    id : Create_result_1_id.t;
+    last_updated : string;
+    name : string;
+    version : Create_result_1_version.t;
+    kind : Ruleset_kind.t;
+    phase : Ruleset_phase.t;
+    rules : Response_rule.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_result_1"
+      (fun description id last_updated name version kind phase rules ->
+        { description; id; last_updated; name; version; kind; phase; rules })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "id" Create_result_1_id.jsont ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "version" Create_result_1_version.jsont
+         ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "kind" Ruleset_kind.jsont ~enc:(fun (r : t) -> r.kind)
+    |> Jsont.Object.mem "phase" Ruleset_phase.jsont ~enc:(fun (r : t) ->
+        r.phase)
+    |> Jsont.Object.mem "rules"
+         (Cloudflare_runtime.lenient [] (Jsont.list Response_rule.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.rules)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_result = struct
+  type t =
+    | Create_result_1 of Create_result_1.t
+    | Json of Jsont.json
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "id";
+                   "last_updated";
+                   "name";
+                   "version";
+                   "kind";
+                   "phase";
+                   "rules";
+                 ],
+                 [
+                   "id";
+                   "version";
+                   "last_updated";
+                   "name";
+                   "kind";
+                   "phase";
+                   "rules";
+                 ] ))
+            Create_result_1.jsont
+            (fun x -> Create_result_1 x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | Create_result_1 x ->
+          Cloudflare_runtime.Untagged.encode Create_result_1.jsont x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_result" ~dec ~enc Jsont.json
 end
 
 module Create_account_or_zone = struct

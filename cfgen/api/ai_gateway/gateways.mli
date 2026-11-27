@@ -8,10 +8,100 @@
 
 (** {1 Types} *)
 
+(** Type of the [action] member of {!List_result_item_dlp_1.t}. *)
+module List_result_item_dlp_1_action : sig
+  type t =
+    | BLOCK
+    | FLAG
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_result_item_dlp.t}. *)
+module List_result_item_dlp_1 : sig
+  type t = {
+    action : List_result_item_dlp_1_action.t;
+    enabled : bool;
+    profiles : string list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [action] member of {!List_result_item_dlp_2_policies_item.t}. *)
+module List_result_item_dlp_2_policies_item_action : sig
+  type t =
+    | FLAG
+    | BLOCK
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [check] member of {!List_result_item_dlp_2_policies_item.t}. *)
+module List_result_item_dlp_2_policies_item_check_item : sig
+  type t =
+    | REQUEST
+    | RESPONSE
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [policies] member of {!List_result_item_dlp_2.t}. *)
+module List_result_item_dlp_2_policies_item : sig
+  type t = {
+    action : List_result_item_dlp_2_policies_item_action.t;
+    check : List_result_item_dlp_2_policies_item_check_item.t list;
+    enabled : bool;
+    id : string;
+    profiles : string list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_result_item_dlp.t}. *)
+module List_result_item_dlp_2 : sig
+  type t = {
+    enabled : bool;
+    policies : List_result_item_dlp_2_policies_item.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [dlp] member of {!List_result_item.t}. *)
 module List_result_item_dlp : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"action":{"type":"string","enum":["BLOCK","FLAG"]},"enabled":{"type":"boolean"},"profiles":{"type":"array","items":{"type":"string"}}},"required":["profiles","enabled","action"],"type":"object"}], [{"properties":{"enabled":{"type":"boolean"},"policies":{"type":"array","items":{"properties":{"action":{"type":"string","enum":["FLAG","BLOCK"]},"check":{"type":"array","items":{"enum":["REQUEST","RESPONSE"],"type":"string"}},"enabled":{"type":"boolean"},"id":{"type":"string"},"profiles":{"type":"array","items":{"type":"string"}}},"required":["id","enabled","action","profiles","check"],"type":"object"}}},"required":["enabled","policies"],"type":"object"}]. *)
+  type t =
+    | List_result_item_dlp_1 of List_result_item_dlp_1.t
+    | List_result_item_dlp_2 of List_result_item_dlp_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -53,41 +143,24 @@ end
   "FedRAMP enforcement mode. \"prefer\" prioritizes compliant connectors but \
    allows fallback. \"require\" strictly filters."]
 
-(** Type of the [P1] member of {!List_result_item_guardrails_prompt.t}. *)
-module List_result_item_guardrails_prompt_p1 : sig
-  type t =
-    | FLAG
-    | BLOCK
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [prompt] member of {!List_result_item_guardrails.t}. *)
 module List_result_item_guardrails_prompt : sig
   type t = {
-    p1 : List_result_item_guardrails_prompt_p1.t option;
-    s1 : List_result_item_guardrails_prompt_p1.t option;
-    s10 : List_result_item_guardrails_prompt_p1.t option;
-    s11 : List_result_item_guardrails_prompt_p1.t option;
-    s12 : List_result_item_guardrails_prompt_p1.t option;
-    s13 : List_result_item_guardrails_prompt_p1.t option;
-    s14 : List_result_item_guardrails_prompt_p1.t option;
-    s2 : List_result_item_guardrails_prompt_p1.t option;
-    s3 : List_result_item_guardrails_prompt_p1.t option;
-    s4 : List_result_item_guardrails_prompt_p1.t option;
-    s5 : List_result_item_guardrails_prompt_p1.t option;
-    s6 : List_result_item_guardrails_prompt_p1.t option;
-    s7 : List_result_item_guardrails_prompt_p1.t option;
-    s8 : List_result_item_guardrails_prompt_p1.t option;
-    s9 : List_result_item_guardrails_prompt_p1.t option;
+    p1 : List_result_item_dlp_2_policies_item_action.t option;
+    s1 : List_result_item_dlp_2_policies_item_action.t option;
+    s10 : List_result_item_dlp_2_policies_item_action.t option;
+    s11 : List_result_item_dlp_2_policies_item_action.t option;
+    s12 : List_result_item_dlp_2_policies_item_action.t option;
+    s13 : List_result_item_dlp_2_policies_item_action.t option;
+    s14 : List_result_item_dlp_2_policies_item_action.t option;
+    s2 : List_result_item_dlp_2_policies_item_action.t option;
+    s3 : List_result_item_dlp_2_policies_item_action.t option;
+    s4 : List_result_item_dlp_2_policies_item_action.t option;
+    s5 : List_result_item_dlp_2_policies_item_action.t option;
+    s6 : List_result_item_dlp_2_policies_item_action.t option;
+    s7 : List_result_item_dlp_2_policies_item_action.t option;
+    s8 : List_result_item_dlp_2_policies_item_action.t option;
+    s9 : List_result_item_dlp_2_policies_item_action.t option;
   }
 
   val jsont : t Jsont.t

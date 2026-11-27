@@ -206,9 +206,25 @@ module List_direction = struct
 end
 
 module List_relationship_types = struct
-  type t = Jsont.json
+  type t = String of string | List of string list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_relationship_types" ~dec ~enc Jsont.json
 end
 
 module Create_body_relationship_type = struct

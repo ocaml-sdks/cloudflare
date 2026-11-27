@@ -2,10 +2,235 @@
 
 [@@@warning "-30"]
 
-module List_item = struct
-  type t = Jsont.json
+module Warp_toggle_change_event_toggle = struct
+  type t = On | Off | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function "on" -> On | "off" -> Off | s -> Other s
+  let to_string = function On -> "on" | Off -> "off" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Warp_toggle_change_event_toggle" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Warp_toggle_change_event = struct
+  type t = {
+    account_name : string option;
+    account_tag : string option;
+    device_id : string option;
+    device_registration : string option;
+    hostname : string option;
+    registration_id : string option;
+    serial_number : string option;
+    timestamp : string option;
+    toggle : Warp_toggle_change_event_toggle.t option;
+    user_email : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Warp_toggle_change_event"
+      (fun
+        account_name
+        account_tag
+        device_id
+        device_registration
+        hostname
+        registration_id
+        serial_number
+        timestamp
+        toggle
+        user_email
+      ->
+        {
+          account_name;
+          account_tag;
+          device_id;
+          device_registration;
+          hostname;
+          registration_id;
+          serial_number;
+          timestamp;
+          toggle;
+          user_email;
+        })
+    |> Jsont.Object.mem "account_name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_name)
+    |> Jsont.Object.mem "account_tag" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_tag)
+    |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.device_id)
+    |> Jsont.Object.mem "device_registration" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.device_registration)
+    |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.hostname)
+    |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.registration_id)
+    |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.serial_number)
+    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.timestamp)
+    |> Jsont.Object.mem "toggle"
+         (Jsont.option Warp_toggle_change_event_toggle.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.toggle)
+    |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.user_email)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Warp_config_details = struct
+  type t = {
+    account_name : string option;
+    account_tag : string option;
+    config_name : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Warp_config_details"
+      (fun account_name account_tag config_name ->
+        { account_name; account_tag; config_name })
+    |> Jsont.Object.mem "account_name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_name)
+    |> Jsont.Object.mem "account_tag" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account_tag)
+    |> Jsont.Object.mem "config_name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.config_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Warp_config_change_event = struct
+  type t = {
+    device_id : string option;
+    device_registration : string option;
+    from : Warp_config_details.t option;
+    hostname : string option;
+    registration_id : string option;
+    serial_number : string option;
+    timestamp : string option;
+    to_ : Warp_config_details.t option;
+    user_email : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Warp_config_change_event"
+      (fun
+        device_id
+        device_registration
+        from
+        hostname
+        registration_id
+        serial_number
+        timestamp
+        to_
+        user_email
+      ->
+        {
+          device_id;
+          device_registration;
+          from;
+          hostname;
+          registration_id;
+          serial_number;
+          timestamp;
+          to_;
+          user_email;
+        })
+    |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.device_id)
+    |> Jsont.Object.mem "device_registration" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.device_registration)
+    |> Jsont.Object.mem "from" (Jsont.option Warp_config_details.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.from)
+    |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.hostname)
+    |> Jsont.Object.mem "registration_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.registration_id)
+    |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.serial_number)
+    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.timestamp)
+    |> Jsont.Object.mem "to" (Jsont.option Warp_config_details.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.to_)
+    |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.user_email)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_item = struct
+  type t =
+    | Warp_toggle_change_event of Warp_toggle_change_event.t
+    | Warp_config_change_event of Warp_config_change_event.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "account_name";
+                   "account_tag";
+                   "device_id";
+                   "device_registration";
+                   "hostname";
+                   "registration_id";
+                   "serial_number";
+                   "timestamp";
+                   "toggle";
+                   "user_email";
+                 ],
+                 [] ))
+            Warp_toggle_change_event.jsont
+            (fun x -> Warp_toggle_change_event x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "device_id";
+                   "device_registration";
+                   "from";
+                   "hostname";
+                   "registration_id";
+                   "serial_number";
+                   "timestamp";
+                   "to";
+                   "user_email";
+                 ],
+                 [] ))
+            Warp_config_change_event.jsont
+            (fun x -> Warp_config_change_event x);
+        ]
+    in
+    let enc = function
+      | Warp_toggle_change_event x ->
+          Cloudflare_runtime.Untagged.encode Warp_toggle_change_event.jsont x
+      | Warp_config_change_event x ->
+          Cloudflare_runtime.Untagged.encode Warp_config_change_event.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json
 end
 
 module List_type = struct

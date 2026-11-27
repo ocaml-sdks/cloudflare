@@ -2,6 +2,12 @@
 
 [@@@warning "-30"]
 
+module Any = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module List_metadata = struct
   type t = Jsont.json
 
@@ -94,10 +100,119 @@ module Bulk_get_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Bulk_get_result = struct
-  type t = Jsont.json
+module Bulk_get_result_2_values_value = struct
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Json of Jsont.json
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Bulk_get_result_2_values_value" ~dec ~enc Jsont.json
+end
+
+module Bulk_get_result_2 = struct
+  type t = {
+    values :
+      Bulk_get_result_2_values_value.t Cloudflare_runtime.String_map.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_get_result_2" (fun values -> { values })
+    |> Jsont.Object.mem "values"
+         (Jsont.option
+            (Jsont.Object.as_string_map Bulk_get_result_2_values_value.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.values)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_get_result_with_metadata_values_value = struct
+  type t = { expiration : float option; metadata : Any.t; value : Any.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_get_result_with_metadata_values_value"
+      (fun expiration metadata value -> { expiration; metadata; value })
+    |> Jsont.Object.mem "expiration" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.expiration)
+    |> Jsont.Object.mem "metadata" Any.jsont ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "value" Any.jsont ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_get_result_with_metadata = struct
+  type t = {
+    values :
+      Bulk_get_result_with_metadata_values_value.t
+      Cloudflare_runtime.String_map.t
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_get_result_with_metadata" (fun values ->
+        { values })
+    |> Jsont.Object.mem "values"
+         (Jsont.option
+            (Jsont.Object.as_string_map
+               Bulk_get_result_with_metadata_values_value.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.values)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_get_result = struct
+  type t =
+    | Bulk_get_result_2 of Bulk_get_result_2.t
+    | Bulk_get_result_with_metadata of Bulk_get_result_with_metadata.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "values" ], []))
+            Bulk_get_result_2.jsont
+            (fun x -> Bulk_get_result_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "values" ], []))
+            Bulk_get_result_with_metadata.jsont
+            (fun x -> Bulk_get_result_with_metadata x);
+        ]
+    in
+    let enc = function
+      | Bulk_get_result_2 x ->
+          Cloudflare_runtime.Untagged.encode Bulk_get_result_2.jsont x
+      | Bulk_get_result_with_metadata x ->
+          Cloudflare_runtime.Untagged.encode Bulk_get_result_with_metadata.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Bulk_get_result" ~dec ~enc Jsont.json
 end
 
 module Key = struct

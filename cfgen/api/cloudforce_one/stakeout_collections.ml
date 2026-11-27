@@ -51,13 +51,7 @@ module List_result_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Create_body = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Create_result_columns_item_type = struct
+module Create_body_1_columns_item_type = struct
   type t = Text | Number | Boolean | Date | Other of string
 
   let of_string = function
@@ -75,8 +69,208 @@ module Create_result_columns_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_result_columns_item_type" ~dec:of_string
+    Jsont.map ~kind:"Create_body_1_columns_item_type" ~dec:of_string
       ~enc:to_string Jsont.string
+end
+
+module Create_body_1_columns_item = struct
+  type t = {
+    default : Jsont.json option;
+    name : string;
+    required : bool option;
+    type_ : Create_body_1_columns_item_type.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_1_columns_item"
+      (fun default name required type_ -> { default; name; required; type_ })
+    |> Jsont.Object.mem "default" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.default)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.required)
+    |> Jsont.Object.mem "type" Create_body_1_columns_item_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_1 = struct
+  type t = {
+    columns : Create_body_1_columns_item.t list;
+    description : string option;
+    metadata : Jsont.json option;
+    name : string;
+    project_id : string option;
+    tags : string list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_1"
+      (fun columns description metadata name project_id tags ->
+        { columns; description; metadata; name; project_id; tags })
+    |> Jsont.Object.mem "columns"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Create_body_1_columns_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.columns)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "project_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.project_id)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_2 = struct
+  type t = {
+    description : string option;
+    metadata : Jsont.json option;
+    name : string;
+    project_id : string option;
+    rows : Jsont.json list;
+    tags : string list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_2"
+      (fun description metadata name project_id rows tags ->
+        { description; metadata; name; project_id; rows; tags })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "project_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.project_id)
+    |> Jsont.Object.mem "rows"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_3 = struct
+  type t = {
+    columns : Create_body_1_columns_item.t list;
+    description : string option;
+    metadata : Jsont.json option;
+    name : string;
+    project_id : string option;
+    rows : Jsont.json list;
+    tags : string list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_3"
+      (fun columns description metadata name project_id rows tags ->
+        { columns; description; metadata; name; project_id; rows; tags })
+    |> Jsont.Object.mem "columns"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Create_body_1_columns_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.columns)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "project_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.project_id)
+    |> Jsont.Object.mem "rows"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body = struct
+  type t =
+    | Create_body_1 of Create_body_1.t
+    | Create_body_2 of Create_body_2.t
+    | Create_body_3 of Create_body_3.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "columns";
+                   "description";
+                   "metadata";
+                   "name";
+                   "project_id";
+                   "tags";
+                 ],
+                 [ "name"; "columns" ] ))
+            Create_body_1.jsont
+            (fun x -> Create_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "metadata";
+                   "name";
+                   "project_id";
+                   "rows";
+                   "tags";
+                 ],
+                 [ "name"; "rows" ] ))
+            Create_body_2.jsont
+            (fun x -> Create_body_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "columns";
+                   "description";
+                   "metadata";
+                   "name";
+                   "project_id";
+                   "rows";
+                   "tags";
+                 ],
+                 [ "name"; "columns"; "rows" ] ))
+            Create_body_3.jsont
+            (fun x -> Create_body_3 x);
+        ]
+    in
+    let enc = function
+      | Create_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Create_body_1.jsont x
+      | Create_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Create_body_2.jsont x
+      | Create_body_3 x ->
+          Cloudflare_runtime.Untagged.encode Create_body_3.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json
 end
 
 module Create_result_columns_item = struct
@@ -86,7 +280,7 @@ module Create_result_columns_item = struct
     name : string;
     position : int;
     required : bool;
-    type_ : Create_result_columns_item_type.t;
+    type_ : Create_body_1_columns_item_type.t;
   }
 
   let jsont =
@@ -103,7 +297,7 @@ module Create_result_columns_item = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "required" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "type" Create_result_columns_item_type.jsont
+    |> Jsont.Object.mem "type" Create_body_1_columns_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

@@ -489,10 +489,44 @@ module Ownership_verification = struct
     |> Jsont.Object.finish
 end
 
-module Ownership_verification_http = struct
-  type t = Jsont.json
+module Ownership_verification_http_1 = struct
+  type t = { http_body : string option; http_url : string option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Ownership_verification_http_1"
+      (fun http_body http_url -> { http_body; http_url })
+    |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.http_body)
+    |> Jsont.Object.mem "http_url" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.http_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Ownership_verification_http = struct
+  type t =
+    | Ownership_verification_http_1 of Ownership_verification_http_1.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "http_body"; "http_url" ], []))
+            Ownership_verification_http_1.jsont
+            (fun x -> Ownership_verification_http_1 x);
+        ]
+    in
+    let enc = function
+      | Ownership_verification_http_1 x ->
+          Cloudflare_runtime.Untagged.encode Ownership_verification_http_1.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Ownership_verification_http" ~dec ~enc Jsont.json
 end
 
 module Status_3 = struct

@@ -124,10 +124,52 @@ module Legacy_create_body_destination : sig
   (** JSON codec. *)
 end
 
+(** Type of the [cors] member of {!Workers_pipelines_http_source.t}. *)
+module Workers_pipelines_http_source_cors : sig
+  type t = {
+    origins : string list option;
+        [@ocaml.doc
+          "Specifies allowed origins to allow Cross Origin HTTP Requests.\n\n\
+           Example: [[\"*\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** \[DEPRECATED\] HTTP source configuration. Use the new streams API instead. *)
+module Workers_pipelines_http_source : sig
+  type t = {
+    authentication : bool option;
+        (** Specifies whether authentication is required to send to this pipeline via HTTP. *)
+    cors : Workers_pipelines_http_source_cors.t option;
+    format : string;  (** Specifies the format of source data. *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** \[DEPRECATED\] Worker binding source configuration. Use the new streams API instead. *)
+module Workers_pipelines_binding_source : sig
+  type t = {
+    format : string;  (** Specifies the format of source data. *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [source] member of {!Legacy_create_body.t}. *)
 module Legacy_create_body_source_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [workers_pipelines_http_source], [workers_pipelines_binding_source]. *)
+  type t =
+    | Workers_pipelines_http_source of Workers_pipelines_http_source.t
+        (** \[DEPRECATED\] HTTP source configuration. Use the new streams API instead. *)
+    | Workers_pipelines_binding_source of Workers_pipelines_binding_source.t
+        (** \[DEPRECATED\] Worker binding source configuration. Use the new streams API instead. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

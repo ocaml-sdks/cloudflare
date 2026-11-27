@@ -66,10 +66,47 @@ module Query_bulk : sig
   (** JSON codec. *)
 end
 
+(** Type of the [string_matches] member of {!Get_result_1_item_parameters.t}. *)
+module Get_result_1_item_parameters_string_matches_item : sig
+  type t = { pattern : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [parameters] member of {!Get_result_1_item.t}. *)
+module Get_result_1_item_parameters : sig
+  type t = {
+    max_time : string option;
+    min_time : string option;
+    string_matches : Get_result_1_item_parameters_string_matches_item.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Get_result.t}. *)
+module Get_result_1_item : sig
+  type t = {
+    created : string;
+    parameters : Get_result_1_item_parameters.t option;
+    query_id : int;
+    query_tag : string;
+    scan : bool;
+    updated : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-get_account_2}. *)
 module Get_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"items":{"properties":{"created":{"type":"string"},"parameters":{"required":["string_matches"],"nullable":true,"properties":{"max_time":{"type":"string"},"min_time":{"type":"string"},"string_matches":{"type":"array","items":{"properties":{"pattern":{"type":"string","maxLength":200,"minLength":1}},"required":["pattern"],"type":"object"}}},"type":"object"},"query_id":{"type":"integer"},"query_tag":{"type":"string"},"scan":{"type":"boolean"},"updated":{"type":"string"}},"required":["query_id","query_tag","scan","parameters","created","updated"],"type":"object"},"type":"array"}], [{"properties":{"created":{"type":"string"},"parameters":{"required":["string_matches"],"nullable":true,"properties":{"max_time":{"type":"string"},"min_time":{"type":"string"},"string_matches":{"type":"array","items":{"properties":{"pattern":{"type":"string","maxLength":200,"minLength":1}},"required":["pattern"],"type":"object"}}},"type":"object"},"query_id":{"type":"integer"},"query_tag":{"type":"string"},"scan":{"type":"boolean"},"updated":{"type":"string"}},"required":["query_id","query_tag","scan","parameters","created","updated"],"type":"object"}]. *)
+  type t =
+    | List of Get_result_1_item.t list
+    | Get_result_1_item of Get_result_1_item.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -3862,10 +3862,533 @@ module Setting = struct
     |> Jsont.Object.finish
 end
 
-module Zone_settings_single_request = struct
-  type t = Jsont.json
+module Zone_settings_single_request_1 = struct
+  type t = { enabled : bool option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Zone_settings_single_request_1" (fun enabled ->
+        { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Setting_value = struct
+  type t =
+    | M0rtt_value of M0rtt_value.t
+    | Advanced_ddos_value of Advanced_ddos_value.t
+    | Cache_rules_aegis_value of Cache_rules_aegis_value.t
+    | Always_online_value of Always_online_value.t
+    | Always_use_https_value of Always_use_https_value.t
+    | Automatic_https_rewrites_value of Automatic_https_rewrites_value.t
+    | Brotli_value of Brotli_value.t
+    | Int of int
+    | Browser_check_value of Browser_check_value.t
+    | Cache_level_value of Cache_level_value.t
+    | Number of float
+    | China_network_enabled_value of China_network_enabled_value.t
+    | Content_converter_value of Content_converter_value.t
+    | List of string list
+    | Cname_flattening_value of Cname_flattening_value.t
+    | Development_mode_value of Development_mode_value.t
+    | Early_hints_value of Early_hints_value.t
+    | Number_2 of float
+    | Email_obfuscation_value of Email_obfuscation_value.t
+    | H2_prioritization_value of H2_prioritization_value.t
+    | Hotlink_protection_value of Hotlink_protection_value.t
+    | Http2_value of Http2_value.t
+    | Http3_value of Http3_value.t
+    | Image_resizing_value of Image_resizing_value.t
+    | Ip_geolocation_value of Ip_geolocation_value.t
+    | Ipv6_value of Ipv6_value.t
+    | Int_2 of int
+    | Min_tls_version_value of Min_tls_version_value.t
+    | Mirage_value of Mirage_value.t
+    | Nel_value of Nel_value.t
+    | Opportunistic_encryption_value of Opportunistic_encryption_value.t
+    | Opportunistic_onion_value of Opportunistic_onion_value.t
+    | Orange_to_orange_value of Orange_to_orange_value.t
+    | Origin_error_page_pass_thru_value of Origin_error_page_pass_thru_value.t
+    | Int_3 of int
+    | Cache_rules_origin_max_http_version_value of
+        Cache_rules_origin_max_http_version_value.t
+    | Polish_value of Polish_value.t
+    | Prefetch_preload_value of Prefetch_preload_value.t
+    | Pre_render_value of Pre_render_value.t
+    | Privacy_pass_value of Privacy_pass_value.t
+    | Number_3 of float
+    | Pseudo_ipv4_value of Pseudo_ipv4_value.t
+    | Redirects_for_ai_training_value of Redirects_for_ai_training_value.t
+    | Replace_insecure_js_value of Replace_insecure_js_value.t
+    | Response_buffering_value of Response_buffering_value.t
+    | Rocket_loader_value of Rocket_loader_value.t
+    | Automatic_platform_optimization of Automatic_platform_optimization.t
+    | Search_for_agents_value of Search_for_agents_value.t
+    | Security_header_value of Security_header_value.t
+    | Security_level_value of Security_level_value.t
+    | Server_side_exclude_value of Server_side_exclude_value.t
+    | Sha1_support_value of Sha1_support_value.t
+    | Sort_query_string_for_cache_value of Sort_query_string_for_cache_value.t
+    | Ssl_value of Ssl_value.t
+    | Tls_1_2_only_value of Tls_1_2_only_value.t
+    | Tls_1_3_value of Tls_1_3_value.t
+    | Tls_client_auth_value of Tls_client_auth_value.t
+    | True_client_ip_header_value of True_client_ip_header_value.t
+    | Waf_value of Waf_value.t
+    | Webmcp_enabled_value of Webmcp_enabled_value.t
+    | String of string
+    | String_2 of string
+    | Webp_value of Webp_value.t
+    | Avif_value of Avif_value.t
+    | Websockets_value of Websockets_value.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            M0rtt_value.jsont
+            (fun x -> M0rtt_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Advanced_ddos_value.jsont
+            (fun x -> Advanced_ddos_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "enabled"; "pool_id" ], []))
+            Cache_rules_aegis_value.jsont
+            (fun x -> Cache_rules_aegis_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Always_online_value.jsont
+            (fun x -> Always_online_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Always_use_https_value.jsont
+            (fun x -> Always_use_https_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Automatic_https_rewrites_value.jsont
+            (fun x -> Automatic_https_rewrites_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Brotli_value.jsont
+            (fun x -> Brotli_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Browser_check_value.jsont
+            (fun x -> Browser_check_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum
+               [ "aggressive"; "basic"; "simplified" ])
+            Cache_level_value.jsont
+            (fun x -> Cache_level_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            China_network_enabled_value.jsont
+            (fun x -> China_network_enabled_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Content_converter_value.jsont
+            (fun x -> Content_converter_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum
+               [ "flatten_at_root"; "flatten_all" ])
+            Cname_flattening_value.jsont
+            (fun x -> Cname_flattening_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Development_mode_value.jsont
+            (fun x -> Development_mode_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Early_hints_value.jsont
+            (fun x -> Early_hints_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Email_obfuscation_value.jsont
+            (fun x -> Email_obfuscation_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off"; "custom" ])
+            H2_prioritization_value.jsont
+            (fun x -> H2_prioritization_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Hotlink_protection_value.jsont
+            (fun x -> Hotlink_protection_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Http2_value.jsont
+            (fun x -> Http2_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Http3_value.jsont
+            (fun x -> Http3_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off"; "open" ])
+            Image_resizing_value.jsont
+            (fun x -> Image_resizing_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Ip_geolocation_value.jsont
+            (fun x -> Ip_geolocation_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Ipv6_value.jsont
+            (fun x -> Ipv6_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "1.0"; "1.1"; "1.2"; "1.3" ])
+            Min_tls_version_value.jsont
+            (fun x -> Min_tls_version_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Mirage_value.jsont
+            (fun x -> Mirage_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "enabled" ], []))
+            Nel_value.jsont
+            (fun x -> Nel_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Opportunistic_encryption_value.jsont
+            (fun x -> Opportunistic_encryption_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Opportunistic_onion_value.jsont
+            (fun x -> Opportunistic_onion_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Orange_to_orange_value.jsont
+            (fun x -> Orange_to_orange_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Origin_error_page_pass_thru_value.jsont
+            (fun x -> Origin_error_page_pass_thru_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "2"; "1" ])
+            Cache_rules_origin_max_http_version_value.jsont
+            (fun x -> Cache_rules_origin_max_http_version_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "lossless"; "lossy" ])
+            Polish_value.jsont
+            (fun x -> Polish_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Prefetch_preload_value.jsont
+            (fun x -> Prefetch_preload_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Pre_render_value.jsont
+            (fun x -> Pre_render_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Privacy_pass_value.jsont
+            (fun x -> Privacy_pass_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum
+               [ "off"; "add_header"; "overwrite_header" ])
+            Pseudo_ipv4_value.jsont
+            (fun x -> Pseudo_ipv4_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Redirects_for_ai_training_value.jsont
+            (fun x -> Redirects_for_ai_training_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Replace_insecure_js_value.jsont
+            (fun x -> Replace_insecure_js_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Response_buffering_value.jsont
+            (fun x -> Response_buffering_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Rocket_loader_value.jsont
+            (fun x -> Rocket_loader_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "cache_by_device_type";
+                   "cf";
+                   "enabled";
+                   "hostnames";
+                   "wordpress";
+                   "wp_plugin";
+                 ],
+                 [
+                   "enabled";
+                   "cf";
+                   "wordpress";
+                   "wp_plugin";
+                   "hostnames";
+                   "cache_by_device_type";
+                 ] ))
+            Automatic_platform_optimization.jsont
+            (fun x -> Automatic_platform_optimization x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Search_for_agents_value.jsont
+            (fun x -> Search_for_agents_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "strict_transport_security" ], []))
+            Security_header_value.jsont
+            (fun x -> Security_header_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum
+               [
+                 "off";
+                 "essentially_off";
+                 "low";
+                 "medium";
+                 "high";
+                 "under_attack";
+               ])
+            Security_level_value.jsont
+            (fun x -> Security_level_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Server_side_exclude_value.jsont
+            (fun x -> Server_side_exclude_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Sha1_support_value.jsont
+            (fun x -> Sha1_support_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Sort_query_string_for_cache_value.jsont
+            (fun x -> Sort_query_string_for_cache_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum
+               [ "off"; "flexible"; "full"; "strict" ])
+            Ssl_value.jsont
+            (fun x -> Ssl_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Tls_1_2_only_value.jsont
+            (fun x -> Tls_1_2_only_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off"; "zrt" ])
+            Tls_1_3_value.jsont
+            (fun x -> Tls_1_3_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Tls_client_auth_value.jsont
+            (fun x -> Tls_client_auth_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            True_client_ip_header_value.jsont
+            (fun x -> True_client_ip_header_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "on"; "off" ])
+            Waf_value.jsont
+            (fun x -> Waf_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Webmcp_enabled_value.jsont
+            (fun x -> Webmcp_enabled_value x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Webp_value.jsont
+            (fun x -> Webp_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Avif_value.jsont
+            (fun x -> Avif_value x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
+            Websockets_value.jsont
+            (fun x -> Websockets_value x);
+        ]
+    in
+    let enc = function
+      | M0rtt_value x -> Cloudflare_runtime.Untagged.encode M0rtt_value.jsont x
+      | Advanced_ddos_value x ->
+          Cloudflare_runtime.Untagged.encode Advanced_ddos_value.jsont x
+      | Cache_rules_aegis_value x ->
+          Cloudflare_runtime.Untagged.encode Cache_rules_aegis_value.jsont x
+      | Always_online_value x ->
+          Cloudflare_runtime.Untagged.encode Always_online_value.jsont x
+      | Always_use_https_value x ->
+          Cloudflare_runtime.Untagged.encode Always_use_https_value.jsont x
+      | Automatic_https_rewrites_value x ->
+          Cloudflare_runtime.Untagged.encode
+            Automatic_https_rewrites_value.jsont x
+      | Brotli_value x ->
+          Cloudflare_runtime.Untagged.encode Brotli_value.jsont x
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Browser_check_value x ->
+          Cloudflare_runtime.Untagged.encode Browser_check_value.jsont x
+      | Cache_level_value x ->
+          Cloudflare_runtime.Untagged.encode Cache_level_value.jsont x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | China_network_enabled_value x ->
+          Cloudflare_runtime.Untagged.encode China_network_enabled_value.jsont x
+      | Content_converter_value x ->
+          Cloudflare_runtime.Untagged.encode Content_converter_value.jsont x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Cname_flattening_value x ->
+          Cloudflare_runtime.Untagged.encode Cname_flattening_value.jsont x
+      | Development_mode_value x ->
+          Cloudflare_runtime.Untagged.encode Development_mode_value.jsont x
+      | Early_hints_value x ->
+          Cloudflare_runtime.Untagged.encode Early_hints_value.jsont x
+      | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Email_obfuscation_value x ->
+          Cloudflare_runtime.Untagged.encode Email_obfuscation_value.jsont x
+      | H2_prioritization_value x ->
+          Cloudflare_runtime.Untagged.encode H2_prioritization_value.jsont x
+      | Hotlink_protection_value x ->
+          Cloudflare_runtime.Untagged.encode Hotlink_protection_value.jsont x
+      | Http2_value x -> Cloudflare_runtime.Untagged.encode Http2_value.jsont x
+      | Http3_value x -> Cloudflare_runtime.Untagged.encode Http3_value.jsont x
+      | Image_resizing_value x ->
+          Cloudflare_runtime.Untagged.encode Image_resizing_value.jsont x
+      | Ip_geolocation_value x ->
+          Cloudflare_runtime.Untagged.encode Ip_geolocation_value.jsont x
+      | Ipv6_value x -> Cloudflare_runtime.Untagged.encode Ipv6_value.jsont x
+      | Int_2 x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Min_tls_version_value x ->
+          Cloudflare_runtime.Untagged.encode Min_tls_version_value.jsont x
+      | Mirage_value x ->
+          Cloudflare_runtime.Untagged.encode Mirage_value.jsont x
+      | Nel_value x -> Cloudflare_runtime.Untagged.encode Nel_value.jsont x
+      | Opportunistic_encryption_value x ->
+          Cloudflare_runtime.Untagged.encode
+            Opportunistic_encryption_value.jsont x
+      | Opportunistic_onion_value x ->
+          Cloudflare_runtime.Untagged.encode Opportunistic_onion_value.jsont x
+      | Orange_to_orange_value x ->
+          Cloudflare_runtime.Untagged.encode Orange_to_orange_value.jsont x
+      | Origin_error_page_pass_thru_value x ->
+          Cloudflare_runtime.Untagged.encode
+            Origin_error_page_pass_thru_value.jsont x
+      | Int_3 x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Cache_rules_origin_max_http_version_value x ->
+          Cloudflare_runtime.Untagged.encode
+            Cache_rules_origin_max_http_version_value.jsont x
+      | Polish_value x ->
+          Cloudflare_runtime.Untagged.encode Polish_value.jsont x
+      | Prefetch_preload_value x ->
+          Cloudflare_runtime.Untagged.encode Prefetch_preload_value.jsont x
+      | Pre_render_value x ->
+          Cloudflare_runtime.Untagged.encode Pre_render_value.jsont x
+      | Privacy_pass_value x ->
+          Cloudflare_runtime.Untagged.encode Privacy_pass_value.jsont x
+      | Number_3 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Pseudo_ipv4_value x ->
+          Cloudflare_runtime.Untagged.encode Pseudo_ipv4_value.jsont x
+      | Redirects_for_ai_training_value x ->
+          Cloudflare_runtime.Untagged.encode
+            Redirects_for_ai_training_value.jsont x
+      | Replace_insecure_js_value x ->
+          Cloudflare_runtime.Untagged.encode Replace_insecure_js_value.jsont x
+      | Response_buffering_value x ->
+          Cloudflare_runtime.Untagged.encode Response_buffering_value.jsont x
+      | Rocket_loader_value x ->
+          Cloudflare_runtime.Untagged.encode Rocket_loader_value.jsont x
+      | Automatic_platform_optimization x ->
+          Cloudflare_runtime.Untagged.encode
+            Automatic_platform_optimization.jsont x
+      | Search_for_agents_value x ->
+          Cloudflare_runtime.Untagged.encode Search_for_agents_value.jsont x
+      | Security_header_value x ->
+          Cloudflare_runtime.Untagged.encode Security_header_value.jsont x
+      | Security_level_value x ->
+          Cloudflare_runtime.Untagged.encode Security_level_value.jsont x
+      | Server_side_exclude_value x ->
+          Cloudflare_runtime.Untagged.encode Server_side_exclude_value.jsont x
+      | Sha1_support_value x ->
+          Cloudflare_runtime.Untagged.encode Sha1_support_value.jsont x
+      | Sort_query_string_for_cache_value x ->
+          Cloudflare_runtime.Untagged.encode
+            Sort_query_string_for_cache_value.jsont x
+      | Ssl_value x -> Cloudflare_runtime.Untagged.encode Ssl_value.jsont x
+      | Tls_1_2_only_value x ->
+          Cloudflare_runtime.Untagged.encode Tls_1_2_only_value.jsont x
+      | Tls_1_3_value x ->
+          Cloudflare_runtime.Untagged.encode Tls_1_3_value.jsont x
+      | Tls_client_auth_value x ->
+          Cloudflare_runtime.Untagged.encode Tls_client_auth_value.jsont x
+      | True_client_ip_header_value x ->
+          Cloudflare_runtime.Untagged.encode True_client_ip_header_value.jsont x
+      | Waf_value x -> Cloudflare_runtime.Untagged.encode Waf_value.jsont x
+      | Webmcp_enabled_value x ->
+          Cloudflare_runtime.Untagged.encode Webmcp_enabled_value.jsont x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Webp_value x -> Cloudflare_runtime.Untagged.encode Webp_value.jsont x
+      | Avif_value x -> Cloudflare_runtime.Untagged.encode Avif_value.jsont x
+      | Websockets_value x ->
+          Cloudflare_runtime.Untagged.encode Websockets_value.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Setting_value" ~dec ~enc Jsont.json
+end
+
+module Zone_settings_single_request_2 = struct
+  type t = { value : Setting_value.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Zone_settings_single_request_2" (fun value ->
+        { value })
+    |> Jsont.Object.mem "value" (Jsont.option Setting_value.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Zone_settings_single_request = struct
+  type t =
+    | Zone_settings_single_request_1 of Zone_settings_single_request_1.t
+    | Zone_settings_single_request_2 of Zone_settings_single_request_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "enabled" ], []))
+            Zone_settings_single_request_1.jsont
+            (fun x -> Zone_settings_single_request_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "value" ], []))
+            Zone_settings_single_request_2.jsont
+            (fun x -> Zone_settings_single_request_2 x);
+        ]
+    in
+    let enc = function
+      | Zone_settings_single_request_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Zone_settings_single_request_1.jsont x
+      | Zone_settings_single_request_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Zone_settings_single_request_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Zone_settings_single_request" ~dec ~enc Jsont.json
 end
 
 let list ~zone_id () =

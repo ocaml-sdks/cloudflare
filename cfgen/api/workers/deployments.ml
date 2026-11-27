@@ -21,10 +21,67 @@ module Deployment_annotations = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Deployment_code_update_strategy = struct
-  type t = Jsont.json
+module Deployment_code_update_strategy_1 = struct
+  type t = { mode : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_code_update_strategy_1" (fun mode ->
+        { mode })
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Deployment_code_update_strategy_2 = struct
+  type t = { max_delay : float option; mode : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_code_update_strategy_2"
+      (fun max_delay mode -> { max_delay; mode })
+    |> Jsont.Object.mem "max_delay" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.max_delay)
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Deployment_code_update_strategy = struct
+  type t =
+    | Deployment_code_update_strategy_1 of Deployment_code_update_strategy_1.t
+    | Deployment_code_update_strategy_2 of Deployment_code_update_strategy_2.t
+    | Json of Jsont.json
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
+            Deployment_code_update_strategy_1.jsont
+            (fun x -> Deployment_code_update_strategy_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "max_delay"; "mode" ], [ "mode" ]))
+            Deployment_code_update_strategy_2.jsont
+            (fun x -> Deployment_code_update_strategy_2 x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | Deployment_code_update_strategy_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Deployment_code_update_strategy_1.jsont x
+      | Deployment_code_update_strategy_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Deployment_code_update_strategy_2.jsont x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Deployment_code_update_strategy" ~dec ~enc Jsont.json
 end
 
 module Deployment_versions_item = struct

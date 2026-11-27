@@ -169,10 +169,86 @@ module Summary_result_meta : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_2 : sig
+  type t = { rfc6962 : string; static : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_3 : sig
+  type t = {
+    gt_121d : string;
+    gt_16d_lte_31d : string;
+    gt_31d_lte_91d : string;
+    gt_3d_lte_16d : string;
+    gt_91d_lte_121d : string;
+    lte_3d : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_4 : sig
+  type t = { certificate : string; precertificate : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_5 : sig
+  type t = { expired : string; valid : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_6 : sig
+  type t = { negative : string; positive : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_7 : sig
+  type t = { dsa : string; ecdsa : string; rsa : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Summary_result_summary_0.t}. *)
+module Summary_result_summary_0_8 : sig
+  type t = {
+    domain : string;
+    extended : string;
+    organization : string;
+    unknown : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [summary_0] member of {!Summary_result.t}. *)
 module Summary_result_summary_0 : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":{"description":"A numeric string.","example":"10","pattern":"^-?\\\\d+(\\\\.\\\\d+)?$","type":"string"},"example":{"DigiCert":"10.274394","GoDaddy":"8.381743","Internet Security Research Group":"63.40249"},"type":"object"}], [{"properties":{"rfc6962":{"type":"string"},"static":{"type":"string"}},"required":["rfc6962","static"],"type":"object"}], [{"properties":{"gt_121d":{"type":"string"},"gt_16d_lte_31d":{"type":"string"},"gt_31d_lte_91d":{"type":"string"},"gt_3d_lte_16d":{"type":"string"},"gt_91d_lte_121d":{"type":"string"},"lte_3d":{"type":"string"}},"required":["gt_31d_lte_91d","gt_121d","lte_3d","gt_91d_lte_121d","gt_16d_lte_31d","gt_3d_lte_16d"],"type":"object"}], [{"properties":{"CERTIFICATE":{"type":"string"},"PRECERTIFICATE":{"type":"string"}},"required":["CERTIFICATE","PRECERTIFICATE"],"type":"object"}], [{"properties":{"EXPIRED":{"type":"string"},"VALID":{"type":"string"}},"required":["VALID","EXPIRED"],"type":"object"}], [{"properties":{"NEGATIVE":{"type":"string"},"POSITIVE":{"type":"string"}},"required":["POSITIVE","NEGATIVE"],"type":"object"}], [{"properties":{"DSA":{"type":"string"},"ECDSA":{"type":"string"},"RSA":{"type":"string"}},"required":["RSA","ECDSA","DSA"],"type":"object"}], [{"properties":{"domain":{"type":"string"},"extended":{"type":"string"},"organization":{"type":"string"},"unknown":{"type":"string"}},"required":["domain","organization","unknown","extended"],"type":"object"}]. *)
+  type t =
+    | Map of string Cloudflare_runtime.String_map.t
+    | Summary_result_summary_0_2 of Summary_result_summary_0_2.t
+    | Summary_result_summary_0_3 of Summary_result_summary_0_3.t
+    | Summary_result_summary_0_4 of Summary_result_summary_0_4.t
+    | Summary_result_summary_0_5 of Summary_result_summary_0_5.t
+    | Summary_result_summary_0_6 of Summary_result_summary_0_6.t
+    | Summary_result_summary_0_7 of Summary_result_summary_0_7.t
+    | Summary_result_summary_0_8 of Summary_result_summary_0_8.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -473,10 +549,94 @@ module Timeseries_agg_interval : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_1 : sig
+  type t = { timestamps : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_2 : sig
+  type t = { rfc6962 : string list; static : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_3 : sig
+  type t = {
+    gt_121d : string list;
+    gt_16d_lte_31d : string list;
+    gt_31d_lte_91d : string list;
+    gt_3d_lte_16d : string list;
+    gt_91d_lte_121d : string list;
+    lte_3d : string list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_4 : sig
+  type t = { certificate : string list; precertificate : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_5 : sig
+  type t = { expired : string list; valid : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_6 : sig
+  type t = { negative : string list; positive : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_7 : sig
+  type t = { dsa : string list; ecdsa : string list; rsa : string list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
+module Timeseries_groups_result_serie_0_8 : sig
+  type t = {
+    domain : string list;
+    extended : string list;
+    organization : string list;
+    unknown : string list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [serie_0] member of {!Timeseries_groups_result.t}. *)
 module Timeseries_groups_result_serie_0 : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":{"items":{"description":"A numeric string.","example":"10","pattern":"^-?\\\\d+(\\\\.\\\\d+)?$","type":"string"},"type":"array"},"example":{"DigiCert":["10.274394"],"GoDaddy":["8.381743"],"Internet Security Research Group":["63.40249"],"timestamps":["2023-08-08T10:15:00Z"]},"properties":{"timestamps":{"type":"array","items":{"format":"date-time","type":"string"}}},"required":["timestamps"],"type":"object"}], [{"properties":{"rfc6962":{"type":"array","items":{"type":"string"}},"static":{"type":"array","items":{"type":"string"}}},"required":["rfc6962","static"],"type":"object"}], [{"properties":{"gt_121d":{"type":"array","items":{"type":"string"}},"gt_16d_lte_31d":{"type":"array","items":{"type":"string"}},"gt_31d_lte_91d":{"type":"array","items":{"type":"string"}},"gt_3d_lte_16d":{"type":"array","items":{"type":"string"}},"gt_91d_lte_121d":{"type":"array","items":{"type":"string"}},"lte_3d":{"type":"array","items":{"type":"string"}}},"required":["gt_31d_lte_91d","gt_121d","lte_3d","gt_91d_lte_121d","gt_16d_lte_31d","gt_3d_lte_16d"],"type":"object"}], [{"properties":{"CERTIFICATE":{"type":"array","items":{"type":"string"}},"PRECERTIFICATE":{"type":"array","items":{"type":"string"}}},"required":["CERTIFICATE","PRECERTIFICATE"],"type":"object"}], [{"properties":{"EXPIRED":{"type":"array","items":{"type":"string"}},"VALID":{"type":"array","items":{"type":"string"}}},"required":["VALID","EXPIRED"],"type":"object"}], [{"properties":{"NEGATIVE":{"type":"array","items":{"type":"string"}},"POSITIVE":{"type":"array","items":{"type":"string"}}},"required":["POSITIVE","NEGATIVE"],"type":"object"}], [{"properties":{"DSA":{"type":"array","items":{"type":"string"}},"ECDSA":{"type":"array","items":{"type":"string"}},"RSA":{"type":"array","items":{"type":"string"}}},"required":["RSA","ECDSA","DSA"],"type":"object"}], [{"properties":{"domain":{"type":"array","items":{"type":"string"}},"extended":{"type":"array","items":{"type":"string"}},"organization":{"type":"array","items":{"type":"string"}},"unknown":{"type":"array","items":{"type":"string"}}},"required":["domain","organization","unknown","extended"],"type":"object"}]. *)
+  type t =
+    | Timeseries_groups_result_serie_0_1 of Timeseries_groups_result_serie_0_1.t
+    | Timeseries_groups_result_serie_0_2 of Timeseries_groups_result_serie_0_2.t
+    | Timeseries_groups_result_serie_0_3 of Timeseries_groups_result_serie_0_3.t
+    | Timeseries_groups_result_serie_0_4 of Timeseries_groups_result_serie_0_4.t
+    | Timeseries_groups_result_serie_0_5 of Timeseries_groups_result_serie_0_5.t
+    | Timeseries_groups_result_serie_0_6 of Timeseries_groups_result_serie_0_6.t
+    | Timeseries_groups_result_serie_0_7 of Timeseries_groups_result_serie_0_7.t
+    | Timeseries_groups_result_serie_0_8 of Timeseries_groups_result_serie_0_8.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

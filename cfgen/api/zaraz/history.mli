@@ -190,10 +190,187 @@ module Zaraz_config_return_settings : sig
   (** JSON codec. *)
 end
 
+(** Type of the [op] member of {!Load_rule.t}. *)
+module Load_rule_op : sig
+  type t =
+    | CONTAINS
+    | EQUALS
+    | STARTS_WITH
+    | ENDS_WITH
+    | MATCH_REGEX
+    | NOT_MATCH_REGEX
+    | GREATER_THAN
+    | GREATER_THAN_OR_EQUAL
+    | LESS_THAN
+    | LESS_THAN_OR_EQUAL
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Load_rule : sig
+  type t = { id : string; match_ : string; op : Load_rule_op.t; value : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Click_listener_rule_settings.t}. *)
+module Click_listener_rule_settings_type : sig
+  type t =
+    | Xpath
+    | Css
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Click_listener_rule.t}. *)
+module Click_listener_rule_settings : sig
+  type t = {
+    selector : string;
+    type_ : Click_listener_rule_settings_type.t;
+    wait_for_tags : int;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Click_listener_rule : sig
+  type t = {
+    action : string;
+    id : string;
+    settings : Click_listener_rule_settings.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Timer_rule.t}. *)
+module Timer_rule_settings : sig
+  type t = { interval : int; limit : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Timer_rule : sig
+  type t = { action : string; id : string; settings : Timer_rule_settings.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Form_submission_rule.t}. *)
+module Form_submission_rule_settings : sig
+  type t = { selector : string; validate : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Form_submission_rule : sig
+  type t = {
+    action : string;
+    id : string;
+    settings : Form_submission_rule_settings.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Variable_match_rule.t}. *)
+module Variable_match_rule_settings : sig
+  type t = { match_ : string; variable : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Variable_match_rule : sig
+  type t = {
+    action : string;
+    id : string;
+    settings : Variable_match_rule_settings.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Scroll_depth_rule.t}. *)
+module Scroll_depth_rule_settings : sig
+  type t = { positions : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Scroll_depth_rule : sig
+  type t = {
+    action : string;
+    id : string;
+    settings : Scroll_depth_rule_settings.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [settings] member of {!Element_visibility_rule.t}. *)
+module Element_visibility_rule_settings : sig
+  type t = { selector : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+module Element_visibility_rule : sig
+  type t = {
+    action : string;
+    id : string;
+    settings : Element_visibility_rule_settings.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [excludeRules] member of {!Zaraz_config_return_triggers_value.t}. *)
 module Zaraz_config_return_triggers_value_exclude_rules_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [load-rule], [click-listener-rule], [timer-rule], [form-submission-rule], [variable-match-rule], [scroll-depth-rule], [element-visibility-rule]. *)
+  type t =
+    | Load_rule of Load_rule.t
+    | Click_listener_rule of Click_listener_rule.t
+    | Timer_rule of Timer_rule.t
+    | Form_submission_rule of Form_submission_rule.t
+    | Variable_match_rule of Variable_match_rule.t
+    | Scroll_depth_rule of Scroll_depth_rule.t
+    | Element_visibility_rule of Element_visibility_rule.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -275,8 +452,10 @@ end
 
 (** Type of the [defaultFields] member of {!Zaraz_config_return_tools_value.t}. *)
 module Zaraz_config_return_tools_value_default_fields_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

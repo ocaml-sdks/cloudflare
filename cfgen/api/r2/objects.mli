@@ -115,10 +115,137 @@ module List_cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
+(** Type of the [errors] member of {!Bulk_delete_response_all_keys_deleted.t}. *)
+module Errors_item : sig
+  type t = { code : int; message : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Result of a successful object deletion. *)
+module R2_delete_object_result : sig
+  type t = {
+    key : string option;
+        (** The key (name) of the deleted object.
+
+Example: [path/to/my-object.txt]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_delete_response.t}. *)
+module Bulk_delete_response_all_keys_deleted : sig
+  type t = {
+    errors : Errors_item.t list;
+    messages : string list;
+    result : R2_delete_object_result.t list;  (** The deleted objects. *)
+    success : bool;  (** Whether the API call was successful. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_delete_response.t}. *)
+module V4_response_failure : sig
+  type t = {
+    errors : Errors_item.t list;
+    messages : string list;
+    result : Jsont.json option;
+    success : bool;
+        (** Whether the API call was successful.
+
+Example: [false]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Details specific to the prefix-delete job. *)
+module Prefix_delete_job_prefix_delete : sig
+  type t = {
+    deleted_objects : int;
+        (** Number of objects deleted by the job so far.
+
+Example: [0]. *)
+    is_bucket_clear : bool option;
+        (** True when the job was created to clear the entire bucket. This field can be absent on jobs created before Empty Bucket job tracking was introduced. *)
+    prefix : string;
+        (** The prefix matched against object keys. An empty string means the entire bucket.
+
+Example: [path/to/]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Lifecycle status of a bucket background job. *)
+module R2_bucket_job_status : sig
+  type t =
+    | ENQUEUED
+    | RUNNING
+    | COMPLETED
+    | FAILED
+    | CANCELLED
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Descriptor of a prefix-delete job. An empty prefix indicates a job that empties the whole bucket. *)
+module Prefix_delete_job : sig
+  type t = {
+    end_time : string option;
+        (** When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
+    id : string;  (** Unique identifier used to poll the job. *)
+    job_type : string;  (** The job kind. *)
+    prefix_delete : Prefix_delete_job_prefix_delete.t;
+        (** Details specific to the prefix-delete job. *)
+    start_time : string;  (** When the job was created. *)
+    status : R2_bucket_job_status.t;
+        (** Lifecycle status of a bucket background job. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_delete_response.t}. *)
+module Bulk_delete_response_prefix_delete_job_created_deprecated : sig
+  type t = {
+    errors : Errors_item.t list;
+    messages : string list;
+    result : Prefix_delete_job.t;
+        (** Descriptor of a prefix-delete job. An empty prefix indicates a job that empties the whole bucket. *)
+    success : bool;  (** Whether the API call was successful. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-bulk_delete}. *)
 module Bulk_delete_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"errors":{"$ref":"#/components/schemas/r2_errors"},"messages":{"$ref":"#/components/schemas/r2_messages"},"result":{"description":"The deleted objects.","type":"array","items":{"$ref":"#/components/schemas/r2_r2_delete_object_result"}},"success":{"description":"Whether the API call was successful.","type":"boolean","enum":[true]}},"required":["success","errors","messages","result"],"title":"All keys deleted","type":"object"}], [v4_response_failure], [{"deprecated":true,"properties":{"errors":{"$ref":"#/components/schemas/r2_errors"},"messages":{"$ref":"#/components/schemas/r2_messages"},"result":{"$ref":"#/components/schemas/r2_prefix_delete_job"},"success":{"description":"Whether the API call was successful.","type":"boolean","enum":[true]}},"required":["success","errors","messages","result"],"title":"Prefix-delete job created (deprecated)","type":"object"}]. *)
+  type t =
+    | Bulk_delete_response_all_keys_deleted of
+        Bulk_delete_response_all_keys_deleted.t  (** All keys deleted *)
+    | V4_response_failure of V4_response_failure.t
+    | Bulk_delete_response_prefix_delete_job_created_deprecated of
+        Bulk_delete_response_prefix_delete_job_created_deprecated.t
+        (** Prefix-delete job created (deprecated) *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -149,19 +276,6 @@ Example: [2024-01-15T10:30:00Z]. *)
         (** The version UUID of the uploaded object.
 
 Example: [3fd5b4a8-1234-5678-abcd-ef0123456789]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Result of a successful object deletion. *)
-module R2_delete_object_result : sig
-  type t = {
-    key : string option;
-        (** The key (name) of the deleted object.
-
-Example: [path/to/my-object.txt]. *)
   }
 
   val jsont : t Jsont.t

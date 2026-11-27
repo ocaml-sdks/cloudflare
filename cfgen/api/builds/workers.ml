@@ -2,10 +2,206 @@
 
 [@@@warning "-30"]
 
-module Create_worker_git_repository_input = struct
-  type t = Jsont.json
+module Create_worker_git_repository_funfetti_input_provider_type = struct
+  type t = Github | Gitlab | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "github" -> Github
+    | "gitlab" -> Gitlab
+    | s -> Other s
+
+  let to_string = function
+    | Github -> "github"
+    | Gitlab -> "gitlab"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_worker_git_repository_funfetti_input_provider_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_worker_git_repository_funfetti_input = struct
+  type t = {
+    branch : string;
+    provider_account_id : string;
+    provider_account_name : string;
+    provider_type : Create_worker_git_repository_funfetti_input_provider_type.t;
+    repo_id : string;
+    repo_name : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_worker_git_repository_funfetti_input"
+      (fun
+        branch
+        provider_account_id
+        provider_account_name
+        provider_type
+        repo_id
+        repo_name
+      ->
+        {
+          branch;
+          provider_account_id;
+          provider_account_name;
+          provider_type;
+          repo_id;
+          repo_name;
+        })
+    |> Jsont.Object.mem "branch" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.branch)
+    |> Jsont.Object.mem "provider_account_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.provider_account_id)
+    |> Jsont.Object.mem "provider_account_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.provider_account_name)
+    |> Jsont.Object.mem "provider_type"
+         Create_worker_git_repository_funfetti_input_provider_type.jsont
+         ~enc:(fun (r : t) -> r.provider_type)
+    |> Jsont.Object.mem "repo_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_id)
+    |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_worker_git_repository_grant_input_provider_type = struct
+  type t = Gitlab_internal | Origin | Other of string
+
+  let of_string = function
+    | "gitlab_internal" -> Gitlab_internal
+    | "origin" -> Origin
+    | s -> Other s
+
+  let to_string = function
+    | Gitlab_internal -> "gitlab_internal"
+    | Origin -> "origin"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_worker_git_repository_grant_input_provider_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_worker_git_repository_grant_input = struct
+  type t = {
+    branch : string;
+    grant_id : string;
+    provider_account_id : string;
+    provider_account_name : string;
+    provider_type : Create_worker_git_repository_grant_input_provider_type.t;
+    repo_id : string;
+    repo_name : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_worker_git_repository_grant_input"
+      (fun
+        branch
+        grant_id
+        provider_account_id
+        provider_account_name
+        provider_type
+        repo_id
+        repo_name
+      ->
+        {
+          branch;
+          grant_id;
+          provider_account_id;
+          provider_account_name;
+          provider_type;
+          repo_id;
+          repo_name;
+        })
+    |> Jsont.Object.mem "branch" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.branch)
+    |> Jsont.Object.mem "grant_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.grant_id)
+    |> Jsont.Object.mem "provider_account_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.provider_account_id)
+    |> Jsont.Object.mem "provider_account_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.provider_account_name)
+    |> Jsont.Object.mem "provider_type"
+         Create_worker_git_repository_grant_input_provider_type.jsont
+         ~enc:(fun (r : t) -> r.provider_type)
+    |> Jsont.Object.mem "repo_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_id)
+    |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_worker_git_repository_input = struct
+  type t =
+    | Create_worker_git_repository_funfetti_input of
+        Create_worker_git_repository_funfetti_input.t
+    | Create_worker_git_repository_grant_input of
+        Create_worker_git_repository_grant_input.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "branch";
+                   "provider_account_id";
+                   "provider_account_name";
+                   "provider_type";
+                   "repo_id";
+                   "repo_name";
+                 ],
+                 [
+                   "repo_id";
+                   "repo_name";
+                   "provider_type";
+                   "provider_account_id";
+                   "provider_account_name";
+                   "branch";
+                 ] ))
+            Create_worker_git_repository_funfetti_input.jsont
+            (fun x -> Create_worker_git_repository_funfetti_input x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "branch";
+                   "grant_id";
+                   "provider_account_id";
+                   "provider_account_name";
+                   "provider_type";
+                   "repo_id";
+                   "repo_name";
+                 ],
+                 [
+                   "repo_id";
+                   "repo_name";
+                   "provider_type";
+                   "provider_account_id";
+                   "provider_account_name";
+                   "branch";
+                   "grant_id";
+                 ] ))
+            Create_worker_git_repository_grant_input.jsont
+            (fun x -> Create_worker_git_repository_grant_input x);
+        ]
+    in
+    let enc = function
+      | Create_worker_git_repository_funfetti_input x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_worker_git_repository_funfetti_input.jsont x
+      | Create_worker_git_repository_grant_input x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_worker_git_repository_grant_input.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_worker_git_repository_input" ~dec ~enc Jsont.json
 end
 
 module Environment_variables_request_value = struct
@@ -509,9 +705,25 @@ module Migrate_to_previews_request = struct
 end
 
 module Purge_cache_result = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | List of Jsont.json list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.json) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.json) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Purge_cache_result" ~dec ~enc Jsont.json
 end
 
 let create ~account_id ~body () =

@@ -88,10 +88,30 @@ module Interconnect_health_check_rate : sig
   (** JSON codec. *)
 end
 
+(** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to [customer_gre_endpoint address]. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. *)
+module Health_check_target : sig
+  type t = {
+    effective : string option;
+        (** The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests.
+
+Example: [203.0.113.1]. *)
+    saved : string option;
+        (** The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used.
+
+Example: [203.0.113.1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to [customer_gre_endpoint address]. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. *)
 module Interconnect_health_check_target : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [health_check_target], [{"type":"string"}]. *)
+  type t =
+    | Health_check_target of Health_check_target.t
+        (** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to [customer_gre_endpoint address]. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. *)
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

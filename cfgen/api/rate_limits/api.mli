@@ -8,10 +8,214 @@
 
 (** {1 Types} *)
 
+(** The action to perform. *)
+module Mode : sig
+  type t =
+    | Simulate
+    | Ban
+    | Challenge
+    | Js_challenge
+    | Managed_challenge
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Custom_response.t}. *)
+module Custom_response_1 : sig
+  type t = {
+    body : string option;
+        (** The response body to return. The value must conform to the configured content type.
+
+Example: [<error>This request has been rate-limited.</error>]. *)
+    content_type : string option;
+        (** The content type of the body. Must be one of the following: [text/plain], [text/xml], or [application/json].
+
+Example: [text/xml]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Custom_response : sig
+  type t =
+    | Custom_response_1 of Custom_response_1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "A custom content type and reponse to return when the threshold is exceeded. \
+   The custom response configured in this object will override the custom \
+   error for the zone. This object is optional. Notes: If you omit this \
+   object, Cloudflare will use the default HTML error page. If \"mode\" is \
+   \"challenge\", \"managed_challenge\", or \"js_challenge\", Cloudflare will \
+   use the zone challenge pages and you should not provide the \"response\" \
+   object."]
+
+(** An alternative of {!Action.t}. *)
+module Action_1 : sig
+  type t = {
+    mode : Mode.t option;  (** The action to perform.
+
+Example: [challenge]. *)
+    response : Custom_response.t option;
+        [@ocaml.doc
+          "A custom content type and reponse to return when the threshold is \
+           exceeded. The custom response configured in this object will \
+           override the custom error for the zone. This object is optional. \
+           Notes: If you omit this object, Cloudflare will use the default \
+           HTML error page. If \"mode\" is \"challenge\", \
+           \"managed_challenge\", or \"js_challenge\", Cloudflare will use the \
+           zone challenge pages and you should not provide the \"response\" \
+           object."]
+    timeout : float option;
+        [@ocaml.doc
+          "The time in seconds during which Cloudflare will perform the \
+           mitigation action. Must be an integer value greater than or equal \
+           to the period. Notes: If \"mode\" is \"challenge\", \
+           \"managed_challenge\", or \"js_challenge\", Cloudflare will use the \
+           zone's Challenge Passage time and you should not provide this \
+           value.\n\n\
+           Example: [86400]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
 module Action : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"mode":{"$ref":"#/components/schemas/firewall_mode"},"response":{"$ref":"#/components/schemas/firewall_custom_response"},"timeout":{"$ref":"#/components/schemas/firewall_timeout"}},"type":"object"}]. *)
+  type t =
+    | Action_1 of Action_1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Header_op : sig
+  type t =
+    | Eq
+    | Ne
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "The operator used when matching: [eq] means \"equal\" and [ne] means \"not \
+   equal\"."]
+
+(** Type of the [headers] member of {!Match_1.t}. *)
+module Match_1_headers_item : sig
+  type t = {
+    name : string option;
+        (** The name of the response header to match.
+
+Example: [Cf-Cache-Status]. *)
+    op : Header_op.t option;
+        [@ocaml.doc
+          "The operator used when matching: [eq] means \"equal\" and [ne] \
+           means \"not equal\".\n\n\
+           Example: [ne]."]
+    value : string option;
+        (** The value of the response header, which must match exactly.
+
+Example: [HIT]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An HTTP method or [_ALL_] to indicate all methods. *)
+module Methods_item : sig
+  type t =
+    | GET
+    | POST
+    | PUT
+    | DELETE
+    | PATCH
+    | HEAD
+    | All
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [request] member of {!Match_1.t}. *)
+module Match_1_request : sig
+  type t = {
+    methods : Methods_item.t list option;
+        [@ocaml.doc
+          "The HTTP methods to match. You can specify a subset (for example, \
+           [['POST','PUT']]) or all methods ([['_ALL_']]). This field is \
+           optional when creating a rate limit.\n\n\
+           Example: [[\"GET\",\"POST\"]]."]
+    schemes : string list option;
+        [@ocaml.doc
+          "The HTTP schemes to match. You can specify one scheme \
+           ([['HTTPS']]), both schemes ([['HTTP','HTTPS']]), or all schemes \
+           ([['_ALL_']]). This field is optional.\n\n\
+           Example: [[\"HTTP\",\"HTTPS\"]]."]
+    url : string option;
+        (** The URL pattern to match, composed of a host and a path such as [example.org/path*]. Normalization is applied before the pattern is matched. [*] wildcards are expanded to match applicable traffic. Query strings are not matched. Set the value to [*] to match all traffic to your zone.
+
+Example: [*.example.org/path*]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [response] member of {!Match_1.t}. *)
+module Match_1_response : sig
+  type t = {
+    origin_traffic : bool option;
+        [@ocaml.doc
+          "When true, only the uncached traffic served from your origin \
+           servers will count towards rate limiting. In this case, any cached \
+           traffic served by Cloudflare will not count towards rate limiting. \
+           This field is optional. Notes: This field is deprecated. Instead, \
+           use response headers and set \"origin_traffic\" to \"false\" to \
+           avoid legacy behaviour interacting with the \"response_headers\" \
+           property."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Match.t}. *)
+module Match_1 : sig
+  type t = {
+    headers : Match_1_headers_item.t list option;
+    request : Match_1_request.t option;
+    response : Match_1_response.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +223,9 @@ end
 
 (** Determines which traffic the rate limit counts towards the threshold. *)
 module Match : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"headers":{"type":"array","items":{"properties":{"name":{"$ref":"#/components/schemas/firewall_header_name"},"op":{"$ref":"#/components/schemas/firewall_header_op"},"value":{"$ref":"#/components/schemas/firewall_header_value"}},"type":"object"}},"request":{"type":"object","properties":{"methods":{"$ref":"#/components/schemas/firewall_methods"},"schemes":{"$ref":"#/components/schemas/firewall_schemes"},"url":{"$ref":"#/components/schemas/firewall_url"}}},"response":{"type":"object","properties":{"origin_traffic":{"$ref":"#/components/schemas/firewall_origin_traffic"}}}},"type":"object"}]. *)
+  type t =
+    | Match_1 of Match_1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

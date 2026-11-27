@@ -8,10 +8,85 @@
 
 (** {1 Types} *)
 
+(** Type of the [type] member of {!Ai_search_body_filters_1.t}. *)
+module Ai_search_body_filters_1_type : sig
+  type t =
+    | Eq
+    | Ne
+    | Gt
+    | Gte
+    | Lt
+    | Lte
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Ai_search_body_filters_1.t}. *)
+module Ai_search_body_filters_1_value : sig
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [filters] member of {!Ai_search_body_filters_2.t}. *)
+module Ai_search_body_filters_1 : sig
+  type t = {
+    key : string;
+    type_ : Ai_search_body_filters_1_type.t;
+    value : Ai_search_body_filters_1_value.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Ai_search_body_filters_2.t}. *)
+module Ai_search_body_filters_2_type : sig
+  type t =
+    | And
+    | Or
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Ai_search_body_filters.t}. *)
+module Ai_search_body_filters_2 : sig
+  type t = {
+    filters : Ai_search_body_filters_1.t list;
+    type_ : Ai_search_body_filters_2_type.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [filters] member of {!Ai_search_body.t}. *)
 module Ai_search_body_filters : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"key":{"type":"string"},"type":{"type":"string","enum":["eq","ne","gt","gte","lt","lte"]},"value":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"}]}},"required":["key","type","value"],"type":"object"}], [{"properties":{"filters":{"type":"array","items":{"properties":{"key":{"type":"string"},"type":{"type":"string","enum":["eq","ne","gt","gte","lt","lte"]},"value":{"anyOf":[{"type":"string"},{"type":"number"},{"type":"boolean"}]}},"required":["key","type","value"],"type":"object"}},"type":{"type":"string","enum":["and","or"]}},"required":["type","filters"],"type":"object"}]. *)
+  type t =
+    | Ai_search_body_filters_1 of Ai_search_body_filters_1.t
+    | Ai_search_body_filters_2 of Ai_search_body_filters_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

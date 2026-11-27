@@ -140,8 +140,10 @@ end
 
 (** Search value. String for most operators. Array of strings for 'in' operator (max 100 items). *)
 module List_search_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"example":"malicious","type":"string"}], [{"items":{"type":"string"},"type":"array"}]. *)
+  type t =
+    | String of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

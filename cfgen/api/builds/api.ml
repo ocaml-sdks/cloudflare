@@ -517,9 +517,25 @@ module Canceled_build_response = struct
 end
 
 module Build_logs_response_lines_item_item = struct
-  type t = Jsont.json
+  type t = Number of float | String of string | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Build_logs_response_lines_item_item" ~dec ~enc Jsont.json
 end
 
 module Build_logs_response = struct
@@ -546,9 +562,25 @@ module Build_logs_response = struct
 end
 
 module Create_build_request = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | Json_2 of Jsont.json | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
+            Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
+            Jsont.json (fun x -> Json_2 x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_build_request" ~dec ~enc Jsont.json
 end
 
 let get ~account_id ~build_uuid () =

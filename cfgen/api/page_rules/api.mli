@@ -205,8 +205,10 @@ end
 
 (** Type of the [exclude] member of {!Cache_key_fields_value_query_string.t}. *)
 module Cache_key_fields_value_query_string_exclude : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Ignore all query string parameters.\\n","enum":["*"],"type":"string"}], [{"description":"A list of query string parameters to ignore.\\n","example":["foo","bar"],"items":{"example":"foo","minLength":1,"type":"string"},"maxItems":50,"minItems":1,"type":"array"}]. *)
+  type t =
+    | String of string  (** Ignore all query string parameters. *)
+    | List of string list  (** A list of query string parameters to ignore. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -214,8 +216,10 @@ end
 
 (** Type of the [include] member of {!Cache_key_fields_value_query_string.t}. *)
 module Cache_key_fields_value_query_string_include : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Include all query string parameters.\\n","enum":["*"],"type":"string"}], [{"description":"A list of query string parameters to include.\\n","example":["foo","bar"],"items":{"example":"foo","minLength":1,"type":"string"},"maxItems":50,"minItems":1,"type":"array"}]. *)
+  type t =
+    | String of string  (** Include all query string parameters. *)
+    | List of string list  (** A list of query string parameters to include. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -330,10 +334,31 @@ Example: [bypass=.*|PHPSESSID=.*]. *)
   (** JSON codec. *)
 end
 
+(** [no-store] (equivalent to -1), [no-cache] (equivalent to 0) *)
+module Cache_ttl_by_status_value_value_1 : sig
+  type t =
+    | No_cache
+    | No_store
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [value] member of {!Cache_ttl_by_status.t}. *)
 module Cache_ttl_by_status_value_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"`no-store` (equivalent to -1), `no-cache` (equivalent to 0)\\n","enum":["no-cache","no-store"],"example":"no-cache","type":"string"}], [{"description":"An integer value that defines the duration an asset is valid in\\nseconds.\\n","example":86400,"type":"integer"}]. *)
+  type t =
+    | Cache_ttl_by_status_value_value_1 of Cache_ttl_by_status_value_value_1.t
+        (** [no-store] (equivalent to -1), [no-cache] (equivalent to 0) *)
+    | Int of int
+        (** An integer value that defines the duration an asset is valid in seconds. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -16,10 +16,70 @@ module Tag_patch : sig
   (** JSON codec. *)
 end
 
+(** Type of the [source] member of {!Messages_item.t}. *)
+module Messages_item_source : sig
+  type t = { pointer : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [errors] member of {!Tags_kv_response.t}. *)
+module Messages_item : sig
+  type t = {
+    code : int;
+    documentation_url : string option;
+    message : string;
+    source : Messages_item_source.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Delete_response.t}. *)
+module Tags_kv_response : sig
+  type t = {
+    errors : Messages_item.t list;  (** Example: [[]]. *)
+    messages : Messages_item.t list;  (** Example: [[]]. *)
+    success : bool;
+        (** Whether the API call was successful.
+
+Example: [true]. *)
+    result : string Cloudflare_runtime.String_map.t;
+        [@ocaml.doc
+          "Tags associated with the Worker, as a key/value object. Each \
+           complete UTF-8 encoded tag (the key plus [=] and the value when the \
+           value is non-empty) must not exceed 1024 bytes.\n\n\
+           Example: [{\"environment\":\"production\",\"team\":\"my-team\"}]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Delete_response.t}. *)
+module Api_response_null_result : sig
+  type t = {
+    errors : Messages_item.t list;  (** Example: [[]]. *)
+    messages : Messages_item.t list;  (** Example: [[]]. *)
+    success : bool;
+        (** Whether the API call was successful.
+
+Example: [true]. *)
+    result : Jsont.json option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-delete}. *)
 module Delete_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [tags-kv-response], [api-response-null-result]. *)
+  type t =
+    | Tags_kv_response of Tags_kv_response.t
+    | Api_response_null_result of Api_response_null_result.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

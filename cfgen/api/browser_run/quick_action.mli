@@ -8,10 +8,28 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!Accessibility_tree_body.t}. *)
+module Accessibility_tree_body_1 : sig
+  type t = { html : string option; url : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Accessibility_tree_body.t}. *)
+module Accessibility_tree_body_2 : sig
+  type t = { html : string; url : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-accessibility_tree}. *)
 module Accessibility_tree_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,8 +37,10 @@ end
 
 (** Type of the [checked] member of {!Serialized_ax_node.t}. *)
 module Accessibility_tree_result_accessibility_tree_checked : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"boolean"}], [{"enum":["mixed"],"type":"string"}]. *)
+  type t =
+    | Bool of bool
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -28,8 +48,10 @@ end
 
 (** Type of the [value] member of {!Serialized_ax_node.t}. *)
 module Serialized_ax_node_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -117,8 +139,10 @@ end
 
 (** Request body of {!val-content}. *)
 module Content_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -126,8 +150,10 @@ end
 
 (** Request body of {!val-json}. *)
 module Json_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -135,8 +161,10 @@ end
 
 (** Request body of {!val-links}. *)
 module Links_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -144,8 +172,10 @@ end
 
 (** Request body of {!val-pdf}. *)
 module Pdf_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -153,8 +183,10 @@ end
 
 (** Request body of {!val-scrape}. *)
 module Scrape_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -200,8 +232,10 @@ end
 
 (** Request body of {!val-screenshot}. *)
 module Screenshot_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -209,8 +243,10 @@ end
 
 (** Request body of {!val-snapshot}. *)
 module Snapshot_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"not":{"properties":{"html":{"type":"string"}},"required":["html"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["url"],"type":"object"}], [{"not":{"properties":{"url":{"type":"string"}},"required":["url"],"type":"object"},"properties":{"html":{"type":"string"},"url":{"type":"string"}},"required":["html"],"type":"object"}]. *)
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -218,8 +254,10 @@ end
 
 (** Data extracted from the page HTML by the requested prompt. *)
 module Snapshot_result_json : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"additionalProperties":true,"nullable":true,"type":"object"}], [{"items":{"nullable":true,"type":"object"},"nullable":true,"type":"array"}]. *)
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

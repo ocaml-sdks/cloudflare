@@ -8,10 +8,114 @@
 
 (** {1 Types} *)
 
+(** Type of the [provider_type] member of {!Create_worker_git_repository_funfetti_input.t}. *)
+module Create_worker_git_repository_funfetti_input_provider_type : sig
+  type t =
+    | Github
+    | Gitlab
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** GitHub or GitLab repository input for creating a Worker build configuration *)
+module Create_worker_git_repository_funfetti_input : sig
+  type t = {
+    branch : string;  (** Git branch to watch for builds
+
+Example: [main]. *)
+    provider_account_id : string;
+        (** Provider-specific identifier of the account or namespace that owns the repository.
+
+Example: [cloudflare]. *)
+    provider_account_name : string;
+        (** Human-readable name of the account or namespace that owns the repository.
+
+Example: [Cloudflare]. *)
+    provider_type : Create_worker_git_repository_funfetti_input_provider_type.t;
+        (** Example: [github]. *)
+    repo_id : string;
+        (** Provider-specific repository identifier.
+
+Example: [workers-sdk]. *)
+    repo_name : string;
+        (** Human-readable repository name.
+
+Example: [workers-sdk]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [provider_type] member of {!Create_worker_git_repository_grant_input.t}. *)
+module Create_worker_git_repository_grant_input_provider_type : sig
+  type t =
+    | Gitlab_internal
+    | Origin
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Grant-backed repository input for creating a Worker build configuration *)
+module Create_worker_git_repository_grant_input : sig
+  type t = {
+    branch : string;  (** Git branch to watch for builds
+
+Example: [main]. *)
+    grant_id : string;
+        (** Grant ID required for grant-backed providers
+
+Example: [grant-123]. *)
+    provider_account_id : string;
+        (** Provider-specific identifier of the account or namespace that owns the repository.
+
+Example: [cloudflare]. *)
+    provider_account_name : string;
+        (** Human-readable name of the account or namespace that owns the repository.
+
+Example: [Cloudflare]. *)
+    provider_type : Create_worker_git_repository_grant_input_provider_type.t;
+        (** Example: [gitlab_internal]. *)
+    repo_id : string;
+        (** Provider-specific repository identifier.
+
+Example: [workers-sdk]. *)
+    repo_name : string;
+        (** Human-readable repository name.
+
+Example: [workers-sdk]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [git_repository] member of {!Create_worker_request.t}. *)
 module Create_worker_git_repository_input : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [CreateWorkerGitRepositoryFunfettiInput], [CreateWorkerGitRepositoryGrantInput]. *)
+  type t =
+    | Create_worker_git_repository_funfetti_input of
+        Create_worker_git_repository_funfetti_input.t
+        (** GitHub or GitLab repository input for creating a Worker build configuration *)
+    | Create_worker_git_repository_grant_input of
+        Create_worker_git_repository_grant_input.t
+        (** Grant-backed repository input for creating a Worker build configuration *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -347,8 +451,10 @@ end
 
 (** Response of {!val-purge_cache}. *)
 module Purge_cache_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"object"}], [{"items":{"type":"object"},"type":"array"}]. *)
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

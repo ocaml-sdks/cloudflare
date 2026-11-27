@@ -10,8 +10,10 @@
 
 (** Response of {!val-get}. *)
 module Logs_response_json_lines : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"object"}]. *)
+  type t =
+    | String of string
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

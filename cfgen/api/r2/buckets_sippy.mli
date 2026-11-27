@@ -92,10 +92,181 @@ module Get_cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
+(** R2 bucket to copy objects to. *)
+module Enable_sippy_aws_destination : sig
+  type t = {
+    access_key_id : string option;
+        [@ocaml.doc
+          "ID of a Cloudflare API token. This is the value labelled \"Access \
+           Key ID\" when creating an API. token from the \
+           {{:https://dash.cloudflare.com/?to=/:account/r2/api-tokens} R2 \
+           dashboard}.\n\n\
+           Sippy will use this token when writing objects to R2, so it is best \
+           to scope this token to the bucket you're enabling Sippy for."]
+    provider : string option;
+    secret_access_key : string option;
+        [@ocaml.doc
+          "Value of a Cloudflare API token. This is the value labelled \
+           \"Secret Access Key\" when creating an API. token from the \
+           {{:https://dash.cloudflare.com/?to=/:account/r2/api-tokens} R2 \
+           dashboard}.\n\n\
+           Sippy will use this token when writing objects to R2, so it is best \
+           to scope this token to the bucket you're enabling Sippy for."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** AWS S3 bucket to copy objects from. *)
+module Enable_sippy_aws_source : sig
+  type t = {
+    access_key_id : string option;
+        (** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). *)
+    bucket : string option;  (** Name of the AWS S3 bucket. *)
+    provider : string option;
+    region : string option;  (** AWS region containing the source S3 bucket. *)
+    secret_access_key : string option;
+        (** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Enable_body.t}. *)
+module Enable_sippy_aws : sig
+  type t = {
+    destination : Enable_sippy_aws_destination.t option;
+        (** R2 bucket to copy objects to. *)
+    source : Enable_sippy_aws_source.t option;
+        (** AWS S3 bucket to copy objects from. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** R2 bucket to copy objects to. *)
+module Enable_sippy_gcs_destination : sig
+  type t = {
+    access_key_id : string option;
+        [@ocaml.doc
+          "ID of a Cloudflare API token. This is the value labelled \"Access \
+           Key ID\" when creating an API. token from the \
+           {{:https://dash.cloudflare.com/?to=/:account/r2/api-tokens} R2 \
+           dashboard}.\n\n\
+           Sippy will use this token when writing objects to R2, so it is best \
+           to scope this token to the bucket you're enabling Sippy for."]
+    provider : string option;
+    secret_access_key : string option;
+        [@ocaml.doc
+          "Value of a Cloudflare API token. This is the value labelled \
+           \"Secret Access Key\" when creating an API. token from the \
+           {{:https://dash.cloudflare.com/?to=/:account/r2/api-tokens} R2 \
+           dashboard}.\n\n\
+           Sippy will use this token when writing objects to R2, so it is best \
+           to scope this token to the bucket you're enabling Sippy for."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** GCS bucket to copy objects from. *)
+module Enable_sippy_gcs_source : sig
+  type t = {
+    bucket : string option;  (** Name of the GCS bucket. *)
+    client_email : string option;
+        (** Client email of an IAM credential (ideally scoped to a single GCS bucket). *)
+    private_key : string option;
+        (** Private Key of an IAM credential (ideally scoped to a single GCS bucket). *)
+    provider : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Enable_body.t}. *)
+module Enable_sippy_gcs : sig
+  type t = {
+    destination : Enable_sippy_gcs_destination.t option;
+        (** R2 bucket to copy objects to. *)
+    source : Enable_sippy_gcs_source.t option;
+        (** GCS bucket to copy objects from. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** General S3-compatible provider to copy objects from. *)
+module Enable_sippy_s3_source : sig
+  type t = {
+    access_key_id : string option;
+        (** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). *)
+    bucket_url : string option;
+        (** URL to the S3-compatible API of the bucket. *)
+    provider : string option;
+    secret_access_key : string option;
+        (** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Enable_body.t}. *)
+module Enable_sippy_s3 : sig
+  type t = {
+    destination : Enable_sippy_aws_destination.t option;
+        (** R2 bucket to copy objects to. *)
+    source : Enable_sippy_s3_source.t option;
+        (** General S3-compatible provider to copy objects from. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Azure Blob Storage container to copy objects from. *)
+module Enable_sippy_azure_source : sig
+  type t = {
+    account_key : string option;
+        (** Access key for the Azure Storage account. Mutually exclusive with sasToken. *)
+    account_name : string option;  (** Name of the Azure Storage account. *)
+    container : string option;  (** Name of the Azure Blob Storage container. *)
+    provider : string option;
+    sas_token : string option;
+        (** Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Enable_body.t}. *)
+module Enable_sippy_azure : sig
+  type t = {
+    destination : Enable_sippy_aws_destination.t option;
+        (** R2 bucket to copy objects to. *)
+    source : Enable_sippy_azure_source.t option;
+        (** Azure Blob Storage container to copy objects from. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-enable}. *)
 module Enable_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [enable_sippy_aws], [enable_sippy_gcs], [enable_sippy_s3], [enable_sippy_azure]. *)
+  type t =
+    | Enable_sippy_aws of Enable_sippy_aws.t
+    | Enable_sippy_gcs of Enable_sippy_gcs.t
+    | Enable_sippy_s3 of Enable_sippy_s3.t
+    | Enable_sippy_azure of Enable_sippy_azure.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

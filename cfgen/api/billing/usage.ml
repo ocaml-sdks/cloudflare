@@ -219,9 +219,25 @@ module Get_info_v1_result = struct
 end
 
 module Cost_and_usage_data_tags_value = struct
-  type t = Jsont.json
+  type t = String of string | Bool of bool | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Cost_and_usage_data_tags_value" ~dec ~enc Jsont.json
 end
 
 module Cost_and_usage_data = struct

@@ -104,8 +104,13 @@ end
 
 (** A list of resource names that the policy applies to. *)
 module Resources : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [resources_type_object_string], [resources_type_object_nested]. *)
+  type t =
+    | Map of string Cloudflare_runtime.String_map.t
+        (** Map of simple string resource permissions *)
+    | Map_2 of
+        string Cloudflare_runtime.String_map.t Cloudflare_runtime.String_map.t
+        (** Map of nested resource permissions *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

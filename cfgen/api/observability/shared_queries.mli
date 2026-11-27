@@ -44,10 +44,134 @@ module Create_body_distribution_scale : sig
   (** JSON codec. *)
 end
 
+(** Data type of the key. Required when key is provided to ensure correct aggregation. *)
+module Create_body_parameters_calculations_item_1_key_type : sig
+  type t =
+    | String
+    | Number
+    | Boolean
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance. *)
+module Create_body_parameters_calculations_item_1_operator : sig
+  type t =
+    | Count
+    | COUNT
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body_parameters_calculations_item.t}. *)
+module Create_body_parameters_calculations_item_1 : sig
+  type t = {
+    alias : string option;
+        (** Custom label for this calculation in the results. Useful for distinguishing multiple calculations. *)
+    key : string option;
+        (** Field name to calculate over. Must exist in the data. Verify with the keys endpoint. Required for every operator except [count], which aggregates whole rows and may omit it. *)
+    key_type : Create_body_parameters_calculations_item_1_key_type.t option;
+        (** Data type of the key. Required when key is provided to ensure correct aggregation. *)
+    operator : Create_body_parameters_calculations_item_1_operator.t;
+        (** Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance. *)
+module Create_body_parameters_calculations_item_2_operator : sig
+  type t =
+    | Uniq
+    | Max
+    | Min
+    | Sum
+    | Avg
+    | Median
+    | P001
+    | P01
+    | P05
+    | P10
+    | P25
+    | P75
+    | P90
+    | P95
+    | P99
+    | P999
+    | Stddev
+    | Variance
+    | COUNT_DISTINCT
+    | MAX
+    | MIN
+    | SUM
+    | AVG
+    | MEDIAN
+    | P001_2
+    | P01_2
+    | P05_2
+    | P10_2
+    | P25_2
+    | P75_2
+    | P90_2
+    | P95_2
+    | P99_2
+    | P999_2
+    | STDDEV
+    | VARIANCE
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body_parameters_calculations_item.t}. *)
+module Create_body_parameters_calculations_item_2 : sig
+  type t = {
+    alias : string option;
+        (** Custom label for this calculation in the results. Useful for distinguishing multiple calculations. *)
+    key : string;
+        (** Field name to calculate over. Must exist in the data. Verify with the keys endpoint. Required for every operator except [count], which aggregates whole rows and may omit it. *)
+    key_type : Create_body_parameters_calculations_item_1_key_type.t option;
+        (** Data type of the key. Required when key is provided to ensure correct aggregation. *)
+    operator : Create_body_parameters_calculations_item_2_operator.t;
+        (** Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [calculations] member of {!Create_body_parameters.t}. *)
 module Create_body_parameters_calculations_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"alias":{"description":"Custom label for this calculation in the results. Useful for distinguishing multiple calculations.","type":"string"},"key":{"description":"Field name to calculate over. Must exist in the data. Verify with the keys endpoint. Required for every operator except `count`, which aggregates whole rows and may omit it.","type":"string"},"keyType":{"description":"Data type of the key. Required when key is provided to ensure correct aggregation.","type":"string","enum":["string","number","boolean"]},"operator":{"description":"Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance.","type":"string","enum":["count","COUNT"]}},"required":["operator"],"type":"object"}], [{"properties":{"alias":{"description":"Custom label for this calculation in the results. Useful for distinguishing multiple calculations.","type":"string"},"key":{"description":"Field name to calculate over. Must exist in the data. Verify with the keys endpoint. Required for every operator except `count`, which aggregates whole rows and may omit it.","type":"string","pattern":"\\\\S"},"keyType":{"description":"Data type of the key. Required when key is provided to ensure correct aggregation.","type":"string","enum":["string","number","boolean"]},"operator":{"description":"Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance.","type":"string","enum":["uniq","max","min","sum","avg","median","p001","p01","p05","p10","p25","p75","p90","p95","p99","p999","stddev","variance","COUNT_DISTINCT","MAX","MIN","SUM","AVG","MEDIAN","P001","P01","P05","P10","P25","P75","P90","P95","P99","P999","STDDEV","VARIANCE"]}},"required":["key","operator"],"type":"object"}]. *)
+  type t =
+    | Create_body_parameters_calculations_item_1 of
+        Create_body_parameters_calculations_item_1.t
+    | Create_body_parameters_calculations_item_2 of
+        Create_body_parameters_calculations_item_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -168,8 +292,11 @@ end
 
 (** Comparison value. Must match actual values in your data — verify with the values endpoint. Ensure the value type (string/number/boolean) matches the field type. String comparisons are case-sensitive. Regex uses RE2 syntax (no lookaheads/lookbehinds). *)
 module Filter_leaf_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -305,8 +432,11 @@ end
 
 (** The text or pattern to search for. *)
 module Create_body_parameters_needle_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -521,8 +651,11 @@ end
 
 (** Type of the [value] member of {!Query_results_calculations_item_aggregates_item_groups_item.t}. *)
 module Query_results_calculations_item_aggregates_item_groups_item_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -738,10 +871,139 @@ module Telemetry_event_metadata : sig
   (** JSON codec. *)
 end
 
+(** Type of the [eventType] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_event_type : sig
+  type t =
+    | Fetch
+    | Scheduled
+    | Alarm
+    | Cron
+    | Queue
+    | Email
+    | Tail
+    | Rpc
+    | Jsrpc
+    | Websocket
+    | Workflow
+    | Unknown
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [executionModel] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_execution_model : sig
+  type t =
+    | Durable_object
+    | Stateless
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [gateway] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_gateway : sig
+  type t = { request_id : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [preview] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_preview : sig
+  type t = { id : string option; name : string option; slug : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [scriptVersion] member of {!Telemetry_event_workers_1.t}. *)
+module Telemetry_event_workers_1_script_version : sig
+  type t = { id : string option; message : string option; tag : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Telemetry_event_workers.t}. *)
+module Telemetry_event_workers_1 : sig
+  type t = {
+    durable_object_id : string option;
+    entrypoint : string option;
+    event : Jsont.json option;
+    event_type : Telemetry_event_workers_1_event_type.t;
+    execution_model : Telemetry_event_workers_1_execution_model.t option;
+    gateway : Telemetry_event_workers_1_gateway.t option;
+    outcome : string option;
+    preview : Telemetry_event_workers_1_preview.t option;
+    request_id : string option;
+    script_name : string;
+    script_version : Telemetry_event_workers_1_script_version.t option;
+    span_id : string option;
+    trace_id : string option;
+    truncated : bool option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [diagnosticsChannelEvents] member of {!Telemetry_event_workers_2.t}. *)
+module Telemetry_event_workers_2_diagnostics_channel_events_item : sig
+  type t = { channel : string; message : string; timestamp : float }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Telemetry_event_workers.t}. *)
+module Telemetry_event_workers_2 : sig
+  type t = {
+    cpu_time_ms : float;
+    diagnostics_channel_events :
+      Telemetry_event_workers_2_diagnostics_channel_events_item.t list option;
+    dispatch_namespace : string option;
+    durable_object_id : string option;
+    entrypoint : string option;
+    event : Jsont.json option;
+    event_type : Telemetry_event_workers_1_event_type.t;
+    execution_model : Telemetry_event_workers_1_execution_model.t option;
+    gateway : Telemetry_event_workers_1_gateway.t option;
+    outcome : string;
+    preview : Telemetry_event_workers_1_preview.t option;
+    request_id : string option;
+    script_name : string;
+    script_version : Telemetry_event_workers_1_script_version.t option;
+    span_id : string option;
+    trace_id : string option;
+    truncated : bool option;
+    wall_time_ms : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. *)
 module Telemetry_event_workers : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"durableObjectId":{"type":"string"},"entrypoint":{"type":"string"},"event":{"type":"object","additionalProperties":true},"eventType":{"type":"string","enum":["fetch","scheduled","alarm","cron","queue","email","tail","rpc","jsrpc","websocket","workflow","unknown"]},"executionModel":{"type":"string","enum":["durableObject","stateless"]},"gateway":{"type":"object","additionalProperties":true,"properties":{"requestId":{"type":"string"}},"required":["requestId"]},"outcome":{"type":"string"},"preview":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"slug":{"type":"string"}}},"requestId":{"type":"string"},"scriptName":{"type":"string"},"scriptVersion":{"type":"object","properties":{"id":{"type":"string"},"message":{"type":"string"},"tag":{"type":"string"}}},"spanId":{"type":"string"},"traceId":{"type":"string"},"truncated":{"type":"boolean"}},"required":["scriptName","eventType"],"type":"object"}], [{"properties":{"cpuTimeMs":{"type":"number"},"diagnosticsChannelEvents":{"type":"array","items":{"properties":{"channel":{"type":"string"},"message":{"type":"string"},"timestamp":{"type":"number"}},"required":["timestamp","channel","message"],"type":"object"}},"dispatchNamespace":{"type":"string"},"durableObjectId":{"type":"string"},"entrypoint":{"type":"string"},"event":{"type":"object","additionalProperties":true},"eventType":{"type":"string","enum":["fetch","scheduled","alarm","cron","queue","email","tail","rpc","jsrpc","websocket","workflow","unknown"]},"executionModel":{"type":"string","enum":["durableObject","stateless"]},"gateway":{"type":"object","additionalProperties":true,"properties":{"requestId":{"type":"string"}},"required":["requestId"]},"outcome":{"type":"string"},"preview":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"slug":{"type":"string"}}},"requestId":{"type":"string"},"scriptName":{"type":"string"},"scriptVersion":{"type":"object","properties":{"id":{"type":"string"},"message":{"type":"string"},"tag":{"type":"string"}}},"spanId":{"type":"string"},"traceId":{"type":"string"},"truncated":{"type":"boolean"},"wallTimeMs":{"type":"number"}},"required":["scriptName","outcome","eventType","wallTimeMs","cpuTimeMs"],"type":"object"}]. *)
+  type t =
+    | Telemetry_event_workers_1 of Telemetry_event_workers_1.t
+    | Telemetry_event_workers_2 of Telemetry_event_workers_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -749,8 +1011,10 @@ end
 
 (** Raw log payload. May be a string or a structured object depending on how the log was emitted. *)
 module Telemetry_event_source : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"additionalProperties":true,"type":"object"}]. *)
+  type t =
+    | String of string
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -853,10 +1117,126 @@ module Query_results_events : sig
   (** JSON codec. *)
 end
 
+(** Type of the [keyType] member of {!Query_run_query_parameters_calculations_item_1.t}. *)
+module Query_run_query_parameters_calculations_item_1_key_type : sig
+  type t =
+    | String
+    | Number
+    | Boolean
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [operator] member of {!Query_run_query_parameters_calculations_item_1.t}. *)
+module Query_run_query_parameters_calculations_item_1_operator : sig
+  type t =
+    | Count
+    | COUNT
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Query_run_query_parameters_calculations_item.t}. *)
+module Query_run_query_parameters_calculations_item_1 : sig
+  type t = {
+    alias : string option;
+    key : string option;
+    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    operator : Query_run_query_parameters_calculations_item_1_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [operator] member of {!Query_run_query_parameters_calculations_item_2.t}. *)
+module Query_run_query_parameters_calculations_item_2_operator : sig
+  type t =
+    | Uniq
+    | Max
+    | Min
+    | Sum
+    | Avg
+    | Median
+    | P001
+    | P01
+    | P05
+    | P10
+    | P25
+    | P75
+    | P90
+    | P95
+    | P99
+    | P999
+    | Stddev
+    | Variance
+    | COUNT_DISTINCT
+    | MAX
+    | MIN
+    | SUM
+    | AVG
+    | MEDIAN
+    | P001_2
+    | P01_2
+    | P05_2
+    | P10_2
+    | P25_2
+    | P75_2
+    | P90_2
+    | P95_2
+    | P99_2
+    | P999_2
+    | STDDEV
+    | VARIANCE
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Query_run_query_parameters_calculations_item.t}. *)
+module Query_run_query_parameters_calculations_item_2 : sig
+  type t = {
+    alias : string option;
+    key : string;
+    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    operator : Query_run_query_parameters_calculations_item_2_operator.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [calculations] member of {!Query_run_query_parameters.t}. *)
 module Query_run_query_parameters_calculations_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"alias":{"type":"string"},"key":{"type":"string"},"keyType":{"type":"string","enum":["string","number","boolean"]},"operator":{"type":"string","enum":["count","COUNT"]}},"required":["operator"],"type":"object"}], [{"properties":{"alias":{"type":"string"},"key":{"type":"string","pattern":"\\\\S"},"keyType":{"type":"string","enum":["string","number","boolean"]},"operator":{"type":"string","enum":["uniq","max","min","sum","avg","median","p001","p01","p05","p10","p25","p75","p90","p95","p99","p999","stddev","variance","COUNT_DISTINCT","MAX","MIN","SUM","AVG","MEDIAN","P001","P01","P05","P10","P25","P75","P90","P95","P99","P999","STDDEV","VARIANCE"]}},"required":["key","operator"],"type":"object"}]. *)
+  type t =
+    | Query_run_query_parameters_calculations_item_1 of
+        Query_run_query_parameters_calculations_item_1.t
+    | Query_run_query_parameters_calculations_item_2 of
+        Query_run_query_parameters_calculations_item_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -881,28 +1261,10 @@ module Query_run_query_parameters_filter_combination : sig
   (** JSON codec. *)
 end
 
-(** Type of the [type] member of {!Query_run_query_parameters_group_bys_item.t}. *)
-module Query_run_query_parameters_group_bys_item_type : sig
-  type t =
-    | String
-    | Number
-    | Boolean
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [groupBys] member of {!Query_run_query_parameters.t}. *)
 module Query_run_query_parameters_group_bys_item : sig
   type t = {
-    type_ : Query_run_query_parameters_group_bys_item_type.t;
+    type_ : Query_run_query_parameters_calculations_item_1_key_type.t;
     value : string;
   }
 
@@ -945,8 +1307,11 @@ end
 
 (** Type of the [value] member of {!Query_run_query_parameters_needle.t}. *)
 module Query_run_query_parameters_needle_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

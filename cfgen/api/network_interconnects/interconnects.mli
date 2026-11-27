@@ -8,10 +8,81 @@
 
 (** {1 Types} *)
 
+(** Type of the [facility] member of {!Interconnect_physical_body.t}. *)
+module Facility_info : sig
+  type t = { address : string list; name : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Interconnect.t}. *)
+module Interconnect_physical_body : sig
+  type t = {
+    name : string;
+    type_ : string;
+    ccr_device_name : string option;
+    facility : Facility_info.t;
+    site : string;  (** A Cloudflare site name. *)
+    slot_id : string;
+    speed : string;
+    virtual_port_reservation_id : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Bandwidth structure as visible through the customer-facing API. *)
+module Api_bandwidth : sig
+  type t =
+    | M50_m
+    | M100_m
+    | M200_m
+    | M300_m
+    | M400_m
+    | M500_m
+    | M1_g
+    | M2_g
+    | M5_g
+    | M10_g
+    | M20_g
+    | M50_g
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Interconnect.t}. *)
+module Interconnect_gcp_partner_body : sig
+  type t = {
+    name : string;
+    type_ : string;
+    region : string;
+    speed : Api_bandwidth.t option;
+        (** Bandwidth structure as visible through the customer-facing API. *)
+    virtual_port_reservation_id : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-create}. *)
 module Interconnect : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [Interconnect_Physical_Body], [Interconnect_GcpPartner_Body]. *)
+  type t =
+    | Interconnect_physical_body of Interconnect_physical_body.t
+        (** Interconnect_Physical_Body *)
+    | Interconnect_gcp_partner_body of Interconnect_gcp_partner_body.t
+        (** Interconnect_GcpPartner_Body *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -25,10 +96,42 @@ module Interconnect_list : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Interconnect_create.t}. *)
+module Interconnect_create_physical_body : sig
+  type t = {
+    account : string;
+    type_ : string;
+    slot_id : string;
+    speed : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Interconnect_create.t}. *)
+module Interconnect_create_gcp_partner_body : sig
+  type t = {
+    account : string;
+    type_ : string;
+    bandwidth : Api_bandwidth.t;
+        (** Bandwidth structure as visible through the customer-facing API. *)
+    pairing_key : string;  (** Pairing key provided by GCP *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Interconnect_create : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [InterconnectCreate_Physical_Body], [InterconnectCreate_GcpPartner_Body]. *)
+  type t =
+    | Interconnect_create_physical_body of Interconnect_create_physical_body.t
+        (** InterconnectCreate_Physical_Body *)
+    | Interconnect_create_gcp_partner_body of
+        Interconnect_create_gcp_partner_body.t
+        (** InterconnectCreate_GcpPartner_Body *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

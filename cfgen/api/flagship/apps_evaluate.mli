@@ -10,8 +10,11 @@
 
 (** Type of the [metadata] member of {!Evaluation_result.t}. *)
 module Evaluation_result_metadata_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"boolean"}], [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | Bool of bool
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -40,7 +43,7 @@ end
 (** Type of the [value] member of {!Evaluation_result.t}. *)
 module Json_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}], [{"additionalProperties":{"$ref":"#/components/schemas/flagship_JsonValue"},"type":"object"}], [{"items":{"$ref":"#/components/schemas/flagship_JsonValue"},"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

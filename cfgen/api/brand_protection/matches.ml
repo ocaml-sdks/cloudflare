@@ -321,10 +321,131 @@ module Bulk_dismiss_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Bulk_dismiss_response = struct
-  type t = Jsont.json
+module Bulk_dismiss_response_1_result_results_item = struct
+  type t = {
+    domain_id : int;
+    error : string option;
+    query_id : int;
+    success : bool;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dismiss_response_1_result_results_item"
+      (fun domain_id error query_id success ->
+        { domain_id; error; query_id; success })
+    |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
+    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.error)
+    |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_dismiss_response_1_result = struct
+  type t = { results : Bulk_dismiss_response_1_result_results_item.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dismiss_response_1_result" (fun results ->
+        { results })
+    |> Jsont.Object.mem "results"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Bulk_dismiss_response_1_result_results_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.results)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_dismiss_response_1 = struct
+  type t = { result : Bulk_dismiss_response_1_result.t; success : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dismiss_response_1" (fun result success ->
+        { result; success })
+    |> Jsont.Object.mem "result" Bulk_dismiss_response_1_result.jsont
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_dismiss_response_2_result_results_item = struct
+  type t = { error : string option; match_id : int; success : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dismiss_response_2_result_results_item"
+      (fun error match_id success -> { error; match_id; success })
+    |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.error)
+    |> Jsont.Object.mem "match_id" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.match_id)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_dismiss_response_2_result = struct
+  type t = { results : Bulk_dismiss_response_2_result_results_item.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dismiss_response_2_result" (fun results ->
+        { results })
+    |> Jsont.Object.mem "results"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Bulk_dismiss_response_2_result_results_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.results)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_dismiss_response_2 = struct
+  type t = { result : Bulk_dismiss_response_2_result.t; success : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dismiss_response_2" (fun result success ->
+        { result; success })
+    |> Jsont.Object.mem "result" Bulk_dismiss_response_2_result.jsont
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Bulk_dismiss_response = struct
+  type t =
+    | Bulk_dismiss_response_1 of Bulk_dismiss_response_1.t
+    | Bulk_dismiss_response_2 of Bulk_dismiss_response_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "result"; "success" ], [ "success"; "result" ]))
+            Bulk_dismiss_response_1.jsont
+            (fun x -> Bulk_dismiss_response_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "result"; "success" ], [ "success"; "result" ]))
+            Bulk_dismiss_response_2.jsont
+            (fun x -> Bulk_dismiss_response_2 x);
+        ]
+    in
+    let enc = function
+      | Bulk_dismiss_response_1 x ->
+          Cloudflare_runtime.Untagged.encode Bulk_dismiss_response_1.jsont x
+      | Bulk_dismiss_response_2 x ->
+          Cloudflare_runtime.Untagged.encode Bulk_dismiss_response_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Bulk_dismiss_response" ~dec ~enc Jsont.json
 end
 
 let get_account ~account_id ?id ?offset ?limit ?include_domain_id

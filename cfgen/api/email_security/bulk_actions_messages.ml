@@ -530,10 +530,82 @@ module Message_details_properties = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Message_details_validation = struct
-  type t = Jsont.json
+module Validation_status = struct
+  type t = Pass | Neutral | Fail | Error | None | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "pass" -> Pass
+    | "neutral" -> Neutral
+    | "fail" -> Fail
+    | "error" -> Error
+    | "none" -> None
+    | s -> Other s
+
+  let to_string = function
+    | Pass -> "pass"
+    | Neutral -> "neutral"
+    | Fail -> "fail"
+    | Error -> "error"
+    | None -> "none"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Validation_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Validation = struct
+  type t = {
+    comment : string option;
+    dkim : Validation_status.t option;
+    dmarc : Validation_status.t option;
+    spf : Validation_status.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Validation" (fun comment dkim dmarc spf ->
+        { comment; dkim; dmarc; spf })
+    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.comment)
+    |> Jsont.Object.mem "dkim" (Jsont.option Validation_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.dkim)
+    |> Jsont.Object.mem "dmarc" (Jsont.option Validation_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.dmarc)
+    |> Jsont.Object.mem "spf" (Jsont.option Validation_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.spf)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Message_details_validation = struct
+  type t =
+    | Validation of Validation.t
+    | Json of Jsont.json
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "comment"; "dkim"; "dmarc"; "spf" ], []))
+            Validation.jsont
+            (fun x -> Validation x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | Validation x -> Cloudflare_runtime.Untagged.encode Validation.jsont x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Message_details_validation" ~dec ~enc Jsont.json
 end
 
 module Message_details = struct

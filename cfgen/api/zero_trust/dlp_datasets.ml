@@ -276,10 +276,61 @@ module Dataset_new_version = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module New_dataset_column = struct
-  type t = Jsont.json
+module New_dataset_column_existing_column = struct
+  type t = { entry_id : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"New_dataset_column_existing_column" (fun entry_id ->
+        { entry_id })
+    |> Jsont.Object.mem "entry_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.entry_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module New_dataset_column_new_column = struct
+  type t = { entry_name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"New_dataset_column_new_column" (fun entry_name ->
+        { entry_name })
+    |> Jsont.Object.mem "entry_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.entry_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module New_dataset_column = struct
+  type t =
+    | New_dataset_column_existing_column of New_dataset_column_existing_column.t
+    | New_dataset_column_new_column of New_dataset_column_new_column.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "entry_id" ], [ "entry_id" ]))
+            New_dataset_column_existing_column.jsont
+            (fun x -> New_dataset_column_existing_column x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "entry_name" ], [ "entry_name" ]))
+            New_dataset_column_new_column.jsont
+            (fun x -> New_dataset_column_new_column x);
+        ]
+    in
+    let enc = function
+      | New_dataset_column_existing_column x ->
+          Cloudflare_runtime.Untagged.encode
+            New_dataset_column_existing_column.jsont x
+      | New_dataset_column_new_column x ->
+          Cloudflare_runtime.Untagged.encode New_dataset_column_new_column.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"New_dataset_column" ~dec ~enc Jsont.json
 end
 
 let list ~account_id () =

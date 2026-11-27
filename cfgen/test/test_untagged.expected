@@ -1,0 +1,17 @@
+== generated: TLS setting value (array | enum | enum)
+  ["ECDHE-RSA-AES128-GCM"]   -> List [ECDHE-RSA-AES128-GCM] round trip ["ECDHE-RSA-AES128-GCM"]
+  "1.2"                      -> Value_2 1.2            round trip "1.2"
+  "on"                       -> Value_3 on             round trip "on"
+  "maybe"                    -> Other                  round trip "maybe"
+  42                         -> Other                  round trip 42
+== generated: zone setting request ({enabled} | {value})
+  {"enabled": true}          -> request_1 {enabled}
+  {"value": "on"}            -> request_2 {value}
+  {}                         -> request_1 {enabled}
+== ranking: A {a; b?} | B {a; c}
+  {"a": 1}                   -> A      round trip {"a":1}
+  {"a": 1, "b": 2}           -> A      round trip {"a":1,"b":2}
+  {"a": 1, "c": 3}           -> B      round trip {"a":1,"c":3}
+  {"c": 3, "a": 1, "b": 2}   -> A      round trip {"a":1,"b":2}
+  {"x": 1}                   -> Other  round trip {"x":1}
+  "str"                      -> Other  round trip "str"

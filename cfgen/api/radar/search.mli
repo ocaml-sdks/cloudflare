@@ -8,10 +8,94 @@
 
 (** {1 Types} *)
 
+(** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified. *)
+module Global_result_search_item_entity_1_category : sig
+  type t =
+    | ACCESS_ISP
+    | HOSTING_CLOUD_CONTENT
+    | ORGANIZATION
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Global_result_search_item_entity.t}. *)
+module Global_result_search_item_entity_1 : sig
+  type t = {
+    aka : string option;  (** Alternative name of the AS. *)
+    asn : int;  (** AS number.
+
+Example: [714]. *)
+    category : Global_result_search_item_entity_1_category.t option;
+        (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
+
+Example: [ACCESS_ISP]. *)
+    country : string option;
+        (** Alpha-2 code of the country or territory where the AS is registered.
+
+Example: [GB]. *)
+    name : string option;  (** AS name.
+
+Example: [Apple Inc.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Parent geolocation (country for [adm1], [adm1] for [adm2]). *)
+module Global_result_search_item_entity_2_parent : sig
+  type t = {
+    code : string option;
+        (** Code of the parent: alpha-2 code for a country, subdivision code for an [adm1].
+
+Example: [PT]. *)
+    name : string;
+        (** Localized name of the parent geolocation.
+
+Example: [Portugal]. *)
+    type_ : string;
+        (** Type of the parent geolocation, such as [COUNTRY] or [ADM1].
+
+Example: [COUNTRY]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Global_result_search_item_entity.t}. *)
+module Global_result_search_item_entity_2 : sig
+  type t = {
+    geo_id : string;
+        (** GeoNames ID of the geolocation.
+
+Example: [2267056]. *)
+    name : string;
+        (** Localized name of the geolocation.
+
+Example: [Lisbon]. *)
+    parent : Global_result_search_item_entity_2_parent.t option;
+        (** Parent geolocation (country for [adm1], [adm1] for [adm2]). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Matched entity: an AS for [asn] results, a geolocation for [adm1] and [adm2]. Null for other types. *)
 module Global_result_search_item_entity : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"properties":{"aka":{"description":"Alternative name of the AS.","type":"string","nullable":true},"asn":{"description":"AS number.","type":"integer","example":714},"category":{"description":"Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users, plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or `ORGANIZATION` (enterprises, universities, governments, banks and IXP route servers). `null` when the AS is not classified.","type":"string","example":"ACCESS_ISP","enum":["ACCESS_ISP","HOSTING_CLOUD_CONTENT","ORGANIZATION",null],"nullable":true},"country":{"description":"Alpha-2 code of the country or territory where the AS is registered.","type":"string","example":"GB","nullable":true},"name":{"description":"AS name.","type":"string","example":"Apple Inc.","nullable":true}},"required":["category","asn","name","aka","country"],"type":"object"}], [{"nullable":true,"properties":{"geoId":{"description":"GeoNames ID of the geolocation.","type":"string","example":"2267056"},"name":{"description":"Localized name of the geolocation.","type":"string","example":"Lisbon"},"parent":{"description":"Parent geolocation (country for `adm1`, `adm1` for `adm2`).","type":"object","nullable":true,"properties":{"code":{"description":"Code of the parent: alpha-2 code for a country, subdivision code for an `adm1`.","type":"string","example":"PT","nullable":true},"name":{"description":"Localized name of the parent geolocation.","type":"string","example":"Portugal"},"type":{"description":"Type of the parent geolocation, such as `COUNTRY` or `ADM1`.","type":"string","example":"COUNTRY"}},"required":["code","name","type"]}},"required":["geoId","name","parent"],"type":"object"}]. *)
+  type t =
+    | Global_result_search_item_entity_1 of Global_result_search_item_entity_1.t
+    | Global_result_search_item_entity_2 of Global_result_search_item_entity_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

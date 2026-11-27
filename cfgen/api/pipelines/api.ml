@@ -142,10 +142,92 @@ module Legacy_create_body_destination = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Legacy_create_body_source_item = struct
-  type t = Jsont.json
+module Workers_pipelines_http_source_cors = struct
+  type t = { origins : string list option }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Workers_pipelines_http_source_cors" (fun origins ->
+        { origins })
+    |> Jsont.Object.mem "origins"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.origins)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Workers_pipelines_http_source = struct
+  type t = {
+    authentication : bool option;
+    cors : Workers_pipelines_http_source_cors.t option;
+    format : string;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Workers_pipelines_http_source"
+      (fun authentication cors format type_ ->
+        { authentication; cors; format; type_ })
+    |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.authentication)
+    |> Jsont.Object.mem "cors"
+         (Jsont.option Workers_pipelines_http_source_cors.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.cors)
+    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Workers_pipelines_binding_source = struct
+  type t = { format : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Workers_pipelines_binding_source"
+      (fun format type_ -> { format; type_ })
+    |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Legacy_create_body_source_item = struct
+  type t =
+    | Workers_pipelines_http_source of Workers_pipelines_http_source.t
+    | Workers_pipelines_binding_source of Workers_pipelines_binding_source.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "authentication"; "cors"; "format"; "type" ],
+                 [ "type"; "format" ] ))
+            Workers_pipelines_http_source.jsont
+            (fun x -> Workers_pipelines_http_source x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "format"; "type" ], [ "type"; "format" ]))
+            Workers_pipelines_binding_source.jsont
+            (fun x -> Workers_pipelines_binding_source x);
+        ]
+    in
+    let enc = function
+      | Workers_pipelines_http_source x ->
+          Cloudflare_runtime.Untagged.encode Workers_pipelines_http_source.jsont
+            x
+      | Workers_pipelines_binding_source x ->
+          Cloudflare_runtime.Untagged.encode
+            Workers_pipelines_binding_source.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Legacy_create_body_source_item" ~dec ~enc Jsont.json
 end
 
 module Legacy_create_body = struct

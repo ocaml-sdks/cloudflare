@@ -2,10 +2,320 @@
 
 [@@@warning "-30"]
 
-module Update_body = struct
-  type t = Jsont.json
+module Pir_organization_reference = struct
+  type t = { domains : string list option; name : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Pir_organization_reference" (fun domains name ->
+        { domains; name })
+    |> Jsont.Object.mem "domains"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domains)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Pir_organization_profile_facts_protected_targets_item = struct
+  type t =
+    | Organization
+    | Customers
+    | Employees
+    | Executives
+    | Partners
+    | Events
+    | Products_infrastructure
+    | Other of string
+
+  let of_string = function
+    | "organization" -> Organization
+    | "customers" -> Customers
+    | "employees" -> Employees
+    | "executives" -> Executives
+    | "partners" -> Partners
+    | "events" -> Events
+    | "products-infrastructure" -> Products_infrastructure
+    | s -> Other s
+
+  let to_string = function
+    | Organization -> "organization"
+    | Customers -> "customers"
+    | Employees -> "employees"
+    | Executives -> "executives"
+    | Partners -> "partners"
+    | Events -> "events"
+    | Products_infrastructure -> "products-infrastructure"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Pir_organization_profile_facts_protected_targets_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Pir_organization_profile_facts_sectors_item = struct
+  type t =
+    | Aerospace
+    | Agriculture
+    | Automotive
+    | Chemical
+    | Commercial
+    | Communications
+    | Construction
+    | Defense
+    | Education
+    | Energy
+    | Entertainment
+    | Financial_services
+    | Government_local
+    | Government_national
+    | Government_public_services
+    | Government_regional
+    | Healthcare
+    | Hospitality_leisure
+    | Infrastructure
+    | Insurance
+    | Manufacturing
+    | Mining
+    | Non_profit
+    | Pharmaceuticals
+    | Professional_services
+    | Retail
+    | Technology
+    | Telecommunications
+    | Transportation
+    | Utilities
+    | Other of string
+
+  let of_string = function
+    | "aerospace" -> Aerospace
+    | "agriculture" -> Agriculture
+    | "automotive" -> Automotive
+    | "chemical" -> Chemical
+    | "commercial" -> Commercial
+    | "communications" -> Communications
+    | "construction" -> Construction
+    | "defense" -> Defense
+    | "education" -> Education
+    | "energy" -> Energy
+    | "entertainment" -> Entertainment
+    | "financial-services" -> Financial_services
+    | "government-local" -> Government_local
+    | "government-national" -> Government_national
+    | "government-public-services" -> Government_public_services
+    | "government-regional" -> Government_regional
+    | "healthcare" -> Healthcare
+    | "hospitality-leisure" -> Hospitality_leisure
+    | "infrastructure" -> Infrastructure
+    | "insurance" -> Insurance
+    | "manufacturing" -> Manufacturing
+    | "mining" -> Mining
+    | "non-profit" -> Non_profit
+    | "pharmaceuticals" -> Pharmaceuticals
+    | "professional-services" -> Professional_services
+    | "retail" -> Retail
+    | "technology" -> Technology
+    | "telecommunications" -> Telecommunications
+    | "transportation" -> Transportation
+    | "utilities" -> Utilities
+    | s -> Other s
+
+  let to_string = function
+    | Aerospace -> "aerospace"
+    | Agriculture -> "agriculture"
+    | Automotive -> "automotive"
+    | Chemical -> "chemical"
+    | Commercial -> "commercial"
+    | Communications -> "communications"
+    | Construction -> "construction"
+    | Defense -> "defense"
+    | Education -> "education"
+    | Energy -> "energy"
+    | Entertainment -> "entertainment"
+    | Financial_services -> "financial-services"
+    | Government_local -> "government-local"
+    | Government_national -> "government-national"
+    | Government_public_services -> "government-public-services"
+    | Government_regional -> "government-regional"
+    | Healthcare -> "healthcare"
+    | Hospitality_leisure -> "hospitality-leisure"
+    | Infrastructure -> "infrastructure"
+    | Insurance -> "insurance"
+    | Manufacturing -> "manufacturing"
+    | Mining -> "mining"
+    | Non_profit -> "non-profit"
+    | Pharmaceuticals -> "pharmaceuticals"
+    | Professional_services -> "professional-services"
+    | Retail -> "retail"
+    | Technology -> "technology"
+    | Telecommunications -> "telecommunications"
+    | Transportation -> "transportation"
+    | Utilities -> "utilities"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Pir_organization_profile_facts_sectors_item" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Pir_organization_profile_facts = struct
+  type t = {
+    brands : string list option;
+    domains : string list option;
+    key_suppliers : Pir_organization_reference.t list option;
+    operating_countries : string list option;
+    organization_name : string;
+    peers : Pir_organization_reference.t list option;
+    protected_targets :
+      Pir_organization_profile_facts_protected_targets_item.t list option;
+    sectors : Pir_organization_profile_facts_sectors_item.t list option;
+    technologies : string list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Pir_organization_profile_facts"
+      (fun
+        brands
+        domains
+        key_suppliers
+        operating_countries
+        organization_name
+        peers
+        protected_targets
+        sectors
+        technologies
+      ->
+        {
+          brands;
+          domains;
+          key_suppliers;
+          operating_countries;
+          organization_name;
+          peers;
+          protected_targets;
+          sectors;
+          technologies;
+        })
+    |> Jsont.Object.mem "brands"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.brands)
+    |> Jsont.Object.mem "domains"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domains)
+    |> Jsont.Object.mem "key_suppliers"
+         (Jsont.option (Jsont.list Pir_organization_reference.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key_suppliers)
+    |> Jsont.Object.mem "operating_countries"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.operating_countries)
+    |> Jsont.Object.mem "organization_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.organization_name)
+    |> Jsont.Object.mem "peers"
+         (Jsont.option (Jsont.list Pir_organization_reference.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.peers)
+    |> Jsont.Object.mem "protected_targets"
+         (Jsont.option
+            (Jsont.list
+               Pir_organization_profile_facts_protected_targets_item.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.protected_targets)
+    |> Jsont.Object.mem "sectors"
+         (Jsont.option
+            (Jsont.list Pir_organization_profile_facts_sectors_item.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sectors)
+    |> Jsont.Object.mem "technologies"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.technologies)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Pir_organization_profile = struct
+  type t = {
+    additional_context : string option;
+    facts : Pir_organization_profile_facts.t;
+    schema_version : float;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Pir_organization_profile"
+      (fun additional_context facts schema_version ->
+        { additional_context; facts; schema_version })
+    |> Jsont.Object.mem "additional_context" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.additional_context)
+    |> Jsont.Object.mem "facts" Pir_organization_profile_facts.jsont
+         ~enc:(fun (r : t) -> r.facts)
+    |> Jsont.Object.mem "schema_version"
+         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         ~enc:(fun (r : t) -> r.schema_version)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Update_body_1 = struct
+  type t = { organization : Pir_organization_profile.t; revision : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_body_1" (fun organization revision ->
+        { organization; revision })
+    |> Jsont.Object.mem "organization" Pir_organization_profile.jsont
+         ~enc:(fun (r : t) -> r.organization)
+    |> Jsont.Object.mem "revision" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.revision)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Update_body_2 = struct
+  type t = { profile : string; revision : int option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_body_2" (fun profile revision ->
+        { profile; revision })
+    |> Jsont.Object.mem "profile" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.profile)
+    |> Jsont.Object.mem "revision" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.revision)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Update_body = struct
+  type t =
+    | Update_body_1 of Update_body_1.t
+    | Update_body_2 of Update_body_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "organization"; "revision" ], [ "organization"; "revision" ]))
+            Update_body_1.jsont
+            (fun x -> Update_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "profile"; "revision" ], [ "profile" ]))
+            Update_body_2.jsont
+            (fun x -> Update_body_2 x);
+        ]
+    in
+    let enc = function
+      | Update_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Update_body_1.jsont x
+      | Update_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Update_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Update_body" ~dec ~enc Jsont.json
 end
 
 let get ~account_id () =

@@ -841,10 +841,213 @@ module Account_resource_type = struct
       Jsont.string
 end
 
-module Set_tags_request_account_level = struct
-  type t = Jsont.json
+module Set_tags_request_account_level_worker_version = struct
+  type t = {
+    resource_id : string;
+    resource_type : string;
+    worker_id : string;
+    tags : string Cloudflare_runtime.String_map.t option;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Set_tags_request_account_level_worker_version"
+      (fun resource_id resource_type worker_id tags ->
+        { resource_id; resource_type; worker_id; tags })
+    |> Jsont.Object.mem "resource_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.resource_id)
+    |> Jsont.Object.mem "resource_type"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.resource_type)
+    |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Account_resource_type_base_enum = struct
+  type t =
+    | Access_application
+    | Access_group
+    | Access_service_token
+    | Account
+    | Account_ruleset
+    | Ai_gateway
+    | Ai_search_instance
+    | Ai_search_namespace
+    | Alerting_policy
+    | Alerting_webhook
+    | App_library_application
+    | Cloudflared_tunnel
+    | Cws_deployment
+    | Cws_policy
+    | Cws_policy_set
+    | Cws_workload
+    | D1_database
+    | Device
+    | Durable_object_namespace
+    | Gateway_list
+    | Gateway_rule
+    | Image
+    | Infrastructure_target
+    | Kv_namespace
+    | Load_balancer_monitor
+    | Load_balancer_pool
+    | Namespace_worker
+    | Pages_project
+    | Queue
+    | R2_bucket
+    | Resource_share
+    | Stream_live_input
+    | Stream_video
+    | Vectorize_index
+    | Worker
+    | Other of string
+
+  let of_string = function
+    | "access_application" -> Access_application
+    | "access_group" -> Access_group
+    | "access_service_token" -> Access_service_token
+    | "account" -> Account
+    | "account_ruleset" -> Account_ruleset
+    | "ai_gateway" -> Ai_gateway
+    | "ai_search_instance" -> Ai_search_instance
+    | "ai_search_namespace" -> Ai_search_namespace
+    | "alerting_policy" -> Alerting_policy
+    | "alerting_webhook" -> Alerting_webhook
+    | "app_library_application" -> App_library_application
+    | "cloudflared_tunnel" -> Cloudflared_tunnel
+    | "cws_deployment" -> Cws_deployment
+    | "cws_policy" -> Cws_policy
+    | "cws_policy_set" -> Cws_policy_set
+    | "cws_workload" -> Cws_workload
+    | "d1_database" -> D1_database
+    | "device" -> Device
+    | "durable_object_namespace" -> Durable_object_namespace
+    | "gateway_list" -> Gateway_list
+    | "gateway_rule" -> Gateway_rule
+    | "image" -> Image
+    | "infrastructure_target" -> Infrastructure_target
+    | "kv_namespace" -> Kv_namespace
+    | "load_balancer_monitor" -> Load_balancer_monitor
+    | "load_balancer_pool" -> Load_balancer_pool
+    | "namespace_worker" -> Namespace_worker
+    | "pages_project" -> Pages_project
+    | "queue" -> Queue
+    | "r2_bucket" -> R2_bucket
+    | "resource_share" -> Resource_share
+    | "stream_live_input" -> Stream_live_input
+    | "stream_video" -> Stream_video
+    | "vectorize_index" -> Vectorize_index
+    | "worker" -> Worker
+    | s -> Other s
+
+  let to_string = function
+    | Access_application -> "access_application"
+    | Access_group -> "access_group"
+    | Access_service_token -> "access_service_token"
+    | Account -> "account"
+    | Account_ruleset -> "account_ruleset"
+    | Ai_gateway -> "ai_gateway"
+    | Ai_search_instance -> "ai_search_instance"
+    | Ai_search_namespace -> "ai_search_namespace"
+    | Alerting_policy -> "alerting_policy"
+    | Alerting_webhook -> "alerting_webhook"
+    | App_library_application -> "app_library_application"
+    | Cloudflared_tunnel -> "cloudflared_tunnel"
+    | Cws_deployment -> "cws_deployment"
+    | Cws_policy -> "cws_policy"
+    | Cws_policy_set -> "cws_policy_set"
+    | Cws_workload -> "cws_workload"
+    | D1_database -> "d1_database"
+    | Device -> "device"
+    | Durable_object_namespace -> "durable_object_namespace"
+    | Gateway_list -> "gateway_list"
+    | Gateway_rule -> "gateway_rule"
+    | Image -> "image"
+    | Infrastructure_target -> "infrastructure_target"
+    | Kv_namespace -> "kv_namespace"
+    | Load_balancer_monitor -> "load_balancer_monitor"
+    | Load_balancer_pool -> "load_balancer_pool"
+    | Namespace_worker -> "namespace_worker"
+    | Pages_project -> "pages_project"
+    | Queue -> "queue"
+    | R2_bucket -> "r2_bucket"
+    | Resource_share -> "resource_share"
+    | Stream_live_input -> "stream_live_input"
+    | Stream_video -> "stream_video"
+    | Vectorize_index -> "vectorize_index"
+    | Worker -> "worker"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Account_resource_type_base_enum" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Set_tags_request_account_level_base = struct
+  type t = {
+    resource_id : string;
+    resource_type : Account_resource_type_base_enum.t;
+    tags : string Cloudflare_runtime.String_map.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Set_tags_request_account_level_base"
+      (fun resource_id resource_type tags ->
+        { resource_id; resource_type; tags })
+    |> Jsont.Object.mem "resource_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.resource_id)
+    |> Jsont.Object.mem "resource_type" Account_resource_type_base_enum.jsont
+         ~enc:(fun (r : t) -> r.resource_type)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Set_tags_request_account_level = struct
+  type t =
+    | Set_tags_request_account_level_worker_version of
+        Set_tags_request_account_level_worker_version.t
+    | Set_tags_request_account_level_base of
+        Set_tags_request_account_level_base.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "resource_id"; "resource_type"; "worker_id"; "tags" ],
+                 [ "resource_type"; "resource_id"; "worker_id" ] ))
+            Set_tags_request_account_level_worker_version.jsont
+            (fun x -> Set_tags_request_account_level_worker_version x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "resource_id"; "resource_type"; "tags" ],
+                 [ "resource_type"; "resource_id" ] ))
+            Set_tags_request_account_level_base.jsont
+            (fun x -> Set_tags_request_account_level_base x);
+        ]
+    in
+    let enc = function
+      | Set_tags_request_account_level_worker_version x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_tags_request_account_level_worker_version.jsont x
+      | Set_tags_request_account_level_base x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_tags_request_account_level_base.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Set_tags_request_account_level" ~dec ~enc Jsont.json
 end
 
 let get ~account_or_zone ~account_or_zone_id ~resource_id ~resource_type

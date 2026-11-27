@@ -809,10 +809,63 @@ module Import_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Batch_query = struct
-  type t = Jsont.json
+module Single_query = struct
+  type t = { params : Jsont.json list option; sql : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Single_query" (fun params sql -> { params; sql })
+    |> Jsont.Object.mem "params"
+         (Jsont.option (Jsont.list Jsont.json))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.params)
+    |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Batch_query_multiple_queries = struct
+  type t = { batch : Single_query.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Batch_query_multiple_queries" (fun batch ->
+        { batch })
+    |> Jsont.Object.mem "batch"
+         (Cloudflare_runtime.lenient [] (Jsont.list Single_query.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.batch)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Batch_query = struct
+  type t =
+    | Single_query of Single_query.t
+    | Batch_query_multiple_queries of Batch_query_multiple_queries.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "params"; "sql" ], [ "sql" ]))
+            Single_query.jsont
+            (fun x -> Single_query x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "batch" ], [ "batch" ]))
+            Batch_query_multiple_queries.jsont
+            (fun x -> Batch_query_multiple_queries x);
+        ]
+    in
+    let enc = function
+      | Single_query x ->
+          Cloudflare_runtime.Untagged.encode Single_query.jsont x
+      | Batch_query_multiple_queries x ->
+          Cloudflare_runtime.Untagged.encode Batch_query_multiple_queries.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Batch_query" ~dec ~enc Jsont.json
 end
 
 module Query_result_response = struct
@@ -838,9 +891,33 @@ module Query_result_response = struct
 end
 
 module Raw_result_response_results_rows_item_item = struct
-  type t = Jsont.json
+  type t =
+    | Number of float
+    | String of string
+    | Json of Jsont.json
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Raw_result_response_results_rows_item_item" ~dec ~enc
+      Jsont.json
 end
 
 module Raw_result_response_results = struct

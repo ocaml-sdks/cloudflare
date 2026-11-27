@@ -713,10 +713,167 @@ end
 [@@ocaml.doc
   "Members specific to [action = \"redirect\"] in {!Response_rule.t}."]
 
+(** The operation to perform on the header. *)
+module Rewrite_headers_value_add_static_header_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A header with a static value to add. *)
+module Rewrite_headers_value_add_static_header : sig
+  type t = {
+    operation : Rewrite_headers_value_add_static_header_operation.t;
+    value : string;
+        (** A static value for the header.
+
+Example: [my-header-value]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A header with a dynamic value to add. *)
+module Rewrite_headers_value_add_dynamic_header : sig
+  type t = {
+    expression : string;
+        (** An expression that evaluates to a value for the header.
+
+Example: [ip.src]. *)
+    operation : Rewrite_headers_value_add_static_header_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The operation to perform on the header. *)
+module Rewrite_headers_value_set_static_header_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A header with a static value to set. *)
+module Rewrite_headers_value_set_static_header : sig
+  type t = {
+    operation : Rewrite_headers_value_set_static_header_operation.t;
+    value : string;
+        (** A static value for the header.
+
+Example: [my-header-value]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A header with a dynamic value to set. *)
+module Rewrite_headers_value_set_dynamic_header : sig
+  type t = {
+    expression : string;
+        (** An expression that evaluates to a value for the header.
+
+Example: [ip.src]. *)
+    operation : Rewrite_headers_value_set_static_header_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The operation to perform on the header. *)
+module Rewrite_headers_value_remove_header_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A header to remove. *)
+module Rewrite_headers_value_remove_header : sig
+  type t = { operation : Rewrite_headers_value_remove_header_operation.t }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [headers] member of {!Rewrite_rule_action_parameters.t}. *)
 module Rewrite_headers_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"A header with a static value to add.","properties":{"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_RewriteHeaderOperation"},{"enum":["add"],"type":"string"}]},"value":{"$ref":"#/components/schemas/rulesets_RewriteHeaderValue"}},"required":["operation","value"],"title":"Add Static Header","type":"object"}], [{"description":"A header with a dynamic value to add.","properties":{"expression":{"$ref":"#/components/schemas/rulesets_RewriteHeaderExpression"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_RewriteHeaderOperation"},{"enum":["add"],"type":"string"}]}},"required":["operation","expression"],"title":"Add Dynamic Header","type":"object"}], [{"description":"A header with a static value to set.","properties":{"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_RewriteHeaderOperation"},{"enum":["set"],"type":"string"}]},"value":{"$ref":"#/components/schemas/rulesets_RewriteHeaderValue"}},"required":["operation","value"],"title":"Set Static Header","type":"object"}], [{"description":"A header with a dynamic value to set.","properties":{"expression":{"$ref":"#/components/schemas/rulesets_RewriteHeaderExpression"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_RewriteHeaderOperation"},{"enum":["set"],"type":"string"}]}},"required":["operation","expression"],"title":"Set Dynamic Header","type":"object"}], [{"description":"A header to remove.","properties":{"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_RewriteHeaderOperation"},{"enum":["remove"],"type":"string"}]}},"required":["operation"],"title":"Remove Header","type":"object"}]. *)
+  type t =
+    | Rewrite_headers_value_add_static_header of
+        Rewrite_headers_value_add_static_header.t
+        (** A header with a static value to add. *)
+    | Rewrite_headers_value_add_dynamic_header of
+        Rewrite_headers_value_add_dynamic_header.t
+        (** A header with a dynamic value to add. *)
+    | Rewrite_headers_value_set_static_header of
+        Rewrite_headers_value_set_static_header.t
+        (** A header with a static value to set. *)
+    | Rewrite_headers_value_set_dynamic_header of
+        Rewrite_headers_value_set_dynamic_header.t
+        (** A header with a dynamic value to set. *)
+    | Rewrite_headers_value_remove_header of
+        Rewrite_headers_value_remove_header.t  (** A header to remove. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A URI path rewrite. *)
+module Rewrite_uri_path : sig
+  type t = {
+    expression : string option;
+        [@ocaml.doc
+          "An expression that evaluates to a value to rewrite the URI path to.\n\n\
+           Example: [regex_replace(http.request.uri.path, \"/foo$\", \
+           \"/bar\")]."]
+    value : string option;
+        (** A value to rewrite the URI path to.
+
+Example: [/foo]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A URI path rewrite. *)
+module Rewrite_uri_uri_path : sig
+  type t = { path : Rewrite_uri_path.t  (** A URI path rewrite. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A URI query rewrite. *)
+module Rewrite_uri_query : sig
+  type t = {
+    expression : string option;
+        [@ocaml.doc
+          "An expression that evaluates to a value to rewrite the URI query \
+           to.\n\n\
+           Example: [regex_replace(http.request.uri.query, \"foo=bar\", \"\")]."]
+    value : string option;
+        (** A value to rewrite the URI query to.
+
+Example: [foo=bar]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A URI query rewrite. *)
+module Rewrite_uri_uri_query : sig
+  type t = { query : Rewrite_uri_query.t  (** A URI query rewrite. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -724,8 +881,11 @@ end
 
 (** Type of the [uri] member of {!Rewrite_rule_action_parameters.t}. *)
 module Rewrite_uri : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"A URI path rewrite.","properties":{"path":{"$ref":"#/components/schemas/rulesets_RewriteUriPath"}},"required":["path"],"title":"URI Path","type":"object"}], [{"description":"A URI query rewrite.","properties":{"query":{"$ref":"#/components/schemas/rulesets_RewriteUriQuery"}},"required":["query"],"title":"URI Query","type":"object"}]. *)
+  type t =
+    | Rewrite_uri_uri_path of Rewrite_uri_uri_path.t  (** A URI path rewrite. *)
+    | Rewrite_uri_uri_query of Rewrite_uri_uri_query.t
+        (** A URI query rewrite. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -840,10 +1000,42 @@ module Score_rule : sig
 end
 [@@ocaml.doc "Members specific to [action = \"score\"] in {!Response_rule.t}."]
 
+(** An alternative of {!Serve_error_rule_action_parameters.t}. *)
+module Serve_error_rule_action_parameters_action_parameters_content : sig
+  type t = {
+    content : string;
+        [@ocaml.doc
+          "The response content.\n\n\
+           Example: [{   \"error\": \"1xxx error occurred\" }]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Serve_error_rule_action_parameters.t}. *)
+module Serve_error_rule_action_parameters_action_parameters_asset : sig
+  type t = {
+    asset_name : string;
+        (** The name of a custom asset to serve as the error response.
+
+Example: [500_errors]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [action_parameters] member of {!Serve_error_rule.t}. *)
 module Serve_error_rule_action_parameters : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"content":{"$ref":"#/components/schemas/rulesets_ServeErrorContent"}},"required":["content"],"title":"Action Parameters (Content)","type":"object"}], [{"properties":{"asset_name":{"$ref":"#/components/schemas/rulesets_ServeErrorAssetName"}},"required":["asset_name"],"title":"Action Parameters (Asset)","type":"object"}]. *)
+  type t =
+    | Serve_error_rule_action_parameters_action_parameters_content of
+        Serve_error_rule_action_parameters_action_parameters_content.t
+        (** Action Parameters (Content) *)
+    | Serve_error_rule_action_parameters_action_parameters_asset of
+        Serve_error_rule_action_parameters_action_parameters_asset.t
+        (** Action Parameters (Asset) *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -862,10 +1054,79 @@ end
 [@@ocaml.doc
   "Members specific to [action = \"serve_error\"] in {!Response_rule.t}."]
 
+(** The operation to perform on the cache-control directive. *)
+module Set_cache_control_directive_set_directive_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set the directive. *)
+module Set_cache_control_directive_set_directive : sig
+  type t = {
+    cloudflare_only : bool option;
+        (** Whether the directive should only be applied to the Cloudflare CDN cache.
+
+Example: [false]. *)
+    operation : Set_cache_control_directive_set_directive_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The operation to perform on the cache-control directive. *)
+module Set_cache_control_directive_remove_directive_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Remove the directive. *)
+module Set_cache_control_directive_remove_directive : sig
+  type t = {
+    cloudflare_only : bool option;
+        (** Whether the directive should only be applied to the Cloudflare CDN cache.
+
+Example: [false]. *)
+    operation : Set_cache_control_directive_remove_directive_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** A cache-control directive configuration. *)
 module Set_cache_control_directive : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Set the directive.","properties":{"cloudflare_only":{"$ref":"#/components/schemas/rulesets_SetCacheControlCloudflareOnly"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheControlOperation"},{"enum":["set"],"type":"string"}]}},"required":["operation"],"title":"Set Directive","type":"object"}], [{"description":"Remove the directive.","properties":{"cloudflare_only":{"$ref":"#/components/schemas/rulesets_SetCacheControlCloudflareOnly"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheControlOperation"},{"enum":["remove"],"type":"string"}]}},"required":["operation"],"title":"Remove Directive","type":"object"}]. *)
+  type t =
+    | Set_cache_control_directive_set_directive of
+        Set_cache_control_directive_set_directive.t  (** Set the directive. *)
+    | Set_cache_control_directive_remove_directive of
+        Set_cache_control_directive_remove_directive.t
+        (** Remove the directive. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set the directive with a duration value in seconds. *)
+module Set_cache_control_directive_with_value_set_directive : sig
+  type t = {
+    cloudflare_only : bool option;
+        (** Whether the directive should only be applied to the Cloudflare CDN cache.
+
+Example: [false]. *)
+    operation : Set_cache_control_directive_set_directive_operation.t;
+    value : int;
+        (** The duration value in seconds for the directive.
+
+Example: [3600]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -873,8 +1134,32 @@ end
 
 (** A cache-control directive configuration that accepts a duration value in seconds. *)
 module Set_cache_control_directive_with_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Set the directive with a duration value in seconds.","properties":{"cloudflare_only":{"$ref":"#/components/schemas/rulesets_SetCacheControlCloudflareOnly"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheControlOperation"},{"enum":["set"],"type":"string"}]},"value":{"description":"The duration value in seconds for the directive.","type":"integer","example":3600,"minimum":0,"title":"Value"}},"required":["operation","value"],"title":"Set Directive","type":"object"}], [{"description":"Remove the directive.","properties":{"cloudflare_only":{"$ref":"#/components/schemas/rulesets_SetCacheControlCloudflareOnly"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheControlOperation"},{"enum":["remove"],"type":"string"}]}},"required":["operation"],"title":"Remove Directive","type":"object"}]. *)
+  type t =
+    | Set_cache_control_directive_with_value_set_directive of
+        Set_cache_control_directive_with_value_set_directive.t
+        (** Set the directive with a duration value in seconds. *)
+    | Set_cache_control_directive_remove_directive of
+        Set_cache_control_directive_remove_directive.t
+        (** Remove the directive. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set the directive with optional qualifiers. *)
+module Set_cache_control_directive_with_qualifiers_set_directive : sig
+  type t = {
+    cloudflare_only : bool option;
+        (** Whether the directive should only be applied to the Cloudflare CDN cache.
+
+Example: [false]. *)
+    operation : Set_cache_control_directive_set_directive_operation.t;
+    qualifiers : string list option;
+        [@ocaml.doc
+          "Optional list of header names to qualify the directive (e.g., for \
+           \"private\" or \"no-cache\" directives)."]
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -882,8 +1167,14 @@ end
 
 (** A cache-control directive configuration that accepts optional qualifiers (header names). *)
 module Set_cache_control_directive_with_qualifiers : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Set the directive with optional qualifiers.","properties":{"cloudflare_only":{"$ref":"#/components/schemas/rulesets_SetCacheControlCloudflareOnly"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheControlOperation"},{"enum":["set"],"type":"string"}]},"qualifiers":{"description":"Optional list of header names to qualify the directive (e.g., for \\"private\\" or \\"no-cache\\" directives).","type":"array","items":{"description":"A header name to qualify the directive.","example":"X-Custom-Header","minLength":1,"title":"Qualifier","type":"string"},"title":"Qualifiers","uniqueItems":true}},"required":["operation"],"title":"Set Directive","type":"object"}], [{"description":"Remove the directive.","properties":{"cloudflare_only":{"$ref":"#/components/schemas/rulesets_SetCacheControlCloudflareOnly"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheControlOperation"},{"enum":["remove"],"type":"string"}]}},"required":["operation"],"title":"Remove Directive","type":"object"}]. *)
+  type t =
+    | Set_cache_control_directive_with_qualifiers_set_directive of
+        Set_cache_control_directive_with_qualifiers_set_directive.t
+        (** Set the directive with optional qualifiers. *)
+    | Set_cache_control_directive_remove_directive of
+        Set_cache_control_directive_remove_directive.t
+        (** Remove the directive. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1414,10 +1705,136 @@ end
 [@@ocaml.doc
   "Members specific to [action = \"set_cache_settings\"] in {!Response_rule.t}."]
 
+(** The operation to perform on the cache tags. *)
+module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Add cache tags using a list of values. *)
+module Set_cache_tags_rule_action_parameters_add_cache_tags_values : sig
+  type t = {
+    operation :
+      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+    values : string list;  (** A list of cache tag values. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Add cache tags using an expression. *)
+module Set_cache_tags_rule_action_parameters_add_cache_tags_expression : sig
+  type t = {
+    expression : string;
+        (** An expression that evaluates to an array of cache tag values.
+
+Example: [http.request.uri.path.extension]. *)
+    operation :
+      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The operation to perform on the cache tags. *)
+module Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Remove cache tags using a list of values. *)
+module Set_cache_tags_rule_action_parameters_remove_cache_tags_values : sig
+  type t = {
+    operation :
+      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+    values : string list;  (** A list of cache tag values. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Remove cache tags using an expression. *)
+module Set_cache_tags_rule_action_parameters_remove_cache_tags_expression : sig
+  type t = {
+    expression : string;
+        (** An expression that evaluates to an array of cache tag values.
+
+Example: [http.request.uri.path.extension]. *)
+    operation :
+      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The operation to perform on the cache tags. *)
+module Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation : sig
+  type t = Jsont.json
+  (** Arbitrary JSON object. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set cache tags using a list of values. *)
+module Set_cache_tags_rule_action_parameters_set_cache_tags_values : sig
+  type t = {
+    operation :
+      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+    values : string list;  (** A list of cache tag values. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set cache tags using an expression. *)
+module Set_cache_tags_rule_action_parameters_set_cache_tags_expression : sig
+  type t = {
+    expression : string;
+        (** An expression that evaluates to an array of cache tag values.
+
+Example: [http.request.uri.path.extension]. *)
+    operation :
+      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [action_parameters] member of {!Set_cache_tags_rule.t}. *)
 module Set_cache_tags_rule_action_parameters : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Add cache tags using a list of values.","properties":{"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheTagsOperation"},{"enum":["add"],"type":"string"}]},"values":{"$ref":"#/components/schemas/rulesets_SetCacheTagsValues"}},"required":["operation","values"],"title":"Add Cache Tags (Values)","type":"object"}], [{"description":"Add cache tags using an expression.","properties":{"expression":{"$ref":"#/components/schemas/rulesets_SetCacheTagsExpression"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheTagsOperation"},{"enum":["add"],"type":"string"}]}},"required":["operation","expression"],"title":"Add Cache Tags (Expression)","type":"object"}], [{"description":"Remove cache tags using a list of values.","properties":{"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheTagsOperation"},{"enum":["remove"],"type":"string"}]},"values":{"$ref":"#/components/schemas/rulesets_SetCacheTagsValues"}},"required":["operation","values"],"title":"Remove Cache Tags (Values)","type":"object"}], [{"description":"Remove cache tags using an expression.","properties":{"expression":{"$ref":"#/components/schemas/rulesets_SetCacheTagsExpression"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheTagsOperation"},{"enum":["remove"],"type":"string"}]}},"required":["operation","expression"],"title":"Remove Cache Tags (Expression)","type":"object"}], [{"description":"Set cache tags using a list of values.","properties":{"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheTagsOperation"},{"enum":["set"],"type":"string"}]},"values":{"$ref":"#/components/schemas/rulesets_SetCacheTagsValues"}},"required":["operation","values"],"title":"Set Cache Tags (Values)","type":"object"}], [{"description":"Set cache tags using an expression.","properties":{"expression":{"$ref":"#/components/schemas/rulesets_SetCacheTagsExpression"},"operation":{"allOf":[{"$ref":"#/components/schemas/rulesets_SetCacheTagsOperation"},{"enum":["set"],"type":"string"}]}},"required":["operation","expression"],"title":"Set Cache Tags (Expression)","type":"object"}]. *)
+  type t =
+    | Set_cache_tags_rule_action_parameters_add_cache_tags_values of
+        Set_cache_tags_rule_action_parameters_add_cache_tags_values.t
+        (** Add cache tags using a list of values. *)
+    | Set_cache_tags_rule_action_parameters_add_cache_tags_expression of
+        Set_cache_tags_rule_action_parameters_add_cache_tags_expression.t
+        (** Add cache tags using an expression. *)
+    | Set_cache_tags_rule_action_parameters_remove_cache_tags_values of
+        Set_cache_tags_rule_action_parameters_remove_cache_tags_values.t
+        (** Remove cache tags using a list of values. *)
+    | Set_cache_tags_rule_action_parameters_remove_cache_tags_expression of
+        Set_cache_tags_rule_action_parameters_remove_cache_tags_expression.t
+        (** Remove cache tags using an expression. *)
+    | Set_cache_tags_rule_action_parameters_set_cache_tags_values of
+        Set_cache_tags_rule_action_parameters_set_cache_tags_values.t
+        (** Set cache tags using a list of values. *)
+    | Set_cache_tags_rule_action_parameters_set_cache_tags_expression of
+        Set_cache_tags_rule_action_parameters_set_cache_tags_expression.t
+        (** Set cache tags using an expression. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

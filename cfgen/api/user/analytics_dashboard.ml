@@ -28,15 +28,47 @@ module User_period_requests = struct
 end
 
 module Since = struct
-  type t = Jsont.json
+  type t = String of string | Int of int | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Since" ~dec ~enc Jsont.json
 end
 
 module Until = struct
-  type t = Jsont.json
+  type t = String of string | Int of int | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Until" ~dec ~enc Jsont.json
 end
 
 module User_period = struct

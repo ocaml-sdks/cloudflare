@@ -2,10 +2,489 @@
 
 [@@@warning "-30"]
 
-module List_result = struct
-  type t = Jsont.json
+module Dns_type = struct
+  type t = CNAME | ADDRESS | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "CNAME" -> CNAME
+    | "ADDRESS" -> ADDRESS
+    | s -> Other s
+
+  let to_string = function
+    | CNAME -> "CNAME"
+    | ADDRESS -> "ADDRESS"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Dns_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Dns = struct
+  type t = { name : string option; type_ : Dns_type.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Dns" (fun name type_ -> { name; type_ })
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.name)
+    |> Jsont.Object.mem "type" (Jsont.option Dns_type.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Edge_ips_Dynamic_connectivity = struct
+  type t = All | Ipv4 | Ipv6 | Other of string
+
+  let of_string = function
+    | "all" -> All
+    | "ipv4" -> Ipv4
+    | "ipv6" -> Ipv6
+    | s -> Other s
+
+  let to_string = function
+    | All -> "all"
+    | Ipv4 -> "ipv4"
+    | Ipv6 -> "ipv6"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Edge_ips_Dynamic_connectivity" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Edge_ips_Dynamic = struct
+  type t = { connectivity : Edge_ips_Dynamic_connectivity.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Edge_ips_Dynamic" (fun connectivity ->
+        { connectivity })
+    |> Jsont.Object.mem "connectivity"
+         (Jsont.option Edge_ips_Dynamic_connectivity.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.connectivity)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Edge_ips_Static = struct
+  type t = { ips : string list option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Edge_ips_Static" (fun ips -> { ips })
+    |> Jsont.Object.mem "ips"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ips)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Edge_ips = struct
+  type case =
+    | Dynamic of Edge_ips_Dynamic.t
+    | Static of Edge_ips_Static.t
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let jsont =
+    let known = [ "dynamic"; "static" ] in
+    let norm s = if Stdlib.List.mem s known then s else "" in
+    (* All unknown tags compare equal, so that [case_other] catches them. *)
+    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let case_Dynamic =
+      Jsont.Object.Case.map "dynamic" Edge_ips_Dynamic.jsont ~dec:(fun x ->
+          Dynamic x)
+    in
+    let case_Static =
+      Jsont.Object.Case.map "static" Edge_ips_Static.jsont ~dec:(fun x ->
+          Static x)
+    in
+    let case_other =
+      Jsont.Object.Case.map ""
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other j)
+    in
+    Jsont.Object.map ~kind:"Edge_ips" (fun type_ -> { type_ })
+    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+         ~enc:(fun (r : t) -> r.type_)
+         ~enc_case:(function
+           | Dynamic x -> Jsont.Object.Case.value case_Dynamic x
+           | Static x -> Jsont.Object.Case.value case_Static x
+           | Other j -> Jsont.Object.Case.value case_other j)
+         Jsont.Object.Case.
+           [ make case_Dynamic; make case_Static; make case_other ]
+    |> Jsont.Object.finish
+end
+
+module Origin_dns_type = struct
+  type t = M | A | AAAA | SRV | Other of string
+
+  let of_string = function
+    | "" -> M
+    | "A" -> A
+    | "AAAA" -> AAAA
+    | "SRV" -> SRV
+    | s -> Other s
+
+  let to_string = function
+    | M -> ""
+    | A -> "A"
+    | AAAA -> "AAAA"
+    | SRV -> "SRV"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Origin_dns_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Origin_dns = struct
+  type t = {
+    name : string option;
+    ttl : int option;
+    type_ : Origin_dns_type.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Origin_dns" (fun name ttl type_ ->
+        { name; ttl; type_ })
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.name)
+    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ttl)
+    |> Jsont.Object.mem "type" (Jsont.option Origin_dns_type.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Origin_port = struct
+  type t = Int of int | String of string | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Origin_port" ~dec ~enc Jsont.json
+end
+
+module Origin_worker_status = struct
+  type t = Available | Not_found | Unknown | Other of string
+
+  let of_string = function
+    | "available" -> Available
+    | "not_found" -> Not_found
+    | "unknown" -> Unknown
+    | s -> Other s
+
+  let to_string = function
+    | Available -> "available"
+    | Not_found -> "not_found"
+    | Unknown -> "unknown"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Origin_worker_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Proxy_protocol = struct
+  type t = Off | V1 | V2 | Simple | Other of string
+
+  let of_string = function
+    | "off" -> Off
+    | "v1" -> V1
+    | "v2" -> V2
+    | "simple" -> Simple
+    | s -> Other s
+
+  let to_string = function
+    | Off -> "off"
+    | V1 -> "v1"
+    | V2 -> "v2"
+    | Simple -> "simple"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Proxy_protocol" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Tls = struct
+  type t = Off | Flexible | Full | Strict | Other of string
+
+  let of_string = function
+    | "off" -> Off
+    | "flexible" -> Flexible
+    | "full" -> Full
+    | "strict" -> Strict
+    | s -> Other s
+
+  let to_string = function
+    | Off -> "off"
+    | Flexible -> "flexible"
+    | Full -> "full"
+    | Strict -> "strict"
+    | Other s -> s
+
+  let jsont = Jsont.map ~kind:"Tls" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Traffic_type = struct
+  type t = Direct | Http | Https | Worker | Other of string
+
+  let of_string = function
+    | "direct" -> Direct
+    | "http" -> Http
+    | "https" -> Https
+    | "worker" -> Worker
+    | s -> Other s
+
+  let to_string = function
+    | Direct -> "direct"
+    | Http -> "http"
+    | Https -> "https"
+    | Worker -> "worker"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Traffic_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module App_config = struct
+  type t = {
+    created_on : string;
+    id : string;
+    modified_on : string;
+    argo_smart_routing : bool option;
+    dns : Dns.t;
+    edge_alpn_protocols : string list option;
+    edge_ips : Edge_ips.t option;
+    ip_firewall : bool option;
+    origin_direct : string list option;
+    origin_dns : Origin_dns.t option;
+    origin_port : Origin_port.t option;
+    origin_worker_id : string option;
+    origin_worker_name : string option;
+    origin_worker_status : Origin_worker_status.t option;
+    protocol : string;
+    proxy_protocol : Proxy_protocol.t option;
+    tls : Tls.t option;
+    traffic_type : Traffic_type.t;
+    virtual_network_id : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"App_config"
+      (fun
+        created_on
+        id
+        modified_on
+        argo_smart_routing
+        dns
+        edge_alpn_protocols
+        edge_ips
+        ip_firewall
+        origin_direct
+        origin_dns
+        origin_port
+        origin_worker_id
+        origin_worker_name
+        origin_worker_status
+        protocol
+        proxy_protocol
+        tls
+        traffic_type
+        virtual_network_id
+      ->
+        {
+          created_on;
+          id;
+          modified_on;
+          argo_smart_routing;
+          dns;
+          edge_alpn_protocols;
+          edge_ips;
+          ip_firewall;
+          origin_direct;
+          origin_dns;
+          origin_port;
+          origin_worker_id;
+          origin_worker_name;
+          origin_worker_status;
+          protocol;
+          proxy_protocol;
+          tls;
+          traffic_type;
+          virtual_network_id;
+        })
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_on)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.modified_on)
+    |> Jsont.Object.mem "argo_smart_routing" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.argo_smart_routing)
+    |> Jsont.Object.mem "dns" Dns.jsont ~enc:(fun (r : t) -> r.dns)
+    |> Jsont.Object.mem "edge_alpn_protocols"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.edge_alpn_protocols)
+    |> Jsont.Object.mem "edge_ips" (Jsont.option Edge_ips.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.edge_ips)
+    |> Jsont.Object.mem "ip_firewall" (Jsont.option Jsont.bool) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ip_firewall)
+    |> Jsont.Object.mem "origin_direct"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.origin_direct)
+    |> Jsont.Object.mem "origin_dns" (Jsont.option Origin_dns.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_dns)
+    |> Jsont.Object.mem "origin_port" (Jsont.option Origin_port.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_port)
+    |> Jsont.Object.mem "origin_worker_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_worker_id)
+    |> Jsont.Object.mem "origin_worker_name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_worker_name)
+    |> Jsont.Object.mem "origin_worker_status"
+         (Jsont.option Origin_worker_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_worker_status)
+    |> Jsont.Object.mem "protocol" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.protocol)
+    |> Jsont.Object.mem "proxy_protocol" (Jsont.option Proxy_protocol.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.proxy_protocol)
+    |> Jsont.Object.mem "tls" (Jsont.option Tls.jsont) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.tls)
+    |> Jsont.Object.mem "traffic_type" Traffic_type.jsont ~enc:(fun (r : t) ->
+        r.traffic_type)
+    |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.virtual_network_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Paygo_app_config = struct
+  type t = {
+    created_on : string;
+    id : string;
+    modified_on : string;
+    dns : Dns.t;
+    origin_direct : string list option;
+    origin_worker_id : string option;
+    origin_worker_name : string option;
+    origin_worker_status : Origin_worker_status.t option;
+    protocol : string;
+    traffic_type : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Paygo_app_config"
+      (fun
+        created_on
+        id
+        modified_on
+        dns
+        origin_direct
+        origin_worker_id
+        origin_worker_name
+        origin_worker_status
+        protocol
+        traffic_type
+      ->
+        {
+          created_on;
+          id;
+          modified_on;
+          dns;
+          origin_direct;
+          origin_worker_id;
+          origin_worker_name;
+          origin_worker_status;
+          protocol;
+          traffic_type;
+        })
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_on)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.modified_on)
+    |> Jsont.Object.mem "dns" Dns.jsont ~enc:(fun (r : t) -> r.dns)
+    |> Jsont.Object.mem "origin_direct"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.origin_direct)
+    |> Jsont.Object.mem "origin_worker_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_worker_id)
+    |> Jsont.Object.mem "origin_worker_name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_worker_name)
+    |> Jsont.Object.mem "origin_worker_status"
+         (Jsont.option Origin_worker_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.origin_worker_status)
+    |> Jsont.Object.mem "protocol" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.protocol)
+    |> Jsont.Object.mem "traffic_type" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.traffic_type)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_result = struct
+  type t =
+    | List of App_config.t list
+    | List_2 of Paygo_app_config.t list
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list App_config.jsont) (fun x -> List x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Paygo_app_config.jsont) (fun x -> List_2 x);
+        ]
+    in
+    let enc = function
+      | List x ->
+          Cloudflare_runtime.Untagged.encode (Jsont.list App_config.jsont) x
+      | List_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list Paygo_app_config.jsont)
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_result" ~dec ~enc Jsont.json
 end
 
 module List_direction = struct
@@ -48,15 +527,147 @@ module List_order = struct
 end
 
 module Update_app_config = struct
-  type t = Jsont.json
+  type t =
+    | App_config of App_config.t
+    | Paygo_app_config of Paygo_app_config.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created_on";
+                   "id";
+                   "modified_on";
+                   "argo_smart_routing";
+                   "dns";
+                   "edge_alpn_protocols";
+                   "edge_ips";
+                   "ip_firewall";
+                   "origin_direct";
+                   "origin_dns";
+                   "origin_port";
+                   "origin_worker_id";
+                   "origin_worker_name";
+                   "origin_worker_status";
+                   "protocol";
+                   "proxy_protocol";
+                   "tls";
+                   "traffic_type";
+                   "virtual_network_id";
+                 ],
+                 [
+                   "id";
+                   "created_on";
+                   "modified_on";
+                   "protocol";
+                   "dns";
+                   "traffic_type";
+                 ] ))
+            App_config.jsont
+            (fun x -> App_config x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created_on";
+                   "id";
+                   "modified_on";
+                   "dns";
+                   "origin_direct";
+                   "origin_worker_id";
+                   "origin_worker_name";
+                   "origin_worker_status";
+                   "protocol";
+                   "traffic_type";
+                 ],
+                 [ "id"; "created_on"; "modified_on"; "protocol"; "dns" ] ))
+            Paygo_app_config.jsont
+            (fun x -> Paygo_app_config x);
+        ]
+    in
+    let enc = function
+      | App_config x -> Cloudflare_runtime.Untagged.encode App_config.jsont x
+      | Paygo_app_config x ->
+          Cloudflare_runtime.Untagged.encode Paygo_app_config.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Update_app_config" ~dec ~enc Jsont.json
 end
 
 module Create_result = struct
-  type t = Jsont.json
+  type t =
+    | App_config of App_config.t
+    | Paygo_app_config of Paygo_app_config.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created_on";
+                   "id";
+                   "modified_on";
+                   "argo_smart_routing";
+                   "dns";
+                   "edge_alpn_protocols";
+                   "edge_ips";
+                   "ip_firewall";
+                   "origin_direct";
+                   "origin_dns";
+                   "origin_port";
+                   "origin_worker_id";
+                   "origin_worker_name";
+                   "origin_worker_status";
+                   "protocol";
+                   "proxy_protocol";
+                   "tls";
+                   "traffic_type";
+                   "virtual_network_id";
+                 ],
+                 [
+                   "id";
+                   "created_on";
+                   "modified_on";
+                   "protocol";
+                   "dns";
+                   "traffic_type";
+                 ] ))
+            App_config.jsont
+            (fun x -> App_config x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created_on";
+                   "id";
+                   "modified_on";
+                   "dns";
+                   "origin_direct";
+                   "origin_worker_id";
+                   "origin_worker_name";
+                   "origin_worker_status";
+                   "protocol";
+                   "traffic_type";
+                 ],
+                 [ "id"; "created_on"; "modified_on"; "protocol"; "dns" ] ))
+            Paygo_app_config.jsont
+            (fun x -> Paygo_app_config x);
+        ]
+    in
+    let enc = function
+      | App_config x -> Cloudflare_runtime.Untagged.encode App_config.jsont x
+      | Paygo_app_config x ->
+          Cloudflare_runtime.Untagged.encode Paygo_app_config.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_result" ~dec ~enc Jsont.json
 end
 
 module Delete_result = struct

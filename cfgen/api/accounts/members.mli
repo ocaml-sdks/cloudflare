@@ -337,10 +337,145 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
+(** Status of the member invitation. If not provided during creation, defaults to 'pending'. Changing from 'accepted' back to 'pending' will trigger a replacement of the member resource in Terraform. *)
+module Member_invitation_status : sig
+  type t =
+    | Accepted
+    | Pending
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_member_with_roles : sig
+  type t = {
+    email : string;
+        (** The contact email address of the user.
+
+Example: [user@example.com]. *)
+    roles : string list;  (** Array of roles associated with this member. *)
+    status : Member_invitation_status.t option;
+        (** Status of the member invitation. If not provided during creation, defaults to 'pending'. Changing from 'accepted' back to 'pending' will trigger a replacement of the member resource in Terraform. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A group of permissions. *)
+module Member_permission_group : sig
+  type t = {
+    id : string;
+        (** Identifier of the group.
+
+Example: [c8fed203ed3043cba015a93ad1616f1f]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A group of scoped resources. *)
+module Member_resource_group : sig
+  type t = {
+    id : string;
+        (** Identifier of the group.
+
+Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [policies] member of {!Create_member_with_policies.t}. *)
+module Create_member_policy : sig
+  type t = {
+    access : Access.t;
+        (** Allow or deny operations against the resources.
+
+Example: [allow]. *)
+    id : string;
+        (** Policy identifier.
+
+Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
+    permission_groups : Member_permission_group.t list;
+        [@ocaml.doc
+          "A set of permission groups that are specified to the policy.\n\n\
+           Example: \
+           [[{\"id\":\"c8fed203ed3043cba015a93ad1616f1f\"},{\"id\":\"82e64a83756745bbbb1c9c2701bf816b\"}]]."]
+    resource_groups : Member_resource_group.t list;
+        (** A list of resource groups that the policy applies to. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_member_with_policies : sig
+  type t = {
+    email : string;
+        (** The contact email address of the user.
+
+Example: [user@example.com]. *)
+    policies : Create_member_policy.t list;
+        (** Array of policies associated with this member. *)
+    status : Member_invitation_status.t option;
+        (** Status of the member invitation. If not provided during creation, defaults to 'pending'. Changing from 'accepted' back to 'pending' will trigger a replacement of the member resource in Terraform. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [create-member-with-roles], [create-member-with-policies]. *)
+  type t =
+    | Create_member_with_roles of Create_member_with_roles.t
+        (** Add Member with Account Roles *)
+    | Create_member_with_policies of Create_member_with_policies.t
+        (** Add Member with Policies *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Update_body.t}. *)
+module Update_member_with_roles : sig
+  type t = {
+    id : string option;
+        (** Membership identifier tag.
+
+Example: [4536bcfad5faccb111b47003c79917fa]. *)
+    roles : Role.t list option;  (** Roles assigned to this member. *)
+    status : Member_with_policies_status.t option;
+        (** A member's status in the account.
+
+Example: [accepted]. *)
+    user : Member_with_policies_user.t option;
+        (** Details of the user associated to the membership. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Update_body.t}. *)
+module Update_member_with_policies : sig
+  type t = {
+    policies : Create_member_policy.t list;
+        (** Array of policies associated with this member. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -348,8 +483,12 @@ end
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [update-member-with-roles], [update-member-with-policies]. *)
+  type t =
+    | Update_member_with_roles of Update_member_with_roles.t
+        (** Update Member with Account Roles *)
+    | Update_member_with_policies of Update_member_with_policies.t
+        (** Update Member with Policies *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

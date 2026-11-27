@@ -8,9 +8,48 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!Automatic_platform_optimization_value.t}. *)
+module Automatic_platform_optimization_value_2 : sig
+  type t = {
+    cache_by_device_type : bool option;
+        (** Whether to cache by device type.
+
+Example: [false]. *)
+    cf : bool;
+        (** Whether the zone is proxied through Cloudflare.
+
+Example: [true]. *)
+    enabled : bool;  (** Whether APO is enabled.
+
+Example: [true]. *)
+    hostnames : string list option;
+        [@ocaml.doc
+          "List of hostnames where APO is active.\n\n\
+           Example: [[\"www.example.com\"]]."]
+    recheck : bool option;
+        (** Whether to recheck WordPress and plugin detection.
+
+Example: [false]. *)
+    wordpress : bool;
+        (** Whether the site is a WordPress site.
+
+Example: [true]. *)
+    wp_plugin : bool;
+        (** Whether the Cloudflare WordPress plugin is installed.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module Automatic_platform_optimization_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Disable Automatic Platform Optimization.","enum":["off"],"type":"string"}], [{"properties":{"cache_by_device_type":{"description":"Whether to cache by device type.","type":"boolean","example":false},"cf":{"description":"Whether the zone is proxied through Cloudflare.","type":"boolean","example":true},"enabled":{"description":"Whether APO is enabled.","type":"boolean","example":true},"hostnames":{"description":"List of hostnames where APO is active.","type":"array","items":{"type":"string"},"example":["www.example.com"]},"recheck":{"description":"Whether to recheck WordPress and plugin detection.","type":"boolean","example":false},"wordpress":{"description":"Whether the site is a WordPress site.","type":"boolean","example":true},"wp_plugin":{"description":"Whether the Cloudflare WordPress plugin is installed.","type":"boolean","example":true}},"required":["cf","enabled","wordpress","wp_plugin"],"type":"object"}]. *)
+  type t =
+    | String of string  (** Disable Automatic Platform Optimization. *)
+    | Automatic_platform_optimization_value_2 of
+        Automatic_platform_optimization_value_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -43,9 +82,49 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 end
 
+(** An alternative of {!Automatic_platform_optimization_patch_value.t}. *)
+module Automatic_platform_optimization_patch_value_2 : sig
+  type t = {
+    cache_by_device_type : bool option;
+        (** Whether to cache by device type.
+
+Example: [false]. *)
+    cf : bool option;
+        (** Whether the zone is proxied through Cloudflare.
+
+Example: [true]. *)
+    enabled : bool option;  (** Whether APO is enabled.
+
+Example: [true]. *)
+    hostnames : string list option;
+        [@ocaml.doc
+          "List of hostnames where APO is active.\n\n\
+           Example: [[\"www.example.com\"]]."]
+    recheck : bool option;
+        (** Whether to recheck WordPress and plugin detection. When an APO configuration already exists, an omitted [recheck] is false, not its stored value.
+
+Example: [false]. *)
+    wordpress : bool option;
+        (** Whether the site is a WordPress site.
+
+Example: [true]. *)
+    wp_plugin : bool option;
+        (** Whether the Cloudflare WordPress plugin is installed.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module Automatic_platform_optimization_patch_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op.","enum":["off"],"type":"string"}], [{"properties":{"cache_by_device_type":{"description":"Whether to cache by device type.","type":"boolean","example":false},"cf":{"description":"Whether the zone is proxied through Cloudflare.","type":"boolean","example":true},"enabled":{"description":"Whether APO is enabled.","type":"boolean","example":true},"hostnames":{"description":"List of hostnames where APO is active.","type":"array","items":{"type":"string"},"example":["www.example.com"]},"recheck":{"description":"Whether to recheck WordPress and plugin detection. When an APO configuration already exists, an omitted `recheck` is false, not its stored value.","type":"boolean","example":false},"wordpress":{"description":"Whether the site is a WordPress site.","type":"boolean","example":true},"wp_plugin":{"description":"Whether the Cloudflare WordPress plugin is installed.","type":"boolean","example":true}},"type":"object"}]. *)
+  type t =
+    | String of string
+        (** Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op. *)
+    | Automatic_platform_optimization_patch_value_2 of
+        Automatic_platform_optimization_patch_value_2.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

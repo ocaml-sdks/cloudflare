@@ -8,10 +8,1172 @@
 
 (** {1 Types} *)
 
+(** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. *)
+module Azure_ad_config_prompt : sig
+  type t =
+    | Login
+    | Select_account
+    | None
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Azure_ad.t}. *)
+module Azure_ad_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    conditional_access_enabled : bool option;
+        (** Should Cloudflare try to load authentication contexts from your account *)
+    directory_id : string option;
+        (** Your Azure directory uuid
+
+Example: [<your azure directory uuid>]. *)
+    prompt : Azure_ad_config_prompt.t option;
+        (** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. *)
+    support_groups : bool option;
+        (** Should Cloudflare try to load groups from your account *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A single SAML encryption certificate with metadata *)
+module Saml_certificate : sig
+  type t = {
+    is_current : bool;
+        (** Indicates whether this is the currently active certificate
+
+Example: [true]. *)
+    not_after : string;
+        (** Certificate expiration date. Certificates are automatically rotated 30 days before expiration.
+
+Example: [2027-05-07T19:11:00Z]. *)
+    public_certificate : string;
+        (** PEM-encoded X.509 certificate containing the public key. Configure this certificate in your external SAML Identity Provider to enable encryption. *)
+    uid : string;
+        (** Unique identifier for the certificate
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A SAML encryption certificate set containing current and optionally previous certificates for encryption key rotation. *)
+module Saml_certificate_set : sig
+  type t = {
+    created_at : string;
+        (** Timestamp when the certificate set was created
+
+Example: [2026-05-07T19:16:19.821162Z]. *)
+    current_certificate : Saml_certificate.t option;
+        (** The currently active certificate used for encrypting SAML assertions *)
+    previous_certificate : Jsont.json option;
+        (** The previous certificate, maintained during rotation to ensure continuity. Null if no rotation has occurred. Mirrors the structure of [saml_certificate]. *)
+    uid : string;
+        (** Unique identifier for the certificate set
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    updated_at : string;
+        (** Timestamp when the certificate set was last updated (e.g., during rotation)
+
+Example: [2026-05-07T19:16:19.821162Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Azure_ad_scim_config_identity_update_behavior : sig
+  type t =
+    | Automatic
+    | Reauth
+    | No_action
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Indicates how a SCIM event updates a user identity used for policy \
+   evaluation. Use \"automatic\" to automatically update a user's identity and \
+   augment it with fields from the SCIM user resource. Use \"reauth\" to force \
+   re-authentication on group membership updates, user identity update will \
+   only occur after successful re-authentication. With \"reauth\" identities \
+   will not contain fields from the SCIM user resource. With \"no_action\" \
+   identities will not be changed by SCIM updates in any way and users will \
+   not be prompted to reauthenticate."]
+
+(** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+module Azure_ad_scim_config : sig
+  type t = {
+    enabled : bool option;
+        (** A flag to enable or disable SCIM for the identity provider. *)
+    identity_update_behavior :
+      Azure_ad_scim_config_identity_update_behavior.t option;
+        [@ocaml.doc
+          "Indicates how a SCIM event updates a user identity used for policy \
+           evaluation. Use \"automatic\" to automatically update a user's \
+           identity and augment it with fields from the SCIM user resource. \
+           Use \"reauth\" to force re-authentication on group membership \
+           updates, user identity update will only occur after successful \
+           re-authentication. With \"reauth\" identities will not contain \
+           fields from the SCIM user resource. With \"no_action\" identities \
+           will not be changed by SCIM updates in any way and users will not \
+           be prompted to reauthenticate."]
+    scim_base_url : string option;
+        (** The base URL of Cloudflare's SCIM V2.0 API endpoint. *)
+    seat_deprovision : bool option;
+        (** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider.  This cannot be enabled unless user_deprovision is also enabled. *)
+    secret : string option;
+        (** A read-only token generated when the SCIM integration is enabled for the first time.  It is redacted on subsequent requests.  If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. *)
+    user_deprovision : bool option;
+        (** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}. *)
+module Azure_ad_type : sig
+  type t =
+    | Onetimepin
+    | Azure_ad
+    | Saml
+    | Centrify
+    | Facebook
+    | Github
+    | Google_apps
+    | Google
+    | Linkedin
+    | Oidc
+    | Duo
+    | Okta
+    | Onelogin
+    | Pingone
+    | Yandex
+    | Cloudflare
+    | Passkeys
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Azure_ad : sig
+  type t = {
+    config : Azure_ad_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Centrify.t}. *)
+module Centrify_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    centrify_account : string option;
+        (** Your centrify account url
+
+Example: [https://abc123.my.centrify.com/]. *)
+    centrify_app_id : string option;
+        (** Your centrify app id
+
+Example: [exampleapp]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Centrify : sig
+  type t = {
+    config : Centrify_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Facebook.t}. *)
+module Generic_oauth_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Facebook : sig
+  type t = {
+    config : Generic_oauth_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Github : sig
+  type t = {
+    config : Generic_oauth_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Google.t}. *)
+module Google_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Google : sig
+  type t = {
+    config : Google_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Configures the prompt behavior for Google authentication. *)
+module Google_apps_config_prompt : sig
+  type t =
+    | None
+    | Consent
+    | Select_account
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Google_apps.t}. *)
+module Google_apps_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    apps_domain : string option;
+        (** Your companies TLD
+
+Example: [mycompany.com]. *)
+    prompt : Google_apps_config_prompt.t option;
+        (** Configures the prompt behavior for Google authentication.
+
+Example: [select_account]. *)
+    use_login_hint : bool option;
+        (** Whether to use a previously authenticated Access email as a Google login hint when exactly one email matches the Workspace domain.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Google_apps : sig
+  type t = {
+    config : Google_apps_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Linkedin : sig
+  type t = {
+    config : Generic_oauth_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Oidc.t}. *)
+module Oidc_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    auth_url : string option;
+        (** The authorization_endpoint URL of your IdP
+
+Example: [https://accounts.google.com/o/oauth2/auth]. *)
+    certs_url : string option;
+        (** The jwks_uri endpoint of your IdP to allow the IdP keys to sign the tokens
+
+Example: [https://www.googleapis.com/oauth2/v3/certs]. *)
+    pkce_enabled : bool option;
+        (** Enable Proof Key for Code Exchange (PKCE) *)
+    scopes : string list option;
+        [@ocaml.doc
+          "OAuth scopes\n\nExample: [[\"openid\",\"email\",\"profile\"]]."]
+    token_url : string option;
+        (** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
+
+Example: [https://accounts.google.com/o/oauth2/token]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Oidc : sig
+  type t = {
+    config : Oidc_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Duo.t}. *)
+module Duo_config : sig
+  type t = {
+    client_id : string option;
+        (** The client ID from the Duo Generic OIDC Relying Party metadata.
+
+Example: [DIABC123678901234567]. *)
+    client_secret : string option;
+        (** The client secret from the Duo Generic OIDC Relying Party metadata.
+
+Example: [<your client secret>]. *)
+    issuer_url : string option;
+        (** The issuer URL from the Duo Generic OIDC Relying Party metadata.
+
+Example: [https://sso-abc1def2.sso.duosecurity.com/oidc/DIABC123678901234567]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Duo : sig
+  type t = {
+    config : Duo_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Okta.t}. *)
+module Okta_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    authorization_server_id : string option;
+        (** Your okta authorization server id
+
+Example: [aus9o8wzkhckw9TLa0h7z]. *)
+    okta_account : string option;
+        (** Your okta account url
+
+Example: [https://dev-abc123.oktapreview.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Okta : sig
+  type t = {
+    config : Okta_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Onelogin.t}. *)
+module Onelogin_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    onelogin_account : string option;
+        (** Your OneLogin account url
+
+Example: [https://mycompany.onelogin.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Onelogin : sig
+  type t = {
+    config : Onelogin_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Pingone.t}. *)
+module Pingone_config : sig
+  type t = {
+    client_id : string option;
+        (** Your OAuth Client ID
+
+Example: [<your client id>]. *)
+    client_secret : string option;
+        (** Your OAuth Client Secret
+
+Example: [<your client secret>]. *)
+    claims : string list option;
+        [@ocaml.doc
+          "Custom claims\n\n\
+           Example: \
+           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+    email_claim_name : string option;
+        (** The claim name for email in the id_token response.
+
+Example: [custom_claim_name]. *)
+    ping_env_id : string option;
+        (** Your PingOne environment identifier
+
+Example: [342b5660-0c32-4936-a5a4-ce21fae57b0a]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Pingone : sig
+  type t = {
+    config : Pingone_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [header_attributes] member of {!Saml_config.t}. *)
+module Saml_config_header_attributes_item : sig
+  type t = {
+    attribute_name : string option;  (** attribute name from the IDP *)
+    header_name : string option;
+        (** header that will be added on the request to the origin *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Saml.t}. *)
+module Saml_config : sig
+  type t = {
+    attributes : string list option;
+        [@ocaml.doc
+          "A list of SAML attribute names that will be added to your signed \
+           JWT token and can be used in SAML policy rules.\n\n\
+           Example: [[\"group\",\"department_code\",\"divison\"]]."]
+    email_attribute_name : string option;
+        (** The attribute name for email in the SAML response.
+
+Example: [Email]. *)
+    enable_encryption : bool option;
+        (** Enable SAML assertion encryption. When enabled, the Identity Provider will encrypt SAML assertions using the certificate from the assigned certificate set.
+
+To enable encryption:
+
+{ol
+{- Create a certificate set via POST to [/identity_providers/{id}/saml_certificate]}
+{- Set this field to [true] and include [saml_certificate_set_id] in the PUT request}
+{- Configure the public certificate in your external Identity Provider}}
+
+Note: Requires [saml_certificate_set_id] to be set when [true]. *)
+    force_authn : bool option;
+        (** Asks the IdP to reauthenticate the user for each SAML authentication request. *)
+    header_attributes : Saml_config_header_attributes_item.t list option;
+        (** Add a list of attribute names that will be returned in the response header from the Access callback. *)
+    idp_public_certs : string list option;
+        (** X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with [metadata_url]. *)
+    issuer_url : string option;
+        (** IdP Entity ID or Issuer URL
+
+Example: [https://whoami.com]. *)
+    max_sso_url_length : int option;
+        (** The maximum URL length the IdP accepts for the SSO redirect URL. When the constructed SSO URL would exceed this length, the RelayState is stored server-side and a short nonce is passed to the IdP instead. Set this if your IdP enforces a URL length limit.
+
+Example: [8192]. *)
+    metadata_url : string option;
+        (** HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with [idp_public_certs].
+
+Example: [https://idp.example.com/FederationMetadata/2007-06/FederationMetadata.xml]. *)
+    sign_request : bool option;
+        (** Sign the SAML authentication request with Access credentials. To verify the signature, use the public key from the Access certs endpoints. *)
+    sso_target_url : string option;
+        (** URL to send the SAML authentication requests to
+
+Example: [https://edgeaccess.org/idp/saml/login]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Saml : sig
+  type t = {
+    config : Saml_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Yandex : sig
+  type t = {
+    config : Generic_oauth_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : Azure_ad_type.t;
+        (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
+
+Example: [onetimepin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Onetimepin.t}. *)
+module Onetimepin_config : sig
+  type t = { redirect_url : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Onetimepin : sig
+  type t = {
+    config : Onetimepin_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Cloudflare.t}. *)
+module Cloudflare_config : sig
+  type t = {
+    redirect_url : string option;
+    restrict_to_account_members : bool option;
+        (** When enabled, only users who are members of your Cloudflare account can authenticate through this identity provider. When disabled, any user with a Cloudflare account can authenticate, subject to your Access policies. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Cloudflare : sig
+  type t = {
+    config : Cloudflare_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [config] member of {!Passkeys.t}. *)
+module Passkeys_config : sig
+  type t = {
+    login_page_auto_prompt : bool option;
+        (** When enabled, the Access login page automatically prompts the user to authenticate with a passkey. *)
+    redirect_url : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Passkeys : sig
+  type t = {
+    config : Passkeys_config.t;
+    id : string option;
+        (** UUID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    name : string;
+        (** The name of the identity provider, shown to users on the login page.
+
+Example: [Widget Corps IDP]. *)
+    read_only : bool option;
+        (** Indicates that the identity provider is immutable and cannot be updated or deleted via the API.
+
+Example: [true]. *)
+    saml_certificate_set : Saml_certificate_set.t option;
+        (** The SAML encryption certificate set details, including current and previous certificates. Only present for SAML identity providers with a certificate set assigned. *)
+    saml_certificate_set_id : string option;
+        (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
+
+Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
+    scim_config : Azure_ad_scim_config.t option;
+        (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
+    type_ : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [azureAD], [centrify], [facebook], [github], [google], [google-apps], [linkedin], [oidc], [duo], [okta], [onelogin], [pingone], [saml], [yandex], [onetimepin], [cloudflare], [passkeys]. *)
+  type t =
+    | Azure_ad of Azure_ad.t  (** Azure AD *)
+    | Centrify of Centrify.t  (** Centrify *)
+    | Facebook of Facebook.t  (** Facebook *)
+    | Github of Github.t  (** GitHub *)
+    | Google of Google.t  (** Google *)
+    | Google_apps of Google_apps.t  (** Google Workspace *)
+    | Linkedin of Linkedin.t  (** LinkedIn *)
+    | Oidc of Oidc.t  (** Generic OAuth *)
+    | Duo of Duo.t  (** Duo *)
+    | Okta of Okta.t  (** Okta *)
+    | Onelogin of Onelogin.t  (** OneLogin *)
+    | Pingone of Pingone.t  (** PingOne *)
+    | Saml of Saml.t  (** Generic SAML *)
+    | Yandex of Yandex.t  (** Yandex *)
+    | Onetimepin of Onetimepin.t  (** One Time Pin *)
+    | Cloudflare of Cloudflare.t  (** Cloudflare *)
+    | Passkeys of Passkeys.t  (** Passkeys *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -36,8 +1198,25 @@ end
 
 (** Request body of {!val-create}. *)
 module Identity_providers : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [azureAD], [centrify], [facebook], [github], [google], [google-apps], [linkedin], [oidc], [duo], [okta], [onelogin], [pingone], [saml], [yandex], [onetimepin], [cloudflare], [passkeys]. *)
+  type t =
+    | Azure_ad of Azure_ad.t  (** Azure AD *)
+    | Centrify of Centrify.t  (** Centrify *)
+    | Facebook of Facebook.t  (** Facebook *)
+    | Github of Github.t  (** GitHub *)
+    | Google of Google.t  (** Google *)
+    | Google_apps of Google_apps.t  (** Google Workspace *)
+    | Linkedin of Linkedin.t  (** LinkedIn *)
+    | Oidc of Oidc.t  (** Generic OAuth *)
+    | Duo of Duo.t  (** Duo *)
+    | Okta of Okta.t  (** Okta *)
+    | Onelogin of Onelogin.t  (** OneLogin *)
+    | Pingone of Pingone.t  (** PingOne *)
+    | Saml of Saml.t  (** Generic SAML *)
+    | Yandex of Yandex.t  (** Yandex *)
+    | Onetimepin of Onetimepin.t  (** One Time Pin *)
+    | Cloudflare of Cloudflare.t  (** Cloudflare *)
+    | Passkeys of Passkeys.t  (** Passkeys *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

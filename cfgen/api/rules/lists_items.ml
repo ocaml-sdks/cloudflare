@@ -3,15 +3,198 @@
 [@@@warning "-30"]
 
 module List_result = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | List of Jsont.json list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.json) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.json) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_result" ~dec ~enc Jsont.json
+end
+
+module List_item_ip_comment = struct
+  type t = { ip : string; comment : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_ip_comment" (fun ip comment ->
+        { ip; comment })
+    |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
+    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.comment)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Item_redirect = struct
+  type t = {
+    include_subdomains : bool option;
+    preserve_path_suffix : bool option;
+    preserve_query_string : bool option;
+    source_url : string;
+    status_code : int option;
+    subpath_matching : bool option;
+    target_url : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Item_redirect"
+      (fun
+        include_subdomains
+        preserve_path_suffix
+        preserve_query_string
+        source_url
+        status_code
+        subpath_matching
+        target_url
+      ->
+        {
+          include_subdomains;
+          preserve_path_suffix;
+          preserve_query_string;
+          source_url;
+          status_code;
+          subpath_matching;
+          target_url;
+        })
+    |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.include_subdomains)
+    |> Jsont.Object.mem "preserve_path_suffix" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.preserve_path_suffix)
+    |> Jsont.Object.mem "preserve_query_string" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.preserve_query_string)
+    |> Jsont.Object.mem "source_url"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.source_url)
+    |> Jsont.Object.mem "status_code" (Jsont.option Jsont.int) ~dec_absent:None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.status_code)
+    |> Jsont.Object.mem "subpath_matching" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.subpath_matching)
+    |> Jsont.Object.mem "target_url"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.target_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_item_redirect_comment = struct
+  type t = { redirect : Item_redirect.t; comment : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_redirect_comment" (fun redirect comment ->
+        { redirect; comment })
+    |> Jsont.Object.mem "redirect" Item_redirect.jsont ~enc:(fun (r : t) ->
+        r.redirect)
+    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.comment)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Item_hostname = struct
+  type t = { exclude_exact_hostname : bool option; url_hostname : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Item_hostname"
+      (fun exclude_exact_hostname url_hostname ->
+        { exclude_exact_hostname; url_hostname })
+    |> Jsont.Object.mem "exclude_exact_hostname" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.exclude_exact_hostname)
+    |> Jsont.Object.mem "url_hostname"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.url_hostname)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_item_hostname_comment = struct
+  type t = { hostname : Item_hostname.t; comment : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_hostname_comment" (fun hostname comment ->
+        { hostname; comment })
+    |> Jsont.Object.mem "hostname" Item_hostname.jsont ~enc:(fun (r : t) ->
+        r.hostname)
+    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.comment)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_item_asn_comment = struct
+  type t = { asn : int; comment : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_asn_comment" (fun asn comment ->
+        { asn; comment })
+    |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
+    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.comment)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Items_update_request_collection_item = struct
-  type t = Jsont.json
+  type t =
+    | List_item_ip_comment of List_item_ip_comment.t
+    | List_item_redirect_comment of List_item_redirect_comment.t
+    | List_item_hostname_comment of List_item_hostname_comment.t
+    | List_item_asn_comment of List_item_asn_comment.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "ip"; "comment" ], [ "ip" ]))
+            List_item_ip_comment.jsont
+            (fun x -> List_item_ip_comment x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "redirect"; "comment" ], [ "redirect" ]))
+            List_item_redirect_comment.jsont
+            (fun x -> List_item_redirect_comment x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "hostname"; "comment" ], [ "hostname" ]))
+            List_item_hostname_comment.jsont
+            (fun x -> List_item_hostname_comment x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "asn"; "comment" ], [ "asn" ]))
+            List_item_asn_comment.jsont
+            (fun x -> List_item_asn_comment x);
+        ]
+    in
+    let enc = function
+      | List_item_ip_comment x ->
+          Cloudflare_runtime.Untagged.encode List_item_ip_comment.jsont x
+      | List_item_redirect_comment x ->
+          Cloudflare_runtime.Untagged.encode List_item_redirect_comment.jsont x
+      | List_item_hostname_comment x ->
+          Cloudflare_runtime.Untagged.encode List_item_hostname_comment.jsont x
+      | List_item_asn_comment x ->
+          Cloudflare_runtime.Untagged.encode List_item_asn_comment.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Items_update_request_collection_item" ~dec ~enc Jsont.json
 end
 
 module Delete_body_items_item = struct

@@ -219,8 +219,12 @@ end
 
 (** The value(s) for the operation. For [replace] without a path, this should be an object of attribute name/value pairs. For member path operations, this should be an array of member value objects. For [replace] with a path, this is the new value of the targeted attribute. *)
 module Scim_patch_operation_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"object"}], [{"items":{"type":"object"},"type":"array"}], [{"type":"boolean"}], [{"type":"string"}]. *)
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json list
+    | Bool of bool
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

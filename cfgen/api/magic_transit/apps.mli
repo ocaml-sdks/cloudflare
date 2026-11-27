@@ -8,24 +8,6 @@
 
 (** {1 Types} *)
 
-(** Collection of Hostnames and/or IP Subnets to associate with traffic decisions. *)
-module App : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [account_app], [managed_app]. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Request body of {!val-create}. *)
-module App_add_single_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"required":["hostnames"],"title":"Hostnames","type":"object"}], [{"required":["ip_subnets"],"title":"Subnets","type":"object"}], [{"required":["source_subnets"],"title":"Source Subnets","type":"object"}]. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A valid CIDR notation representing an IP range. *)
 module App_subnets_item : sig
   type t = Jsont.json
@@ -61,10 +43,63 @@ Example: [Development]. *)
   (** JSON codec. *)
 end
 
+(** Managed app defined by Cloudflare. *)
+module Managed_app : sig
+  type t = {
+    hostnames : string list option;
+        (** FQDNs to associate with traffic decisions. *)
+    ip_subnets : App_subnets_item.t list option;
+        (** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) *)
+    managed_app_id : string;  (** Managed app ID.
+
+Example: [cloudflare]. *)
+    name : string option;
+        (** Display name for the app.
+
+Example: [Cloudflare Dashboard]. *)
+    source_subnets : App_subnets_item.t list option;
+        (** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) *)
+    type_ : string option;  (** Category of the app.
+
+Example: [Development]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Collection of Hostnames and/or IP Subnets to associate with traffic decisions. *)
+module App : sig
+  type t =
+    | Account_app of Account_app.t  (** Custom app defined for an account. *)
+    | Managed_app of Managed_app.t  (** Managed app defined by Cloudflare. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body of {!val-create}. *)
+module App_add_single_request : sig
+  type t =
+    | Json of Jsont.json  (** Hostnames *)
+    | Json_2 of Jsont.json  (** Subnets *)
+    | Json_3 of Jsont.json  (** Source Subnets *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-update}. *)
 module App_update_request : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"required":["name"],"title":"Update App Name","type":"object"}], [{"required":["type"],"title":"Update App Type","type":"object"}], [{"required":["hostnames"],"title":"Update App Hostnames","type":"object"}], [{"required":["ip_subnets"],"title":"Update App Subnets","type":"object"}], [{"required":["source_subnets"],"title":"Update App Source Subnets","type":"object"}]. *)
+  type t =
+    | Json of Jsont.json  (** Update App Name *)
+    | Json_2 of Jsont.json  (** Update App Type *)
+    | Json_3 of Jsont.json  (** Update App Hostnames *)
+    | Json_4 of Jsont.json  (** Update App Subnets *)
+    | Json_5 of Jsont.json  (** Update App Source Subnets *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -8,10 +8,19 @@
 
 (** {1 Types} *)
 
+(** Type of the [metadata] member of {!Bulk_get_result_with_metadata_values_value.t}. *)
+module Any : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [any JSON value]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [metadata] member of {!Bulk_write_item.t}. *)
 module List_metadata : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"integer"}], [{"type":"boolean"}], [{"additionalProperties":true,"nullable":true,"type":"object"}], [{"items":{"$ref":"#/components/schemas/workers-kv_any"},"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -91,10 +100,68 @@ module Bulk_get_body : sig
   (** JSON codec. *)
 end
 
+(** The value associated with the key. *)
+module Bulk_get_result_2_values_value : sig
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_get_result.t}. *)
+module Bulk_get_result_2 : sig
+  type t = {
+    values :
+      Bulk_get_result_2_values_value.t Cloudflare_runtime.String_map.t option;
+        [@ocaml.doc
+          "Requested keys are paired with their values in an object.\n\n\
+           Example: [{\"key1\":\"value1\",\"key2\":\"value2\"}]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [values] member of {!Bulk_get_result_with_metadata.t}. *)
+module Bulk_get_result_with_metadata_values_value : sig
+  type t = {
+    expiration : float option;
+        (** Expires the key at a certain time, measured in number of seconds since the UNIX epoch.
+
+Example: [1578435000]. *)
+    metadata : Any.t;  (** The metadata associated with the key. *)
+    value : Any.t;  (** The value associated with the key. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Bulk_get_result.t}. *)
+module Bulk_get_result_with_metadata : sig
+  type t = {
+    values :
+      Bulk_get_result_with_metadata_values_value.t
+      Cloudflare_runtime.String_map.t
+      option;
+        (** Requested keys are paired with their values and metadata in an object. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-bulk_get}. *)
 module Bulk_get_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [bulk-get-result], [bulk-get-result-with-metadata]. *)
+  type t =
+    | Bulk_get_result_2 of Bulk_get_result_2.t
+    | Bulk_get_result_with_metadata of Bulk_get_result_with_metadata.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

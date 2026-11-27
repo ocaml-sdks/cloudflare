@@ -2,10 +2,46 @@
 
 [@@@warning "-30"]
 
-module Config_response = struct
-  type t = Jsont.json
+module Workspace_one_config_response = struct
+  type t = { api_url : string; auth_url : string; client_id : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Workspace_one_config_response"
+      (fun api_url auth_url client_id -> { api_url; auth_url; client_id })
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.mem "auth_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.auth_url)
+    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Config_response = struct
+  type t =
+    | Workspace_one_config_response of Workspace_one_config_response.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "api_url"; "auth_url"; "client_id" ],
+                 [ "api_url"; "auth_url"; "client_id" ] ))
+            Workspace_one_config_response.jsont
+            (fun x -> Workspace_one_config_response x);
+        ]
+    in
+    let enc = function
+      | Workspace_one_config_response x ->
+          Cloudflare_runtime.Untagged.encode Workspace_one_config_response.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Config_response" ~dec ~enc Jsont.json
 end
 
 module Schemas_type = struct
@@ -77,10 +113,268 @@ module Device_posture_integrations = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Config_request = struct
-  type t = Jsont.json
+module Workspace_one_config_request = struct
+  type t = {
+    api_url : string;
+    auth_url : string;
+    client_id : string;
+    client_secret : string;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Workspace_one_config_request"
+      (fun api_url auth_url client_id client_secret ->
+        { api_url; auth_url; client_id; client_secret })
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.mem "auth_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.auth_url)
+    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Crowdstrike_config_request = struct
+  type t = {
+    api_url : string;
+    client_id : string;
+    client_secret : string;
+    customer_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Crowdstrike_config_request"
+      (fun api_url client_id client_secret customer_id ->
+        { api_url; client_id; client_secret; customer_id })
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.mem "customer_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.customer_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Uptycs_config_request = struct
+  type t = {
+    api_url : string;
+    client_key : string;
+    client_secret : string;
+    customer_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Uptycs_config_request"
+      (fun api_url client_key client_secret customer_id ->
+        { api_url; client_key; client_secret; customer_id })
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.mem "client_key"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_key)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.mem "customer_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.customer_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Intune_config_request = struct
+  type t = { client_id : string; client_secret : string; customer_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Intune_config_request"
+      (fun client_id client_secret customer_id ->
+        { client_id; client_secret; customer_id })
+    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.mem "customer_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.customer_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Kolide_config_request = struct
+  type t = { client_id : string; client_secret : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Kolide_config_request"
+      (fun client_id client_secret -> { client_id; client_secret })
+    |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Tanium_config_request = struct
+  type t = {
+    access_client_id : string option;
+    access_client_secret : string option;
+    api_url : string;
+    client_secret : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Tanium_config_request"
+      (fun access_client_id access_client_secret api_url client_secret ->
+        { access_client_id; access_client_secret; api_url; client_secret })
+    |> Jsont.Object.mem "access_client_id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.access_client_id)
+    |> Jsont.Object.mem "access_client_secret" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.access_client_secret)
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Sentinelone_s2s_config_request = struct
+  type t = { api_url : string; client_secret : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Sentinelone_s2s_config_request"
+      (fun api_url client_secret -> { api_url; client_secret })
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.mem "client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Custom_s2s_config_request = struct
+  type t = {
+    access_client_id : string;
+    access_client_secret : string;
+    api_url : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Custom_s2s_config_request"
+      (fun access_client_id access_client_secret api_url ->
+        { access_client_id; access_client_secret; api_url })
+    |> Jsont.Object.mem "access_client_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.access_client_id)
+    |> Jsont.Object.mem "access_client_secret"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.access_client_secret)
+    |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Config_request = struct
+  type t =
+    | Workspace_one_config_request of Workspace_one_config_request.t
+    | Crowdstrike_config_request of Crowdstrike_config_request.t
+    | Uptycs_config_request of Uptycs_config_request.t
+    | Intune_config_request of Intune_config_request.t
+    | Kolide_config_request of Kolide_config_request.t
+    | Tanium_config_request of Tanium_config_request.t
+    | Sentinelone_s2s_config_request of Sentinelone_s2s_config_request.t
+    | Custom_s2s_config_request of Custom_s2s_config_request.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "api_url"; "auth_url"; "client_id"; "client_secret" ],
+                 [ "api_url"; "auth_url"; "client_id"; "client_secret" ] ))
+            Workspace_one_config_request.jsont
+            (fun x -> Workspace_one_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "api_url"; "client_id"; "client_secret"; "customer_id" ],
+                 [ "api_url"; "customer_id"; "client_id"; "client_secret" ] ))
+            Crowdstrike_config_request.jsont
+            (fun x -> Crowdstrike_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "api_url"; "client_key"; "client_secret"; "customer_id" ],
+                 [ "api_url"; "client_key"; "customer_id"; "client_secret" ] ))
+            Uptycs_config_request.jsont
+            (fun x -> Uptycs_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "client_id"; "client_secret"; "customer_id" ],
+                 [ "customer_id"; "client_id"; "client_secret" ] ))
+            Intune_config_request.jsont
+            (fun x -> Intune_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "client_id"; "client_secret" ],
+                 [ "client_id"; "client_secret" ] ))
+            Kolide_config_request.jsont
+            (fun x -> Kolide_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "access_client_id";
+                   "access_client_secret";
+                   "api_url";
+                   "client_secret";
+                 ],
+                 [ "api_url"; "client_secret" ] ))
+            Tanium_config_request.jsont
+            (fun x -> Tanium_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "api_url"; "client_secret" ], [ "api_url"; "client_secret" ]))
+            Sentinelone_s2s_config_request.jsont
+            (fun x -> Sentinelone_s2s_config_request x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "access_client_id"; "access_client_secret"; "api_url" ],
+                 [ "api_url"; "access_client_id"; "access_client_secret" ] ))
+            Custom_s2s_config_request.jsont
+            (fun x -> Custom_s2s_config_request x);
+        ]
+    in
+    let enc = function
+      | Workspace_one_config_request x ->
+          Cloudflare_runtime.Untagged.encode Workspace_one_config_request.jsont
+            x
+      | Crowdstrike_config_request x ->
+          Cloudflare_runtime.Untagged.encode Crowdstrike_config_request.jsont x
+      | Uptycs_config_request x ->
+          Cloudflare_runtime.Untagged.encode Uptycs_config_request.jsont x
+      | Intune_config_request x ->
+          Cloudflare_runtime.Untagged.encode Intune_config_request.jsont x
+      | Kolide_config_request x ->
+          Cloudflare_runtime.Untagged.encode Kolide_config_request.jsont x
+      | Tanium_config_request x ->
+          Cloudflare_runtime.Untagged.encode Tanium_config_request.jsont x
+      | Sentinelone_s2s_config_request x ->
+          Cloudflare_runtime.Untagged.encode
+            Sentinelone_s2s_config_request.jsont x
+      | Custom_s2s_config_request x ->
+          Cloudflare_runtime.Untagged.encode Custom_s2s_config_request.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Config_request" ~dec ~enc Jsont.json
 end
 
 module Create_body = struct

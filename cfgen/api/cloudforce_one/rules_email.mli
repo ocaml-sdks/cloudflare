@@ -28,8 +28,11 @@ end
 
 (** Type of the [value] member of {!Rule_meta_entry.t}. *)
 module Rule_meta_entry_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"boolean"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Bool of bool
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -149,8 +152,11 @@ end
 
 (** Type of the [value] member of {!Email_rule_scalar_condition.t}. *)
 module Email_rule_scalar_condition_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -233,8 +239,10 @@ end
 
 (** Type of the [value] member of {!Email_rule_header_condition.t}. *)
 module Email_rule_header_condition_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"type":"number"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -313,8 +321,11 @@ end
 
 (** Type of the [value] member of {!Meta_input_entry.t}. *)
 module Meta_input_entry_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"maxLength":10000,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

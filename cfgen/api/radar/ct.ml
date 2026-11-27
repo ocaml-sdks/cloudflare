@@ -305,10 +305,242 @@ module Summary_result_meta = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Summary_result_summary_0 = struct
-  type t = Jsont.json
+module Summary_result_summary_0_2 = struct
+  type t = { rfc6962 : string; static : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_2" (fun rfc6962 static ->
+        { rfc6962; static })
+    |> Jsont.Object.mem "rfc6962" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.rfc6962)
+    |> Jsont.Object.mem "static" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.static)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0_3 = struct
+  type t = {
+    gt_121d : string;
+    gt_16d_lte_31d : string;
+    gt_31d_lte_91d : string;
+    gt_3d_lte_16d : string;
+    gt_91d_lte_121d : string;
+    lte_3d : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_3"
+      (fun
+        gt_121d
+        gt_16d_lte_31d
+        gt_31d_lte_91d
+        gt_3d_lte_16d
+        gt_91d_lte_121d
+        lte_3d
+      ->
+        {
+          gt_121d;
+          gt_16d_lte_31d;
+          gt_31d_lte_91d;
+          gt_3d_lte_16d;
+          gt_91d_lte_121d;
+          lte_3d;
+        })
+    |> Jsont.Object.mem "gt_121d" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.gt_121d)
+    |> Jsont.Object.mem "gt_16d_lte_31d"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.gt_16d_lte_31d)
+    |> Jsont.Object.mem "gt_31d_lte_91d"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.gt_31d_lte_91d)
+    |> Jsont.Object.mem "gt_3d_lte_16d"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.gt_3d_lte_16d)
+    |> Jsont.Object.mem "gt_91d_lte_121d"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.gt_91d_lte_121d)
+    |> Jsont.Object.mem "lte_3d" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.lte_3d)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0_4 = struct
+  type t = { certificate : string; precertificate : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_4"
+      (fun certificate precertificate -> { certificate; precertificate })
+    |> Jsont.Object.mem "CERTIFICATE"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.certificate)
+    |> Jsont.Object.mem "PRECERTIFICATE"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.precertificate)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0_5 = struct
+  type t = { expired : string; valid : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_5" (fun expired valid ->
+        { expired; valid })
+    |> Jsont.Object.mem "EXPIRED" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.expired)
+    |> Jsont.Object.mem "VALID" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.valid)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0_6 = struct
+  type t = { negative : string; positive : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_6"
+      (fun negative positive -> { negative; positive })
+    |> Jsont.Object.mem "NEGATIVE" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.negative)
+    |> Jsont.Object.mem "POSITIVE" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.positive)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0_7 = struct
+  type t = { dsa : string; ecdsa : string; rsa : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_7" (fun dsa ecdsa rsa ->
+        { dsa; ecdsa; rsa })
+    |> Jsont.Object.mem "DSA" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.dsa)
+    |> Jsont.Object.mem "ECDSA" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ecdsa)
+    |> Jsont.Object.mem "RSA" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.rsa)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0_8 = struct
+  type t = {
+    domain : string;
+    extended : string;
+    organization : string;
+    unknown : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Summary_result_summary_0_8"
+      (fun domain extended organization unknown ->
+        { domain; extended; organization; unknown })
+    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
+    |> Jsont.Object.mem "extended" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.extended)
+    |> Jsont.Object.mem "organization"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.organization)
+    |> Jsont.Object.mem "unknown" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.unknown)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Summary_result_summary_0 = struct
+  type t =
+    | Map of string Cloudflare_runtime.String_map.t
+    | Summary_result_summary_0_2 of Summary_result_summary_0_2.t
+    | Summary_result_summary_0_3 of Summary_result_summary_0_3.t
+    | Summary_result_summary_0_4 of Summary_result_summary_0_4.t
+    | Summary_result_summary_0_5 of Summary_result_summary_0_5.t
+    | Summary_result_summary_0_6 of Summary_result_summary_0_6.t
+    | Summary_result_summary_0_7 of Summary_result_summary_0_7.t
+    | Summary_result_summary_0_8 of Summary_result_summary_0_8.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object
+            (Jsont.Object.as_string_map Jsont.string) (fun x -> Map x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "rfc6962"; "static" ], [ "rfc6962"; "static" ]))
+            Summary_result_summary_0_2.jsont
+            (fun x -> Summary_result_summary_0_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "gt_121d";
+                   "gt_16d_lte_31d";
+                   "gt_31d_lte_91d";
+                   "gt_3d_lte_16d";
+                   "gt_91d_lte_121d";
+                   "lte_3d";
+                 ],
+                 [
+                   "gt_31d_lte_91d";
+                   "gt_121d";
+                   "lte_3d";
+                   "gt_91d_lte_121d";
+                   "gt_16d_lte_31d";
+                   "gt_3d_lte_16d";
+                 ] ))
+            Summary_result_summary_0_3.jsont
+            (fun x -> Summary_result_summary_0_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "CERTIFICATE"; "PRECERTIFICATE" ],
+                 [ "CERTIFICATE"; "PRECERTIFICATE" ] ))
+            Summary_result_summary_0_4.jsont
+            (fun x -> Summary_result_summary_0_4 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "EXPIRED"; "VALID" ], [ "VALID"; "EXPIRED" ]))
+            Summary_result_summary_0_5.jsont
+            (fun x -> Summary_result_summary_0_5 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "NEGATIVE"; "POSITIVE" ], [ "POSITIVE"; "NEGATIVE" ]))
+            Summary_result_summary_0_6.jsont
+            (fun x -> Summary_result_summary_0_6 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "DSA"; "ECDSA"; "RSA" ], [ "RSA"; "ECDSA"; "DSA" ]))
+            Summary_result_summary_0_7.jsont
+            (fun x -> Summary_result_summary_0_7 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "domain"; "extended"; "organization"; "unknown" ],
+                 [ "domain"; "organization"; "unknown"; "extended" ] ))
+            Summary_result_summary_0_8.jsont
+            (fun x -> Summary_result_summary_0_8 x);
+        ]
+    in
+    let enc = function
+      | Map x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.Object.as_string_map Jsont.string)
+            x
+      | Summary_result_summary_0_2 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_2.jsont x
+      | Summary_result_summary_0_3 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_3.jsont x
+      | Summary_result_summary_0_4 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_4.jsont x
+      | Summary_result_summary_0_5 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_5.jsont x
+      | Summary_result_summary_0_6 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_6.jsont x
+      | Summary_result_summary_0_7 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_7.jsont x
+      | Summary_result_summary_0_8 x ->
+          Cloudflare_runtime.Untagged.encode Summary_result_summary_0_8.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Summary_result_summary_0" ~dec ~enc Jsont.json
 end
 
 module Summary_result = struct
@@ -726,10 +958,298 @@ module Timeseries_agg_interval = struct
       Jsont.string
 end
 
-module Timeseries_groups_result_serie_0 = struct
-  type t = Jsont.json
+module Timeseries_groups_result_serie_0_1 = struct
+  type t = { timestamps : string list }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_1"
+      (fun timestamps -> { timestamps })
+    |> Jsont.Object.mem "timestamps"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.timestamps)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_2 = struct
+  type t = { rfc6962 : string list; static : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_2"
+      (fun rfc6962 static -> { rfc6962; static })
+    |> Jsont.Object.mem "rfc6962"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.rfc6962)
+    |> Jsont.Object.mem "static"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.static)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_3 = struct
+  type t = {
+    gt_121d : string list;
+    gt_16d_lte_31d : string list;
+    gt_31d_lte_91d : string list;
+    gt_3d_lte_16d : string list;
+    gt_91d_lte_121d : string list;
+    lte_3d : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_3"
+      (fun
+        gt_121d
+        gt_16d_lte_31d
+        gt_31d_lte_91d
+        gt_3d_lte_16d
+        gt_91d_lte_121d
+        lte_3d
+      ->
+        {
+          gt_121d;
+          gt_16d_lte_31d;
+          gt_31d_lte_91d;
+          gt_3d_lte_16d;
+          gt_91d_lte_121d;
+          lte_3d;
+        })
+    |> Jsont.Object.mem "gt_121d"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.gt_121d)
+    |> Jsont.Object.mem "gt_16d_lte_31d"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.gt_16d_lte_31d)
+    |> Jsont.Object.mem "gt_31d_lte_91d"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.gt_31d_lte_91d)
+    |> Jsont.Object.mem "gt_3d_lte_16d"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.gt_3d_lte_16d)
+    |> Jsont.Object.mem "gt_91d_lte_121d"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.gt_91d_lte_121d)
+    |> Jsont.Object.mem "lte_3d"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.lte_3d)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_4 = struct
+  type t = { certificate : string list; precertificate : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_4"
+      (fun certificate precertificate -> { certificate; precertificate })
+    |> Jsont.Object.mem "CERTIFICATE"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.certificate)
+    |> Jsont.Object.mem "PRECERTIFICATE"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.precertificate)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_5 = struct
+  type t = { expired : string list; valid : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_5"
+      (fun expired valid -> { expired; valid })
+    |> Jsont.Object.mem "EXPIRED"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.expired)
+    |> Jsont.Object.mem "VALID"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.valid)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_6 = struct
+  type t = { negative : string list; positive : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_6"
+      (fun negative positive -> { negative; positive })
+    |> Jsont.Object.mem "NEGATIVE"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.negative)
+    |> Jsont.Object.mem "POSITIVE"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.positive)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_7 = struct
+  type t = { dsa : string list; ecdsa : string list; rsa : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_7"
+      (fun dsa ecdsa rsa -> { dsa; ecdsa; rsa })
+    |> Jsont.Object.mem "DSA"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.dsa)
+    |> Jsont.Object.mem "ECDSA"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.ecdsa)
+    |> Jsont.Object.mem "RSA"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.rsa)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0_8 = struct
+  type t = {
+    domain : string list;
+    extended : string list;
+    organization : string list;
+    unknown : string list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Timeseries_groups_result_serie_0_8"
+      (fun domain extended organization unknown ->
+        { domain; extended; organization; unknown })
+    |> Jsont.Object.mem "domain"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.domain)
+    |> Jsont.Object.mem "extended"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.extended)
+    |> Jsont.Object.mem "organization"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.organization)
+    |> Jsont.Object.mem "unknown"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.unknown)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Timeseries_groups_result_serie_0 = struct
+  type t =
+    | Timeseries_groups_result_serie_0_1 of Timeseries_groups_result_serie_0_1.t
+    | Timeseries_groups_result_serie_0_2 of Timeseries_groups_result_serie_0_2.t
+    | Timeseries_groups_result_serie_0_3 of Timeseries_groups_result_serie_0_3.t
+    | Timeseries_groups_result_serie_0_4 of Timeseries_groups_result_serie_0_4.t
+    | Timeseries_groups_result_serie_0_5 of Timeseries_groups_result_serie_0_5.t
+    | Timeseries_groups_result_serie_0_6 of Timeseries_groups_result_serie_0_6.t
+    | Timeseries_groups_result_serie_0_7 of Timeseries_groups_result_serie_0_7.t
+    | Timeseries_groups_result_serie_0_8 of Timeseries_groups_result_serie_0_8.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "timestamps" ], [ "timestamps" ]))
+            Timeseries_groups_result_serie_0_1.jsont
+            (fun x -> Timeseries_groups_result_serie_0_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "rfc6962"; "static" ], [ "rfc6962"; "static" ]))
+            Timeseries_groups_result_serie_0_2.jsont
+            (fun x -> Timeseries_groups_result_serie_0_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "gt_121d";
+                   "gt_16d_lte_31d";
+                   "gt_31d_lte_91d";
+                   "gt_3d_lte_16d";
+                   "gt_91d_lte_121d";
+                   "lte_3d";
+                 ],
+                 [
+                   "gt_31d_lte_91d";
+                   "gt_121d";
+                   "lte_3d";
+                   "gt_91d_lte_121d";
+                   "gt_16d_lte_31d";
+                   "gt_3d_lte_16d";
+                 ] ))
+            Timeseries_groups_result_serie_0_3.jsont
+            (fun x -> Timeseries_groups_result_serie_0_3 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "CERTIFICATE"; "PRECERTIFICATE" ],
+                 [ "CERTIFICATE"; "PRECERTIFICATE" ] ))
+            Timeseries_groups_result_serie_0_4.jsont
+            (fun x -> Timeseries_groups_result_serie_0_4 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "EXPIRED"; "VALID" ], [ "VALID"; "EXPIRED" ]))
+            Timeseries_groups_result_serie_0_5.jsont
+            (fun x -> Timeseries_groups_result_serie_0_5 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "NEGATIVE"; "POSITIVE" ], [ "POSITIVE"; "NEGATIVE" ]))
+            Timeseries_groups_result_serie_0_6.jsont
+            (fun x -> Timeseries_groups_result_serie_0_6 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "DSA"; "ECDSA"; "RSA" ], [ "RSA"; "ECDSA"; "DSA" ]))
+            Timeseries_groups_result_serie_0_7.jsont
+            (fun x -> Timeseries_groups_result_serie_0_7 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "domain"; "extended"; "organization"; "unknown" ],
+                 [ "domain"; "organization"; "unknown"; "extended" ] ))
+            Timeseries_groups_result_serie_0_8.jsont
+            (fun x -> Timeseries_groups_result_serie_0_8 x);
+        ]
+    in
+    let enc = function
+      | Timeseries_groups_result_serie_0_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_1.jsont x
+      | Timeseries_groups_result_serie_0_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_2.jsont x
+      | Timeseries_groups_result_serie_0_3 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_3.jsont x
+      | Timeseries_groups_result_serie_0_4 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_4.jsont x
+      | Timeseries_groups_result_serie_0_5 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_5.jsont x
+      | Timeseries_groups_result_serie_0_6 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_6.jsont x
+      | Timeseries_groups_result_serie_0_7 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_7.jsont x
+      | Timeseries_groups_result_serie_0_8 x ->
+          Cloudflare_runtime.Untagged.encode
+            Timeseries_groups_result_serie_0_8.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Timeseries_groups_result_serie_0" ~dec ~enc Jsont.json
 end
 
 module Timeseries_groups_result = struct

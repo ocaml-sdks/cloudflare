@@ -2,58 +2,66 @@
 
 [@@@warning "-30"]
 
-module List_response = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module List_order = struct
-  type t = Id | Account_name | Status | Other of string
-
-  let of_string = function
-    | "id" -> Id
-    | "account.name" -> Account_name
-    | "status" -> Status
-    | s -> Other s
-
-  let to_string = function
-    | Id -> "id"
-    | Account_name -> "account.name"
-    | Status -> "status"
-    | Other s -> s
+module Messages_item_source = struct
+  type t = { pointer : string option }
 
   let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.Object.map ~kind:"Messages_item_source" (fun pointer -> { pointer })
+    |> Jsont.Object.mem "pointer" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.pointer)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module List_direction = struct
-  type t = Asc | Desc | Other of string
-
-  let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
-  let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
+module Messages_item = struct
+  type t = {
+    code : int;
+    documentation_url : string option;
+    message : string;
+    source : Messages_item_source.t option;
+  }
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.Object.map ~kind:"Messages_item"
+      (fun code documentation_url message source ->
+        { code; documentation_url; message; source })
+    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "documentation_url" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.documentation_url)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "source" (Jsont.option Messages_item_source.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module List_status = struct
-  type t = Accepted | Pending | Rejected | Other of string
-
-  let of_string = function
-    | "accepted" -> Accepted
-    | "pending" -> Pending
-    | "rejected" -> Rejected
-    | s -> Other s
-
-  let to_string = function
-    | Accepted -> "accepted"
-    | Pending -> "pending"
-    | Rejected -> "rejected"
-    | Other s -> s
+module Result_info = struct
+  type t = {
+    count : float option;
+    page : float option;
+    per_page : float option;
+    total_count : float option;
+  }
 
   let jsont =
-    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.Object.map ~kind:"Result_info" (fun count page per_page total_count ->
+        { count; page; per_page; total_count })
+    |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.count)
+    |> Jsont.Object.mem "page" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.page)
+    |> Jsont.Object.mem "per_page" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.per_page)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.total_count)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Schemas_account_legacy_flags_enterprise_zone_quota = struct
@@ -277,6 +285,94 @@ module Permissions = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Schemas_status = struct
+  type t = Accepted | Pending | Rejected | Other of string
+
+  let of_string = function
+    | "accepted" -> Accepted
+    | "pending" -> Pending
+    | "rejected" -> Rejected
+    | s -> Other s
+
+  let to_string = function
+    | Accepted -> "accepted"
+    | Pending -> "pending"
+    | Rejected -> "rejected"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Schemas_status" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Membership = struct
+  type t = {
+    account : Schemas_account.t option;
+    api_access_enabled : bool option;
+    id : string option;
+    permissions : Permissions.t option;
+    roles : string list option;
+    status : Schemas_status.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Membership"
+      (fun account api_access_enabled id permissions roles status ->
+        { account; api_access_enabled; id; permissions; roles; status })
+    |> Jsont.Object.mem "account" (Jsont.option Schemas_account.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.account)
+    |> Jsont.Object.mem "api_access_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.api_access_enabled)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.id)
+    |> Jsont.Object.mem "permissions" (Jsont.option Permissions.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.permissions)
+    |> Jsont.Object.mem "roles"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.roles)
+    |> Jsont.Object.mem "status" (Jsont.option Schemas_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.status)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Collection_membership_response = struct
+  type t = {
+    errors : Messages_item.t list;
+    messages : Messages_item.t list;
+    success : bool;
+    result_info : Result_info.t option;
+    result : Membership.t list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Collection_membership_response"
+      (fun errors messages success result_info result ->
+        { errors; messages; success; result_info; result })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "result_info" (Jsont.option Result_info.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.result_info)
+    |> Jsont.Object.mem "result"
+         (Jsont.option (Jsont.list Membership.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
 module Access = struct
   type t = Allow | Deny | Other of string
 
@@ -458,25 +554,6 @@ module List_member_policy = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Schemas_status = struct
-  type t = Accepted | Pending | Rejected | Other of string
-
-  let of_string = function
-    | "accepted" -> Accepted
-    | "pending" -> Pending
-    | "rejected" -> Rejected
-    | s -> Other s
-
-  let to_string = function
-    | Accepted -> "accepted"
-    | Pending -> "pending"
-    | Rejected -> "rejected"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Schemas_status" ~dec:of_string ~enc:to_string Jsont.string
-end
-
 module Membership_with_policies = struct
   type t = {
     account : Schemas_account.t option;
@@ -524,6 +601,125 @@ module Membership_with_policies = struct
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Collection_membership_response_with_policies = struct
+  type t = {
+    errors : Messages_item.t list;
+    messages : Messages_item.t list;
+    success : bool;
+    result_info : Result_info.t option;
+    result : Membership_with_policies.t list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Collection_membership_response_with_policies"
+      (fun errors messages success result_info result ->
+        { errors; messages; success; result_info; result })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "result_info" (Jsont.option Result_info.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.result_info)
+    |> Jsont.Object.mem "result"
+         (Jsont.option (Jsont.list Membership_with_policies.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module List_response = struct
+  type t =
+    | Collection_membership_response of Collection_membership_response.t
+    | Collection_membership_response_with_policies of
+        Collection_membership_response_with_policies.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "success"; "result_info"; "result" ],
+                 [ "success"; "errors"; "messages" ] ))
+            Collection_membership_response.jsont
+            (fun x -> Collection_membership_response x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "success"; "result_info"; "result" ],
+                 [ "success"; "errors"; "messages" ] ))
+            Collection_membership_response_with_policies.jsont
+            (fun x -> Collection_membership_response_with_policies x);
+        ]
+    in
+    let enc = function
+      | Collection_membership_response x ->
+          Cloudflare_runtime.Untagged.encode
+            Collection_membership_response.jsont x
+      | Collection_membership_response_with_policies x ->
+          Cloudflare_runtime.Untagged.encode
+            Collection_membership_response_with_policies.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_response" ~dec ~enc Jsont.json
+end
+
+module List_order = struct
+  type t = Id | Account_name | Status | Other of string
+
+  let of_string = function
+    | "id" -> Id
+    | "account.name" -> Account_name
+    | "status" -> Status
+    | s -> Other s
+
+  let to_string = function
+    | Id -> "id"
+    | Account_name -> "account.name"
+    | Status -> "status"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_direction = struct
+  type t = Asc | Desc | Other of string
+
+  let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
+  let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_status = struct
+  type t = Accepted | Pending | Rejected | Other of string
+
+  let of_string = function
+    | "accepted" -> Accepted
+    | "pending" -> Pending
+    | "rejected" -> Rejected
+    | s -> Other s
+
+  let to_string = function
+    | Accepted -> "accepted"
+    | Pending -> "pending"
+    | Rejected -> "rejected"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_body_status = struct

@@ -2,10 +2,211 @@
 
 [@@@warning "-30"]
 
-module Interconnect = struct
-  type t = Jsont.json
+module Facility_info = struct
+  type t = { address : string list; name : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Facility_info" (fun address name ->
+        { address; name })
+    |> Jsont.Object.mem "address"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.address)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Interconnect_physical_body = struct
+  type t = {
+    name : string;
+    type_ : string;
+    ccr_device_name : string option;
+    facility : Facility_info.t;
+    site : string;
+    slot_id : string;
+    speed : string;
+    virtual_port_reservation_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Interconnect_physical_body"
+      (fun
+        name
+        type_
+        ccr_device_name
+        facility
+        site
+        slot_id
+        speed
+        virtual_port_reservation_id
+      ->
+        {
+          name;
+          type_;
+          ccr_device_name;
+          facility;
+          site;
+          slot_id;
+          speed;
+          virtual_port_reservation_id;
+        })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "ccr_device_name" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.ccr_device_name)
+    |> Jsont.Object.mem "facility" Facility_info.jsont ~enc:(fun (r : t) ->
+        r.facility)
+    |> Jsont.Object.mem "site" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.site)
+    |> Jsont.Object.mem "slot_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.slot_id)
+    |> Jsont.Object.mem "speed" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.speed)
+    |> Jsont.Object.mem "virtual_port_reservation_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Api_bandwidth = struct
+  type t =
+    | M50_m
+    | M100_m
+    | M200_m
+    | M300_m
+    | M400_m
+    | M500_m
+    | M1_g
+    | M2_g
+    | M5_g
+    | M10_g
+    | M20_g
+    | M50_g
+    | Other of string
+
+  let of_string = function
+    | "50M" -> M50_m
+    | "100M" -> M100_m
+    | "200M" -> M200_m
+    | "300M" -> M300_m
+    | "400M" -> M400_m
+    | "500M" -> M500_m
+    | "1G" -> M1_g
+    | "2G" -> M2_g
+    | "5G" -> M5_g
+    | "10G" -> M10_g
+    | "20G" -> M20_g
+    | "50G" -> M50_g
+    | s -> Other s
+
+  let to_string = function
+    | M50_m -> "50M"
+    | M100_m -> "100M"
+    | M200_m -> "200M"
+    | M300_m -> "300M"
+    | M400_m -> "400M"
+    | M500_m -> "500M"
+    | M1_g -> "1G"
+    | M2_g -> "2G"
+    | M5_g -> "5G"
+    | M10_g -> "10G"
+    | M20_g -> "20G"
+    | M50_g -> "50G"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Api_bandwidth" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Interconnect_gcp_partner_body = struct
+  type t = {
+    name : string;
+    type_ : string;
+    region : string;
+    speed : Api_bandwidth.t option;
+    virtual_port_reservation_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Interconnect_gcp_partner_body"
+      (fun name type_ region speed virtual_port_reservation_id ->
+        { name; type_; region; speed; virtual_port_reservation_id })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "speed" (Jsont.option Api_bandwidth.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.speed)
+    |> Jsont.Object.mem "virtual_port_reservation_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Interconnect = struct
+  type t =
+    | Interconnect_physical_body of Interconnect_physical_body.t
+    | Interconnect_gcp_partner_body of Interconnect_gcp_partner_body.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "name";
+                   "type";
+                   "ccr_device_name";
+                   "facility";
+                   "site";
+                   "slot_id";
+                   "speed";
+                   "virtual_port_reservation_id";
+                 ],
+                 [
+                   "type";
+                   "name";
+                   "virtual_port_reservation_id";
+                   "slot_id";
+                   "site";
+                   "speed";
+                   "facility";
+                 ] ))
+            Interconnect_physical_body.jsont
+            (fun x -> Interconnect_physical_body x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "name";
+                   "type";
+                   "region";
+                   "speed";
+                   "virtual_port_reservation_id";
+                 ],
+                 [ "type"; "name"; "virtual_port_reservation_id"; "region" ] ))
+            Interconnect_gcp_partner_body.jsont
+            (fun x -> Interconnect_gcp_partner_body x);
+        ]
+    in
+    let enc = function
+      | Interconnect_physical_body x ->
+          Cloudflare_runtime.Untagged.encode Interconnect_physical_body.jsont x
+      | Interconnect_gcp_partner_body x ->
+          Cloudflare_runtime.Untagged.encode Interconnect_gcp_partner_body.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Interconnect" ~dec ~enc Jsont.json
 end
 
 module Interconnect_list = struct
@@ -23,10 +224,89 @@ module Interconnect_list = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Interconnect_create = struct
-  type t = Jsont.json
+module Interconnect_create_physical_body = struct
+  type t = {
+    account : string;
+    type_ : string;
+    slot_id : string;
+    speed : string option;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Interconnect_create_physical_body"
+      (fun account type_ slot_id speed -> { account; type_; slot_id; speed })
+    |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "slot_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.slot_id)
+    |> Jsont.Object.mem "speed" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.speed)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Interconnect_create_gcp_partner_body = struct
+  type t = {
+    account : string;
+    type_ : string;
+    bandwidth : Api_bandwidth.t;
+    pairing_key : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Interconnect_create_gcp_partner_body"
+      (fun account type_ bandwidth pairing_key ->
+        { account; type_; bandwidth; pairing_key })
+    |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "bandwidth" Api_bandwidth.jsont ~enc:(fun (r : t) ->
+        r.bandwidth)
+    |> Jsont.Object.mem "pairing_key"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.pairing_key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Interconnect_create = struct
+  type t =
+    | Interconnect_create_physical_body of Interconnect_create_physical_body.t
+    | Interconnect_create_gcp_partner_body of
+        Interconnect_create_gcp_partner_body.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "account"; "type"; "slot_id"; "speed" ],
+                 [ "type"; "account"; "slot_id" ] ))
+            Interconnect_create_physical_body.jsont
+            (fun x -> Interconnect_create_physical_body x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "account"; "type"; "bandwidth"; "pairing_key" ],
+                 [ "type"; "account"; "pairing_key"; "bandwidth" ] ))
+            Interconnect_create_gcp_partner_body.jsont
+            (fun x -> Interconnect_create_gcp_partner_body x);
+        ]
+    in
+    let enc = function
+      | Interconnect_create_physical_body x ->
+          Cloudflare_runtime.Untagged.encode
+            Interconnect_create_physical_body.jsont x
+      | Interconnect_create_gcp_partner_body x ->
+          Cloudflare_runtime.Untagged.encode
+            Interconnect_create_gcp_partner_body.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Interconnect_create" ~dec ~enc Jsont.json
 end
 
 module Default_name_response = struct

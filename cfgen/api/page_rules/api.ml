@@ -170,15 +170,51 @@ module Cache_key_fields_value_host = struct
 end
 
 module Cache_key_fields_value_query_string_exclude = struct
-  type t = Jsont.json
+  type t = String of string | List of string list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "*" ]) Jsont.string (fun x ->
+              String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Cache_key_fields_value_query_string_exclude" ~dec ~enc
+      Jsont.json
 end
 
 module Cache_key_fields_value_query_string_include = struct
-  type t = Jsont.json
+  type t = String of string | List of string list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "*" ]) Jsont.string (fun x ->
+              String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Cache_key_fields_value_query_string_include" ~dec ~enc
+      Jsont.json
 end
 
 module Cache_key_fields_value_query_string = struct
@@ -313,10 +349,51 @@ module Cache_on_cookie = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Cache_ttl_by_status_value_value = struct
-  type t = Jsont.json
+module Cache_ttl_by_status_value_value_1 = struct
+  type t = No_cache | No_store | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "no-cache" -> No_cache
+    | "no-store" -> No_store
+    | s -> Other s
+
+  let to_string = function
+    | No_cache -> "no-cache"
+    | No_store -> "no-store"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Cache_ttl_by_status_value_value_1" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Cache_ttl_by_status_value_value = struct
+  type t =
+    | Cache_ttl_by_status_value_value_1 of Cache_ttl_by_status_value_value_1.t
+    | Int of int
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "no-cache"; "no-store" ])
+            Cache_ttl_by_status_value_value_1.jsont
+            (fun x -> Cache_ttl_by_status_value_value_1 x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
+            Jsont.int (fun x -> Int x);
+        ]
+    in
+    let enc = function
+      | Cache_ttl_by_status_value_value_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Cache_ttl_by_status_value_value_1.jsont x
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Cache_ttl_by_status_value_value" ~dec ~enc Jsont.json
 end
 
 module Cache_ttl_by_status = struct

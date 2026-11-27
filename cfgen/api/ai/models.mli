@@ -8,10 +8,34 @@
 
 (** {1 Types} *)
 
+(** An alternative of {!List_response.t}. *)
+module List_response_1 : sig
+  type t = {
+    errors : Jsont.json list;
+    messages : string list;
+    result : Jsont.json list;
+    success : bool;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Marketplace-format response. See https://openrouter.ai/docs/guides/get-started/for-providers. *)
+module List_response_2 : sig
+  type t = { data : Jsont.json list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_response : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"errors":{"type":"array","items":{"type":"object"}},"messages":{"type":"array","items":{"type":"string"}},"result":{"type":"array","items":{"type":"object"}},"success":{"type":"boolean"}},"required":["success","result","errors","messages"],"type":"object"}], [{"description":"Marketplace-format response. See https://openrouter.ai/docs/guides/get-started/for-providers.","properties":{"data":{"type":"array","items":{"type":"object"}}},"required":["data"],"type":"object"}]. *)
+  type t =
+    | List_response_1 of List_response_1.t
+    | List_response_2 of List_response_2.t
+        (** Marketplace-format response. See https://openrouter.ai/docs/guides/get-started/for-providers. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

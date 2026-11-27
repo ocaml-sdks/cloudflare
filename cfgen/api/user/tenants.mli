@@ -35,7 +35,7 @@ end
 (** Type of the [value] member of {!User_tenant_allocation.t}. *)
 module User_tenant_allocation_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"boolean"}], [{"type":"number"}], [{"type":"string"}], [{"additionalProperties":true,"nullable":true,"type":"object"}], [{"items":{"$ref":"#/components/schemas/organizations_UserTenantAllocationValue"},"type":"array"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

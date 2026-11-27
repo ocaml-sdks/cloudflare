@@ -2,30 +2,124 @@
 
 [@@@warning "-30"]
 
-module Package_response_collection = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module List_direction = struct
-  type t = Asc | Desc | Other of string
-
-  let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
-  let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
+module Messages_item = struct
+  type t = { code : int; message : string }
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.Object.map ~kind:"Messages_item" (fun code message ->
+        { code; message })
+    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module List_match = struct
-  type t = Any | All | Other of string
-
-  let of_string = function "any" -> Any | "all" -> All | s -> Other s
-  let to_string = function Any -> "any" | All -> "all" | Other s -> s
+module Result_info = struct
+  type t = {
+    count : float option;
+    page : float option;
+    per_page : float option;
+    total_count : float option;
+  }
 
   let jsont =
-    Jsont.map ~kind:"List_match" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.Object.map ~kind:"Result_info" (fun count page per_page total_count ->
+        { count; page; per_page; total_count })
+    |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.count)
+    |> Jsont.Object.mem "page" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.page)
+    |> Jsont.Object.mem "per_page" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.per_page)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.number)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.total_count)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Api_response_collection = struct
+  type t = {
+    errors : Messages_item.t list;
+    messages : Messages_item.t list;
+    result : Jsont.json list option;
+    success : bool;
+    result_info : Result_info.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Api_response_collection"
+      (fun errors messages result success result_info ->
+        { errors; messages; result; success; result_info })
+    |> Jsont.Object.mem "errors"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "messages"
+         (Cloudflare_runtime.lenient [] (Jsont.list Messages_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.messages)
+    |> Jsont.Object.mem "result"
+         (Jsont.option (Jsont.list Jsont.json))
+         ~dec_absent:None
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "result_info" (Jsont.option Result_info.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.result_info)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Detection_mode = struct
+  type t = Anomaly | Traditional | Other of string
+
+  let of_string = function
+    | "anomaly" -> Anomaly
+    | "traditional" -> Traditional
+    | s -> Other s
+
+  let to_string = function
+    | Anomaly -> "anomaly"
+    | Traditional -> "traditional"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Detection_mode" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Package_definition = struct
+  type t = {
+    description : string;
+    detection_mode : Detection_mode.t;
+    id : string;
+    name : string;
+    status : string option;
+    zone_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Package_definition"
+      (fun description detection_mode id name status zone_id ->
+        { description; detection_mode; id; name; status; zone_id })
+    |> Jsont.Object.mem "description"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "detection_mode" Detection_mode.jsont
+         ~enc:(fun (r : t) -> r.detection_mode)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.status)
+    |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Action_mode = struct
@@ -66,24 +160,6 @@ module Sensitivity = struct
 
   let jsont =
     Jsont.map ~kind:"Sensitivity" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Edit_body = struct
-  type t = {
-    action_mode : Action_mode.t option;
-    sensitivity : Sensitivity.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Edit_body" (fun action_mode sensitivity ->
-        { action_mode; sensitivity })
-    |> Jsont.Object.mem "action_mode" (Jsont.option Action_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.action_mode)
-    |> Jsont.Object.mem "sensitivity" (Jsont.option Sensitivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sensitivity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Anomaly_package = struct
@@ -139,6 +215,150 @@ module Anomaly_package = struct
         r.action_mode)
     |> Jsont.Object.mem "sensitivity" Sensitivity.jsont ~enc:(fun (r : t) ->
         r.sensitivity)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Package = struct
+  type t =
+    | Package_definition of Package_definition.t
+    | Anomaly_package of Anomaly_package.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "detection_mode";
+                   "id";
+                   "name";
+                   "status";
+                   "zone_id";
+                 ],
+                 [ "id"; "name"; "description"; "detection_mode"; "zone_id" ] ))
+            Package_definition.jsont
+            (fun x -> Package_definition x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "description";
+                   "detection_mode";
+                   "id";
+                   "name";
+                   "status";
+                   "zone_id";
+                   "action_mode";
+                   "sensitivity";
+                 ],
+                 [
+                   "id";
+                   "name";
+                   "description";
+                   "zone_id";
+                   "detection_mode";
+                   "sensitivity";
+                   "action_mode";
+                 ] ))
+            Anomaly_package.jsont
+            (fun x -> Anomaly_package x);
+        ]
+    in
+    let enc = function
+      | Package_definition x ->
+          Cloudflare_runtime.Untagged.encode Package_definition.jsont x
+      | Anomaly_package x ->
+          Cloudflare_runtime.Untagged.encode Anomaly_package.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Package" ~dec ~enc Jsont.json
+end
+
+module Package_response_collection_2 = struct
+  type t = { result : Package.t list option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Package_response_collection_2" (fun result ->
+        { result })
+    |> Jsont.Object.mem "result"
+         (Jsont.option (Jsont.list Package.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Package_response_collection = struct
+  type t =
+    | Api_response_collection of Api_response_collection.t
+    | Package_response_collection_2 of Package_response_collection_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "errors"; "messages"; "result"; "success"; "result_info" ],
+                 [ "success"; "errors"; "messages"; "result" ] ))
+            Api_response_collection.jsont
+            (fun x -> Api_response_collection x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "result" ], []))
+            Package_response_collection_2.jsont
+            (fun x -> Package_response_collection_2 x);
+        ]
+    in
+    let enc = function
+      | Api_response_collection x ->
+          Cloudflare_runtime.Untagged.encode Api_response_collection.jsont x
+      | Package_response_collection_2 x ->
+          Cloudflare_runtime.Untagged.encode Package_response_collection_2.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Package_response_collection" ~dec ~enc Jsont.json
+end
+
+module List_direction = struct
+  type t = Asc | Desc | Other of string
+
+  let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
+  let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_match = struct
+  type t = Any | All | Other of string
+
+  let of_string = function "any" -> Any | "all" -> All | s -> Other s
+  let to_string = function Any -> "any" | All -> "all" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_match" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Edit_body = struct
+  type t = {
+    action_mode : Action_mode.t option;
+    sensitivity : Sensitivity.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Edit_body" (fun action_mode sensitivity ->
+        { action_mode; sensitivity })
+    |> Jsont.Object.mem "action_mode" (Jsont.option Action_mode.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.action_mode)
+    |> Jsont.Object.mem "sensitivity" (Jsont.option Sensitivity.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.sensitivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

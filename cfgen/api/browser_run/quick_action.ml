@@ -2,22 +2,109 @@
 
 [@@@warning "-30"]
 
-module Accessibility_tree_body = struct
-  type t = Jsont.json
+module Accessibility_tree_body_1 = struct
+  type t = { html : string option; url : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Accessibility_tree_body_1" (fun html url ->
+        { html; url })
+    |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.html)
+    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Accessibility_tree_body_2 = struct
+  type t = { html : string; url : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Accessibility_tree_body_2" (fun html url ->
+        { html; url })
+    |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Accessibility_tree_body = struct
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Accessibility_tree_body" ~dec ~enc Jsont.json
 end
 
 module Accessibility_tree_result_accessibility_tree_checked = struct
-  type t = Jsont.json
+  type t = Bool of bool | String of string | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "mixed" ]) Jsont.string
+            (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Accessibility_tree_result_accessibility_tree_checked" ~dec
+      ~enc Jsont.json
 end
 
 module Serialized_ax_node_value = struct
-  type t = Jsont.json
+  type t = String of string | Number of float | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Serialized_ax_node_value" ~dec ~enc Jsont.json
 end
 
 module Serialized_ax_node = struct
@@ -365,33 +452,158 @@ module Accessibility_tree_result = struct
 end
 
 module Content_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Content_body" ~dec ~enc Jsont.json
 end
 
 module Json_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Json_body" ~dec ~enc Jsont.json
 end
 
 module Links_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Links_body" ~dec ~enc Jsont.json
 end
 
 module Pdf_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Pdf_body" ~dec ~enc Jsont.json
 end
 
 module Scrape_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Scrape_body" ~dec ~enc Jsont.json
 end
 
 module Scrape_result_item_results_attributes_item = struct
@@ -456,21 +668,87 @@ module Scrape_result_item = struct
 end
 
 module Screenshot_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Screenshot_body" ~dec ~enc Jsont.json
 end
 
 module Snapshot_body = struct
-  type t = Jsont.json
+  type t =
+    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
+    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
+            Accessibility_tree_body_1.jsont
+            (fun x -> Accessibility_tree_body_1 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
+            Accessibility_tree_body_2.jsont
+            (fun x -> Accessibility_tree_body_2 x);
+        ]
+    in
+    let enc = function
+      | Accessibility_tree_body_1 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_1.jsont x
+      | Accessibility_tree_body_2 x ->
+          Cloudflare_runtime.Untagged.encode Accessibility_tree_body_2.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Snapshot_body" ~dec ~enc Jsont.json
 end
 
 module Snapshot_result_json = struct
-  type t = Jsont.json
+  type t = Json of Jsont.json | List of Jsont.json list | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list Jsont.json) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.json) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Snapshot_result_json" ~dec ~enc Jsont.json
 end
 
 module Snapshot_result_scrape_item_results_item_attributes_item = struct

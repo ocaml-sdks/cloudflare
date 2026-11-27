@@ -167,10 +167,71 @@ module Create_single_rule_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Position = struct
-  type t = Jsont.json
+module Index = struct
+  type t = { index : int }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Index" (fun index -> { index })
+    |> Jsont.Object.mem "index" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Before = struct
+  type t = { before : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Before" (fun before -> { before })
+    |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.before)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module After = struct
+  type t = { after : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"After" (fun after -> { after })
+    |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.after)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Position = struct
+  type t =
+    | Index of Index.t
+    | Before of Before.t
+    | After of After.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "index" ], [ "index" ]))
+            Index.jsont
+            (fun x -> Index x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "before" ], []))
+            Before.jsont
+            (fun x -> Before x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "after" ], []))
+            After.jsont
+            (fun x -> After x);
+        ]
+    in
+    let enc = function
+      | Index x -> Cloudflare_runtime.Untagged.encode Index.jsont x
+      | Before x -> Cloudflare_runtime.Untagged.encode Before.jsont x
+      | After x -> Cloudflare_runtime.Untagged.encode After.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Position" ~dec ~enc Jsont.json
 end
 
 module Bulk_edit_body_item = struct

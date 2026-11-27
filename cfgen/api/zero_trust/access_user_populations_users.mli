@@ -100,10 +100,22 @@ module Scim_patch_request_operations_item_op : sig
   (** JSON codec. *)
 end
 
+module Scim_patch_request_operations_item_value_4_item : sig
+  type t =
+    | String of string
+    | Bool of bool
+    | Number of float
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [value] member of {!Scim_patch_request_operations_item.t}. *)
 module Scim_patch_request_operations_item_value : sig
   type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"string"}], [{"type":"number"}], [{"type":"boolean"}], [{"items":{"oneOf":[{"type":"string"},{"type":"boolean"},{"type":"number"},{"type":"object"}]},"type":"array"}], [{"additionalProperties":true,"type":"object"}]. *)
+  (** Not typed by these bindings: one of [any JSON value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

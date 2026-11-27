@@ -597,10 +597,78 @@ module Custom_profile = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Entry_of_new_profile = struct
-  type t = Jsont.json
+module New_custom_entry = struct
+  type t = {
+    description : string option;
+    enabled : bool;
+    name : string;
+    pattern : Pattern.t;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"New_custom_entry"
+      (fun description enabled name pattern ->
+        { description; enabled; name; pattern })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "pattern" Pattern.jsont ~enc:(fun (r : t) -> r.pattern)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module New_word_list_entry = struct
+  type t = { enabled : bool; name : string; words : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"New_word_list_entry" (fun enabled name words ->
+        { enabled; name; words })
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "words"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.words)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Entry_of_new_profile = struct
+  type t =
+    | New_custom_entry of New_custom_entry.t
+    | New_word_list_entry of New_word_list_entry.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "description"; "enabled"; "name"; "pattern" ],
+                 [ "name"; "pattern"; "enabled" ] ))
+            New_custom_entry.jsont
+            (fun x -> New_custom_entry x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "enabled"; "name"; "words" ], [ "name"; "words"; "enabled" ]))
+            New_word_list_entry.jsont
+            (fun x -> New_word_list_entry x);
+        ]
+    in
+    let enc = function
+      | New_custom_entry x ->
+          Cloudflare_runtime.Untagged.encode New_custom_entry.jsont x
+      | New_word_list_entry x ->
+          Cloudflare_runtime.Untagged.encode New_word_list_entry.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Entry_of_new_profile" ~dec ~enc Jsont.json
 end
 
 module New_shared_entry = struct
@@ -989,10 +1057,65 @@ module Profile = struct
     |> Jsont.Object.finish
 end
 
-module Profile_entry_update = struct
-  type t = Jsont.json
+module New_custom_entry_with_id = struct
+  type t = {
+    description : string option;
+    enabled : bool;
+    name : string;
+    pattern : Pattern.t;
+    entry_id : string;
+  }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"New_custom_entry_with_id"
+      (fun description enabled name pattern entry_id ->
+        { description; enabled; name; pattern; entry_id })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.description)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "pattern" Pattern.jsont ~enc:(fun (r : t) -> r.pattern)
+    |> Jsont.Object.mem "entry_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.entry_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Profile_entry_update = struct
+  type t =
+    | New_custom_entry_with_id of New_custom_entry_with_id.t
+    | New_custom_entry of New_custom_entry.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "description"; "enabled"; "name"; "pattern"; "entry_id" ],
+                 [ "name"; "pattern"; "enabled"; "entry_id" ] ))
+            New_custom_entry_with_id.jsont
+            (fun x -> New_custom_entry_with_id x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "description"; "enabled"; "name"; "pattern" ],
+                 [ "name"; "pattern"; "enabled" ] ))
+            New_custom_entry.jsont
+            (fun x -> New_custom_entry x);
+        ]
+    in
+    let enc = function
+      | New_custom_entry_with_id x ->
+          Cloudflare_runtime.Untagged.encode New_custom_entry_with_id.jsont x
+      | New_custom_entry x ->
+          Cloudflare_runtime.Untagged.encode New_custom_entry.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Profile_entry_update" ~dec ~enc Jsont.json
 end
 
 module Shared_entry_update = struct

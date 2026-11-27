@@ -8,9 +8,51 @@
 
 (** {1 Types} *)
 
+(** Used when [setting_id] is [min_tls_version]. The minimum TLS version. *)
+module Value_2 : sig
+  type t =
+    | M1_0
+    | M1_1
+    | M1_2
+    | M1_3
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Used when [setting_id] is [http2]. Whether HTTP/2 is enabled. *)
+module Value_3 : sig
+  type t =
+    | On
+    | Off
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module Value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"description":"Used when `setting_id` is `ciphers`. An array of allowed cipher suite strings.","example":["ECDHE-RSA-AES128-GCM-SHA256","AES128-GCM-SHA256"],"items":{"type":"string"},"type":"array","x-auditable":true}], [{"description":"Used when `setting_id` is `min_tls_version`. The minimum TLS version.","enum":["1.0","1.1","1.2","1.3"],"example":"1.2","type":"string","x-auditable":true}], [{"description":"Used when `setting_id` is `http2`. Whether HTTP/2 is enabled.","enum":["on","off"],"example":"on","type":"string","x-auditable":true}]. *)
+  type t =
+    | List of string list
+        (** Used when [setting_id] is [ciphers]. An array of allowed cipher suite strings. *)
+    | Value_2 of Value_2.t
+        (** Used when [setting_id] is [min_tls_version]. The minimum TLS version. *)
+    | Value_3 of Value_3.t
+        (** Used when [setting_id] is [http2]. Whether HTTP/2 is enabled. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

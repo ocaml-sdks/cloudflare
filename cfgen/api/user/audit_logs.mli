@@ -8,10 +8,175 @@
 
 (** {1 Types} *)
 
+(** Type of the [errors] member of {!Audit_logs_response_collection_1.t}. *)
+module Messages_item : sig
+  type t = { code : int; message : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [action] member of {!Audit_logs.t}. *)
+module Audit_logs_action : sig
+  type t = {
+    result : bool option;
+        (** A boolean that indicates if the action attempted was successful.
+
+Example: [true]. *)
+    type_ : string option;
+        (** A short string that describes the action that was performed.
+
+Example: [change_setting]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The type of actor, whether a User, Cloudflare Admin, or an Automated System. *)
+module Audit_logs_actor_type : sig
+  type t =
+    | User
+    | Admin
+    | Cloudflare
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [actor] member of {!Audit_logs.t}. *)
+module Audit_logs_actor : sig
+  type t = {
+    email : string option;
+        (** The email of the user that performed the action.
+
+Example: [michelle@example.com]. *)
+    id : string option;
+        (** The ID of the actor that performed the action. If a user performed the action, this will be their User ID.
+
+Example: [f6b5de0326bb5182b8a4840ee01ec774]. *)
+    ip : string option;
+        (** The IP address of the request that performed the action.
+
+Example: [198.41.129.166]. *)
+    type_ : Audit_logs_actor_type.t option;
+        (** The type of actor, whether a User, Cloudflare Admin, or an Automated System.
+
+Example: [user]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [owner] member of {!Audit_logs.t}. *)
+module Audit_logs_owner : sig
+  type t = {
+    id : string option;
+        (** Identifier
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [resource] member of {!Audit_logs.t}. *)
+module Audit_logs_resource : sig
+  type t = {
+    id : string option;
+        (** An identifier for the resource that was affected by the action.
+
+Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
+    type_ : string option;
+        (** A short string that describes the resource that was affected by the action.
+
+Example: [zone]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [result] member of {!Audit_logs_response_collection_1.t}. *)
+module Audit_logs : sig
+  type t = {
+    action : Audit_logs_action.t option;
+    actor : Audit_logs_actor.t option;
+    id : string option;
+        (** A string that uniquely identifies the audit log.
+
+Example: [d5b0f326-1232-4452-8858-1089bd7168ef]. *)
+    interface : string option;  (** The source of the event.
+
+Example: [API]. *)
+    metadata : Jsont.json option;
+        [@ocaml.doc
+          "An object which can lend more context to the action being logged. \
+           This is a flexible value and varies between different actions.\n\n\
+           Example: \
+           [{\"name\":\"security_level\",\"type\":\"firewall\",\"value\":\"high\",\"zone_name\":\"example.com\"}]."]
+    new_value : string option;
+        (** The new value of the resource that was modified.
+
+Example: [low]. *)
+    old_value : string option;
+        (** The value of the resource before it was modified.
+
+Example: [high]. *)
+    owner : Audit_logs_owner.t option;
+    resource : Audit_logs_resource.t option;
+    when_ : string option;
+        (** A UTC RFC3339 timestamp that specifies when the action being logged occured.
+
+Example: [2017-04-26T17:31:07Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Audit_logs_response_collection.t}. *)
+module Audit_logs_response_collection_1 : sig
+  type t = {
+    errors : Messages_item.t list option;  (** Example: [[]]. *)
+    messages : Messages_item.t list option;  (** Example: [[]]. *)
+    result : Audit_logs.t list option;
+    success : bool option;  (** Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Audit_logs_response_collection.t}. *)
+module Api_response_common : sig
+  type t = {
+    errors : Messages_item.t list;  (** Example: [[]]. *)
+    messages : Messages_item.t list;  (** Example: [[]]. *)
+    success : bool;  (** Whether the API call was successful
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module Audit_logs_response_collection : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"errors":{"$ref":"#/components/schemas/aaa_messages"},"messages":{"$ref":"#/components/schemas/aaa_messages"},"result":{"type":"array","items":{"$ref":"#/components/schemas/aaa_audit-logs"}},"success":{"type":"boolean","example":true}},"type":"object"}], [api-response-common]. *)
+  type t =
+    | Audit_logs_response_collection_1 of Audit_logs_response_collection_1.t
+    | Api_response_common of Api_response_common.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

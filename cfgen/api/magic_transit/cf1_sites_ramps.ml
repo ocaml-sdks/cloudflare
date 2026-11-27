@@ -3,9 +3,44 @@
 [@@@warning "-30"]
 
 module Cf1_site_ramp = struct
-  type t = Jsont.json
+  type t =
+    | Json of Jsont.json
+    | Json_2 of Jsont.json
+    | Json_3 of Jsont.json
+    | Json_4 of Jsont.json
+    | Json_5 of Jsont.json
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+              Json_2 x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+              Json_3 x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+              Json_4 x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
+              Json_5 x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Json_3 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Json_4 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Json_5 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Cf1_site_ramp" ~dec ~enc Jsont.json
 end
 
 module Cf1_site_ramp_type = struct

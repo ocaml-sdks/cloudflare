@@ -50,8 +50,10 @@ end
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"nullable":true,"type":"object"}], [{"items":{"type":"object"},"type":"array"}]. *)
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -194,8 +194,10 @@ end
 
 (** Type of the [Tags] member of {!Cost_and_usage_data.t}. *)
 module Cost_and_usage_data_tags_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"type":"string"}], [{"enum":[true],"type":"boolean"}]. *)
+  type t =
+    | String of string
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

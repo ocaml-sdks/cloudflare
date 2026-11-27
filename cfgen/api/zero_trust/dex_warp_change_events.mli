@@ -8,10 +8,116 @@
 
 (** {1 Types} *)
 
+(** The state of the WARP toggle. *)
+module Warp_toggle_change_event_toggle : sig
+  type t =
+    | On
+    | Off
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Warp_toggle_change_event : sig
+  type t = {
+    account_name : string option;  (** The account name. *)
+    account_tag : string option;  (** The public account identifier. *)
+    device_id : string option;
+        (** The device ID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    device_registration : string option;
+        (** Deprecated: use registration_id. The device registration ID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415].
+
+{b Deprecated.} *)
+    hostname : string option;
+        (** The hostname of the machine the event is from. *)
+    registration_id : string option;
+        (** The device registration ID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    serial_number : string option;
+        (** The serial number of the machine the event is from. *)
+    timestamp : string option;
+        (** The event time.
+
+Example: [2023-10-11T00:00:00Z]. *)
+    toggle : Warp_toggle_change_event_toggle.t option;
+        (** The state of the WARP toggle. *)
+    user_email : string option;  (** Email tied to the device. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [from] member of {!Warp_config_change_event.t}. *)
+module Warp_config_details : sig
+  type t = {
+    account_name : string option;  (** The account name. *)
+    account_tag : string option;
+        (** The public account identifier.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    config_name : string option;  (** The name of the WARP configuration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!List_item.t}. *)
+module Warp_config_change_event : sig
+  type t = {
+    device_id : string option;
+        (** The device ID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    device_registration : string option;
+        (** Deprecated: use registration_id. The device registration ID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415].
+
+{b Deprecated.} *)
+    from : Warp_config_details.t option;
+        (** The details for the WARP configuration that was switched from. *)
+    hostname : string option;
+        (** The hostname of the machine the event is from. *)
+    registration_id : string option;
+        (** The device registration ID.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+    serial_number : string option;
+        (** The serial number of the machine the event is from. *)
+    timestamp : string option;
+        (** The event time.
+
+Example: [2023-10-11T00:00:00Z]. *)
+    to_ : Warp_config_details.t option;
+        (** The details for the WARP configuration that was switched to. *)
+    user_email : string option;  (** Email tied to the device. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module List_item : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [warp_toggle_change_event], [warp_config_change_event]. *)
+  type t =
+    | Warp_toggle_change_event of Warp_toggle_change_event.t
+    | Warp_config_change_event of Warp_config_change_event.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

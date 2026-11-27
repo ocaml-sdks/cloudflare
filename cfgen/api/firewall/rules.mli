@@ -52,10 +52,62 @@ module Products_item : sig
   (** JSON codec. *)
 end
 
+(** An alternative of {!Filter_rule_response_filter.t}. *)
+module Filter : sig
+  type t = {
+    description : string option;
+        (** An informative summary of the filter.
+
+Example: [Restrict access from these browsers on this address range.]. *)
+    expression : string option;
+        [@ocaml.doc
+          "The filter expression. For more information, refer to \
+           {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} \
+           Expressions}.\n\n\
+           Example: [(http.request.uri.path ~ \".*wp-login.php\" or \
+           http.request.uri.path ~ \".*xmlrpc.php\") and ip.addr ne \
+           172.16.22.155]."]
+    id : string option;
+        (** The unique identifier of the filter.
+
+Example: [372e67954025e0ba6aaa6d586b9e0b61]. *)
+    paused : bool option;
+        (** When true, indicates that the filter is currently paused.
+
+Example: [false]. *)
+    ref : string option;
+        (** A short reference tag. Allows you to select related filters.
+
+Example: [FIL-100]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Filter_rule_response_filter.t}. *)
+module Deleted_filter : sig
+  type t = {
+    deleted : bool;
+        (** When true, indicates that the firewall rule was deleted.
+
+Example: [true]. *)
+    id : string;
+        (** The unique identifier of the filter.
+
+Example: [372e67954025e0ba6aaa6d586b9e0b61]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [filter] member of {!Filter_rule_response.t}. *)
 module Filter_rule_response_filter : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [filter], [deleted-filter]. *)
+  type t =
+    | Filter of Filter.t
+    | Deleted_filter of Deleted_filter.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -96,43 +148,96 @@ Example: [MIR-31]. *)
   (** JSON codec. *)
 end
 
-(** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
-module Action : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"properties":{"mode":{"$ref":"#/components/schemas/firewall_mode"},"response":{"$ref":"#/components/schemas/firewall_custom_response"},"timeout":{"$ref":"#/components/schemas/firewall_timeout"}},"type":"object"}]. *)
+(** The action to perform. *)
+module Mode : sig
+  type t =
+    | Simulate
+    | Ban
+    | Challenge
+    | Js_challenge
+    | Managed_challenge
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Type of the [filter] member of {!Create_body.t}. *)
-module Filter : sig
+(** An alternative of {!Custom_response.t}. *)
+module Custom_response_1 : sig
   type t = {
-    description : string option;
-        (** An informative summary of the filter.
+    body : string option;
+        (** The response body to return. The value must conform to the configured content type.
 
-Example: [Restrict access from these browsers on this address range.]. *)
-    expression : string option;
-        [@ocaml.doc
-          "The filter expression. For more information, refer to \
-           {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} \
-           Expressions}.\n\n\
-           Example: [(http.request.uri.path ~ \".*wp-login.php\" or \
-           http.request.uri.path ~ \".*xmlrpc.php\") and ip.addr ne \
-           172.16.22.155]."]
-    id : string option;
-        (** The unique identifier of the filter.
+Example: [<error>This request has been rate-limited.</error>]. *)
+    content_type : string option;
+        (** The content type of the body. Must be one of the following: [text/plain], [text/xml], or [application/json].
 
-Example: [372e67954025e0ba6aaa6d586b9e0b61]. *)
-    paused : bool option;
-        (** When true, indicates that the filter is currently paused.
-
-Example: [false]. *)
-    ref : string option;
-        (** A short reference tag. Allows you to select related filters.
-
-Example: [FIL-100]. *)
+Example: [text/xml]. *)
   }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Custom_response : sig
+  type t =
+    | Custom_response_1 of Custom_response_1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "A custom content type and reponse to return when the threshold is exceeded. \
+   The custom response configured in this object will override the custom \
+   error for the zone. This object is optional. Notes: If you omit this \
+   object, Cloudflare will use the default HTML error page. If \"mode\" is \
+   \"challenge\", \"managed_challenge\", or \"js_challenge\", Cloudflare will \
+   use the zone challenge pages and you should not provide the \"response\" \
+   object."]
+
+(** An alternative of {!Action.t}. *)
+module Action_1 : sig
+  type t = {
+    mode : Mode.t option;  (** The action to perform.
+
+Example: [challenge]. *)
+    response : Custom_response.t option;
+        [@ocaml.doc
+          "A custom content type and reponse to return when the threshold is \
+           exceeded. The custom response configured in this object will \
+           override the custom error for the zone. This object is optional. \
+           Notes: If you omit this object, Cloudflare will use the default \
+           HTML error page. If \"mode\" is \"challenge\", \
+           \"managed_challenge\", or \"js_challenge\", Cloudflare will use the \
+           zone challenge pages and you should not provide the \"response\" \
+           object."]
+    timeout : float option;
+        [@ocaml.doc
+          "The time in seconds during which Cloudflare will perform the \
+           mitigation action. Must be an integer value greater than or equal \
+           to the period. Notes: If \"mode\" is \"challenge\", \
+           \"managed_challenge\", or \"js_challenge\", Cloudflare will use the \
+           zone's Challenge Passage time and you should not provide this \
+           value.\n\n\
+           Example: [86400]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
+module Action : sig
+  type t =
+    | Action_1 of Action_1.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

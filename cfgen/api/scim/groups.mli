@@ -194,8 +194,10 @@ end
 
 (** The value(s) for the operation. For member add/replace operations, an array of member value objects. For [displayName] or [externalId] updates, a string value. *)
 module Scim_group_patch_operation_value : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [{"items":{"$ref":"#/components/schemas/iam_scim_group_patch_member_value"},"type":"array"}], [{"type":"string"}]. *)
+  type t =
+    | List of Scim_group_patch_member_value.t list
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

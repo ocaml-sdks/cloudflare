@@ -126,10 +126,44 @@ module Application_constraints = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Application_durable_objects_configuration = struct
-  type t = Jsont.json
+module Durable_objects_configuration_namespace_id = struct
+  type t = { namespace_id : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_objects_configuration_namespace_id"
+      (fun namespace_id -> { namespace_id })
+    |> Jsont.Object.mem "namespace_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.namespace_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Application_durable_objects_configuration = struct
+  type t =
+    | Durable_objects_configuration_namespace_id of
+        Durable_objects_configuration_namespace_id.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "namespace_id" ], [ "namespace_id" ]))
+            Durable_objects_configuration_namespace_id.jsont
+            (fun x -> Durable_objects_configuration_namespace_id x);
+        ]
+    in
+    let enc = function
+      | Durable_objects_configuration_namespace_id x ->
+          Cloudflare_runtime.Untagged.encode
+            Durable_objects_configuration_namespace_id.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Application_durable_objects_configuration" ~dec ~enc
+      Jsont.json
 end
 
 module Event_name = struct
@@ -472,18 +506,6 @@ module Durable_object_application_constraints = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Durable_objects_configuration_namespace_id = struct
-  type t = { namespace_id : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Durable_objects_configuration_namespace_id"
-      (fun namespace_id -> { namespace_id })
-    |> Jsont.Object.mem "namespace_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.namespace_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
 module Durable_object_application_health_instances = struct
   type t = { active : int; starting : int }
 
@@ -636,10 +658,56 @@ module Containers_application_response = struct
     |> Jsont.Object.finish
 end
 
-module Durable_objects_configuration = struct
-  type t = Jsont.json
+module Durable_objects_configuration_script_and_class = struct
+  type t = { class_name : string; script_name : string }
 
-  let jsont = Jsont.json
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_objects_configuration_script_and_class"
+      (fun class_name script_name -> { class_name; script_name })
+    |> Jsont.Object.mem "class_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.class_name)
+    |> Jsont.Object.mem "script_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.script_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Durable_objects_configuration = struct
+  type t =
+    | Durable_objects_configuration_namespace_id of
+        Durable_objects_configuration_namespace_id.t
+    | Durable_objects_configuration_script_and_class of
+        Durable_objects_configuration_script_and_class.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "namespace_id" ], [ "namespace_id" ]))
+            Durable_objects_configuration_namespace_id.jsont
+            (fun x -> Durable_objects_configuration_namespace_id x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "class_name"; "script_name" ], [ "script_name"; "class_name" ]))
+            Durable_objects_configuration_script_and_class.jsont
+            (fun x -> Durable_objects_configuration_script_and_class x);
+        ]
+    in
+    let enc = function
+      | Durable_objects_configuration_namespace_id x ->
+          Cloudflare_runtime.Untagged.encode
+            Durable_objects_configuration_namespace_id.jsont x
+      | Durable_objects_configuration_script_and_class x ->
+          Cloudflare_runtime.Untagged.encode
+            Durable_objects_configuration_script_and_class.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Durable_objects_configuration" ~dec ~enc Jsont.json
 end
 
 module Containers_create_scheduled_application_request = struct
