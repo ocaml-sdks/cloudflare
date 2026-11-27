@@ -1,0 +1,7 @@
+name = "cfgen-stream-check"
+main = "../../_build/default/examples/stream_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "cfgen-stream-check"

@@ -35,6 +35,7 @@ module Request : sig
   val query : request -> string -> string option
   val header : request -> string -> string option
   val body : request -> string Lwt.t  (** The body, as bytes. *)
+  val body_stream : request -> Cloudflare_stream.t option  (** The body, as a stream ([None] if no body). *)
   val json : 'a Jsont.t -> request -> 'a Lwt.t  (** Fails with [Failure] if undecodable. *)
 end
 
@@ -46,6 +47,9 @@ module Response : sig
   (** [Content-Type: text/plain; charset=utf-8]. *)
 
   val json : ?status:int -> ?headers:(string * string) list -> 'a Jsont.t -> 'a -> response
+
+  val stream : ?status:int -> ?headers:(string * string) list -> Cloudflare_stream.t -> response
+  (** A streamed body: sent as it is read, not held in memory. *)
 end
 
 val var : env -> string -> string option

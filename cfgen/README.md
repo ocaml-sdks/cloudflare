@@ -66,6 +66,28 @@ dune build --root wholespec @out/doc-private   # odoc for the whole spec
   - Checked in local workerd, js and wasm (`examples/kv_check`): the
     routes, a JSON response, an exception answered with a 500, `waitUntil`,
     and a cron trigger.
+  - **Checked on Cloudflare's edge** (2026-11-27), with `kv_check` deployed
+    as wasm (117 KiB gzipped, 21 ms startup) and then as js (75 KiB, 14 ms
+    startup) against the real namespace. The routes, `waitUntil`, and the
+    KV scenario through the binding and through REST all behave as locally.
+    One edge-only difference: right after deleting, the binding's `list`
+    still shows the keys (list results are cached; eventual consistency),
+    while `get` sees the deletion.
+    A cron trigger (`* * * * *`) runs the OCaml `scheduled` handler
+    (`wrangler tail` shows `outcome: ok`). Its KV write took a few minutes
+    to become visible from another location.
+  - **Streaming bodies:** `Cloudflare_stream` (cfgen.stream) wraps JS
+    `ReadableStream`s with Lwt: `iter`, `fold`, `to_string`, and
+    `of_chunks` for streams produced by OCaml. Also
+    `Request.body_stream`, `Response.stream`, and
+    `R2_binding.get_stream` / `put_stream ?length` (R2 needs a length;
+    OCaml-produced streams go through `FixedLengthStream`).
+    `examples/stream_check` checks the following locally (25 MB, js and
+    wasm) and on the edge with real R2 (10 MB):
+    - a request body streamed into R2 and the object streamed back,
+      byte-identical;
+    - the object read chunk by chunk in OCaml (Adler-32 matches);
+    - an OCaml-generated stream stored into R2 and served as a response.
 - `services/kv/`: **Workers KV with one interface, `Cloudflare_kv.S`**
   (`get`, `get_with_metadata`, `put`, `delete`, `list`), and two
   implementations:

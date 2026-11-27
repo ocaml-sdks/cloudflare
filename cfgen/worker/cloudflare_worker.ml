@@ -36,6 +36,10 @@ module Request = struct
   let header (r : request) k = Option.map Js.to_string (Js.Opt.to_option (r##.headers##get (Js.string k)))
   let body (r : request) = Lwt.map Typed_array.String.of_arrayBuffer (Promise.to_lwt r##arrayBuffer)
 
+  let body_stream (r : request) =
+    let b = Js.Unsafe.get r "body" in
+    if Js.Unsafe.equals b Js.null then None else Some (Cloudflare_stream.of_any b)
+
   let json codec r =
     Lwt.map
       (fun s -> match Jsont_bytesrw.decode_string codec s with Ok v -> v | Error e -> failwith e)
@@ -50,6 +54,12 @@ module Response = struct
     new%js Fetch.response_with_init
       (Js.Unsafe.inject (Typed_array.Bytes.to_uint8Array (Bytes.of_string body)))
       init
+
+  let stream ?status ?(headers = []) s =
+    let init = Fetch.empty_response_init () in
+    Option.iter (fun st -> init##.status := st) status;
+    init##.headers := Fetch.headers_of_list headers;
+    new%js Fetch.response_with_init (Cloudflare_stream.to_any s) init
 
   let with_type ct headers = if List.mem_assoc "content-type" (List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers) then headers else ("Content-Type", ct) :: headers
   let text ?status ?(headers = []) s = make ?status ~headers:(with_type "text/plain; charset=utf-8" headers) s

@@ -1,0 +1,18 @@
+; Streaming bodies (requests, responses, R2) in a Worker.
+(executable
+ (name worker)
+ (modules worker env)
+ (modes js wasm)
+ (libraries r2_binding cloudflare_stream cloudflare_worker cloudflare_lwt_js lwt)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.js dist-js)))

@@ -52,6 +52,22 @@ let put_body s = Js.Unsafe.inject (Typed_array.Bytes.to_uint8Array (Bytes.of_str
 let put ?content_type b k v =
   call b "put" [| key k; put_body v; put_options ?content_type () |] (fun _ -> Lwt.return ())
 
+let get_stream b k =
+  call b "get" [| key k |] (fun o ->
+      Lwt.return (if absent o then None else Some (info o, Cloudflare_stream.of_any (Js.Unsafe.get o "body"))))
+
+(* A stream of unknown length goes through a FixedLengthStream. *)
+let put_stream ?content_type ?length b k s =
+  let body =
+    match length with
+    | None -> Cloudflare_stream.to_any s
+    | Some n ->
+        let fixed = Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "FixedLengthStream") [| Js.Unsafe.inject (Js.number_of_float n) |] in
+        ignore (Js.Unsafe.meth_call (Cloudflare_stream.to_any s) "pipeTo" [| Js.Unsafe.get fixed "writable" |]);
+        Js.Unsafe.get fixed "readable"
+  in
+  call b "put" [| key k; body; put_options ?content_type () |] (fun _ -> Lwt.return ())
+
 let put_with_metadata ?content_type ~custom_metadata b k v =
   call b "put" [| key k; put_body v; put_options ?content_type ~custom_metadata () |] (fun _ -> Lwt.return ())
 
