@@ -230,7 +230,7 @@ val put :
   ?expiration_ttl:float ->
   body:string ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  Jsont.json option Cloudflare_runtime.op
 (** Write a key-value pair with optional metadata.
 
 Writes a value under the specified key in the Workers KV namespace, creating the key-value pair or replacing its existing value, expiration, and metadata. Send the value as an [application/octet-stream] request body, or use [multipart/form-data] with a [value] part and an optional JSON [metadata] part. Use URL-encoding for special characters (for example, [:], [!], [%]) in the key name when constructing the request URL. If neither [expiration] nor [expiration_ttl] is specified, the key-value pair will not expire. If both are set, [expiration_ttl] takes precedence.
@@ -254,7 +254,7 @@ val delete :
   namespace_id:string ->
   account_id:string ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  Jsont.json option Cloudflare_runtime.op
 (** Delete a key-value pair.
 
 Deletes the specified key and its value from the Workers KV namespace. Use URL-encoding for special characters (for example, [:], [!], [%]) in the key name when constructing the request URL.

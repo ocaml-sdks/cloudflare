@@ -182,6 +182,10 @@ let to_http ?(base_url = base_url) ~auth (op : _ op) =
         | Error e -> invalid_arg ("Cloudflare_runtime.to_http: " ^ e))
     | Some (Raw_body { content_type; data }) -> (Some data, [ ("Content-Type", content_type) ])
   in
+  (* An explicit header (e.g. a Content-Type parameter) replaces the
+     default one. *)
+  let lower = List.map (fun (k, _) -> String.lowercase_ascii k) op.headers in
+  let content_type = List.filter (fun (k, _) -> not (List.mem (String.lowercase_ascii k) lower)) content_type in
   { meth; url = base_url ^ op.path ^ query; headers = auth_headers @ content_type @ op.headers; body }
 
 let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> string -> (a, error) result =

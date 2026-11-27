@@ -601,5 +601,6 @@ let delete ~zone_id () =
          [ "/zones/"; Cloudflare_runtime.path_segment (Fun.id zone_id) ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Delete_result.jsont))
+         (Cloudflare_runtime.result_jsont ~zero:None
+            (Jsont.option Delete_result.jsont)))
     ()

@@ -7,5 +7,9 @@
   "_r2_r2_object": "Object sizes as numbers (floats): sizes above 1 GiB do not fit a wasm_of_ocaml int.",
   "/components/schemas/r2_r2_object/properties/size": {
     "type": "number"
+  },
+  "_r2_r2_delete_object_result": "Deleting an R2 object that does not exist returns \"result\": null (observed 2026-11-27).",
+  "/components/schemas/r2_r2_delete_object_result": {
+    "nullable": true
   }
 }

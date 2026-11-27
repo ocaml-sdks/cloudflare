@@ -209,7 +209,7 @@ val delete :
   namespace_id:string ->
   account_id:string ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  Jsont.json option Cloudflare_runtime.op
 (** Delete a namespace.
 
 Deletes the specified Workers KV namespace and its stored key-value pairs from the account.

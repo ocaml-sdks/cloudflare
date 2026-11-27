@@ -97,7 +97,14 @@ dune build --root wholespec @out/doc-private   # odoc for the whole spec
     since sizes above 1 GiB don't fit a wasm_of_ocaml `int`.
 
   `examples/r2_check/check.ml` passes through the binding in local
-  workerd, under js and wasm.
+  workerd and through the REST API live (bucket `cfgen-r2-check`), natively
+  and inside a Worker, each under js and wasm.
+  - The live REST run found a spec mismatch: deleting an object that does
+    not exist returns `"result": null`. An override makes the result
+    nullable, so `R2_objects.delete` returns an option.
+  - It also found a runtime bug, now fixed: an explicit `Content-Type`
+    parameter was sent next to the raw body's default `Content-Type`, and
+    R2 stored the two joined.
 - `runtime/curl/`: `Cloudflare_curl`, native transport over libcurl
   (ezcurl), blocking, no concurrency library: `run`, `fold_pages`, `all`.
 - `runtime/brr/`: `Cloudflare_brr`, transport over JavaScript `fetch`

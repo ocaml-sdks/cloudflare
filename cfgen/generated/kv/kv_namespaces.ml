@@ -179,5 +179,6 @@ let delete ~namespace_id ~account_id () =
            Cloudflare_runtime.path_segment (Fun.id namespace_id);
          ])
     ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()

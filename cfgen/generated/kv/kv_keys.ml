@@ -234,7 +234,8 @@ let put ~key_name ~namespace_id ~account_id ?expiration ?expiration_ttl ~body ()
       (Cloudflare_runtime.Raw_body
          { content_type = "application/octet-stream"; data = body })
     ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
 
 let delete ~key_name ~namespace_id ~account_id () =
@@ -250,5 +251,6 @@ let delete ~key_name ~namespace_id ~account_id () =
            Cloudflare_runtime.path_segment (Fun.id key_name);
          ])
     ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()

@@ -328,5 +328,6 @@ let delete ~account_id ~bucket_name ~object_key ?cf_r2_jurisdiction () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont R2_delete_object_result.jsont))
+         (Cloudflare_runtime.result_jsont ~zero:None
+            (Jsont.option R2_delete_object_result.jsont)))
     ()

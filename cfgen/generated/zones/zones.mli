@@ -576,7 +576,8 @@ Edits a zone. Only one zone property can be changed at a time.
 
 @param zone_id Identifier *)
 
-val delete : zone_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
+val delete :
+  zone_id:string -> unit -> Delete_result.t option Cloudflare_runtime.op
 (** Delete Zone.
 
 Deletes an existing zone.

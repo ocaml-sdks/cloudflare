@@ -307,7 +307,7 @@ val delete :
   object_key:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   unit ->
-  R2_delete_object_result.t Cloudflare_runtime.op
+  R2_delete_object_result.t option Cloudflare_runtime.op
 (** Delete Object.
 
 Deletes an object from an R2 bucket.
