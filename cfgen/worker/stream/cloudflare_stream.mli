@@ -24,3 +24,17 @@ val of_chunks : (unit -> string option Lwt.t) -> t
     [next] ([None] ends the stream). *)
 
 val of_string : string -> t
+
+(** {1 Exceptions crossing into JavaScript}
+
+    An OCaml exception that reaches JavaScript as is (a rejection reason, a
+    stream error) is unreadable there: an array under js_of_ocaml, an opaque
+    [WebAssembly.Exception] under wasm_of_ocaml. *)
+
+val js_error_of_exn : exn -> Js_of_ocaml.Js.Unsafe.any
+(** A JavaScript [Error] for an OCaml exception: name ["OCamlException"],
+    message [Printexc.to_string e]. *)
+
+val promise_of_lwt : 'a Lwt.t -> Js_of_ocaml.Js.Unsafe.any
+(** A JavaScript promise for an Lwt thread, rejected with
+    {!js_error_of_exn} if the thread fails. *)

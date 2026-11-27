@@ -25,15 +25,32 @@ let iter f s = fold (fun () c -> f c) () s
 let to_string s =
   Lwt.map (fun l -> String.concat "" (List.rev l)) (fold (fun acc c -> Lwt.return (c :: acc)) [] s)
 
+let js_error_of_exn e =
+  let err =
+    Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "Error") [| Js.Unsafe.inject (Js.string (Printexc.to_string e)) |]
+  in
+  Js.Unsafe.set err "name" (Js.string "OCamlException");
+  err
+
+let promise_of_lwt t =
+  Promise.to_any
+    (Promise.make (fun ~resolve ~reject ->
+         Lwt.on_any t resolve (fun e -> reject (Promise.error_of_any (js_error_of_exn e)))))
+
 let of_chunks next =
   let pull controller =
-    Promise.to_any
-      (Promise.of_lwt
-         (Lwt.map
-            (function
-              | Some c -> ignore (Js.Unsafe.meth_call controller "enqueue" [| uint8array_of_string c |])
-              | None -> ignore (Js.Unsafe.meth_call controller "close" [||]))
-            (next ())))
+    (* A failing producer errors the stream, with a readable message. *)
+    promise_of_lwt
+      (Lwt.catch
+         (fun () ->
+           Lwt.map
+             (function
+               | Some c -> ignore (Js.Unsafe.meth_call controller "enqueue" [| uint8array_of_string c |])
+               | None -> ignore (Js.Unsafe.meth_call controller "close" [||]))
+             (next ()))
+         (fun e ->
+           ignore (Js.Unsafe.meth_call controller "error" [| js_error_of_exn e |]);
+           Lwt.return ()))
   in
   Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "ReadableStream")
     [| Js.Unsafe.inject (Js.Unsafe.obj [| ("pull", Js.Unsafe.inject (Js.wrap_callback pull)) |]) |]

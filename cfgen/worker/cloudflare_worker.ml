@@ -8,13 +8,16 @@ type ctx = Js.Unsafe.any
 
 let console_error msg = Console.console##error (Js.string msg)
 
-let wait_until (ctx : ctx) t =
-  let t =
-    Lwt.catch (fun () -> t) (fun e ->
-        console_error ("waitUntil: " ^ Printexc.to_string e);
-        Lwt.return ())
-  in
-  ignore (Js.Unsafe.meth_call ctx "waitUntil" [| Js.Unsafe.inject (Promise.to_any (Promise.of_lwt t)) |])
+(* Lwt threads become JS promises rejected with readable JS errors, never
+   with raw OCaml exceptions. *)
+let to_promise = Cloudflare_stream.promise_of_lwt
+
+let logged what t =
+  Lwt.catch (fun () -> t) (fun e ->
+      console_error (Printf.sprintf "Uncaught exception in %s: %s" what (Printexc.to_string e));
+      Lwt.fail e)
+
+let wait_until (ctx : ctx) t = ignore (Js.Unsafe.meth_call ctx "waitUntil" [| to_promise (logged "waitUntil" t) |])
 
 class type search_params = object
   method get : Js.js_string Js.t -> Js.js_string Js.t Js.opt Js.meth
@@ -76,8 +79,6 @@ let var (env : env) name =
 
 type scheduled_event = { cron : string; scheduled_time : float }
 
-let to_promise t = Promise.to_any (Promise.of_lwt t)
-
 let run ?fetch ?scheduled () =
   let handlers = ref [] in
   Option.iter
@@ -101,7 +102,7 @@ let run ?fetch ?scheduled () =
             scheduled_time = Js.float_of_number (Js.Unsafe.get controller "scheduledTime");
           }
         in
-        to_promise (f ev env ctx)
+        to_promise (logged "scheduled handler" (f ev env ctx))
       in
       handlers := ("scheduled", Js.Unsafe.inject (Js.wrap_callback handle)) :: !handlers)
     scheduled;

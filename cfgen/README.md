@@ -82,6 +82,17 @@ let () =
 - **`Cloudflare_stream`:** JS `ReadableStream`s with Lwt (`iter`, `fold`,
   `to_string`, `of_chunks`). Streams can be passed through without
   entering OCaml memory, e.g. from R2 to a response.
+- **Exceptions:** OCaml exceptions never reach JavaScript as raw OCaml
+  values. Raw, they are unreadable there: an array under js_of_ocaml, an
+  opaque `WebAssembly.Exception` under wasm_of_ocaml.
+  - They become JS `Error`s named `OCamlException`, with
+    `Printexc.to_string` as the message (`Cloudflare_stream.js_error_of_exn`,
+    `promise_of_lwt`).
+  - This is applied to handlers, `wait_until` and stream producers.
+  - `examples/exn_check` shows each case.
+  - An exception escaping a raw `Js.wrap_callback` is still opaque; fixing
+    that needs js_of_ocaml/wasm_of_ocaml (or `Promise.error_of_exn`) to
+    produce a JS `Error`.
 - **Effects mode:** use `--effects=double-translation` for wasm_of_ocaml
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
