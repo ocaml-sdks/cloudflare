@@ -204,6 +204,11 @@ All of these were run on 2026-11-27, with read-only or test resources
   - streaming with real R2 (10 MB).
 - **`dune test`:** fixture tests of decoding, encoding and request
   building.
+- **Zone settings, live** (`tools/zone_settings`, `tools/decode_items`):
+  all 56 settings of a real zone decode, a union of 67 tagged cases. One
+  needed an override (`proxy_read_timeout` comes as a string). 8 are not
+  in the spec and decode to `Other`: `ech`, `minify`, `mobile_redirect`,
+  `pq_keyex` and others.
 
 `bench/` compares jsont with yojson for decoding natively, in js_of_ocaml
 and in wasm_of_ocaml (`bench/RESULTS.md`). jsont is not faster inside
@@ -239,9 +244,10 @@ locations.
 
 ## Not done yet
 
-- **Live check of untagged unions:** `tools/zone_settings` decodes a
-  zone's settings, a union of about 60 cases, but needs a token with
-  "Zone Settings: Read".
+- **Unknown union tags keep their value only in the raw API response.** An
+  unknown tag decodes to `Other` with the object's other members, but the
+  tag value itself is lost. This is a limitation of jsont case objects; the
+  workaround would be to decode through `Jsont.json` first, at some cost.
 - **Streaming on the REST side**, natively.
 - **Queues**, and the `queue` handler.
 - **Worker-only APIs:** Durable Objects (they need JS class exports),

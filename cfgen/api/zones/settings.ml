@@ -1176,11 +1176,33 @@ module Privacy_pass = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Proxy_read_timeout_value = struct
+  type t = Number of float | String of string | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Proxy_read_timeout_value" ~dec ~enc Jsont.json
+end
+
 module Proxy_read_timeout = struct
   type t = {
     editable : bool option;
     modified_on : string option;
-    value : float;
+    value : Proxy_read_timeout_value.t;
   }
 
   let jsont =
@@ -1191,8 +1213,8 @@ module Proxy_read_timeout = struct
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.modified_on)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.mem "value" Proxy_read_timeout_value.jsont
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3917,6 +3939,7 @@ module Setting_value = struct
     | Pre_render_value of Pre_render_value.t
     | Privacy_pass_value of Privacy_pass_value.t
     | Number_3 of float
+    | String of string
     | Pseudo_ipv4_value of Pseudo_ipv4_value.t
     | Redirects_for_ai_training_value of Redirects_for_ai_training_value.t
     | Replace_insecure_js_value of Replace_insecure_js_value.t
@@ -3936,8 +3959,8 @@ module Setting_value = struct
     | True_client_ip_header_value of True_client_ip_header_value.t
     | Waf_value of Waf_value.t
     | Webmcp_enabled_value of Webmcp_enabled_value.t
-    | String of string
     | String_2 of string
+    | String_3 of string
     | Webp_value of Webp_value.t
     | Avif_value of Avif_value.t
     | Websockets_value of Websockets_value.t
@@ -4100,6 +4123,8 @@ module Setting_value = struct
             (fun x -> Privacy_pass_value x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
             Jsont.number (fun x -> Number_3 x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum
                [ "off"; "add_header"; "overwrite_header" ])
@@ -4204,9 +4229,9 @@ module Setting_value = struct
             Webmcp_enabled_value.jsont
             (fun x -> Webmcp_enabled_value x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String_2 x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String_3 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "off"; "on" ])
             Webp_value.jsont
@@ -4296,6 +4321,7 @@ module Setting_value = struct
       | Privacy_pass_value x ->
           Cloudflare_runtime.Untagged.encode Privacy_pass_value.jsont x
       | Number_3 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Pseudo_ipv4_value x ->
           Cloudflare_runtime.Untagged.encode Pseudo_ipv4_value.jsont x
       | Redirects_for_ai_training_value x ->
@@ -4335,8 +4361,8 @@ module Setting_value = struct
       | Waf_value x -> Cloudflare_runtime.Untagged.encode Waf_value.jsont x
       | Webmcp_enabled_value x ->
           Cloudflare_runtime.Untagged.encode Webmcp_enabled_value.jsont x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | String_3 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Webp_value x -> Cloudflare_runtime.Untagged.encode Webp_value.jsont x
       | Avif_value x -> Cloudflare_runtime.Untagged.encode Avif_value.jsont x
       | Websockets_value x ->

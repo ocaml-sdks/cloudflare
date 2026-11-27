@@ -17,5 +17,17 @@
     "items": {
       "type": null
     }
+  },
+  "_zones_proxy_read_timeout_value": "The API returns the proxy_read_timeout setting's value as a string (\"125\"), the spec says number (observed 2026-11-27).",
+  "/components/schemas/zones_proxy_read_timeout_value": {
+    "type": null,
+    "oneOf": [
+      {
+        "type": "number"
+      },
+      {
+        "type": "string"
+      }
+    ]
   }
 }

@@ -1227,6 +1227,17 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 end
 
+(** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 *)
+module Proxy_read_timeout_value : sig
+  type t =
+    | Number of float
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Maximum time in seconds between two read operations from origin. *)
 module Proxy_read_timeout : sig
   type t = {
@@ -1236,7 +1247,7 @@ module Proxy_read_timeout : sig
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    value : float;
+    value : Proxy_read_timeout_value.t;
         (** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 *)
   }
 
@@ -2473,7 +2484,7 @@ module Setting_value : sig
     | Privacy_pass_value of Privacy_pass_value.t
         (** Value of the Privacy Pass v1 (deprecated) zone setting *)
     | Number_3 of float
-        (** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 *)
+    | String of string
     | Pseudo_ipv4_value of Pseudo_ipv4_value.t
         (** Value of the Pseudo IPv4 setting. *)
     | Redirects_for_ai_training_value of Redirects_for_ai_training_value.t
@@ -2509,7 +2520,7 @@ module Setting_value : sig
     | Waf_value of Waf_value.t  (** Value of the zone setting. *)
     | Webmcp_enabled_value of Webmcp_enabled_value.t
         (** Value of the zone setting. *)
-    | String of string
+    | String_2 of string
         [@ocaml.doc
           "Root-relative path (with optional query string) of this zone's MCP \
            endpoint, for example \"/api/mcp\". Surfaced to the injected bridge \
@@ -2517,7 +2528,7 @@ module Setting_value : sig
            fragments, and characters outside RFC 3986 paths and queries are \
            rejected. An empty value clears the override so the bridge uses \
            /mcp."]
-    | String_2 of string
+    | String_3 of string
         [@ocaml.doc
           "Comma-separated list of WebMCP tool-pack names to activate for this \
            zone (for example, \"c2pa,mcp-server-client\"), surfaced to the \
