@@ -1,0 +1,30 @@
+; One D1 scenario (check.ml) through the binding (Worker) and the REST API
+; (native, and Worker).
+(library
+ (name d1_check)
+ (modules check)
+ (wrapped false)
+ (libraries cloudflare_d1 cloudflare_lwt cloudflare_runtime lwt jsont))
+
+(executable
+ (name native)
+ (modules native)
+ (libraries d1_check d1_rest cloudflare_lwt_unix lwt.unix))
+
+(executable
+ (name worker)
+ (modules worker env)
+ (modes js wasm)
+ (libraries d1_check d1_binding d1_rest cloudflare_worker cloudflare_lwt_js js_of_ocaml)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.js dist-js)))

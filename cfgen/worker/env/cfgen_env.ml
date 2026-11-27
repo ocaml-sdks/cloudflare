@@ -7,7 +7,8 @@ let str k j = match member k j with Some (`String s) -> Some s | _ -> None
    (OCaml type, accessor, description). *)
 let known =
   [ ("KVNamespace", ("Kv_binding.t", "Kv_binding.of_env", "KV namespace"));
-    ("R2Bucket", ("R2_binding.t", "R2_binding.of_env", "R2 bucket")) ]
+    ("R2Bucket", ("R2_binding.t", "R2_binding.of_env", "R2 bucket"));
+    ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database")) ]
 
 let () =
   match Sys.argv with

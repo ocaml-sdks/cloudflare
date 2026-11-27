@@ -60,8 +60,8 @@ dune build --root wholespec @out/doc-private   # odoc for the whole spec
     `wrangler.toml` points `main` at `_build/default/.../dist/index.js`.
   - `worker/gen-env.sh CONFIG DIR`: writes `env.ml`/`env.mli`, typed
     accessors for the Worker's bindings, from `wrangler types`, the
-    declaration extractor and `cfgen-env`. KV namespaces and R2 buckets
-    get their OCaml bindings, variables become `string`, and anything else
+    declaration extractor and `cfgen-env`. KV namespaces, R2 buckets and
+    D1 databases get their OCaml bindings, variables become `string`, and anything else
     stays `Js.Unsafe.any`.
   - Checked in local workerd, js and wasm (`examples/kv_check`): the
     routes, a JSON response, an exception answered with a 500, `waitUntil`,
@@ -127,6 +127,19 @@ dune build --root wholespec @out/doc-private   # odoc for the whole spec
   - It also found a runtime bug, now fixed: an explicit `Content-Type`
     parameter was sent next to the raw body's default `Content-Type`, and
     R2 stored the two joined.
+- `services/d1/`: **D1 with one interface, `Cloudflare_d1.S`**: `all` and
+  `first` decode rows with a jsont codec, plus `run` and `batch` (one
+  transaction). Parameters are `Null | Int | Float | Text | Bool`; result
+  metadata (`changes`, `last_row_id`, …) is `float`. It is implemented by
+  `D1_binding` and `D1_rest` (the `/query` endpoint).
+  - The spec types REST parameters as strings only, but the API accepts
+    typed JSON values (numbers, `null`).
+  - REST batches are transactional, like the binding's.
+  - `examples/d1_check` passes through the binding locally and through
+    REST live (database `cfgen-d1-check`), natively and inside a Worker,
+    each under js and wasm. It covers every parameter type including
+    UTF-8 and `NULL`, the rollback of a failing batch, and SQL errors as
+    `Cloudflare_lwt.Error`.
 - `runtime/curl/`: `Cloudflare_curl`, native transport over libcurl
   (ezcurl), blocking, no concurrency library: `run`, `fold_pages`, `all`.
 - `runtime/brr/`: `Cloudflare_brr`, transport over JavaScript `fetch`
