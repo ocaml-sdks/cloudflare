@@ -1,7 +1,10 @@
 ; Initialisation failures: a program that raises before Cloudflare_worker.run,
-; and one that never calls it. Both Workers must fail to start.
+; one that never calls it, and one linking cstruct, whose primitives have no
+; wasm implementation (wasm only: a LinkError in dev builds). The Workers must
+; fail to start, with the error in the logs.
 (executables
  (names raises no_run)
+ (modules raises no_run)
  (modes js wasm)
  (libraries cloudflare_worker lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
@@ -26,3 +29,16 @@
  (targets (dir no_run-js))
  (deps no_run.bc.js)
  (action (run %{exe:../../worker/bundle/worker_bundle.exe} no_run.bc.js no_run-js)))
+
+(executable
+ (name missing_primitive)
+ (optional)
+ (modules missing_primitive)
+ (modes wasm)
+ (libraries cloudflare_worker lwt cstruct)
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir missing_primitive-wasm))
+ (deps missing_primitive.bc.wasm.js missing_primitive.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} missing_primitive.bc.wasm.js missing_primitive-wasm)))

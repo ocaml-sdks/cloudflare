@@ -43,7 +43,17 @@ WebAssembly.instantiateStreaming = async function (source, imports, options) {
     // compile-time options and cannot apply to an already compiled module;
     // the loader also provides JS fallbacks for them.
     const module = s[PRECOMPILED];
-    return { module, instance: await WebAssembly.instantiate(module, imports) };
+    try {
+      return { module, instance: await WebAssembly.instantiate(module, imports) };
+    } catch (e) {
+      // E.g. a LinkError: a primitive that no module provides (with
+      // separate compilation, a library's .wasm may import primitives that
+      // only have JS implementations). The loader's promise is not awaited
+      // by anyone, and workerd fires no unhandledrejection event during
+      // startup: report the error here, or the Worker would hang.
+      rejectReady(e);
+      throw e;
+    }
   }
   return originalInstantiateStreaming.call(WebAssembly, s, imports, options);
 };

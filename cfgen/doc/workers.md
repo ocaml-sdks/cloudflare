@@ -30,6 +30,11 @@ let () =
       so that the raw exception (an array, shown as "[object Array]") becomes
       a JS `Error`.
     - `run` never called: "Top-level await in module is unsettled".
+    - wasm, a module that cannot be instantiated (e.g. a library whose
+      primitives have no wasm implementation, in dev builds): the
+      `LinkError`. The shim reports it: the loader's own promise is not
+      awaited, and workerd fires no `unhandledrejection` event during
+      startup.
 - **Typed environment:** `worker/gen-env.sh wrangler.toml DIR` writes
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
   `wrangler types`. Bindings with an OCaml implementation get their OCaml
@@ -148,8 +153,9 @@ let () =
     `buffer_to_string` replace `Cstruct.create` and `Cstruct.to_string`.
   - Worse, with separately compiled wasm modules (dune's dev profile), a
     Worker that links cstruct does not start: the cstruct module's
-    imports cannot be resolved, and the Worker fails with "Top-level
-    await in module is unsettled", with no other error. Build Workers
+    imports cannot be resolved, and the Worker fails to start with a
+    `LinkError` (`Import #15 "env" "caml_check_alignment_bigstring":
+    imported function does not match the expected type`). Build Workers
     that use `Cloudflare_worker_eio_flow` in release mode for wasm.
     `cloudflare-worker.eio` itself does not link cstruct.
 - **Checked** (2026-11-28, local workerd and Cloudflare's edge, wasm with
