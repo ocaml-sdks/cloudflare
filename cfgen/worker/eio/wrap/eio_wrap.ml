@@ -1,0 +1,148 @@
+(* eio_wrap M FILE.mli: an implementation of M in direct style, on stdout.
+   eio_wrap --dune DEPS_DIR FILE.mli...: the dune rules that produce them.
+
+   The output includes M, then shadows each function involving Lwt:
+   - a result ['a Lwt.t] becomes ['a] (Cloudflare_worker_eio.await_lwt);
+   - an argument [... -> 'a Lwt.t] (a callback, possibly optional) takes a
+     direct-style function, run in a new group of fibers for each call
+     (Cloudflare_worker_eio.to_lwt).
+   Types are M's. Submodules are handled the same way. There is no .mli:
+   the signature is inferred. *)
+
+open Parsetree
+
+let rec is_lwt (t : core_type) =
+  match t.ptyp_desc with
+  | Ptyp_constr ({ txt = Ldot ({ txt = Lident "Lwt"; _ }, { txt = "t"; _ }); _ }, [ _ ]) -> true
+  | Ptyp_poly (_, t) -> is_lwt t
+  | _ -> false
+
+(* The arguments and the result of a function type. *)
+let rec arrows (t : core_type) =
+  match t.ptyp_desc with
+  | Ptyp_arrow (l, a, r) ->
+      let args, res = arrows r in
+      ((l, a) :: args, res)
+  | Ptyp_poly (_, t) -> arrows t
+  | _ -> ([], t)
+
+(* A callback type: a function whose result is an Lwt promise. *)
+let callback (t : core_type) =
+  let args, res = arrows t in
+  if args <> [] && is_lwt res then Some args else None
+
+let strip_option (t : core_type) =
+  match t.ptyp_desc with Ptyp_constr ({ txt = Lident "option"; _ }, [ t ]) -> t | _ -> t
+
+let involves_lwt t =
+  let args, res = arrows t in
+  is_lwt res
+  || List.exists
+       (fun (l, a) -> callback (match l with Asttypes.Optional _ -> strip_option a | _ -> a) <> None)
+       args
+
+(* Parameters and arguments of a call, for [args]. *)
+let param i (l : Asttypes.arg_label) =
+  match l with
+  | Nolabel -> (Printf.sprintf "x%d" i, Printf.sprintf "x%d" i)
+  | Labelled s -> ("~" ^ s, s)
+  | Optional s -> ("?" ^ s, s)
+
+(* [fun ~a x2 -> to_lwt (fun () -> cb ~a x2)] for a callback with
+   arguments [cargs]. *)
+let lift_callback cb cargs =
+  (* Parameters named [c<i>], so as not to capture [cb] (an [x<i>]). *)
+  let ps =
+    List.mapi
+      (fun i (l, _) ->
+        match (l : Asttypes.arg_label) with
+        | Nolabel -> (Printf.sprintf "c%d" i, Printf.sprintf "c%d" i)
+        | Labelled s -> (Printf.sprintf "~%s:c%d" s i, Printf.sprintf "~%s:c%d" s i)
+        | Optional s -> (Printf.sprintf "?%s:c%d" s i, Printf.sprintf "?%s:c%d" s i))
+      cargs
+  in
+  Printf.sprintf "(fun %s -> Cloudflare_worker_eio.to_lwt (fun () -> %s %s))" (String.concat " " (List.map fst ps)) cb
+    (String.concat " " (List.map snd ps))
+
+let wrap_value buf ~path name (t : core_type) =
+  let args, res = arrows t in
+  let ps = List.mapi (fun i (l, _) -> param i l) args in
+  let call =
+    List.map2
+      (fun (_, v) (l, a) ->
+        match (l : Asttypes.arg_label) with
+        | Nolabel -> ( match callback a with Some c -> lift_callback v c | None -> v)
+        | Labelled s -> (
+            match callback a with Some c -> Printf.sprintf "~%s:%s" s (lift_callback v c) | None -> "~" ^ s)
+        | Optional s -> (
+            match callback (strip_option a) with
+            | Some c -> Printf.sprintf "?%s:(Option.map (fun %s -> %s) %s)" s v (lift_callback v c) v
+            | None -> "?" ^ s))
+      ps args
+  in
+  let target = String.concat "." (path @ [ name ]) in
+  let body = Printf.sprintf "%s %s" target (String.concat " " call) in
+  Printf.bprintf buf "let %s %s = %s\n" name (String.concat " " (List.map fst ps))
+    (if is_lwt res then Printf.sprintf "Cloudflare_worker_eio.await_lwt (%s)" body else body)
+
+let rec signature_has_lwt (s : signature) =
+  List.exists
+    (fun (i : signature_item) ->
+      match i.psig_desc with
+      | Psig_value v -> involves_lwt v.pval_type
+      | Psig_module { pmd_type = { pmty_desc = Pmty_signature s; _ }; _ } -> signature_has_lwt s
+      | _ -> false)
+    s
+
+let rec wrap_signature buf ~path (s : signature) =
+  List.iter
+    (fun (i : signature_item) ->
+      match i.psig_desc with
+      | Psig_value v when involves_lwt v.pval_type -> wrap_value buf ~path v.pval_name.txt v.pval_type
+      | Psig_module { pmd_name = { txt = Some m; _ }; pmd_type = { pmty_desc = Pmty_signature s; _ }; _ }
+        when signature_has_lwt s ->
+          Printf.bprintf buf "\nmodule %s = struct\n  include %s\n\n" m (String.concat "." (path @ [ m ]));
+          let inner = Buffer.create 256 in
+          wrap_signature inner ~path:(path @ [ m ]) s;
+          String.split_on_char '\n' (Buffer.contents inner)
+          |> List.iter (fun l -> if l <> "" then Printf.bprintf buf "  %s\n" l);
+          Buffer.add_string buf "end\n\n"
+      | _ -> ())
+    s
+
+let parse file =
+  let ic = open_in_bin file in
+  Fun.protect ~finally:(fun () -> close_in ic) (fun () ->
+      let lexbuf = Lexing.from_channel ic in
+      Location.init lexbuf file;
+      Parse.interface lexbuf)
+
+let module_name file = String.capitalize_ascii (Filename.remove_extension (Filename.basename file))
+
+let wrap m file =
+  let buf = Buffer.create 4096 in
+  Printf.bprintf buf
+    "(* Generated by eio-wrap from %s: %s in direct style, with Eio. See %s\n   for the documentation. Do not edit. *)\n\n[@@@ocaml.warning \"-32\"]\n\ninclude %s\n\n"
+    (Filename.basename file) m m m;
+  wrap_signature buf ~path:[ m ] (parse file);
+  print_string (Buffer.contents buf)
+
+(* The rules for the interfaces involving Lwt, sorted. *)
+let dune files =
+  print_string "; Generated by eio-wrap --dune; do not edit (dune build @runtest, then dune promote).\n";
+  files
+  |> List.filter (fun f -> signature_has_lwt (parse f))
+  |> List.sort compare
+  |> List.iter (fun f ->
+         let base = Filename.remove_extension (Filename.basename f) in
+         Printf.printf
+           "\n(rule\n (target %s_eio.ml)\n (deps %s)\n (action\n  (with-stdout-to %%{target}\n   (run %%{exe:../wrap/eio_wrap.exe} %s %%{deps}))))\n"
+           base f (module_name f))
+
+let () =
+  match Array.to_list Sys.argv with
+  | _ :: "--dune" :: files -> dune files
+  | [ _; m; file ] -> wrap m file
+  | _ ->
+      prerr_endline "usage: eio_wrap M FILE.mli | eio_wrap --dune FILE.mli...";
+      exit 2

@@ -63,7 +63,9 @@ First release.
 - `cloudflare-worker.eio`: Workers and Durable Objects in direct style,
   with Eio: handlers, bindings, REST, streams, TCP sockets, WebSockets,
   the Cache API, RPC and service bindings, AI streaming;
-  `cloudflare-worker.eio.flow`: streams and sockets as Eio flows.
+  `cloudflare-worker.eio.flow`: streams and sockets as Eio flows;
+  `cloudflare-worker.eio.bindings`: the generated bindings, HTMLRewriter,
+  Workflows, Email, Tail and rate limiting in direct style.
 - `worker-bundle` turns compiled OCaml into a Worker; `cfgen-env`
   generates the Worker's typed environment from its wrangler
   configuration.

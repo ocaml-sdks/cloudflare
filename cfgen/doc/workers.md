@@ -134,6 +134,21 @@ let () =
   `Rest.Ai.stream_text`, which give the generated text piece by piece;
   TCP sockets (`Socket`); and the R2 binding's object details, ranged and
   conditional reads, writes with options, and multipart uploads (`R2`).
+- **The rest of the Workers API:** `cloudflare-worker.eio.bindings` has
+  a direct-style version of each module whose functions use Lwt: of the
+  generated bindings (`Vectorize_binding_eio`, `Workflow_binding_eio`,
+  `Hyperdrive_binding_eio`, …) and of `Html_rewriter`,
+  `Cloudflare_workflow` (Workflows written in OCaml), `Cloudflare_email`,
+  `Cloudflare_tail` and `Rate_limit_binding`. `Foo_eio` is `Foo` with its
+  types, where each function returning `'a Lwt.t` returns `'a`, and each
+  callback (handlers, Workflow steps) is a direct-style function, run in a
+  new group of fibers for each call. They are generated at build time by
+  `eio-wrap` (`worker/eio/wrap`) from the interfaces: after
+  `gen-workers.sh` adds or removes a binding, `dune build
+  @worker/eio/bindings/runtest` fails and `dune promote` updates the
+  rules. `examples/eio_bindings_check` runs HTMLRewriter, a Workflow, an
+  email handler, sending email, Hyperdrive, Hello World and rate limiting
+  in direct style.
 - **Eio flows:** `Cloudflare_worker_eio_flow`
   (`cloudflare-worker.eio.flow`) turns streams and sockets into Eio flows
   and back (`of_stream`, `to_stream`, `of_socket`). It is a library of its

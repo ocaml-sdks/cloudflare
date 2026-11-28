@@ -1,0 +1,25 @@
+; The rest of the Workers API in direct style (see worker.real.ml). Needs
+; js_of_ocaml-eio (eio_js): without it, worker.ml is a stub and dist/ is
+; not built.
+(executable
+ (name worker)
+ (modes js wasm)
+ (libraries cloudflare_worker cloudflare_runtime cloudflare_js cloudflare_worker_generated email_message
+  html_rewriter cloudflare_workflow cloudflare_email rate_limit_binding cloudflare_stream js_of_ocaml jsont jsont.bytesrw
+  (select worker.ml from
+   (cloudflare_worker_eio_bindings cloudflare_worker_eio js_of_ocaml-eio -> worker.real.ml)
+   (-> worker.missing.ml)))
+ (js_of_ocaml (flags (:standard --effects=cps)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} --workflow Order worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} --workflow Order worker.bc.js dist-js)))

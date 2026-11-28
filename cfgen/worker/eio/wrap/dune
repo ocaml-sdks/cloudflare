@@ -1,0 +1,5 @@
+; eio-wrap: direct-style (Eio) wrappers of Lwt interfaces, for
+; cloudflare-worker.eio.bindings (see ../bindings/dune).
+(executable
+ (name eio_wrap)
+ (libraries compiler-libs.common))
