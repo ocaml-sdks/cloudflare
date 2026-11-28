@@ -27,6 +27,7 @@ module Make (R : Rt.RUNNER) = struct
   let text_op t model input = op t model (Json_body (Jsont.json, input)) Text
   let base_url t = t.base_url
   let auth t = t.auth
+  let client t = t.client
   let run t m x = run_op t (model_op t m x)
   let run_json t model input = run_op t (op t model (Json_body (Jsont.json, input)) (Json (Rt.result_jsont Jsont.json)))
   let run_bytes t model input = run_op t (op t model (Json_body (Jsont.json, input)) Text)

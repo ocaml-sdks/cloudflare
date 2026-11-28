@@ -51,4 +51,9 @@ module Ai : sig
 
   val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> Cloudflare_eio.t -> t
   val model_op : t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
+
+  val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (string -> unit) -> unit
+  (** [stream_text ai model input f] calls [f] on each piece of the
+      generated text, as the model produces it (the response body is read
+      as it arrives). *)
 end

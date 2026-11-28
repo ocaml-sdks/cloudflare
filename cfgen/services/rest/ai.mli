@@ -15,4 +15,5 @@ module Make (R : Cloudflare_runtime.RUNNER) : sig
 
   val base_url : t -> string option
   val auth : t -> Cloudflare_runtime.auth
+  val client : t -> R.client
 end

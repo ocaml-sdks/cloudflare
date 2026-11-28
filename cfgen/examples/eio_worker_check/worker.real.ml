@@ -38,6 +38,54 @@ let isolate =
 
 let now () = Js.float_of_number (Js.Unsafe.fun_call (Js.Unsafe.js_expr "Date.now") [||])
 
+(* RPC methods of the Worker, called through its binding to itself. *)
+let greet = Cloudflare_rpc.Method.v "greet" Jsont.string Jsont.string
+let fail = Cloudflare_rpc.Method.v "fail" Jsont.string Jsont.string
+
+let methods =
+  [ W.Rpc.implement greet (fun _ name ->
+        Js_of_ocaml_eio.Eio_js.sleep 0.01;
+        "hello " ^ name);
+    W.Rpc.implement fail (fun _ msg -> failwith msg) ]
+
+(* Adler-32 (in two ints), for streamed bodies. *)
+let adler (a, b) s =
+  let a = ref a and b = ref b in
+  String.iter (fun c -> a := (!a + Char.code c) mod 65521; b := (!b + !a) mod 65521) s;
+  (!a, !b)
+
+(* An Eio flow of [n] bytes of a fixed pattern. *)
+module Pattern = struct
+  type t = { n : int; mutable pos : int }
+
+  let read_methods = []
+
+  let single_read t buf =
+    if t.pos >= t.n then raise End_of_file;
+    let k = min (Cstruct.length buf) (t.n - t.pos) in
+    for i = 0 to k - 1 do
+      Cstruct.set_uint8 buf i ((t.pos + i) mod 251)
+    done;
+    t.pos <- t.pos + k;
+    k
+end
+
+let pattern n = Eio.Resource.T ({ Pattern.n; pos = 0 }, Eio.Flow.Pi.source (module Pattern))
+let pattern_sum n = adler (1, 0) (String.init n (fun i -> Char.chr (i mod 251)))
+
+let error_message f =
+  match f () with
+  | _ -> "no error"
+  | exception Cloudflare_runtime.Error (Runtime msg) -> "Cloudflare_runtime.Error: " ^ msg
+  | exception e -> "other: " ^ Printexc.to_string e
+
+let text_input = Cloudflare_ai.Text_generation.input ~max_tokens:24 ~seed:1 [ { role = "user"; content = "Count from 1 to 5." } ]
+let llm = "@cf/ibm-granite/granite-4.0-h-micro"
+
+let collect next =
+  let rec loop acc n = match next () with None -> (String.concat "" (List.rev acc), n) | Some c -> loop (c :: acc) (n + 1) in
+  loop [] 0
+
 (* Shared by all requests. *)
 let shared = ref (Eio.Promise.create ())
 
@@ -83,7 +131,91 @@ let fetch req env _ctx =
       shared := Eio.Promise.create ();
       Eio.Promise.resolve r t;
       Response.text (Printf.sprintf "resolver (isolate %s): resolved\n" (Lazy.force isolate))
+  | "/stream" ->
+      let i = ref 0 in
+      W.Response.stream
+        (W.Stream.of_chunks (fun () ->
+             incr i;
+             if !i > 5 then None
+             else (
+               Js_of_ocaml_eio.Eio_js.sleep 0.05;
+               Some (Printf.sprintf "chunk %d\n" !i))))
+  | "/upload" -> (
+      match W.Request.body_stream req with
+      | None -> Response.text "no body\n"
+      | Some s ->
+          let src = W.Stream.to_source s in
+          let buf = W.Stream.new_buffer 4096 in
+          let rec loop n sum =
+            match Eio.Flow.single_read src buf with
+            | k -> loop (n + k) (adler sum (W.Stream.buffer_to_string buf k))
+            | exception End_of_file -> (n, sum)
+          in
+          let n, (a, b) = loop 0 (1, 0) in
+          Response.text (Printf.sprintf "received %d bytes, adler %04x%04x\n" n b a))
+  | "/r2-stream" ->
+      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "cfgen-test/eio-stream/%d" (int_of_float (now ())) in
+      let n = 1 lsl 20 in
+      W.R2.put_stream ~length:(float n) r2 key (W.Stream.of_source (pattern n));
+      let result =
+        match W.R2.get_stream r2 key with
+        | None -> "not found"
+        | Some (info, s) ->
+            let bytes, chunks, sum = W.Stream.fold (fun (k, c, sum) x -> (k + String.length x, c + 1, adler sum x)) (0, 0, (1, 0)) s in
+            Printf.sprintf "%d bytes in %d chunks (size %.0f): %s" bytes chunks info.size
+              (if bytes = n && sum = pattern_sum n then "OK" else "MISMATCH")
+      in
+      W.R2.delete r2 key;
+      Response.text ("R2 stream, 1 MiB: " ^ result ^ "\n")
+  | "/cache" ->
+      let c = W.Cache.open_ "cfgen-eio" in
+      let key = Request.make "https://cache.example/eio" in
+      ignore (W.Cache.delete c key);
+      W.Cache.put c key (Response.text ~headers:[ ("Cache-Control", "max-age=60") ] "cached body");
+      let hit = Option.map W.Response.body (W.Cache.match_ c key) in
+      let deleted = W.Cache.delete c key in
+      let after = W.Cache.match_ c key in
+      Response.text
+        (Printf.sprintf "cache: %s; delete %b; then %s\n" (match hit with Some b -> Printf.sprintf "hit %S" b | None -> "miss")
+           deleted (if after = None then "miss" else "hit?"))
+  | "/rpc" ->
+      let self = W.Service.of_env env "SELF" in
+      let g = W.Service.call self greet "Eio" in
+      let e = error_message (fun () -> W.Service.call self fail "raised by the method") in
+      let f = W.Response.body (W.Service.fetch self (Request.make ("https://self/hello"))) in
+      Response.text (Printf.sprintf "rpc greet: %S; fail: %s; fetch through the binding: %S\n" g e f)
+  | "/hello" -> Response.text "hello through the binding"
+  | "/ws" ->
+      let client, server = W.Websocket.pair () in
+      W.Websocket.accept server;
+      W.Websocket.on_message server (fun m ->
+          Js_of_ocaml_eio.Eio_js.sleep 0.01;
+          match m with
+          | Text t -> W.Websocket.send server (Text ("echo: " ^ t))
+          | Binary b -> W.Websocket.send server (Binary b));
+      W.Websocket.on_close server (fun _ -> W.Websocket.close server);
+      W.Response.websocket client
+  | "/ws-client" ->
+      let self = W.Service.of_env env "SELF" in
+      let ws = W.Websocket.connect ~fetch:(W.Service.fetch self) "https://self/ws" in
+      let got, set = Eio.Promise.create () in
+      W.Websocket.on_message ws (fun m -> match m with Text t -> ignore (Eio.Promise.try_resolve set t) | Binary _ -> ());
+      W.Websocket.send ws (Text "hi from Eio");
+      let reply = Eio.Promise.await got in
+      W.Websocket.close ws;
+      Response.text (Printf.sprintf "WebSocket client: sent %S, got %S\n" "hi from Eio" reply)
+  | "/ai-stream" ->
+      let text, pieces = collect (W.Ai.stream_text (W.Ai.of_env env "AI") llm text_input) in
+      Response.text (Printf.sprintf "AI binding, streamed in %d pieces: %S\n" pieces text)
+  | "/ai-rest-stream" -> (
+      match Request.header req "authorization" with
+      | Some a when String.starts_with ~prefix:"Bearer " a ->
+          let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
+          let ai = W.Rest.Ai.v ~auth ~account_id:(q "account") () in
+          let text, pieces = collect (W.Rest.Ai.stream_text ai llm text_input) in
+          Response.text (Printf.sprintf "AI over REST, streamed in %d pieces: %S\n" pieces text)
+      | _ -> Response.text ~status:400 "need a Bearer token\n")
   | "/boom" -> failwith "boom"
   | _ -> Response.text ~status:404 "not found\n"
 
-let () = W.run ~fetch ()
+let () = W.run ~fetch ~methods ()

@@ -21,4 +21,12 @@ end
 
 module D1 = Cloudflare_services_rest.D1.Make (Cloudflare_async.Runner)
 module Queues = Cloudflare_services_rest.Queues.Make (Cloudflare_async.Runner)
-module Ai = Cloudflare_services_rest.Ai.Make (Cloudflare_async.Runner)
+module Ai = struct
+  include Cloudflare_services_rest.Ai.Make (Cloudflare_async.Runner)
+
+  let stream_text t model input =
+    let op = text_op t model (Cloudflare_ai.Text_stream.input input) in
+    Deferred.map (Cloudflare_async.download ?base_url:(base_url t) ~auth:(auth t) op) ~f:(fun d ->
+        let p = Cloudflare_ai.Text_stream.parser () in
+        Pipe.concat_map_list d.body ~f:(Cloudflare_ai.Text_stream.feed p))
+end

@@ -25,7 +25,7 @@
  (modules native_async)
  (libraries ai_check cloudflare_runtime
   (select native_async.ml from
-   (cloudflare_services_async async_unix -> native_async.real.ml)
+   (cloudflare_services_async async_unix async_kernel -> native_async.real.ml)
    (-> native_async.missing.ml))))
 
 (executable

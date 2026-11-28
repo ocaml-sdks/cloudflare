@@ -14,3 +14,12 @@ bucket_name = "cfgen-r2-check"
 binding = "DB"
 database_name = "cfgen-d1-check"
 database_id = "00000000-0000-0000-0000-000000000000"
+
+# The Worker is bound to itself, for RPC.
+[[services]]
+binding = "SELF"
+service = "cfgen-eio-worker-check"
+
+# Workers AI (remote, also from wrangler dev: billed).
+[ai]
+binding = "AI"

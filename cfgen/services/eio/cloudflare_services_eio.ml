@@ -21,4 +21,20 @@ end
 
 module D1 = Cloudflare_services_rest.D1.Make (Cloudflare_eio.Runner)
 module Queues = Cloudflare_services_rest.Queues.Make (Cloudflare_eio.Runner)
-module Ai = Cloudflare_services_rest.Ai.Make (Cloudflare_eio.Runner)
+module Ai = struct
+  include Cloudflare_services_rest.Ai.Make (Cloudflare_eio.Runner)
+
+  let stream_text t model input f =
+    let op = text_op t model (Cloudflare_ai.Text_stream.input input) in
+    Cloudflare_eio.download ?base_url:(base_url t) ~auth:(auth t) (client t) op (fun d ->
+        let p = Cloudflare_ai.Text_stream.parser () in
+        let buf = Cstruct.create 65536 in
+        let rec loop () =
+          match Eio.Flow.single_read d.body buf with
+          | n ->
+              List.iter f (Cloudflare_ai.Text_stream.feed p (Cstruct.to_string ~len:n buf));
+              loop ()
+          | exception End_of_file -> ()
+        in
+        loop ())
+end

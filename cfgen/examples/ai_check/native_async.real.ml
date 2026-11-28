@@ -9,4 +9,12 @@ let token () =
 
 let () =
   let ai = Cloudflare_services_async.Ai.v ~auth:(Cloudflare_runtime.Token (token ())) ~account_id:Sys.argv.(1) () in
-  print_string (Async_unix.Thread_safe.block_on_async_exn (fun () -> Rest_check.run ai))
+  print_string (Async_unix.Thread_safe.block_on_async_exn (fun () -> Rest_check.run ai));
+  let pieces =
+    Async_unix.Thread_safe.block_on_async_exn (fun () ->
+        Async_kernel.Deferred.bind
+          (Cloudflare_services_async.Ai.stream_text ai "@cf/ibm-granite/granite-4.0-h-micro"
+             (Cloudflare_ai.Text_generation.input ~max_tokens:24 ~seed:1 [ { role = "user"; content = "Count from 1 to 5." } ]))
+          ~f:Async_kernel.Pipe.to_list)
+  in
+  Printf.printf "stream_text: %d pieces: %S\n" (List.length pieces) (String.concat "" pieces)

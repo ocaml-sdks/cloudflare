@@ -10,4 +10,10 @@ let token () =
 let () =
   Eio_main.run @@ fun env ->
   let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-  print_string (Rest_check.run (Cloudflare_services_eio.Ai.v ~auth:(Cloudflare_runtime.Token (token ())) ~account_id:Sys.argv.(1) client))
+  let ai = Cloudflare_services_eio.Ai.v ~auth:(Cloudflare_runtime.Token (token ())) ~account_id:Sys.argv.(1) client in
+  print_string (Rest_check.run ai);
+  let pieces = ref [] in
+  Cloudflare_services_eio.Ai.stream_text ai "@cf/ibm-granite/granite-4.0-h-micro"
+    (Cloudflare_ai.Text_generation.input ~max_tokens:24 ~seed:1 [ { role = "user"; content = "Count from 1 to 5." } ])
+    (fun p -> pieces := p :: !pieces);
+  Printf.printf "stream_text: %d pieces: %S\n" (List.length !pieces) (String.concat "" (List.rev !pieces))
