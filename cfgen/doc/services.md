@@ -26,7 +26,28 @@ support.
     terms: `R2_binding` (JS streams), `R2_rest` (`Lwt_stream`),
     `Cloudflare_services_eio.R2` (flows), `Cloudflare_services_async.R2`
     (pipes).
-  - Sizes are floats, since they can exceed wasm_of_ocaml's 31-bit ints.
+  - The binding also has:
+    - `head_object`, with everything R2 knows about an object
+      (`object_info`): version, HTTP etag, upload time, storage class,
+      checksums, HTTP metadata (content type, language, disposition and
+      encoding, cache control and expiry) and custom metadata;
+    - `get_object` and `get_object_stream`, with a `range` (offset and
+      length, or a suffix) and a precondition (`only_if`: etag matches or
+      not, uploaded before or after). The result tells a missing object
+      from a failed precondition;
+    - `put_object` and `put_object_stream`, with HTTP and custom metadata,
+      a checksum (MD5 or SHA-1, -256, -384, -512) and a precondition. A
+      body that does not match its checksum is rejected; a failed
+      precondition stores nothing and gives `None`;
+    - `Multipart`: create, resume by key and upload id, upload parts (as
+      bytes or streams), complete, abort. Parts other than the last must be
+      at least 5 MiB.
+  - Sizes and times are floats, since they can exceed wasm_of_ocaml's
+    31-bit ints. Times are milliseconds since the Unix epoch.
+  - `examples/r2_extra_check` checks these locally, under both compilers
+    (2026-11-28). wrangler's simulation enforces checksums, preconditions
+    (including `"*"` etags) and the minimum part size, and rejects ranges
+    starting past the end. It leaves the storage class empty.
 - **D1** (`Cloudflare_d1.S`): `all` and `first` decode rows with a jsont
   codec, plus `run` and `batch` (one transaction).
   - REST accepts typed parameters, although the spec only declares

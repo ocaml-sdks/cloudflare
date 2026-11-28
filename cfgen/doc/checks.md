@@ -15,7 +15,9 @@ All of these were run on 2026-11-27, with read-only or test resources
     cohttp backends;
   - the KV, R2 and D1 scenarios.
 - **Bindings, in local workerd:** the KV, R2 and D1 scenarios, and
-  streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml.
+  streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml. Also the
+  rest of the R2 binding (`r2_extra_check`, 2026-11-28): multipart uploads,
+  ranges, preconditions and checksums.
 - **REST, from inside Workers:** the KV, R2 and D1 scenarios, under both
   compilers.
 - **Worker-only APIs, in local workerd** (2026-11-28), under both

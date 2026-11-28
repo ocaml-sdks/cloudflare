@@ -19,6 +19,9 @@ First release.
 - `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one
   interface, implemented over the REST API (Lwt, Eio, Async) and, in
   `cloudflare-worker`, over Worker bindings.
+- R2 through the binding: multipart uploads, ranged and conditional reads,
+  writes with checksums and preconditions, and full object details
+  (`R2_binding.head_object`, `get_object`, `put_object`, `Multipart`).
 - Workers AI: typed models (text generation, embeddings), any model as
   JSON, binary outputs, and streamed text.
 

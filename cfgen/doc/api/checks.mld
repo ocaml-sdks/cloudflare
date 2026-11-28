@@ -12,7 +12,7 @@ All of these were run on 2026-11-27, with read-only or test resources (zone [vou
 {- error decoding (404, 9106);}
 {- TLS rejection of bad certificates (badssl.com), for both the curl and cohttp backends;}
 {- the KV, R2 and D1 scenarios.}}}
-{- {b Bindings, in local workerd:} the KV, R2 and D1 scenarios, and streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml.}
+{- {b Bindings, in local workerd:} the KV, R2 and D1 scenarios, and streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml. Also the rest of the R2 binding ([r2_extra_check], 2026-11-28): multipart uploads, ranges, preconditions and checksums.}
 {- {b REST, from inside Workers:} the KV, R2 and D1 scenarios, under both compilers.}
 {- {b Worker-only APIs, in local workerd} (2026-11-28), under both compilers: Durable Objects ([do_check]), service bindings and the Cache API ([svc_check]), Analytics Engine and rate limiting ([ai_check]), and initialisation failures ([init_check]), WebSockets ([ws_check]).}
 {- {b Workers AI, live} (2026-11-28): natively over REST, and from a Worker through the binding and over REST.}
