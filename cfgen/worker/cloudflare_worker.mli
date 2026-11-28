@@ -43,6 +43,75 @@ module Request : sig
   val json : 'a Jsont.t -> request -> 'a Lwt.t  (** Fails with [Failure] if undecodable. *)
 end
 
+(** WebSockets.
+
+    A server creates a {!pair}, answers the request with
+    [Response.websocket client] and uses [server]: {!accept} it and handle
+    its events here, or, in a Durable Object, hand it to
+    [Cloudflare_durable_object.State.accept_websocket] (hibernation: the
+    object can be evicted while the connection stays open). A client gets
+    its end from the response to a request with [Upgrade: websocket]
+    ({!of_response}, {!connect}). *)
+module Websocket : sig
+  type t
+  type message = Text of string | Binary of string
+
+  val pair : unit -> t * t
+  (** [(client, server)]. *)
+
+  val accept : t -> unit
+  (** Start delivering events (not for hibernatable sockets). *)
+
+  val send : t -> message -> unit
+  (** Raises [Cloudflare_lwt.Error] if the socket is not open. *)
+
+  val close : ?code:int -> ?reason:string -> t -> unit
+
+  type ready_state = Connecting | Open | Closing | Closed
+
+  val ready_state : t -> ready_state
+
+  (** {2 Events}
+
+      Handlers are called one at a time, in order. An exception escaping a
+      handler is logged. *)
+
+  type close_event = { code : int; reason : string; was_clean : bool }
+
+  val on_message : t -> (message -> unit Lwt.t) -> unit
+  val on_close : t -> (close_event -> unit Lwt.t) -> unit
+  val on_error : t -> (string -> unit Lwt.t) -> unit
+
+  (** {2 Attachments}
+
+      A small value kept with the socket, which survives the hibernation
+      of a Durable Object (unlike its OCaml state). *)
+
+  val set_attachment : t -> 'a Jsont.t -> 'a -> unit
+  val attachment : t -> 'a Jsont.t -> 'a option
+
+  (** {2 Clients} *)
+
+  val of_response : response -> t option
+  (** The socket of a [101] response (not accepted yet). *)
+
+  val connect : ?headers:(string * string) list -> ?fetch:(request -> response Lwt.t) -> string -> t Lwt.t
+  (** [connect url]: send a request with [Upgrade: websocket] (with
+      [fetch], default {!val-fetch}; e.g. a Durable Object's
+      [Stub.fetch]) and accept the socket of the response. Raises
+      [Cloudflare_lwt.Error] if the server does not upgrade. *)
+
+  val to_any : t -> Js_of_ocaml.Js.Unsafe.any
+  val of_any : Js_of_ocaml.Js.Unsafe.any -> t
+
+  val message_of_any : Js_of_ocaml.Js.Unsafe.any -> message
+  (** A message from JS (a string, an [ArrayBuffer] or a view). *)
+
+  val close_event_of_any :
+    Js_of_ocaml.Js.Unsafe.any -> Js_of_ocaml.Js.Unsafe.any -> Js_of_ocaml.Js.Unsafe.any -> close_event
+  (** From JS [code], [reason] and [wasClean]. *)
+end
+
 module Response : sig
   val make : ?status:int -> ?headers:(string * string) list -> string -> response
   (** A response whose body is the given bytes. *)
@@ -54,6 +123,10 @@ module Response : sig
 
   val stream : ?status:int -> ?headers:(string * string) list -> Cloudflare_stream.t -> response
   (** A streamed body: sent as it is read, not held in memory. *)
+
+  val websocket : ?headers:(string * string) list -> Websocket.t -> response
+  (** [101 Switching Protocols], handing the client end of a
+      {!Websocket.pair} to the client. *)
 
   (** {2 Reading responses} (e.g. from {!fetch}) *)
 

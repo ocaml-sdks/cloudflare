@@ -115,8 +115,8 @@ let () =
 - **`Cloudflare_worker`:** `run ~fetch ~scheduled`, `Request` and
   `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
   the `Response` accessors for outgoing requests), `fetch`, `wait_until`,
-  `var`, and the Cache API (`Cache.default`, `open_`, `match_`, `put`,
-  `delete`). An exception escaping a handler is logged and answered with a
+  `var`, the Cache API (`Cache.default`, `open_`, `match_`, `put`,
+  `delete`), and WebSockets (see below). An exception escaping a handler is logged and answered with a
   500.
 - **`Cloudflare_stream`:** JS `ReadableStream`s with Lwt (`iter`, `fold`,
   `to_string`, `of_chunks`). Streams can be passed through without
@@ -139,6 +139,39 @@ let () =
 - **Effects mode:** use `--effects=double-translation` for wasm_of_ocaml
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
+
+## WebSockets
+
+`Cloudflare_worker.Websocket`:
+- **Server:** `pair ()` gives `(client, server)`. Answer with
+  `Response.websocket client`, then `accept server` and handle its events
+  (`on_message`, `on_close`, `on_error`, called one at a time, in order).
+- **Client:** `connect url` sends a request with `Upgrade: websocket`
+  through any `fetch` function, e.g. a Durable Object's `Stub.fetch`.
+  `of_response` takes the socket from a response.
+- **Messages** are `Text of string | Binary of string`.
+  - Accepted sockets get `binaryType = "arraybuffer"`. workerd's default is
+    `Blob`, whose content can only be read asynchronously; a binary
+    message read from a Blob came out empty.
+- **Hibernation, in Durable Objects:**
+  - `State.accept_websocket ?tags` instead of `accept`, and
+    `instance ~websocket:(websocket_handlers message)`.
+  - The object can then be evicted while connections stay open. A new
+    instance gets the next events, so per-connection state goes in the
+    socket's attachment (`set_attachment`/`attachment`).
+  - Also `State.websockets ?tag`, `State.tags`, and
+    `State.set_websocket_auto_response` (e.g. `ping` → `pong` without
+    waking the object up).
+- `examples/ws_check` (run `client.mjs` with Node against `wrangler dev`)
+  checks, under both compilers:
+  - text and binary echo, and closing with a code;
+  - a chat room broadcasting to two clients;
+  - the auto-response;
+  - tags and attachments;
+  - a client leaving;
+  - an OCaml client through the stub;
+  - hibernation itself: after 15 s idle, workerd answers with a new
+    instance, and the attachment survived.
 
 ## Other bindings
 
@@ -345,7 +378,7 @@ All of these were run on 2026-11-27, with read-only or test resources
 - **Worker-only APIs, in local workerd** (2026-11-28), under both
   compilers: Durable Objects (`do_check`), service bindings and the Cache
   API (`svc_check`), Analytics Engine and rate limiting (`ai_check`), and
-  initialisation failures (`init_check`).
+  initialisation failures (`init_check`), WebSockets (`ws_check`).
 - **Workers AI, live** (2026-11-28): natively over REST, and from a Worker
   through the binding and over REST.
 - **On Cloudflare's edge**, re-checked on 2026-11-28 with the current
@@ -398,6 +431,7 @@ locations.
   - `{kv,r2,d1,queue}_check`: the service scenarios;
   - `do_check`: Durable Objects;
   - `svc_check`: service bindings and the Cache API;
+  - `ws_check`: WebSockets, with hibernation;
   - `ai_check`: Workers AI, Analytics Engine and rate limiting;
   - `init_check`: initialisation failures;
   - `stream_check`.
@@ -405,8 +439,8 @@ locations.
 
 ## Not done yet
 
-- **Worker-only APIs:** WebSocket hibernation for Durable Objects,
-  Vectorize and others. Generating their bindings from
+- **Worker-only APIs:** Vectorize, Hyperdrive, Workflows and others
+  (raw JS values for now). Generating their bindings from
   `workers/` is still to do, as are docs for bindings that have none
   (KV, R2, …).
 - **The wasm_of_ocaml loader shim** (`worker/shim/`). A prototype on a

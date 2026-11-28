@@ -179,9 +179,47 @@ module State : sig
   val block_concurrency_while : t -> (unit -> 'a Lwt.t) -> 'a Lwt.t
   (** Deliver no other event to the object until [f ()] terminates (e.g.
       to load state when the object is created). *)
+
+  (** {2 Hibernatable WebSockets}
+
+      Sockets accepted here keep their connection while the object is
+      evicted from memory; their events go to the [websocket_*] handlers
+      of {!instance} (of a new instance, if the object was evicted). Keep
+      per-connection state in the socket's attachment
+      ([Cloudflare_worker.Websocket.set_attachment]). *)
+
+  val accept_websocket : ?tags:string list -> t -> Cloudflare_worker.Websocket.t -> unit
+  (** [tags] (at most 10) select sockets for {!websockets}. *)
+
+  val websockets : ?tag:string -> t -> Cloudflare_worker.Websocket.t list
+  (** The open sockets accepted by the object (with tag [tag]). *)
+
+  val tags : t -> Cloudflare_worker.Websocket.t -> string list
+
+  val set_websocket_auto_response : t -> (string * string) option -> unit
+  (** [Some (request, response)]: answer the text message [request] with
+      [response] without waking the object up (e.g. for pings). *)
 end
 
 type alarm_info = { retry_count : int; is_retry : bool }
+
+type websocket_handlers = {
+  message : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit Lwt.t;
+  close : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.close_event -> unit Lwt.t;
+      (** The connection is closed by the client: answer with
+          [Cloudflare_worker.Websocket.close] to complete the closing
+          handshake. *)
+  error : Cloudflare_worker.Websocket.t -> string -> unit Lwt.t;
+}
+(** The events of hibernatable WebSockets ({!State.accept_websocket}). *)
+
+val websocket_handlers :
+  ?close:(Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.close_event -> unit Lwt.t) ->
+  ?error:(Cloudflare_worker.Websocket.t -> string -> unit Lwt.t) ->
+  (Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit Lwt.t) ->
+  websocket_handlers
+(** By default, [close] completes the closing handshake, and [error] does
+    nothing. *)
 
 type rpc = unit Cloudflare_rpc.handler
 (** The implementation of one method. *)
@@ -197,6 +235,7 @@ type instance
 val instance :
   ?fetch:(Cloudflare_worker.request -> Cloudflare_worker.response Lwt.t) ->
   ?alarm:(alarm_info -> unit Lwt.t) ->
+  ?websocket:websocket_handlers ->
   ?methods:rpc list ->
   unit ->
   instance

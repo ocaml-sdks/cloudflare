@@ -159,9 +159,42 @@ module State = struct
     Lwt.map
       (fun _ -> match !result with Some v -> v | None -> raise (J.error "blockConcurrencyWhile: no result"))
       (J.call ~what:"blockConcurrencyWhile" st "blockConcurrencyWhile" [| Js.Unsafe.inject (Js.wrap_callback callback) |])
+
+  module Ws = Cloudflare_worker.Websocket
+
+  let accept_websocket ?tags st ws =
+    let args = match tags with None -> [| Ws.to_any ws |] | Some l -> [| Ws.to_any ws; J.array (List.map J.js_str l) |] in
+    J.sync ~what:"acceptWebSocket" (fun () -> ignore (meth st "acceptWebSocket" args))
+
+  let websockets ?tag st =
+    let args = match tag with None -> [||] | Some t -> [| J.js_str t |] in
+    List.map Ws.of_any (J.list (J.sync ~what:"getWebSockets" (fun () -> meth st "getWebSockets" args)))
+
+  let tags st ws = List.map J.str (J.list (J.sync ~what:"getTags" (fun () -> meth st "getTags" [| Ws.to_any ws |])))
+
+  let set_websocket_auto_response st pair =
+    let args =
+      match pair with
+      | None -> [||]
+      | Some (req, resp) ->
+          [| Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "WebSocketRequestResponsePair") [| J.js_str req; J.js_str resp |] |]
+    in
+    J.sync ~what:"setWebSocketAutoResponse" (fun () -> ignore (meth st "setWebSocketAutoResponse" args))
 end
 
 type alarm_info = { retry_count : int; is_retry : bool }
+
+type websocket_handlers = {
+  message : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit Lwt.t;
+  close : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.close_event -> unit Lwt.t;
+  error : Cloudflare_worker.Websocket.t -> string -> unit Lwt.t;
+}
+
+let websocket_handlers
+    ?(close = fun ws (e : Cloudflare_worker.Websocket.close_event) ->
+      (try Cloudflare_worker.Websocket.close ~code:e.code ~reason:e.reason ws with _ -> ());
+      Lwt.return_unit) ?(error = fun _ _ -> Lwt.return_unit) message =
+  { message; close; error }
 (* Handlers return promises, rejected with readable JS errors on failure
    (which workerd logs, and reports to the caller). *)
 let promise f x = Cloudflare_stream.promise_of_lwt (Lwt.apply f x)
@@ -178,9 +211,24 @@ let js_method h =
     (Js.Unsafe.callback_with_arguments (fun (args : Js.Unsafe.any_js_array) ->
          Cloudflare_rpc.dispatch h () (Array.of_list (J.list (Js.Unsafe.inject args)))))
 
-let instance ?fetch ?alarm ?(methods = []) () =
+let instance ?fetch ?alarm ?websocket ?(methods = []) () =
   let handler f = Js.Unsafe.inject (Js.Unsafe.callback_with_arity 1 (promise f)) in
-  J.obj
+  let handler2 f = Js.Unsafe.inject (Js.Unsafe.callback_with_arity 2 (fun a b -> promise (f a) b)) in
+  let module Ws = Cloudflare_worker.Websocket in
+  let ws_handlers =
+    match websocket with
+    | None -> []
+    | Some h ->
+        [ ("webSocketMessage", Some (handler2 (fun ws data -> h.message (Ws.of_any ws) (Ws.message_of_any data))));
+          ( "webSocketClose",
+            Some
+              (Js.Unsafe.inject
+                 (Js.Unsafe.callback_with_arity 4 (fun ws code reason was_clean ->
+                      promise
+                        (fun () -> h.close (Ws.of_any ws) (Ws.close_event_of_any code reason was_clean))
+                        ()))) );
+          ("webSocketError", Some (handler2 (fun ws err -> h.error (Ws.of_any ws) (J.message ~what:"WebSocket" err)))) ]
+  in
     [ ("fetch", Option.map (fun f -> handler (fun r -> Lwt.map Js.Unsafe.inject (f (Js.Unsafe.coerce r)))) fetch);
       ( "alarm",
         Option.map
@@ -190,6 +238,8 @@ let instance ?fetch ?alarm ?(methods = []) () =
                 f { retry_count = get "retryCount" 0 (fun v -> int_of_float (J.float v)); is_retry = get "isRetry" false J.bool }))
           alarm );
       ("methods", Some (J.obj (List.map (fun h -> (Cloudflare_rpc.name h, Some (js_method h))) methods))) ]
+    @ ws_handlers
+    |> J.obj
 
 let define cls create =
   Cloudflare_worker.Exports.add "durableObjects" cls

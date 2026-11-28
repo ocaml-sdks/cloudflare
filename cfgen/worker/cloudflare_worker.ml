@@ -56,6 +56,102 @@ module Request = struct
       (body r)
 end
 
+module Websocket_base = struct
+  module J = Cloudflare_js
+
+  type t = Js.Unsafe.any
+  type message = Text of string | Binary of string
+
+  let pair () =
+    let p = Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "WebSocketPair") [||] in
+    (Js.Unsafe.get p "0", Js.Unsafe.get p "1")
+
+  (* Binary messages as ArrayBuffers, not Blobs (workerd's default for
+     accepted sockets), which can only be read asynchronously. *)
+  let array_buffers ws = Js.Unsafe.set ws "binaryType" (Js.string "arraybuffer")
+
+  let accept ws =
+    array_buffers ws;
+    J.sync ~what:"WebSocket accept" (fun () -> ignore (J.meth_call ws "accept" [||]))
+
+  let send ws m =
+    let data = match m with Text s -> J.js_str s | Binary b -> J.bytes b in
+    J.sync ~what:"WebSocket send" (fun () -> ignore (J.meth_call ws "send" [| data |]))
+
+  let close ?code ?reason ws =
+    let args =
+      match (code, reason) with
+      | None, None -> [||]
+      | _ -> [| Js.Unsafe.inject (Option.value code ~default:1000); J.js_str (Option.value reason ~default:"") |]
+    in
+    J.sync ~what:"WebSocket close" (fun () -> ignore (J.meth_call ws "close" args))
+
+  type ready_state = Connecting | Open | Closing | Closed
+
+  let ready_state ws =
+    match int_of_float (J.float (Js.Unsafe.get ws "readyState")) with
+    | 0 -> Connecting
+    | 1 -> Open
+    | 2 -> Closing
+    | _ -> Closed
+
+  type close_event = { code : int; reason : string; was_clean : bool }
+
+  (* Text frames are strings; binary ones ArrayBuffers (or views). *)
+  let message_of_js (d : Js.Unsafe.any) =
+    if Js.to_string (Js.typeof d) = "string" then Text (J.str d)
+    else if Js.instanceof d (Js.Unsafe.get Js.Unsafe.global "ArrayBuffer") then Binary (J.bytes_of_buffer d)
+    else Binary (Typed_array.String.of_uint8Array (Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "Uint8Array") [| Js.Unsafe.get d "buffer"; Js.Unsafe.get d "byteOffset"; Js.Unsafe.get d "byteLength" |]))
+
+  let close_event_of_js code reason was_clean =
+    {
+      code = (if J.absent code then 1005 else int_of_float (J.float code));
+      reason = (if J.absent reason then "" else J.str reason);
+      was_clean = (not (J.absent was_clean)) && J.bool was_clean;
+    }
+
+  (* One chain of handlers per socket, so that they run in order. *)
+  let listen ws event f =
+    let last = ref Lwt.return_unit in
+    let handler (e : Js.Unsafe.any) =
+      last :=
+        Lwt.bind !last (fun () ->
+            Lwt.catch
+              (fun () -> f e)
+              (fun exn ->
+                console_error (Printf.sprintf "Uncaught exception in WebSocket %s handler: %s" event (Printexc.to_string exn));
+                Lwt.return_unit))
+    in
+    ignore (J.meth_call ws "addEventListener" [| J.js_str event; Js.Unsafe.inject (Js.wrap_callback handler) |])
+
+  let on_message ws f =
+    array_buffers ws;
+    listen ws "message" (fun e -> f (message_of_js (Js.Unsafe.get e "data")))
+
+  let on_close ws f =
+    listen ws "close" (fun e ->
+        f (close_event_of_js (Js.Unsafe.get e "code") (Js.Unsafe.get e "reason") (Js.Unsafe.get e "wasClean")))
+
+  let on_error ws f =
+    listen ws "error" (fun e ->
+        let err = Js.Unsafe.get e "error" in
+        f (if J.absent err then J.message ~what:"WebSocket" e else J.message ~what:"WebSocket" err))
+
+  let set_attachment ws codec v =
+    let v = J.encode codec v in
+    J.sync ~what:"serializeAttachment" (fun () -> ignore (J.meth_call ws "serializeAttachment" [| v |]))
+
+  let attachment ws codec =
+    J.opt (J.decode ~what:"WebSocket attachment" codec)
+      (J.sync ~what:"deserializeAttachment" (fun () -> J.meth_call ws "deserializeAttachment" [||]))
+
+  let message_of_any = message_of_js
+  let close_event_of_any = close_event_of_js
+  let of_response (r : response) = J.opt Fun.id (Js.Unsafe.get r "webSocket")
+  let to_any ws = ws
+  let of_any ws = ws
+end
+
 module Response = struct
   let make ?status ?(headers = []) body =
     let init = Fetch.empty_response_init () in
@@ -70,6 +166,13 @@ module Response = struct
     Option.iter (fun st -> init##.status := st) status;
     init##.headers := Fetch.headers_of_list headers;
     new%js Fetch.response_with_init (Cloudflare_stream.to_any s) init
+
+  let websocket ?(headers = []) ws =
+    let init = Fetch.empty_response_init () in
+    init##.status := 101;
+    init##.headers := Fetch.headers_of_list headers;
+    Js.Unsafe.set init "webSocket" ws;
+    new%js Fetch.response_with_init (Js.Unsafe.inject Js.null) init
 
   let with_type ct headers = if List.mem_assoc "content-type" (List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers) then headers else ("Content-Type", ct) :: headers
   let text ?status ?(headers = []) s = make ?status ~headers:(with_type "text/plain; charset=utf-8" headers) s
@@ -92,6 +195,18 @@ end
 let fetch (r : request) : response Lwt.t =
   Lwt.map Js.Unsafe.coerce
     (Cloudflare_js.call ~what:"fetch" (Js.Unsafe.inject Js.Unsafe.global) "fetch" [| Js.Unsafe.inject r |])
+
+module Websocket = struct
+  include Websocket_base
+
+  let connect ?(headers = []) ?(fetch = fetch) url =
+    Lwt.bind (fetch (Request.make ~headers:(("Upgrade", "websocket") :: headers) url)) @@ fun r ->
+    match of_response r with
+    | Some ws ->
+        accept ws;
+        Lwt.return ws
+    | None -> Lwt.fail (Cloudflare_js.error (Printf.sprintf "WebSocket connection to %s: HTTP %d, not upgraded" url (Response.status r)))
+end
 
 module Cache = struct
   type t = Js.Unsafe.any

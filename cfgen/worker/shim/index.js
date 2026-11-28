@@ -60,5 +60,18 @@ function durableObject(name) {
       if (!this.impl.alarm) throw new Error(`Durable Object ${name} has no alarm handler`);
       return this.impl.alarm(info);
     }
+    // Events of hibernatable WebSockets (state.acceptWebSocket).
+    webSocketMessage(ws, message) {
+      if (!this.impl.webSocketMessage) throw new Error(`Durable Object ${name} has no WebSocket handlers`);
+      return this.impl.webSocketMessage(ws, message);
+    }
+    webSocketClose(ws, code, reason, wasClean) {
+      if (!this.impl.webSocketClose) throw new Error(`Durable Object ${name} has no WebSocket handlers`);
+      return this.impl.webSocketClose(ws, code, reason, wasClean);
+    }
+    webSocketError(ws, error) {
+      if (!this.impl.webSocketError) throw new Error(`Durable Object ${name} has no WebSocket handlers`);
+      return this.impl.webSocketError(ws, error);
+    }
   };
 }
