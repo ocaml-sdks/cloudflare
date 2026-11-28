@@ -7,14 +7,15 @@
    as pre-compiled WebAssembly modules.
 
    Each --durable-object NAME exports a Durable Object class NAME, defined
-   in OCaml with Cloudflare_durable_object.define (JS classes must be
-   exported statically, hence the names here). *)
+   in OCaml with Cloudflare_durable_object.define, and each --workflow NAME
+   a Workflow class, defined with Cloudflare_workflow.define (JS classes
+   must be exported statically, hence the names here). *)
 
 let read f = In_channel.with_open_bin f In_channel.input_all
 let write dir f s = Out_channel.with_open_bin (Filename.concat dir f) (fun oc -> output_string oc s)
 
 let usage () =
-  prerr_endline "usage: worker-bundle [--durable-object NAME]... INPUT.bc.js|INPUT.bc.wasm.js OUTDIR";
+  prerr_endline "usage: worker-bundle [--durable-object NAME | --workflow NAME]... INPUT.bc.js|INPUT.bc.wasm.js OUTDIR";
   exit 2
 
 let is_identifier s =
@@ -23,9 +24,10 @@ let is_identifier s =
   && not (match s.[0] with '0' .. '9' -> true | _ -> false)
 
 let rec parse classes = function
-  | "--durable-object" :: name :: rest ->
+  | ("--durable-object" | "--workflow") as kind :: name :: rest ->
       if not (is_identifier name) then (Printf.eprintf "worker-bundle: %S is not a JS class name\n" name; exit 2);
-      parse (name :: classes) rest
+      let base = if kind = "--workflow" then "workflow" else "durableObject" in
+      parse ((name, base) :: classes) rest
   | [ input; outdir ] -> (List.rev classes, input, outdir)
   | _ -> usage ()
 
@@ -35,7 +37,7 @@ let () =
       if not (Sys.file_exists outdir) then Sys.mkdir outdir 0o755;
       write outdir "index.js"
         (Shim_files.index_js
-        ^ String.concat "" (List.map (fun c -> Printf.sprintf "export class %s extends durableObject(%S) {}\n" c c) classes));
+        ^ String.concat "" (List.map (fun (c, base) -> Printf.sprintf "export class %s extends %s(%S) {}\n" c base c) classes));
       write outdir "prelude.js" Shim_files.prelude_js;
       write outdir "postlude.js" Shim_files.postlude_js;
       let wasm_loader = Filename.check_suffix input ".wasm.js" in

@@ -25,7 +25,11 @@ let iter f s = fold (fun () c -> f c) () s
 let to_string s =
   Lwt.map (fun l -> String.concat "" (List.rev l)) (fold (fun acc c -> Lwt.return (c :: acc)) [] s)
 
-let js_error_of_exn e =
+let js_error_of_exn = function
+  | Js.Js_error.Exn e ->
+      (* A JS error that went through OCaml code: itself. *)
+      Js.Unsafe.inject (Js.Js_error.to_error e)
+  | e ->
   let err =
     Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "Error") [| Js.Unsafe.inject (Js.string (Printexc.to_string e)) |]
   in

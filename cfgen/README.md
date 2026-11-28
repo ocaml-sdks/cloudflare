@@ -21,7 +21,7 @@ This repository provides:
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
 | `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`) and their REST implementations (`.kv.rest`, `.r2.rest`, `.d1.rest`, `.queues.rest`, `.ai.rest`) |
-| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
+| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cfgen` | The generators (`gen-api.sh`; `gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
@@ -173,6 +173,36 @@ let () =
   - hibernation itself: after 15 s idle, workerd answers with a new
     instance, and the attachment survived.
 
+## Workflows
+
+`Cloudflare_workflow` (`cloudflare-worker.workflow`) writes Workflows in
+OCaml. These are durable programs made of steps: they survive restarts,
+retry failed steps, and sleep or wait for events.
+
+- **Defining a workflow:** `define "Order" ~params ~output (fun env event
+  step -> …)`, with jsont codecs for the payload and the output.
+- **Steps:**
+  - `Step.do_ ?retries ?timeout step name codec f`;
+  - `Step.sleep`, `Step.sleep_until`;
+  - `Step.wait_for_event ?timeout step name ~type_ codec`.
+  - Step results go through their codecs, because on replay the runtime
+    returns the stored result instead of running the step again. Outside
+    steps, the function must be deterministic.
+- **Failing for good:** raising `Non_retryable msg` fails the instance at
+  once (the runtime's `NonRetryableError`), also when a step raises it.
+- **Exporting:** like Durable Objects, the class must be exported:
+  `worker-bundle --workflow Order`.
+- **Instances** are created and managed through the generated
+  `Workflow_binding`.
+- `examples/wf_check` (driven by `run.sh` against `wrangler dev`) checks,
+  under both compilers:
+  - a step that fails once and succeeds on its retry;
+  - a sleep;
+  - waiting for an event sent through the binding;
+  - the typed output;
+  - a non-retryable failure (the instance ends with `WorkflowFatalError`);
+  - terminating an instance.
+
 ## Other bindings
 
 - **Analytics Engine** (`Analytics_engine_binding.write_data_point
@@ -218,9 +248,12 @@ the modules; they are committed in `worker/generated/`
 - `examples/gen_check` checks, under both compilers in local workerd:
   - Hyperdrive and Secrets Store through local bindings;
   - Vectorize and Workflows against JS mocks shaped as documented. Real
-    ones need account resources (a Vectorize index; a Workflow class,
-    which can't be written in OCaml yet). The mocks check argument
+    ones need account resources (a Vectorize index), or a Workflow
+    class, which `examples/wf_check` provides. The mocks check argument
     encoding and result decoding, including `Float32Array` vectors.
+- **CI** checks that `worker/generated/` is what `gen-workers.sh`
+  produces. It extracts `runtime.json` again with the TypeScript compiler
+  (`npm ci --prefix workers/extract`).
 - **Hand-written bindings stay:** the KV, R2, D1, Queues, Durable Object
   and AI bindings are overloaded or generic in TypeScript (KV: 0 of 5
   methods translate as is). They also share interfaces with their REST
@@ -458,7 +491,7 @@ locations.
 - `services/{kv,r2,d1,queues,ai}/`: the signatures, with `rest/` and
   `binding/` implementations.
 - `worker/`: `Cloudflare_worker`, `stream/`, `rpc/`, `service/`,
-  `durable_object/`, `analytics_engine/`, `rate_limit/`, `js/`
+  `durable_object/`, `workflow/`, `generated/`, `analytics_engine/`, `rate_limit/`, `js/`
   (`Cloudflare_js`, helpers for bindings), `bundle/` (`worker-bundle`),
   `shim/`, `env/` (`cfgen-env`) and `gen-env.sh`.
 - `workers/`: the Workers runtime declarations.
@@ -476,14 +509,15 @@ locations.
   - `ai_check`: Workers AI, Analytics Engine and rate limiting;
   - `init_check`: initialisation failures;
   - `gen_check`: the generated bindings;
+  - `wf_check`: Workflows;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 
 ## Not done yet
 
-- **Worker-only APIs:** writing Workflows in OCaml (`WorkflowEntrypoint`),
-  and bindings not yet listed in `workers/bindings.json` (Images, Email,
-  Browser Rendering, …: raw JS values for now). Generating their bindings from
+- **Worker-only APIs:** bindings not yet listed in
+  `workers/bindings.json` (Images, Email, Browser Rendering, …: raw JS
+  values for now). Generating their bindings from
   `workers/` is still to do, as are docs for bindings that have none
   (KV, R2, …).
 - **The wasm_of_ocaml loader shim** (`worker/shim/`). A prototype on a

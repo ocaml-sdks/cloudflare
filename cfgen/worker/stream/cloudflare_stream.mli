@@ -40,7 +40,8 @@ val of_lwt_stream : string Lwt_stream.t -> t
 
 val js_error_of_exn : exn -> Js_of_ocaml.Js.Unsafe.any
 (** A JavaScript [Error] for an OCaml exception: name ["OCamlException"],
-    message [Printexc.to_string e]. *)
+    message [Printexc.to_string e]; or, for [Js.Js_error.Exn err] (a JS
+    error caught by OCaml code), [err] itself. *)
 
 val promise_of_lwt : 'a Lwt.t -> Js_of_ocaml.Js.Unsafe.any
 (** A JavaScript promise for an Lwt thread, rejected with

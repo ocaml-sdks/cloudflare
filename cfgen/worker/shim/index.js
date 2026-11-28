@@ -3,7 +3,8 @@
 import { ready } from "./prelude.js";
 import "./ocaml.js";
 import "./postlude.js";
-import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
+import { DurableObject, WorkerEntrypoint, WorkflowEntrypoint } from "cloudflare:workers";
+import { NonRetryableError } from "cloudflare:workflows";
 
 // Initialisation runs at global scope, where no I/O is possible; wait for
 // it here, before any request. If the OCaml program fails to initialise
@@ -72,6 +73,19 @@ function durableObject(name) {
     webSocketError(ws, error) {
       if (!this.impl.webSocketError) throw new Error(`Durable Object ${name} has no WebSocket handlers`);
       return this.impl.webSocketError(ws, error);
+    }
+  };
+}
+
+// The base of each Workflow class defined in OCaml (see
+// Cloudflare_workflow.define); worker-bundle appends one
+// `export class NAME extends workflow("NAME") {}` per class.
+function workflow(name) {
+  return class extends WorkflowEntrypoint {
+    run(event, step) {
+      const run = handlers.workflows?.[name];
+      if (!run) throw new Error(`Workflow class ${name} is not defined by the OCaml program`);
+      return run(event, step, this.env, NonRetryableError);
     }
   };
 }

@@ -30,6 +30,13 @@ jobs:
       - run: opam exec -- dune test test
       # api/ must be what gen-api.sh produces from spec/ and overrides.json.
       - run: opam exec -- ./gen-api.sh && git diff --stat --exit-code -- api
+      # worker/generated/ must be what gen-workers.sh produces from
+      # workers/types/runtime.d.ts (extracted with the TypeScript compiler).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --prefix workers/extract
+      - run: opam exec -- ./gen-workers.sh && git diff --stat --exit-code -- worker/generated
 
   js:
     # cloudflare-api-lwt-js and cloudflare-worker, against released

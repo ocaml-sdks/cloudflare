@@ -1,0 +1,8 @@
+name = "cfgen-wf-check"
+main = "../../_build/default/examples/wf_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[workflows]]
+name = "cfgen-order"
+binding = "ORDER"
+class_name = "Order"
