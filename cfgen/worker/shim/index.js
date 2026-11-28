@@ -6,9 +6,12 @@ import "./postlude.js";
 import { DurableObject, WorkerEntrypoint, WorkflowEntrypoint } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
 import { EmailMessage } from "cloudflare:email";
+import { connect } from "cloudflare:sockets";
 
-// For Email_message.make (OCaml cannot import modules).
+// For Email_message.make and Cloudflare_socket.connect (OCaml cannot
+// import modules).
 globalThis.__cloudflare_EmailMessage = EmailMessage;
+globalThis.__cloudflare_connect = connect;
 
 // Initialisation runs at global scope, where no I/O is possible; wait for
 // it here, before any request. If the OCaml program fails to initialise

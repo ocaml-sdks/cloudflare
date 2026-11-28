@@ -39,9 +39,9 @@ Bindings to Workers runtime APIs, generated from the runtime's TypeScript declar
 
 {ul
 {- Other listed classes become submodules (e.g. [Workflow_binding.Instance]).}
-{- Other objects with methods (e.g. Hyperdrive's [Socket]) are raw JS values.}
+{- Other objects with methods are raw JS values.}
 {- Submodules come in dependency order. A cyclic reference, or one from a submodule to the main class, is a raw JS value.}}}
-{- {b Externals:} types that already have OCaml bindings are used as is: [Fetcher] ([Service_binding]), [Response], [Request] ([Cloudflare_worker]), and [ReadableStream] ([Cloudflare_stream]).}
+{- {b Externals:} types that already have OCaml bindings are used as is: [Fetcher] ([Service_binding]), [Response], [Request] ([Cloudflare_worker]), [ReadableStream] ([Cloudflare_stream]), [EmailMessage] ([Email_message]), and [Socket] ([Cloudflare_socket], e.g. for [Hyperdrive_binding.connect]).}
 {- {b Overloads:} ["overloads"] gives each signature of a method a name, or skips it ([null]). For example, Browser Rendering's [quickAction(action: "pdf", …)] becomes [pdf], [screenshot], ….
 
 {ul

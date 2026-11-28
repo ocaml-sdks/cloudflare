@@ -23,7 +23,9 @@ All of these were run on 2026-11-27, with read-only or test resources
 - **Worker-only APIs, in local workerd** (2026-11-28), under both
   compilers: Durable Objects (`do_check`), service bindings and the Cache
   API (`svc_check`), Analytics Engine and rate limiting (`ai_check`), and
-  initialisation failures (`init_check`), WebSockets (`ws_check`).
+  initialisation failures (`init_check`), WebSockets (`ws_check`), and
+  TCP sockets against a local echo server, with TLS and Hyperdrive
+  (`socket_check`).
 - **Workers AI, live** (2026-11-28): natively over REST, and from a Worker
   through the binding and over REST.
 - **On Cloudflare's edge**, re-checked on 2026-11-28 with the current

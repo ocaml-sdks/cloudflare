@@ -38,6 +38,9 @@ First release.
     sources);
   - HTMLRewriter, email (receiving and sending), tail Workers, Analytics
     Engine, rate limiting.
+  - TCP sockets (`cloudflare-worker.socket`, `connect` from
+    `cloudflare:sockets`), with TLS and STARTTLS; Hyperdrive's `connect`
+    returns them.
 - Bindings generated from the Workers runtime's TypeScript declarations
   (`cfgen-workers`): Vectorize, Hyperdrive, Workflows, Secrets Store,
   Images, Browser Rendering, Workers for Platforms, AI Search, Media,

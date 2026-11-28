@@ -4,7 +4,8 @@
     "Response": "Cloudflare_worker.Response",
     "Request": "Cloudflare_worker.Request",
     "ReadableStream": "Cloudflare_stream",
-    "EmailMessage": "Email_message"
+    "EmailMessage": "Email_message",
+    "Socket": "Cloudflare_socket"
   },
   "bindings": [
     {

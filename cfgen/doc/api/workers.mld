@@ -159,6 +159,41 @@ Handlers return [unit Lwt.t]. The rewriter waits for those still running; a hand
 {- [examples/tail_check] (a JS producer and the OCaml tail Worker in one [wrangler dev] session) checks, under both compilers, that the event and the logs arrive, with levels and structured arguments.}
 {- wrangler dev's simulation reports no exceptions (and an [ok] outcome) even when the producer throws, and no script name. Those fields are unchecked: tail Workers need the Workers Paid plan, which the test account doesn't have.}}
 
+{1 TCP sockets}
+
+[Cloudflare_socket] ([cloudflare-worker.socket]) opens outgoing TCP connections ([connect] from [cloudflare:sockets]), e.g. to a database:
+
+{@ocaml[
+let open Lwt.Syntax in
+let s = Cloudflare_socket.connect "db.example.com:5432" in
+let* () = Cloudflare_socket.write s request in
+let* reply = Cloudflare_socket.read s in   (* the next chunk, or None *)
+...
+Cloudflare_socket.close s
+]}
+
+{ul
+{- {b Connecting:} [connect ?secure_transport ?allow_half_open "host:port"], or [connect_to ~hostname ~port ()]. It returns at once; [opened] gives the addresses once connected, and fails if the connection does not succeed (e.g. refused). An invalid address raises right away.}
+{- {b Reading:} [read] (the next chunk of bytes), [read_all] (until the other end closes its side), or [readable], a [Cloudflare_stream.t], e.g. to send as a response body (also after some [read]s: it then has the rest).}
+{- {b Writing:} [write] (bytes as strings), [close_write] (a half close: the other end sees the end of its stream and can still answer), and [close] (both sides; a pending read fails). [closed] waits for the end.}
+{- {b TLS:} [~secure_transport:`On] from the start, or [`Starttls] and then [start_tls ?expected_server_hostname], which returns the new, encrypted socket.}
+{- {b Hyperdrive:} [Hyperdrive_binding.connect] returns a [Cloudflare_socket.t] ([Socket] is an external of the generated bindings).}
+{- {b Failures} are [Cloudflare_lwt.Error (Runtime _)]. A refused connection fails [opened] and [closed] with the reason; reads then fail with "Stream was cancelled.". A failed TLS handshake (e.g. a certificate for another name) fails reads and writes with "internal error; reference = …", the reason being only in the Worker's logs.}
+{- {b The entry point} imports [connect] from [cloudflare:sockets] and sets [globalThis.__cloudflare_connect], since OCaml can't import modules.}
+{- {b Local connections:} wrangler dev lets Workers connect to local addresses, [localhost] and [127.0.0.1] alike. Its network allows public and private addresses, loopback included. It trusts the CA certificates in [NODE_EXTRA_CA_CERTS], so a local TLS server can use a certificate from a throwaway CA.}
+{- [examples/socket_check] ([run.sh] starts [echo_server.py] on port 8821 and wrangler dev on port 8822) checks, under both compilers:
+
+{ul
+{- writing in pieces, half-closing, reading the echo and the server's trailer, the end of the stream, and closing;}
+{- all 256 byte values, and 256 KiB arriving in several chunks;}
+{- [readable] after a [read], as a response body;}
+{- closing with a read pending, and writing afterwards;}
+{- a refused connection ([127.0.0.1:1]): [opened], [closed], reads and writes, and invalid addresses;}
+{- [localhost] and [127.0.0.1];}
+{- TLS from the start, and STARTTLS (with [expected_server_hostname], and a wrong one);}
+{- [start_tls] on a plain socket;}
+{- [Hyperdrive_binding.connect], with a local Hyperdrive configuration pointing to the echo server (with [sslmode=disable], the default, wrangler dev connects directly, without its proxy).}}}}
+
 {1 Other bindings}
 
 {ul

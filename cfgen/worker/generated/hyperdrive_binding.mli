@@ -20,7 +20,7 @@ val user : t -> string
 val password : t -> string
 val database : t -> string
 
-val connect : t -> Js_of_ocaml.Js.Unsafe.any
+val connect : t -> Cloudflare_socket.t
 (** Connect directly to Hyperdrive as if it's your database, returning a TCP socket.
     
     Calling this method returns an identical socket to if you call [connect("host:port")] using the [host] and [port] fields from this object. Pick whichever approach works better with your preferred DB client library.

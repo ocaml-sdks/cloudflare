@@ -14,7 +14,7 @@ All of these were run on 2026-11-27, with read-only or test resources (zone [vou
 {- the KV, R2 and D1 scenarios.}}}
 {- {b Bindings, in local workerd:} the KV, R2 and D1 scenarios, and streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml. Also the rest of the R2 binding ([r2_extra_check], 2026-11-28): multipart uploads, ranges, preconditions and checksums.}
 {- {b REST, from inside Workers:} the KV, R2 and D1 scenarios, under both compilers.}
-{- {b Worker-only APIs, in local workerd} (2026-11-28), under both compilers: Durable Objects ([do_check]), service bindings and the Cache API ([svc_check]), Analytics Engine and rate limiting ([ai_check]), and initialisation failures ([init_check]), WebSockets ([ws_check]).}
+{- {b Worker-only APIs, in local workerd} (2026-11-28), under both compilers: Durable Objects ([do_check]), service bindings and the Cache API ([svc_check]), Analytics Engine and rate limiting ([ai_check]), and initialisation failures ([init_check]), WebSockets ([ws_check]), and TCP sockets against a local echo server, with TLS and Hyperdrive ([socket_check]).}
 {- {b Workers AI, live} (2026-11-28): natively over REST, and from a Worker through the binding and over REST.}
 {- {b On Cloudflare's edge}, re-checked on 2026-11-28 with the current entry point (top-level [await], [WorkerEntrypoint] default export). Release builds: wasm 130 KiB gzipped, 22 ms startup; js 83 KiB, 14 ms. Right after a deploy, some routes answer with error 1042 for a few seconds, and cron triggers take a few minutes to start.
 

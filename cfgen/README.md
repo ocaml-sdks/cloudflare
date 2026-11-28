@@ -103,7 +103,8 @@ the REST API's, converted from the OpenAPI specification. The guides:
   `binding/` implementations.
 - `worker/`: `Cloudflare_worker`, `stream/`, `rpc/`, `service/`,
   `durable_object/`, `workflow/`, `html_rewriter/`, `email/`,
-  `email_message/`, `tail/`, `eio/` (`Cloudflare_worker_eio`, Workers in
+  `email_message/`, `tail/`, `socket/` (`Cloudflare_socket`, TCP
+  sockets), `eio/` (`Cloudflare_worker_eio`, Workers in
   direct style, and `durable_object/`), `generated/`, `analytics_engine/`, `rate_limit/`, `js/`
   (`Cloudflare_js`, helpers for bindings), `bundle/` (`worker-bundle`),
   `shim/`, `env/` (`cfgen-env`) and `gen-env.sh`.
@@ -135,6 +136,7 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `tail_check`: a tail Worker;
   - `eio_worker_check`, `do_eio_check`: Workers and Durable Objects with
     Eio;
+  - `socket_check`: TCP sockets, against `echo_server.py`;
   - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `doc/`: the guides (Markdown, also built as odoc pages).

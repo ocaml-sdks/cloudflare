@@ -1,0 +1,11 @@
+name = "cfgen-socket-check"
+main = "../../_build/default/examples/socket_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+# Local only: wrangler dev connects Hyperdrive_binding.connect's sockets
+# to this address (echo_server.py; sslmode=disable, the default, means
+# a plain TCP connection without miniflare's proxy).
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "00000000000000000000000000000000"
+localConnectionString = "postgres://user:password@127.0.0.1:8821/db"

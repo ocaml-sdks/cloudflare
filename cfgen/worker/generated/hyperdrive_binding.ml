@@ -36,7 +36,7 @@ let database t =
     (Js_of_ocaml.Js.Unsafe.get t "database")
 
 let connect t =
-  Fun.id
+  Cloudflare_socket.of_any
     (Cloudflare_js.sync ~what:"Hyperdrive.connect" (fun () ->
          Cloudflare_js.meth_call t "connect" (Cloudflare_js.args [])))
 

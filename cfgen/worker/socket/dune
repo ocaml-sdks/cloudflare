@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_socket)
+ (public_name cloudflare-worker.socket)
+ (libraries cloudflare_js cloudflare_stream js_of_ocaml lwt))

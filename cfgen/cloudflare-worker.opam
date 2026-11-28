@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)"
 description:
-  "Handlers (fetch, scheduled, queue), requests and responses, streams, the Cache API, WebSockets, Durable Objects (calling them and implementing them in OCaml), Workflows (written in OCaml), HTMLRewriter, RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine, rate limiting, Vectorize, Hyperdrive, Workflows and Secrets Store, and worker-bundle, which turns compiled OCaml into a Worker."
+  "Handlers (fetch, scheduled, queue), requests and responses, streams, the Cache API, WebSockets, Durable Objects (calling them and implementing them in OCaml), Workflows (written in OCaml), HTMLRewriter, TCP sockets, RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine, rate limiting, Vectorize, Hyperdrive, Workflows and Secrets Store, and worker-bundle, which turns compiled OCaml into a Worker."
 maintainer: ["Jérôme Vouillon"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
