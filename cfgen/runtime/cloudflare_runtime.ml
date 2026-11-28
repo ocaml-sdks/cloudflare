@@ -302,7 +302,7 @@ let pp_error ppf = function
 
 (* Transports *)
 
-type auth = Token of string | Key of { email : string; key : string }
+type auth = Token of string | Key of { email : string; key : string } | Service_key of string
 type http_request = { meth : string; url : string; headers : (string * string) list; body : string option }
 
 let query_encode s =
@@ -315,7 +315,14 @@ let query_encode s =
     s;
   Buffer.contents b
 
-let to_http ?(base_url = base_url) ~auth (op : _ op) =
+(* "%%VERSION_NUM%%" is replaced by dune subst in releases. *)
+let version =
+  let v = "%%VERSION_NUM%%" in
+  if String.length v >= 2 && String.sub v 0 2 = "%%" then "dev" else v
+
+let default_user_agent = Printf.sprintf "cloudflare-ocaml/%s (OCaml %s)" version Sys.ocaml_version
+
+let to_http ?(base_url = base_url) ?user_agent ~auth (op : _ op) =
   let meth = match op.meth with `GET -> "GET" | `POST -> "POST" | `PUT -> "PUT" | `PATCH -> "PATCH" | `DELETE -> "DELETE" in
   let query =
     match op.query with
@@ -326,6 +333,7 @@ let to_http ?(base_url = base_url) ~auth (op : _ op) =
     match auth with
     | Token t -> [ ("Authorization", "Bearer " ^ t) ]
     | Key { email; key } -> [ ("X-Auth-Email", email); ("X-Auth-Key", key) ]
+    | Service_key k -> [ ("X-Auth-User-Service-Key", k) ]
   in
   let body, content_type =
     match op.body with
@@ -346,7 +354,12 @@ let to_http ?(base_url = base_url) ~auth (op : _ op) =
      default one. *)
   let lower = List.map (fun (k, _) -> String.lowercase_ascii k) op.headers in
   let content_type = List.filter (fun (k, _) -> not (List.mem (String.lowercase_ascii k) lower)) content_type in
-  { meth; url = base_url ^ op.path ^ query; headers = auth_headers @ content_type @ op.headers; body }
+  let user_agent =
+    if List.mem "user-agent" lower then []
+    else
+      [ ("User-Agent", match user_agent with Some app -> app ^ " " ^ default_user_agent | None -> default_user_agent) ]
+  in
+  { meth; url = base_url ^ op.path ^ query; headers = auth_headers @ content_type @ user_agent @ op.headers; body }
 
 let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> string -> (a, error) result =
  fun ?(headers = []) op ~status body ->
@@ -371,18 +384,64 @@ let () =
     | Error e -> Some (Format.asprintf "Cloudflare error: %a" pp_error e)
     | _ -> None)
 
-module Retry = struct
-  type t = { max_retries : int; initial_delay : float; max_delay : float }
+let make_op = make
 
-  let default = { max_retries = 2; initial_delay = 0.5; max_delay = 8. }
-  let none = { default with max_retries = 0 }
+module Retry = struct
   let retryable_status s = s = 408 || s = 409 || s = 429 || s >= 500
 
-  (* Retry-After: delay in seconds (HTTP dates are not handled: back off). *)
-  let retry_after headers =
-    match List.find_opt (fun (k, _) -> String.lowercase_ascii k = "retry-after") headers with
-    | Some (_, v) -> Option.bind (float_of_string_opt (String.trim v)) (fun d -> if d >= 0. then Some d else None)
-    | None -> None
+  type t = { max_retries : int; initial_delay : float; max_delay : float; retryable : int -> bool }
+
+  let default = { max_retries = 2; initial_delay = 0.5; max_delay = 8.; retryable = retryable_status }
+  let none = { default with max_retries = 0 }
+
+  let make ?(max_retries = default.max_retries) ?(initial_delay = default.initial_delay) ?(max_delay = default.max_delay)
+      ?(retryable = retryable_status) () =
+    { max_retries; initial_delay; max_delay; retryable }
+
+  (* Days since 1970-01-01 of a date of the proleptic Gregorian calendar
+     (H. Hinnant's days_from_civil). *)
+  let days_from_civil y m d =
+    let y = if m <= 2 then y - 1 else y in
+    let era = (if y >= 0 then y else y - 399) / 400 in
+    let yoe = y - (era * 400) in
+    let mp = (m + 9) mod 12 in
+    let doy = (((153 * mp) + 2) / 5) + d - 1 in
+    let doe = (yoe * 365) + (yoe / 4) - (yoe / 100) + doy in
+    (era * 146097) + doe - 719468
+
+  let months = [ "Jan"; "Feb"; "Mar"; "Apr"; "May"; "Jun"; "Jul"; "Aug"; "Sep"; "Oct"; "Nov"; "Dec" ]
+
+  (* An HTTP date (IMF-fixdate, "Sun, 06 Nov 1994 08:49:37 GMT"), as
+     seconds since the epoch. Floats: wasm_of_ocaml's ints are 31-bit. *)
+  let http_date s =
+    try
+      Scanf.sscanf (String.trim s) "%_s %d %s %d %d:%d:%d GMT" (fun d mon y h mi sec ->
+          let rec index i = function [] -> None | m :: r -> if m = mon then Some i else index (i + 1) r in
+          Option.map
+            (fun m ->
+              (float (days_from_civil y m d) *. 86400.) +. float ((h * 3600) + (mi * 60) + sec))
+            (index 1 months))
+    with _ -> None
+
+  let header headers name =
+    Option.map snd (List.find_opt (fun (k, _) -> String.lowercase_ascii k = name) headers)
+
+  (* retry-after-ms (milliseconds), then Retry-After: seconds, or an HTTP
+     date (with [now]). *)
+  let retry_after ?now headers =
+    let non_negative d = if d >= 0. then Some d else None in
+    match Option.bind (header headers "retry-after-ms") (fun v -> float_of_string_opt (String.trim v)) with
+    | Some ms -> non_negative (ms /. 1000.)
+    | None -> (
+        match header headers "retry-after" with
+        | None -> None
+        | Some v -> (
+            match float_of_string_opt (String.trim v) with
+            | Some d -> non_negative d
+            | None -> (
+                match (now, http_date v) with
+                | Some now, Some t -> Some (Float.max 0. (t -. now))
+                | _ -> None)))
 
   (* Seeded on first use, in each domain: Workers forbid generating random
      values at global scope (module initialisation), and the first retry
@@ -398,13 +457,13 @@ module Retry = struct
     if attempt > t.max_retries then None
     else Some (match retry_after with Some d -> Float.min d t.max_delay | None -> backoff t attempt)
 
-  let decode ~headers op ~status body =
+  let decode ?(retryable = retryable_status) ?now ~headers op ~status body =
     match of_http ~headers op ~status body with
     | Ok v -> `Ok v
-    | Error e when retryable_status status -> `Retry (e, retry_after headers)
+    | Error e when retryable status -> `Retry (e, retry_after ?now headers)
     | Error e -> `Fail e
 
-  let raw_op = make ~meth:`GET ~path:"" ~response:Raw ()
+  let raw_op = make_op ~meth:`GET ~path:"" ~response:Raw ()
 
   let failure ~headers ~status body =
     match of_http ~headers raw_op ~status body with
@@ -412,6 +471,68 @@ module Retry = struct
     | Ok _ -> Unexpected { status; reason = "unexpected status"; body }
 
   let timed_out timeout = Transport (Printf.sprintf "timed out after %gs" timeout)
+end
+
+module Auth = struct
+  let from_env ?(getenv = Sys.getenv_opt) () =
+    let get k = match getenv k with Some v when String.trim v <> "" -> Some (String.trim v) | _ -> None in
+    match (get "CLOUDFLARE_API_TOKEN", get "CLOUDFLARE_API_KEY", get "CLOUDFLARE_EMAIL") with
+    | Some t, _, _ -> Some (Token t)
+    | None, Some key, Some email -> Some (Key { email; key })
+    | _ -> Option.map (fun k -> Service_key k) (get "CLOUDFLARE_API_USER_SERVICE_KEY")
+end
+
+module Log = struct
+  type event =
+    | Request of { meth : string; url : string; attempt : int }
+    | Response of { meth : string; url : string; attempt : int; status : int; duration : float }
+    | Retry of { meth : string; url : string; attempt : int; delay : float; error : error }
+    | Failure of { meth : string; url : string; attempt : int; error : error }
+
+  let pp ppf = function
+    | Request { meth; url; attempt } ->
+        Format.fprintf ppf "%s %s%s" meth url (if attempt > 1 then Printf.sprintf " (attempt %d)" attempt else "")
+    | Response { meth; url; status; duration; _ } -> Format.fprintf ppf "%s %s: %d in %.3fs" meth url status duration
+    | Retry { meth; url; attempt; delay; error } ->
+        Format.fprintf ppf "%s %s: attempt %d failed (%a), retrying in %.2fs" meth url attempt pp_error error delay
+    | Failure { meth; url; attempt; error } ->
+        Format.fprintf ppf "%s %s: failed after %d attempt%s: %a" meth url attempt (if attempt > 1 then "s" else "")
+          pp_error error
+
+  let to_stderr e = Format.eprintf "[cloudflare] %a@." pp e
+
+  let from_env ?(getenv = Sys.getenv_opt) () =
+    match Option.map String.lowercase_ascii (getenv "CLOUDFLARE_LOG") with
+    | Some "debug" -> Some to_stderr
+    | Some "info" -> Some (function (Retry _ | Failure _) as e -> to_stderr e | Request _ | Response _ -> ())
+    | _ -> None
+
+  let default = lazy (from_env ())
+  let resolve = function Some f -> Some f | None -> Lazy.force default
+end
+
+module Config = struct
+  type t = {
+    auth : auth;
+    base_url : string option;
+    timeout : float;
+    retry : Retry.t;
+    log : (Log.event -> unit) option;
+    user_agent : string option;
+  }
+
+  let make ?base_url ?(timeout = 60.) ?(retry = Retry.default) ?log ?user_agent auth =
+    { auth; base_url; timeout; retry; log = Log.resolve log; user_agent }
+
+  let from_env ?(getenv = Sys.getenv_opt) ?timeout ?retry ?log ?user_agent () =
+    match Auth.from_env ~getenv () with
+    | None ->
+        failwith
+          "Cloudflare_runtime.Config.from_env: set CLOUDFLARE_API_TOKEN (or CLOUDFLARE_API_KEY and CLOUDFLARE_EMAIL, \
+           or CLOUDFLARE_API_USER_SERVICE_KEY)"
+    | Some auth ->
+        let log = match log with Some _ -> log | None -> Log.from_env ~getenv () in
+        make ?base_url:(getenv "CLOUDFLARE_BASE_URL") ?timeout ?retry ?log ?user_agent auth
 end
 
 module type IO = sig

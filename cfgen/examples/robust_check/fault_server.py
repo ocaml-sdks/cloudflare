@@ -7,9 +7,12 @@ Paths end with a per-run id, so that runs do not share counters:
   /always503/ID  always 503
   /bad/ID        400 with a Cloudflare error envelope
   /slow/ID       200 after 3 s
+  /retrydate/ID  503 with Retry-After as an HTTP date 2 s ahead, then 200
+  /ua/ID         200 if the User-Agent is "robust-check/1 cloudflare-ocaml/...", else 400
 Successful responses are Cloudflare envelopes whose result is {"hits": N},
 N being the number of requests seen on that path."""
 import json, sys, threading, time
+from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 hits = {}
@@ -42,6 +45,10 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(503, fail(10002, "unavailable"))
         elif kind == "bad":
             self.reply(400, fail(10003, "bad request"))
+        elif kind == "retrydate" and n == 1:
+            self.reply(503, fail(10004, "retry later"), [("Retry-After", formatdate(time.time() + 2, usegmt=True))])
+        elif kind == "ua" and not self.headers.get("User-Agent", "").startswith("robust-check/1 cloudflare-ocaml/"):
+            self.reply(400, fail(10005, "User-Agent: " + self.headers.get("User-Agent", "")))
         elif kind == "slow":
             time.sleep(3)
             self.reply(200, ok)

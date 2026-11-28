@@ -48,10 +48,14 @@ let print_records ~zone_name =
   retried on transport errors and on HTTP 408, 409, 429 and 5xx.
   - By default there are 2 retries, with exponential backoff and jitter,
     from 0.5 s up to 8 s.
-  - A `Retry-After` header is honoured.
+  - The delay the server asks for is honoured: `retry-after-ms`, or
+    `Retry-After` in seconds or as an HTTP date.
   - Each attempt times out after 60 s by default.
   - `run`, `fold_pages` and `all` take `?timeout`, `?retry` (e.g.
-    `Cloudflare_lwt.no_retry`) and `?on_retry` (for logging).
+    `Cloudflare_lwt.no_retry`) and `?on_retry`.
+  - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
+    delays, and which statuses are retried
+    (`~retryable:(fun s -> s = 429)`; transport errors always are).
   - `examples/robust_check` checks all this against a fault-injection
     server, natively (curl, cohttp) and in Workers (fetch, js and wasm).
 - **Streaming large bodies:** `Cloudflare_lwt.download` streams a raw
@@ -70,6 +74,51 @@ let print_records ~zone_name =
 - **Same code natively and in a Worker:** `examples/lwt_demo/demo.ml` is
   linked with the curl backend in `native.ml` and with the fetch backend in
   `worker.ml`.
+
+## Clients, credentials and logging
+
+A client holds the settings shared by requests: credentials, base URL,
+timeout, retry policy, logger and User-Agent. Every runner has one
+(`Cloudflare_lwt.Client`, `Cloudflare_eio.Client`,
+`Cloudflare_async.Client`), with the same functions as the runner, minus
+the settings:
+
+```ocaml
+let client = Cloudflare_lwt.Client.from_env ~user_agent:"my-tool/1.0" () in
+let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
+...
+```
+
+- **Credentials** (`Cloudflare_runtime.auth`): an API token (`Token`), the
+  legacy global API key with its email (`Key`), or a user service key
+  (`Service_key`, sent as `X-Auth-User-Service-Key`, for the Origin CA
+  certificate operations).
+- **From the environment**, as in Cloudflare's official SDKs:
+  `CLOUDFLARE_API_TOKEN`; or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`; or
+  `CLOUDFLARE_API_USER_SERVICE_KEY`. `CLOUDFLARE_BASE_URL` changes the base
+  URL (e.g. for a mock server). `Client.from_env` raises `Failure` without
+  credentials; `Cloudflare_runtime.Auth.from_env` returns an option.
+  - Both take `?getenv`: in a Worker,
+    `~getenv:(Cloudflare_worker.var env)` reads the Worker's variables and
+    secrets.
+- **Logging:** pass `~log` to a runner function or a client to receive
+  every request, response (status and duration), retry and failure, as
+  `Cloudflare_runtime.Log.event`s (headers, and so credentials, are never
+  included). `Cloudflare_runtime.Log.to_stderr` prints them.
+  - Without `~log`, `CLOUDFLARE_LOG=debug` prints every event on stderr,
+    and `CLOUDFLARE_LOG=info` only retries and failures.
+
+  ```
+  [cloudflare] GET https://api.cloudflare.com/client/v4/zones: 503 in 0.084s
+  [cloudflare] GET https://api.cloudflare.com/client/v4/zones: attempt 1 failed (HTTP 503; …), retrying in 0.43s
+  ```
+- **User-Agent:** requests send
+  `cloudflare-ocaml/VERSION (OCaml VERSION)`, after the application's own
+  name if given (`~user_agent:"my-tool/1.0"`). An operation's own
+  `User-Agent` header wins.
+- **Per-request headers and query parameters** need no option:
+  operations are records, so `{ op with headers = ... }` adds headers and
+  `{ op with query = ... }` adds parameters.
 
 ## Eio and Async
 

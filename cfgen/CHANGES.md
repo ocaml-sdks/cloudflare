@@ -17,6 +17,13 @@ First release.
   a `fetch` one in Workers; `cloudflare-api-eio`; `cloudflare-api-async`.
   Retries with backoff, timeouts, pagination, and streamed request and
   response bodies.
+- Clients (`Client` in each runner) holding credentials, base URL,
+  timeout, retry policy, logger and User-Agent; credentials from
+  `CLOUDFLARE_API_TOKEN` (or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`,
+  or `CLOUDFLARE_API_USER_SERVICE_KEY`) and `CLOUDFLARE_BASE_URL`; user
+  service keys; request logging (`~log`, or `CLOUDFLARE_LOG=debug|info`);
+  a `User-Agent`; `Retry-After` as an HTTP date and `retry-after-ms`;
+  custom retry predicates.
 
 ### Services
 

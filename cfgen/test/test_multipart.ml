@@ -22,7 +22,8 @@ let show body =
 let print ?dir name op =
   let r = R.to_http ~auth op in
   Printf.printf "== %s\n%s %s\n" name r.meth r.url;
-  List.iter (fun (k, v) -> Printf.printf "%s: %s\n" k v) r.headers;
+  (* The User-Agent (with the OCaml version) is checked in test_client. *)
+  List.iter (fun (k, v) -> if k <> "User-Agent" then Printf.printf "%s: %s\n" k v) r.headers;
   let body = Option.value r.body ~default:"" in
   Printf.printf "body (%d bytes, lines ending with CRLF):\n%s" (String.length body) (show body);
   Option.iter
@@ -107,5 +108,6 @@ let () =
   in
   let r = R.to_http ~auth logo in
   Printf.printf "== brand_protection_logo\n%s %s\n" r.meth r.url;
-  List.iter (fun (k, v) -> Printf.printf "%s: %s\n" k v) r.headers;
+  (* The User-Agent (with the OCaml version) is checked in test_client. *)
+  List.iter (fun (k, v) -> if k <> "User-Agent" then Printf.printf "%s: %s\n" k v) r.headers;
   Printf.printf "%s\n" (Option.value r.body ~default:"(no body)")

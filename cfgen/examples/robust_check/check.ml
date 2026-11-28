@@ -12,14 +12,14 @@ let run ~now ~base_url =
   let buf = Buffer.create 512 in
   let line fmt = Printf.ksprintf (fun s -> Buffer.add_string buf (s ^ "\n")) fmt in
   let auth = R.Token "unused" in
-  let case ?timeout ?retry ?(base_url = base_url) name path =
+  let case ?timeout ?retry ?user_agent ?(base_url = base_url) name path =
     let op = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
     let retries = ref [] in
     let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
     let t0 = now () in
     let* outcome =
       Lwt.catch
-        (fun () -> Lwt.map (fun h -> Printf.sprintf "ok, server saw %d request(s)" h) (Cloudflare_lwt.run ~base_url ?timeout ?retry ~on_retry ~auth op))
+        (fun () -> Lwt.map (fun h -> Printf.sprintf "ok, server saw %d request(s)" h) (Cloudflare_lwt.run ~base_url ?timeout ?retry ~on_retry ?user_agent ~auth op))
         (function Cloudflare_lwt.Error e -> Lwt.return (Format.asprintf "error: %a" R.pp_error e) | e -> Lwt.fail e)
     in
     line "%-34s %-45s %.1fs" name outcome (now () -. t0);
@@ -32,5 +32,8 @@ let run ~now ~base_url =
   let* () = case "400 (not retried)" "/bad" in
   let* () = case "slow (3s), timeout 1s, no retry" ~timeout:1. ~retry:Cloudflare_lwt.no_retry "/slow" in
   let* () = case "slow (3s), timeout 5s" ~timeout:5. "/slow" in
+  let* () = case "503, Retry-After as an HTTP date" "/retrydate" in
+  let* () = case "always 503, retrying only 429" ~retry:{ Cloudflare_lwt.default_retry with retryable = ( = ) 429 } "/always503" in
+  let* () = case "User-Agent" ~user_agent:"robust-check/1" "/ua" in
   let* () = case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_lwt.default_retry with initial_delay = 0.2 } "/x" in
   Lwt.return (Buffer.contents buf)

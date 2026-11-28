@@ -17,3 +17,10 @@
  (modules test_multipart)
  (libraries cloudflare_api_workers cloudflare_api_images cloudflare_api_dns cloudflare_api_ai
   cloudflare_api_brand_protection cloudflare_runtime jsont jsont.bytesrw str))
+
+; Client conveniences: User-Agent, credentials and settings from the
+; environment, Retry-After, retry predicates, log events.
+(test
+ (name test_client)
+ (modules test_client)
+ (libraries cloudflare_runtime))
