@@ -22,7 +22,9 @@ jobs:
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-lwt-curl.opam
           ./cloudflare-api-lwt-cohttp.opam ./cloudflare-services.opam ./cfgen.opam
-          ocamlformat.0.30.0
+      # gen-api.sh and gen-workers.sh format their output. Not with
+      # --deps-only above, which would only install its dependencies.
+      - run: opam install ocamlformat.0.30.0
       - run: >
           opam exec -- dune build
           -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-services,cfgen
