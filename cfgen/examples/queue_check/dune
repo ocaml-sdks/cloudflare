@@ -32,11 +32,15 @@
 (executable
  (name native_eio)
  (modules native_eio)
- (optional)
- (libraries queue_check cloudflare_services_eio cloudflare_eio cloudflare_runtime eio_main))
+ (libraries queue_check cloudflare_runtime
+  (select native_eio.ml from
+   (cloudflare_services_eio cloudflare_eio eio_main -> native_eio.real.ml)
+   (-> native_eio.missing.ml))))
 
 (executable
  (name native_async)
  (modules native_async)
- (optional)
- (libraries queue_check cloudflare_services_async cloudflare_runtime async_kernel async_unix core))
+ (libraries queue_check cloudflare_runtime
+  (select native_async.ml from
+   (cloudflare_services_async async_kernel async_unix core -> native_async.real.ml)
+   (-> native_async.missing.ml))))

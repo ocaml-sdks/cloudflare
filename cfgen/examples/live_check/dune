@@ -9,14 +9,18 @@
 (executable
  (name live_eio)
  (modules live_eio)
- (optional)
- (libraries unix live_common cloudflare_services_eio cloudflare_eio cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2 eio eio_main cstruct))
+ (libraries unix live_common cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2
+  (select live_eio.ml from
+   (cloudflare_services_eio cloudflare_eio eio eio_main cstruct -> live_eio.real.ml)
+   (-> live_eio.missing.ml))))
 
 (executable
  (name live_async)
  (modules live_async)
- (optional)
- (libraries unix live_common cloudflare_services_async cloudflare_async cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2 async_kernel async_unix))
+ (libraries unix live_common cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2
+  (select live_async.ml from
+   (cloudflare_services_async cloudflare_async async_kernel async_unix -> live_async.real.ml)
+   (-> live_async.missing.ml))))
 
 (executable
  (name upload_timeout_lwt)
