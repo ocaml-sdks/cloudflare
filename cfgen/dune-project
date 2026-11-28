@@ -37,14 +37,14 @@
 
 (package
  (name cloudflare-services)
- (synopsis "Workers KV, R2 and D1, with one interface for Worker bindings and the REST API")
- (description "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S and their implementations over the REST API (usable anywhere). The implementations over Worker bindings are in cloudflare-worker.")
+ (synopsis "Workers KV, R2, D1, Queues and Workers AI, with one interface for Worker bindings and the REST API")
+ (description "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API (usable anywhere). The implementations over Worker bindings are in cloudflare-worker.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-api-lwt (= :version)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
 
 (package
  (name cloudflare-worker)
  (synopsis "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)")
- (description "Handlers (fetch, scheduled), requests and responses, streams, Worker bindings for KV, R2 and D1, and worker-bundle, which turns compiled OCaml into a Worker.")
+ (description "Handlers (fetch, scheduled, queue), requests and responses, streams, the Cache API, Durable Objects (calling them and implementing them in OCaml), RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine and rate limiting, and worker-bundle, which turns compiled OCaml into a Worker.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt-js (= :version)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
 
 (package

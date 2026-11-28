@@ -5,9 +5,11 @@ This repository provides:
   specification;
 - one Lwt API to run it, natively and inside Cloudflare Workers compiled
   with js_of_ocaml or wasm_of_ocaml;
-- a library for writing Workers in OCaml;
-- KV, R2 and D1 with one interface each, implemented over both Worker
-  bindings and the REST API.
+- libraries for writing Workers in OCaml: handlers, Durable Objects
+  (implemented in OCaml), RPC and service bindings, the Cache API, and
+  bindings for Analytics Engine and rate limiting;
+- KV, R2, D1, Queues and Workers AI with one interface each, implemented
+  over both Worker bindings and the REST API.
 
 ## Packages
 
@@ -18,8 +20,8 @@ This repository provides:
 | `cloudflare-api-lwt-curl` | Native backend: libcurl (ezcurl) in Lwt's thread pool |
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
 | `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
-| `cloudflare-services` | `Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, and their REST implementations (`.kv.rest`, `.r2.rest`, `.d1.rest`) |
-| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses), `Cloudflare_stream`, the binding implementations of the services (`.kv`, `.r2`, `.d1`), and `worker-bundle` |
+| `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`) and their REST implementations (`.kv.rest`, `.r2.rest`, `.d1.rest`, `.queues.rest`, `.ai.rest`) |
+| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cfgen` | The generator (`gen-api.sh`) and `cfgen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
@@ -108,8 +110,8 @@ let () =
     - `run` never called: "Top-level await in module is unsettled".
 - **Typed environment:** `worker/gen-env.sh wrangler.toml DIR` writes
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
-  `wrangler types`. KV, R2 and D1 bindings get their OCaml types;
-  variables become strings.
+  `wrangler types`. Bindings with an OCaml implementation get their OCaml
+  types (see "Other bindings" for the list); variables become strings.
 - **`Cloudflare_worker`:** `run ~fetch ~scheduled`, `Request` and
   `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
   the `Response` accessors for outgoing requests), `fetch`, `wait_until`,
@@ -214,7 +216,7 @@ Durable Objects and implements them in OCaml.
   - SQL, including a rolled-back transaction and an SQL error;
   - an alarm firing.
 
-## KV, R2 and D1: one interface, two ways in
+## KV, R2, D1, Queues and Workers AI: one interface, two ways in
 
 Each signature has an implementation over Worker bindings
 (`cloudflare-worker`) and one over the REST API (`cloudflare-services`,
@@ -270,7 +272,7 @@ signature runs with either. Each signature covers what both ways support.
     `@cf/meta/llama-3.1-8b-instruct` still answers over REST, but the
     binding maps it to a deprecated variant (error 5028).
 
-`examples/{kv,r2,d1}_check/check.ml` is one scenario per service, run
+`examples/{kv,r2,d1,ai}_check/check.ml` is one scenario per service, run
 through each implementation and in each environment (see "Checks" below).
 
 ## The generator
@@ -340,6 +342,12 @@ All of these were run on 2026-11-27, with read-only or test resources
   streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml.
 - **REST, from inside Workers:** the KV, R2 and D1 scenarios, under both
   compilers.
+- **Worker-only APIs, in local workerd** (2026-11-28), under both
+  compilers: Durable Objects (`do_check`), service bindings and the Cache
+  API (`svc_check`), Analytics Engine and rate limiting (`ai_check`), and
+  initialisation failures (`init_check`).
+- **Workers AI, live** (2026-11-28): natively over REST, and from a Worker
+  through the binding and over REST.
 - **On Cloudflare's edge**, re-checked on 2026-11-28 with the current
   entry point (top-level `await`, `WorkerEntrypoint` default export).
   Release builds: wasm 130 KiB gzipped, 22 ms startup; js 83 KiB, 14 ms.
@@ -387,7 +395,7 @@ locations.
   - `README.md`: notes on generating these bindings.
 - `examples/`:
   - `lwt_demo`: one demo, natively and in a Worker;
-  - `{kv,r2,d1}_check`: the service scenarios;
+  - `{kv,r2,d1,queue}_check`: the service scenarios;
   - `do_check`: Durable Objects;
   - `svc_check`: service bindings and the Cache API;
   - `ai_check`: Workers AI, Analytics Engine and rate limiting;
