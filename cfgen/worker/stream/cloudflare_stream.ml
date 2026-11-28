@@ -55,6 +55,15 @@ let of_chunks next =
   Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "ReadableStream")
     [| Js.Unsafe.inject (Js.Unsafe.obj [| ("pull", Js.Unsafe.inject (Js.wrap_callback pull)) |]) |]
 
+let to_lwt_stream s =
+  let reader = Js.Unsafe.meth_call s "getReader" [||] in
+  Lwt_stream.from (fun () ->
+      Lwt.map
+        (fun r -> if Js.to_bool (Js.Unsafe.get r "done") then None else Some (chunk_of_uint8array (Js.Unsafe.get r "value")))
+        (await (Js.Unsafe.meth_call reader "read" [||])))
+
+let of_lwt_stream ls = of_chunks (fun () -> Lwt_stream.get ls)
+
 let of_string s =
   let sent = ref false in
   of_chunks (fun () -> if !sent then Lwt.return None else (sent := true; Lwt.return (Some s)))

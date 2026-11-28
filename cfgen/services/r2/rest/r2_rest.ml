@@ -69,6 +69,29 @@ let get t key =
             r.body ))
         (run t { op with response = R.Raw }))
 
+let get_stream t key =
+  Lwt.catch
+    (fun () ->
+      Lwt.map
+        (fun (d : Cloudflare_lwt.download) ->
+          let h k = List.assoc_opt k (List.map (fun (k, v) -> (String.lowercase_ascii k, v)) d.headers) in
+          Some
+            ( {
+                Cloudflare_r2.key;
+                size = Option.fold ~none:0. ~some:float_of_string (h "content-length");
+                etag = Cloudflare_r2.unquote (Option.value ~default:"" (h "etag"));
+                content_type = h "content-type";
+              },
+              d.body ))
+        (Cloudflare_lwt.download ?base_url:t.base_url ~auth:t.auth
+           (Api.get ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ())))
+    (function Cloudflare_lwt.Error (R.Api { status = 404; _ }) -> Lwt.return None | e -> Lwt.fail e)
+
+let put_stream ?content_type ?length t key chunks =
+  Lwt.map ignore
+    (Cloudflare_lwt.upload ?base_url:t.base_url ~auth:t.auth ?content_type ?length chunks
+       (Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ~body:"" ()))
+
 let put ?content_type t key body =
   Lwt.map ignore (run t (Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ?content_type ~body ()))
 

@@ -25,6 +25,13 @@ val of_chunks : (unit -> string option Lwt.t) -> t
 
 val of_string : string -> t
 
+val to_lwt_stream : t -> string Lwt_stream.t
+(** The chunks of a JS stream, read on demand. *)
+
+val of_lwt_stream : string Lwt_stream.t -> t
+(** A JS stream pulling its chunks from an Lwt stream (e.g. a REST download
+    from [Cloudflare_lwt.download], to send as a response). *)
+
 (** {1 Exceptions crossing into JavaScript}
 
     An OCaml exception that reaches JavaScript as is (a rejection reason, a

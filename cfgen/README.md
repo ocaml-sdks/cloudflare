@@ -61,6 +61,19 @@ let print_records ~zone_name =
     `Cloudflare_lwt.no_retry`) and `?on_retry` (for logging).
   - `examples/robust_check` checks all this against a fault-injection
     server, natively (curl, cohttp) and in Workers (fetch, js and wasm).
+- **Streaming large bodies:** `Cloudflare_lwt.download` streams a raw
+  response body as a `string Lwt_stream.t`, and `Cloudflare_lwt.upload`
+  streams a request body from one (with or without a length). Neither holds
+  the body in memory.
+  - Each backend streams: the curl one drives libcurl directly, with a
+    bounded stream for backpressure; cohttp uses its body streams; `fetch`
+    uses JS streams.
+  - `R2_rest.get_stream` and `put_stream` build on them.
+  - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
+    connect REST streams to requests and responses.
+  - `examples/stream_rest` streams 64 MiB through R2's REST API and back
+    natively (byte-identical, peak memory 23–24 MiB with curl and cohttp),
+    and 8 MiB from a Worker (js and wasm).
 - **Same code natively and in a Worker:** `examples/lwt_demo/demo.ml` is
   linked with the curl backend in `native.ml` and with the fetch backend in
   `worker.ml`.
@@ -263,7 +276,6 @@ locations.
 
 ## Not done yet
 
-- **Streaming on the REST side**, natively.
 - **Worker-only APIs:** Durable Objects (they need JS class exports),
   Workers AI, Vectorize and others. Generating their bindings from
   `workers/` is still to do, as are docs for bindings that have none
