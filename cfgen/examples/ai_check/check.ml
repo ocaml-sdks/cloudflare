@@ -4,7 +4,7 @@ open Lwt.Syntax
 
 module Make (A : Cloudflare_ai.S) = struct
   let line buf fmt = Printf.kbprintf (fun b -> Buffer.add_char b '\n') buf fmt
-  let llm = Cloudflare_ai.Text_generation.model "@cf/meta/llama-3.1-8b-instruct"
+  let llm = Cloudflare_ai.Text_generation.model "@cf/ibm-granite/granite-4.0-h-micro"
   let embed = Cloudflare_ai.Embeddings.model "@cf/baai/bge-small-en-v1.5"
 
   let run ai =

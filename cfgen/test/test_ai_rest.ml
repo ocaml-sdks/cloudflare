@@ -12,6 +12,16 @@ let () =
   let r = Cloudflare_runtime.to_http ~auth:(Cloudflare_runtime.Token "TOKEN") (Ai_rest.model_op ai e [ "a"; "b" ]) in
   Printf.printf "%s %s\n%s\n" r.meth r.url (Option.value r.body ~default:"(no body)");
   (* A response as documented for the model. *)
+  let decode body =
+    match Cloudflare_runtime.of_http (Ai_rest.model_op ai m (Cloudflare_ai.Text_generation.input [])) ~status:200 body with
+    | Ok (o : Cloudflare_ai.Text_generation.output) ->
+        Printf.printf "decoded: %S, %s\n" o.response
+          (match o.usage with Some u -> Printf.sprintf "%.0f tokens" u.total_tokens | None -> "no usage")
+    | Error e -> Format.printf "error: %a\n" Cloudflare_runtime.pp_error e
+  in
+  (* OpenAI's chat completion format, as returned by newer models. *)
+  decode
+    {|{"result":{"object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"Paris","refusal":null}}],"usage":{"prompt_tokens":25,"completion_tokens":2,"total_tokens":27}},"success":true,"errors":[],"messages":[]}|};
   match
     Cloudflare_runtime.of_http
       (Ai_rest.model_op ai m (Cloudflare_ai.Text_generation.input []))

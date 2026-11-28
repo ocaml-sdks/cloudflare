@@ -3,15 +3,15 @@ opam-version: "2.0"
 synopsis:
   "fetch backend for cloudflare-api-lwt (js_of_ocaml / wasm_of_ocaml)"
 description:
-  "Needs the js_of_ocaml development version (Js_of_ocaml.Fetch, Js_of_ocaml.Promise, Js_of_ocaml_lwt.Promise.to_lwt)."
+  "Uses Js_of_ocaml.Fetch, Js_of_ocaml.Promise and Js_of_ocaml_lwt.Promise, released in js_of_ocaml 6.4.0."
 license: "ISC"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api-lwt" {= version}
-  "js_of_ocaml"
-  "js_of_ocaml-ppx"
-  "js_of_ocaml-lwt"
+  "js_of_ocaml" {>= "6.4.0"}
+  "js_of_ocaml-ppx" {>= "6.4.0"}
+  "js_of_ocaml-lwt" {>= "6.4.0"}
   "odoc" {with-doc}
 ]
 build: [

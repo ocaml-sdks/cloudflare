@@ -44,11 +44,31 @@ module Text_generation = struct
     |> num "total_tokens" ~enc:(fun u -> u.total_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  (* Some models return null for an empty response. *)
+  (* Two shapes: {"response": ...} (older models; null for an empty
+     response), and OpenAI's chat completions, {"choices": [{"message":
+     {"content": ...}}]} (newer ones). Encoded as the former. *)
+  let content_jsont =
+    Jsont.Object.map ~kind:"message" Fun.id
+    |> opt_mem "content" Jsont.string ~enc:Fun.id
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let choice_jsont =
+    Jsont.Object.map ~kind:"choice" Option.join
+    |> opt_mem "message" content_jsont ~enc:(fun c -> Some c)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
   let output_jsont =
-    Jsont.Object.map ~kind:"text generation output" (fun response usage ->
-        { response = Option.value response ~default:""; usage })
+    Jsont.Object.map ~kind:"text generation output" (fun response choices usage ->
+        let response =
+          match (response, choices) with
+          | Some r, _ -> r
+          | None, Some c :: _ -> c
+          | None, _ -> ""
+        in
+        { response; usage })
     |> opt_mem "response" Jsont.string ~enc:(fun o -> Some o.response)
+    |> Jsont.Object.mem "choices" (Jsont.list choice_jsont) ~dec_absent:[] ~enc_omit:(fun _ -> true)
+         ~enc:(fun _ -> [])
     |> opt_mem "usage" usage_jsont ~enc:(fun o -> o.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

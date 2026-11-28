@@ -32,11 +32,8 @@ jobs:
       - run: opam exec -- ./gen-api.sh && git diff --stat --exit-code -- api
 
   js:
-    # cloudflare-api-lwt-js and cloudflare-worker need js_of_ocaml's
-    # development version (Js_of_ocaml.Fetch, Js_of_ocaml.Promise,
-    # Js_of_ocaml_lwt.Promise). Enable once it is published, and set the
-    # repository to pin below.
-    if: false
+    # cloudflare-api-lwt-js and cloudflare-worker, against released
+    # js_of_ocaml (>= 6.4.0) and wasm_of_ocaml.
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -46,11 +43,10 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev binaryen
-      - run: |
-          for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
-            opam pin add -n $p "git+https://github.com/ocsigen/js_of_ocaml.git#master"
-          done
-      - run: opam install --deps-only ./cloudflare-api-lwt-js.opam ./cloudflare-worker.opam
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      # All the packages' dependencies (dune build @install builds them
+      # all), and wasm_of_ocaml (its conf-binaryen dependency installs
+      # binaryen).
+      - run: opam install --deps-only ./*.opam wasm_of_ocaml-compiler
       - run: opam exec -- dune build @install
       - run: opam exec -- dune build --profile release ./examples/kv_check/dist ./examples/kv_check/dist-js

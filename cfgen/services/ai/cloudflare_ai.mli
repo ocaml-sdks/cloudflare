@@ -24,7 +24,7 @@ module Model : sig
   val output : ('a, 'b) t -> 'b Jsont.t
 end
 
-(** Text generation (chat) models, e.g. ["@cf/meta/llama-3.1-8b-instruct"]. *)
+(** Text generation (chat) models, e.g. ["@cf/ibm-granite/granite-4.0-h-micro"]. *)
 module Text_generation : sig
   type message = { role : string;  (** ["system"], ["user"] or ["assistant"] *) content : string }
 
@@ -39,6 +39,9 @@ module Text_generation : sig
 
   type usage = { prompt_tokens : float; completion_tokens : float; total_tokens : float }
   type output = { response : string; usage : usage option }
+  (** Decoded from both output shapes: [{"response": ...}] (older models)
+      and OpenAI's chat completions, [{"choices": [{"message": {"content":
+      ...}}]}] (newer ones). *)
 
   val input_jsont : input Jsont.t
   val output_jsont : output Jsont.t

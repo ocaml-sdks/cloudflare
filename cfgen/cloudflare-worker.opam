@@ -9,8 +9,9 @@ depends: [
   "dune" {>= "3.18"}
   "cloudflare-services" {= version}
   "cloudflare-api-lwt-js" {= version}
-  "js_of_ocaml"
-  "js_of_ocaml-lwt"
+  "js_of_ocaml" {>= "6.4.0"}
+  "js_of_ocaml-ppx" {>= "6.4.0"}
+  "js_of_ocaml-lwt" {>= "6.4.0"}
   "jsont" {>= "0.4.0"}
   "lwt" {>= "5.7"}
   "odoc" {with-doc}

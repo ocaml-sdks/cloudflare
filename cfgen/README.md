@@ -22,9 +22,9 @@ This repository provides:
 | `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses), `Cloudflare_stream`, the binding implementations of the services (`.kv`, `.r2`, `.d1`), and `worker-bundle` |
 | `cfgen` | The generator (`gen-api.sh`) and `cfgen-env` (typed Worker environments) |
 
-`cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml's
-development version, which provides `Js_of_ocaml.Fetch`,
-`Js_of_ocaml.Promise` and `Js_of_ocaml_lwt.Promise`.
+`cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
+the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
+`Js_of_ocaml_lwt.Promise`.
 
 ## Using the REST API
 
@@ -255,11 +255,20 @@ signature runs with either. Each signature covers what both ways support.
   - It works over the binding (`Ai_binding`) or REST (`Ai_rest`,
     `POST /accounts/{id}/ai/run/{model}`).
   - `Text_generation` (chat messages, `max_tokens`, `seed`) and
-    `Embeddings` cover common tasks.
+    `Embeddings` cover common tasks. Text generation decodes both output
+    formats: `{"response": …}` (older models) and OpenAI's chat completions
+    (`choices[0].message.content`, newer ones).
   - Calls are billed, also from `wrangler dev`, where the binding is
-    always remote. `examples/ai_check` builds, but has not been run
-    against the API yet; `test/test_ai_rest` checks the REST requests and
-    the decoding of a documented response.
+    always remote.
+  - `examples/ai_check` ran live on 2026-11-28: text generation (granite
+    4.0 micro), embeddings, a sentiment model through `run_json`, and an
+    unknown model. It ran natively over REST, and through the binding and
+    over REST from a Worker (js and wasm), with identical results.
+    `run_bytes` has not been tried. `test/test_ai_rest` checks the
+    requests and the decoding of both output formats.
+  - Model names can work over REST but not through the binding:
+    `@cf/meta/llama-3.1-8b-instruct` still answers over REST, but the
+    binding maps it to a deprecated variant (error 5028).
 
 `examples/{kv,r2,d1}_check/check.ml` is one scenario per service, run
 through each implementation and in each environment (see "Checks" below).
@@ -331,13 +340,15 @@ All of these were run on 2026-11-27, with read-only or test resources
   streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml.
 - **REST, from inside Workers:** the KV, R2 and D1 scenarios, under both
   compilers.
-- **On Cloudflare's edge**, as wasm (117 KiB gzipped, 21 ms startup) and
-  as js (75 KiB, 14 ms). This was before the entry point's current form
-  (top-level `await`, `WorkerEntrypoint` default export, the
-  `cloudflare:workers` import), which has only been checked locally:
+- **On Cloudflare's edge**, re-checked on 2026-11-28 with the current
+  entry point (top-level `await`, `WorkerEntrypoint` default export).
+  Release builds: wasm 130 KiB gzipped, 22 ms startup; js 83 KiB, 14 ms.
+  Right after a deploy, some routes answer with error 1042 for a few
+  seconds, and cron triggers take a few minutes to start.
   - the KV Worker's routes, `waitUntil`, and a cron trigger;
   - the KV scenario through the binding and through REST;
-  - streaming with real R2 (10 MB).
+  - streaming with real R2 (10 MB), last checked on 2026-11-27, with the
+    earlier entry point.
 - **`dune test`:** fixture tests of decoding, encoding and request
   building.
 - **Zone settings, live** (`tools/zone_settings`, `tools/decode_items`):

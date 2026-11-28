@@ -32,8 +32,8 @@
 (package
  (name cloudflare-api-lwt-js)
  (synopsis "fetch backend for cloudflare-api-lwt (js_of_ocaml / wasm_of_ocaml)")
- (description "Needs the js_of_ocaml development version (Js_of_ocaml.Fetch, Js_of_ocaml.Promise, Js_of_ocaml_lwt.Promise.to_lwt).")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api-lwt (= :version)) js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt))
+ (description "Uses Js_of_ocaml.Fetch, Js_of_ocaml.Promise and Js_of_ocaml_lwt.Promise, released in js_of_ocaml 6.4.0.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api-lwt (= :version)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0))))
 
 (package
  (name cloudflare-services)
@@ -45,7 +45,7 @@
  (name cloudflare-worker)
  (synopsis "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)")
  (description "Handlers (fetch, scheduled), requests and responses, streams, Worker bindings for KV, R2 and D1, and worker-bundle, which turns compiled OCaml into a Worker.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt-js (= :version)) js_of_ocaml js_of_ocaml-lwt (jsont (>= 0.4.0)) (lwt (>= 5.7))))
+ (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt-js (= :version)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
 
 (package
  (name cfgen)
