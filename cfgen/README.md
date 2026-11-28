@@ -479,6 +479,35 @@ raw JS values.
   `Function.prototype.apply`, which an RPC stub takes for a remote method
   named `apply`.
 
+### Typed RPC to TypeScript Workers
+
+`gen-env.sh wrangler.toml DIR target/wrangler.toml…` takes the
+configurations of the Workers that service bindings point to. With them,
+`wrangler types` types each such binding as
+`Service<typeof import("…/src/index").default>`.
+- `workers/extract/targets.mjs` extracts the target's TypeScript source.
+  The checker infers unannotated parameter and return types; private
+  members are skipped.
+- `cfgen-env` then generates, in `env.ml`, a module with one function per
+  RPC method of the target's entrypoint class (e.g.
+  `Env.Calc.add : Calc.t -> float -> float -> float Lwt.t`). Its types
+  come from the same generator as the runtime bindings.
+  - Every function returns `Lwt.t`: RPC calls always return promises.
+  - `fetch`, `queue` and the other handlers are not methods.
+  - `Env.Calc.service` gives the plain `Service_binding.t`.
+- Types imported from other modules of the target are not followed (they
+  become JSON values). Bindings to OCaml Workers stay untyped `Service_binding.t`s:
+  share `Cloudflare_rpc.Method`s between the two instead.
+- `examples/rpc_check` (an OCaml Worker and a TypeScript Worker in one
+  `wrangler dev` session) checks, under both compilers:
+  - an inferred return type;
+  - an optional argument;
+  - interface arguments and results;
+  - a tagged union;
+  - an inferred array;
+  - an exception thrown in TypeScript;
+  - `fetch` through the same binding.
+
 ### Durable Objects
 
 `Cloudflare_durable_object` (`cloudflare-worker.durable-object`) both calls
@@ -687,8 +716,9 @@ locations.
   - `emit.ml`: `.mli`/`.ml` output.
   - `overrides.ml`: applies `overrides.json`.
   - `main.ml`: `--tree` generates `api/`.
-  - `ts_schema.ml`, `workers_gen.ml`: `cfgen-workers`, Worker bindings
-    from TypeScript declarations (`worker/generated/`).
+  - `ts_schema.ml`, `workers_emit.ml`, `workers_gen.ml`: `cfgen-workers`,
+    Worker bindings from TypeScript declarations (`worker/generated/`),
+    also used by `cfgen-env` for typed RPC.
 - `api/`: the generated API, one directory and library per area.
 - `runtime/`: `Cloudflare_runtime`; `runtime/lwt/`: `Cloudflare_lwt` and
   its backends; `runtime/eio/`: `Cloudflare_eio`; `runtime/async/`:
@@ -720,6 +750,7 @@ locations.
   - `wf_check`: Workflows;
   - `html_check`: HTMLRewriter;
   - `container_check`: Containers (needs Docker);
+  - `rpc_check`: typed RPC to a TypeScript Worker;
   - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.

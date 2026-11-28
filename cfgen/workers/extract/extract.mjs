@@ -16,7 +16,34 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const file = process.argv[2];
 const text = fs.readFileSync(file, "utf8");
-const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+// An implementation file (a Worker's source, for typed service bindings) is
+// read through a program: its checker infers the types of unannotated
+// parameters and results.
+const implementation = !file.endsWith(".d.ts");
+const program = implementation
+  ? ts.createProgram([file], {
+      target: ts.ScriptTarget.Latest,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      allowJs: true,
+      strict: true,
+      noEmit: true,
+      skipLibCheck: true,
+    })
+  : null;
+const checker = program ? program.getTypeChecker() : null;
+const sf = program ? program.getSourceFile(file) : ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+const printer = ts.createPrinter();
+
+// An inferred type, as a type node: printed, then parsed again (type()
+// needs nodes with source text).
+function inferred(t, node) {
+  const tn = checker.typeToTypeNode(t, node, ts.NodeBuilderFlags.NoTruncation);
+  if (!tn) return { kw: "any" };
+  const text = printer.printNode(ts.EmitHint.Unspecified, tn, sf);
+  const tmp = ts.createSourceFile("inferred.ts", "type T = " + text + ";", ts.ScriptTarget.Latest, true);
+  return type(tmp.statements[0].type);
+}
 
 // Names declared by the web platform (TypeScript's own lib).
 const webLib = path.join(path.dirname(require.resolve("typescript")), "lib.webworker.d.ts");
@@ -91,7 +118,7 @@ const param = (p) => ({
   name: p.name.getText(),
   optional: !!p.questionToken || !!p.initializer,
   rest: !!p.dotDotDotToken,
-  type: type(p.type),
+  type: !p.type && checker ? inferred(checker.getTypeAtLocation(p), p) : type(p.type),
 });
 
 const typeParams = (n) =>
@@ -104,7 +131,10 @@ const typeParams = (n) =>
 const signature = (s) => ({
   typeParams: typeParams(s),
   params: s.parameters.map(param),
-  returns: type(s.type),
+  returns:
+    !s.type && checker && (ts.isMethodDeclaration(s) || ts.isFunctionDeclaration(s))
+      ? inferred(checker.getReturnTypeOfSignature(checker.getSignatureFromDeclaration(s)), s)
+      : type(s.type),
   doc: doc(s),
 });
 
@@ -112,6 +142,8 @@ function members(ms) {
   const out = [];
   for (const m of ms) {
     const name = m.name ? m.name.getText() : null;
+    const flags = ts.getCombinedModifierFlags(m);
+    if (flags & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected) || (name && name.startsWith("#"))) continue;
     const isStatic = (ts.getCombinedModifierFlags(m) & ts.ModifierFlags.Static) !== 0;
     const readonly = (ts.getCombinedModifierFlags(m) & ts.ModifierFlags.Readonly) !== 0;
     if (ts.isMethodSignature(m) || ts.isMethodDeclaration(m)) {
@@ -147,8 +179,11 @@ function visit(statements, prefix) {
     if (ts.isInterfaceDeclaration(s)) {
       decls.push({ ...common, kind: "interface", typeParams: typeParams(s), extends: heritage(s), members: members(s.members) });
     } else if (ts.isClassDeclaration(s)) {
-      const abstract = (ts.getCombinedModifierFlags(s) & ts.ModifierFlags.Abstract) !== 0;
-      decls.push({ ...common, kind: "class", abstract, typeParams: typeParams(s), extends: heritage(s), members: members(s.members) });
+      const flags = ts.getCombinedModifierFlags(s);
+      const abstract = (flags & ts.ModifierFlags.Abstract) !== 0;
+      const exportDefault = (flags & ts.ModifierFlags.ExportDefault) === ts.ModifierFlags.ExportDefault;
+      decls.push({ ...common, name: common.name ?? "default", kind: "class", abstract, exportDefault,
+                   typeParams: typeParams(s), extends: heritage(s), members: members(s.members) });
     } else if (ts.isTypeAliasDeclaration(s)) {
       decls.push({ ...common, kind: "type", typeParams: typeParams(s), type: type(s.type) });
     } else if (ts.isFunctionDeclaration(s)) {

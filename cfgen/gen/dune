@@ -1,6 +1,6 @@
 (library
  (name cfgen)
- (modules markdown_odoc normalise emit overrides ts_schema)
+ (modules markdown_odoc normalise emit overrides ts_schema workers_emit)
  (libraries cmarkit yojson str))
 
 (executable
