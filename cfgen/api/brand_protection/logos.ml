@@ -96,6 +96,14 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_from_images_body = struct
+  type t = { image : string option }
+
+  let to_form (r : t) =
+    Stdlib.List.concat
+      [ (match r.image with Some v -> [ ("image", v) ] | None -> []) ]
+end
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -106,6 +114,26 @@ let list ~account_id () =
            "/brand-protection/logos";
          ])
     ~response:Cloudflare_runtime.Empty ()
+
+let create_from_images ~account_id ?tag ?match_type ?threshold ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/brand-protection/logos";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "tag" Stdlib.Fun.id tag;
+           Cloudflare_runtime.Query.opt "match_type" Stdlib.Fun.id match_type;
+           Cloudflare_runtime.Query.opt "threshold"
+             Cloudflare_runtime.Query.float threshold;
+         ])
+    ~body:(Cloudflare_runtime.Form_body (Create_from_images_body.to_form body))
+    ~response:(Cloudflare_runtime.Json Logo.jsont) ()
 
 let get_account ~account_id ~logo_id () =
   Cloudflare_runtime.make ~meth:`GET

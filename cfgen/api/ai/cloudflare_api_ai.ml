@@ -1973,6 +1973,13 @@ module Websearch_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module To_markdown_body = struct
+  type t = { files : Cloudflare_runtime.Multipart.file list }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat [ Stdlib.List.map (fun v -> ("files", v)) r.files ]
+end
+
 let get_model_schema ~account_id ~model () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -2014,6 +2021,22 @@ let run_model ~account_id ~model_name ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Run_model_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Run_model_response.jsont) ()
+
+let to_markdown ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/ai/tomarkdown";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (To_markdown_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[]
+            (Jsont.list To_markdown_result_item.jsont)))
+    ()
 
 let list_markdown_supported_formats ~account_id () =
   Cloudflare_runtime.make ~meth:`GET

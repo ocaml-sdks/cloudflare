@@ -208,6 +208,12 @@ module Document_fingerprint_upload = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Upload_body = struct
+  type t = { file : Cloudflare_runtime.Multipart.file }
+
+  let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+end
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -270,6 +276,23 @@ let update ~account_id ~document_fingerprint_id ~body () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Document_fingerprint.jsont))
+    ()
+
+let upload ~account_id ~document_fingerprint_id ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/dlp/document_fingerprints/";
+           Cloudflare_runtime.path_segment
+             (Stdlib.Fun.id document_fingerprint_id);
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Upload_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Document_fingerprint_upload.jsont))
     ()
 
 let delete ~account_id ~document_fingerprint_id () =

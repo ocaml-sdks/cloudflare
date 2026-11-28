@@ -10,10 +10,46 @@ module String_map : Map.S with type key = string and type 'a t = 'a Map.Make(Str
 
 type meth = [ `GET | `POST | `PUT | `PATCH | `DELETE ]
 
+(** [multipart/form-data] bodies (RFC 7578). *)
+module Multipart : sig
+  type file = {
+    filename : string option;
+        (** The [filename] of the part's [Content-Disposition]. *)
+    content_type : string option;  (** The part's [Content-Type]. *)
+    data : string;  (** The contents (bytes). *)
+  }
+  (** The contents of a part. A text field is a [file] without filename
+      nor content type. *)
+
+  val file : ?filename:string -> ?content_type:string -> string -> file
+
+  type part = string * file
+  (** A part: its name and its contents. *)
+
+  val text : string -> string -> part
+  (** [text name value]: a text field. *)
+
+  val json : string -> 'a Jsont.t -> 'a -> part
+  (** [json name t v]: [v] as JSON, with content type [application/json]. *)
+
+  val by_filename : string -> file -> part
+  (** [by_filename name f]: a part named by [f]'s filename, or by [name] if
+      [f] has none. *)
+
+  val encode : part list -> string * string
+  (** The [Content-Type] (with its boundary) and the body. The boundary is
+      deterministic, and chosen so that it occurs in no part. In part names
+      and filenames, double quotes, CR and LF are percent-encoded, as browsers do. *)
+end
+
 type body =
   | Json_body : 'a Jsont.t * 'a -> body  (** A JSON body, with its codec. *)
   | Raw_body of { content_type : string; data : string }
       (** Any other body (bytes), e.g. [application/octet-stream]. *)
+  | Multipart_body of Multipart.part list  (** A [multipart/form-data] body. *)
+  | Form_body of (string * string) list
+      (** An [application/x-www-form-urlencoded] body: names and values,
+          not encoded. *)
 
 type raw = { status : int; headers : (string * string) list; body : string }
 (** A whole HTTP response (header names in lowercase). *)

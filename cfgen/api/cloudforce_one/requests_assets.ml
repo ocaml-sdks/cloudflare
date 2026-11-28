@@ -522,6 +522,28 @@ module Upload_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Upload_body = struct
+  type t = {
+    description : string option;
+    file : Cloudflare_runtime.Multipart.file option;
+    metadata : string option;
+    source : Cloudflare_runtime.Multipart.file option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.description with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "description" v ]
+        | None -> []);
+        (match r.metadata with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "metadata" v ]
+        | None -> []);
+        (match r.file with Some v -> [ ("file", v) ] | None -> []);
+        (match r.source with Some v -> [ ("source", v) ] | None -> []);
+      ]
+end
+
 let create ~account_id ~request_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
@@ -605,6 +627,23 @@ let list ~account_id ~project_type ~request_id () =
            "/assets/list";
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()
+
+let upload ~account_id ~project_type ~request_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/cloudforce-one/v2/requests/";
+           Cloudflare_runtime.path_segment
+             (List_project_type.to_string project_type);
+           "/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
+           "/assets/upload";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Upload_body.to_parts body))
+    ~response:(Cloudflare_runtime.Json Upload_response.jsont) ()
 
 let download ~account_id ~project_type ~request_id ~asset_id () =
   Cloudflare_runtime.make ~meth:`GET

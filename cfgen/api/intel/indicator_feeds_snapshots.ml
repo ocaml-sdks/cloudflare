@@ -30,3 +30,34 @@ module Update_feed = struct
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.upload_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
+
+module Update_body = struct
+  type t = { source : Cloudflare_runtime.Multipart.file option }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [ (match r.source with Some v -> [ ("source", v) ] | None -> []) ]
+end
+
+let update ~account_id ~feed_id ?cf_async_upload ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/intel/indicator-feeds/";
+           Cloudflare_runtime.path_segment (string_of_int feed_id);
+           "/snapshot";
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "Cf-Async-Upload" Stdlib.Fun.id
+             cf_async_upload;
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Update_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Update_feed.jsont))
+    ()

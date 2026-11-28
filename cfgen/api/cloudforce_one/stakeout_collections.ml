@@ -581,6 +581,36 @@ module Update_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_multipart_body = struct
+  type t = {
+    description : string option;
+    file : Cloudflare_runtime.Multipart.file;
+    metadata : string option;
+    name : string;
+    project_id : string option;
+    tags : string option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.description with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "description" v ]
+        | None -> []);
+        (match r.metadata with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "metadata" v ]
+        | None -> []);
+        [ Cloudflare_runtime.Multipart.text "name" r.name ];
+        (match r.project_id with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "project_id" v ]
+        | None -> []);
+        (match r.tags with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "tags" v ]
+        | None -> []);
+        [ ("file", r.file) ];
+      ]
+end
+
 let list ~account_id ?page ?limit () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -614,6 +644,22 @@ let create ~account_id ~body () =
            "/cloudforce-one/v2/collections";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
+    ()
+
+let create_multipart ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/cloudforce-one/v2/collections";
+         ])
+    ~body:
+      (Cloudflare_runtime.Multipart_body (Create_multipart_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Create_result.jsont))

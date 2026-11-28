@@ -1,7 +1,7 @@
 # OCaml bindings for Cloudflare
 
 - **The whole Cloudflare REST API**, generated from Cloudflare's OpenAPI
-  specification, with its documentation: 144 areas, 3,653 operations.
+  specification, with its documentation: 144 areas, 3,686 operations.
 - **One API to run it**, with Lwt (natively, and inside Workers), Eio or
   Async.
 - **Cloudflare Workers in OCaml**, compiled with js_of_ocaml or
@@ -45,7 +45,7 @@ let () =
 
 | Package | Contents |
 |---|---|
-| `cloudflare-api` | `Cloudflare_runtime`, plus one library per area of the API: `cloudflare-api.dns` (`Cloudflare_api_dns`), `cloudflare-api.zones`, … (144 areas, 3,653 operations) |
+| `cloudflare-api` | `Cloudflare_runtime`, plus one library per area of the API: `cloudflare-api.dns` (`Cloudflare_api_dns`), `cloudflare-api.zones`, … (144 areas, 3,686 operations) |
 | `cloudflare-api-lwt` | `Cloudflare_lwt`: `run`, `fold_pages`, `all`. A dune virtual library: link one of the three backends below |
 | `cloudflare-api-lwt-curl` | Native backend: libcurl (ezcurl) in Lwt's thread pool |
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |

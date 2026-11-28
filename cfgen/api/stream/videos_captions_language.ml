@@ -46,6 +46,12 @@ module Captions = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Upload_body = struct
+  type t = { file : Cloudflare_runtime.Multipart.file }
+
+  let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+end
+
 let get ~language ~identifier ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -58,6 +64,23 @@ let get ~language ~identifier ~account_id () =
            "/captions/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
          ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
+    ()
+
+let upload ~language ~identifier ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/stream/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Upload_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
     ()

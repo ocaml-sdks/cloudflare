@@ -15,6 +15,31 @@ module Download_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_body = struct
+  type t = { file : Cloudflare_runtime.Multipart.file; file_name : string }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        [ Cloudflare_runtime.Multipart.text "file_name" r.file_name ];
+        [ ("file", r.file) ];
+      ]
+end
+
+let create ~account_id ~finetune_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/ai/finetunes/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id finetune_id);
+           "/finetune-assets";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
 let download ~account_id ~finetune_id ~file_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

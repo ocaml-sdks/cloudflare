@@ -2832,6 +2832,129 @@ module Profile_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Preview_deployment_config = struct
+  type t = {
+    annotations : Preview_deployment_annotations.t option;
+    assets : Assets.t option;
+    bindings : Binding_item.t list option;
+    cache_options : Cache_options.t option;
+    compatibility_date : string option;
+    compatibility_flags : string list option;
+    containers : Container_item.t list option;
+    env : Env_binding_item.t Cloudflare_runtime.String_map.t option;
+    exports : Export_config.t Cloudflare_runtime.String_map.t option;
+    limits : Preview_deployment_limits.t option;
+    main_module : string option;
+    migrations : Preview_deployment_migrations.t option;
+    placement : Placement_info_no_status.t option;
+    usage_model : Preview_deployment_usage_model.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Preview_deployment_config"
+      (fun
+        annotations
+        assets
+        bindings
+        cache_options
+        compatibility_date
+        compatibility_flags
+        containers
+        env
+        exports
+        limits
+        main_module
+        migrations
+        placement
+        usage_model
+      ->
+        {
+          annotations;
+          assets;
+          bindings;
+          cache_options;
+          compatibility_date;
+          compatibility_flags;
+          containers;
+          env;
+          exports;
+          limits;
+          main_module;
+          migrations;
+          placement;
+          usage_model;
+        })
+    |> Jsont.Object.mem "annotations"
+         (Jsont.option Preview_deployment_annotations.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.annotations)
+    |> Jsont.Object.mem "assets" (Jsont.option Assets.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.assets)
+    |> Jsont.Object.mem "bindings"
+         (Jsont.option (Jsont.list Binding_item.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bindings)
+    |> Jsont.Object.mem "cache_options" (Jsont.option Cache_options.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.cache_options)
+    |> Jsont.Object.mem "compatibility_date" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.compatibility_date)
+    |> Jsont.Object.mem "compatibility_flags"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compatibility_flags)
+    |> Jsont.Object.mem "containers"
+         (Jsont.option (Jsont.list Container_item.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.containers)
+    |> Jsont.Object.mem "env"
+         (Jsont.option (Jsont.Object.as_string_map Env_binding_item.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.env)
+    |> Jsont.Object.mem "exports"
+         (Jsont.option (Jsont.Object.as_string_map Export_config.jsont))
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exports)
+    |> Jsont.Object.mem "limits" (Jsont.option Preview_deployment_limits.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.limits)
+    |> Jsont.Object.mem "main_module" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.main_module)
+    |> Jsont.Object.mem "migrations"
+         (Jsont.option Preview_deployment_migrations.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.migrations)
+    |> Jsont.Object.mem "placement"
+         (Jsont.option Placement_info_no_status.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.placement)
+    |> Jsont.Object.mem "usage_model"
+         (Jsont.option Preview_deployment_usage_model.jsont)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.usage_model)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_multipart_body = struct
+  type t = {
+    files : Cloudflare_runtime.Multipart.file list;
+    metadata : Preview_deployment_config.t;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        [
+          Cloudflare_runtime.Multipart.json "metadata"
+            Preview_deployment_config.jsont r.metadata;
+        ];
+        Stdlib.List.map (fun v -> ("files", v)) r.files;
+      ]
+end
+
 let list ~account_id ~worker_id ~preview_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -2871,6 +2994,26 @@ let create ~account_id ~worker_id ~preview_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Preview_deployment_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Preview_deployment.jsont))
+    ()
+
+let create_multipart ~account_id ~worker_id ~preview_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/workers/workers/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id worker_id);
+           "/previews/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id preview_id);
+           "/deployments";
+         ])
+    ~body:
+      (Cloudflare_runtime.Multipart_body (Create_multipart_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Preview_deployment.jsont))

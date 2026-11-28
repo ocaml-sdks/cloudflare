@@ -869,6 +869,40 @@ module Script_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Update_body_metadata = struct
+  type t = { body_part : string option; main_module : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_body_metadata" (fun body_part main_module ->
+        { body_part; main_module })
+    |> Jsont.Object.mem "body_part" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.body_part)
+    |> Jsont.Object.mem "main_module" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.main_module)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Update_body = struct
+  type t = {
+    files : Cloudflare_runtime.Multipart.file list;
+    metadata : Update_body_metadata.t;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        [
+          Cloudflare_runtime.Multipart.json "metadata"
+            Update_body_metadata.jsont r.metadata;
+        ];
+        Stdlib.List.map
+          (Cloudflare_runtime.Multipart.by_filename "files")
+          r.files;
+      ]
+end
+
 let get ~account_id ~service_name ~environment_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -883,3 +917,31 @@ let get ~account_id ~service_name ~environment_name () =
            "/content";
          ])
     ~response:Cloudflare_runtime.Text ()
+
+let update ~account_id ~service_name ~environment_name ?cf_worker_body_part
+    ?cf_worker_main_module_part ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/workers/services/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id service_name);
+           "/environments/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id environment_name);
+           "/content";
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "CF-WORKER-BODY-PART" Stdlib.Fun.id
+             cf_worker_body_part;
+           Cloudflare_runtime.Query.opt "CF-WORKER-MAIN-MODULE-PART"
+             Stdlib.Fun.id cf_worker_main_module_part;
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Update_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Script_response.jsont))
+    ()

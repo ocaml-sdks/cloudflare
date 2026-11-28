@@ -1,7 +1,82 @@
 module String_map = Map.Make (String)
 
 type meth = [ `GET | `POST | `PUT | `PATCH | `DELETE ]
-type body = Json_body : 'a Jsont.t * 'a -> body | Raw_body of { content_type : string; data : string }
+module Multipart = struct
+  type file = { filename : string option; content_type : string option; data : string }
+
+  let file ?filename ?content_type data = { filename; content_type; data }
+
+  type part = string * file
+
+  let text name data = (name, { filename = None; content_type = None; data })
+
+  let json name t v =
+    match Jsont_bytesrw.encode_string t v with
+    | Ok data -> (name, { filename = None; content_type = Some "application/json"; data })
+    | Error e -> invalid_arg ("Cloudflare_runtime.Multipart.json: " ^ e)
+
+  let by_filename name f = ((match f.filename with Some n -> n | None -> name), f)
+
+  let contains ~sub s =
+    let n = String.length sub and m = String.length s in
+    let rec matches i j = j = n || (s.[i + j] = sub.[j] && matches i (j + 1)) in
+    let rec at i = i + n <= m && (matches i 0 || at (i + 1)) in
+    at 0
+
+  (* Names and filenames are quoted strings: escape quotes and line breaks
+     as browsers do. *)
+  let quote s =
+    let b = Buffer.create (String.length s + 2) in
+    Buffer.add_char b '"';
+    String.iter
+      (function
+        | '"' -> Buffer.add_string b "%22"
+        | '\r' -> Buffer.add_string b "%0D"
+        | '\n' -> Buffer.add_string b "%0A"
+        | c -> Buffer.add_char b c)
+      s;
+    Buffer.add_char b '"';
+    Buffer.contents b
+
+  (* Deterministic: the first candidate that occurs in no part. *)
+  let boundary parts =
+    let occurs b =
+      let has = contains ~sub:b in
+      List.exists
+        (fun (name, f) ->
+          has name || has f.data
+          || Option.fold ~none:false ~some:has f.filename
+          || Option.fold ~none:false ~some:has f.content_type)
+        parts
+    in
+    let rec go i =
+      let b = "cfgen-" ^ Digest.to_hex (Digest.string (string_of_int i)) in
+      if occurs b then go (i + 1) else b
+    in
+    go 0
+
+  let encode parts =
+    let boundary = boundary parts in
+    let b = Buffer.create 1024 in
+    List.iter
+      (fun (name, f) ->
+        Printf.bprintf b "--%s\r\nContent-Disposition: form-data; name=%s" boundary (quote name);
+        Option.iter (fun n -> Printf.bprintf b "; filename=%s" (quote n)) f.filename;
+        Buffer.add_string b "\r\n";
+        Option.iter (fun ct -> Printf.bprintf b "Content-Type: %s\r\n" ct) f.content_type;
+        Buffer.add_string b "\r\n";
+        Buffer.add_string b f.data;
+        Buffer.add_string b "\r\n")
+      parts;
+    Printf.bprintf b "--%s--\r\n" boundary;
+    ("multipart/form-data; boundary=" ^ boundary, Buffer.contents b)
+end
+
+type body =
+  | Json_body : 'a Jsont.t * 'a -> body
+  | Raw_body of { content_type : string; data : string }
+  | Multipart_body of Multipart.part list
+  | Form_body of (string * string) list
 type raw = { status : int; headers : (string * string) list; body : string }
 
 type 'a response =
@@ -260,6 +335,12 @@ let to_http ?(base_url = base_url) ~auth (op : _ op) =
         | Ok s -> (Some s, [ ("Content-Type", "application/json") ])
         | Error e -> invalid_arg ("Cloudflare_runtime.to_http: " ^ e))
     | Some (Raw_body { content_type; data }) -> (Some data, [ ("Content-Type", content_type) ])
+    | Some (Multipart_body parts) ->
+        let content_type, data = Multipart.encode parts in
+        (Some data, [ ("Content-Type", content_type) ])
+    | Some (Form_body fields) ->
+        ( Some (String.concat "&" (List.map (fun (k, v) -> query_encode k ^ "=" ^ query_encode v) fields)),
+          [ ("Content-Type", "application/x-www-form-urlencoded") ] )
   in
   (* An explicit header (e.g. a Content-Type parameter) replaces the
      default one. *)

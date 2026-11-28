@@ -65,7 +65,7 @@ let () =
   (match op.body with
   | Some (Cloudflare_runtime.Json_body (t, v)) ->
       print_endline ("  " ^ Result.get_ok (Jsont_bytesrw.encode_string t v))
-  | Some (Cloudflare_runtime.Raw_body _) -> print_endline "  raw body?"
+  | Some (Cloudflare_runtime.(Raw_body _ | Multipart_body _ | Form_body _)) -> print_endline "  not JSON?"
   | None -> ());
   print_endline "== export returns text";
   match (export ~zone_id:"z" ()).response with

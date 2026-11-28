@@ -55,6 +55,28 @@ module Create_session_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_body = struct
+  type t = { files : Cloudflare_runtime.Multipart.part list }
+
+  let to_parts (r : t) = Stdlib.List.concat [ r.files ]
+end
+
+let create ~account_id ~base64 ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/workers/assets/upload";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("base64", string_of_bool base64) ] ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
+    ()
+
 let create_session ~account_id ~script_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:

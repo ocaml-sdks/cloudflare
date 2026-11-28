@@ -114,6 +114,50 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_multipart_body = struct
+  type t = {
+    file : Cloudflare_runtime.Multipart.file;
+    name : string option;
+    opacity : float option;
+    padding : float option;
+    position : string option;
+    scale : float option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.name with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "name" v ]
+        | None -> []);
+        (match r.opacity with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "opacity"
+                (Cloudflare_runtime.Query.float v);
+            ]
+        | None -> []);
+        (match r.padding with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "padding"
+                (Cloudflare_runtime.Query.float v);
+            ]
+        | None -> []);
+        (match r.position with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "position" v ]
+        | None -> []);
+        (match r.scale with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "scale"
+                (Cloudflare_runtime.Query.float v);
+            ]
+        | None -> []);
+        [ ("file", r.file) ];
+      ]
+end
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -139,6 +183,22 @@ let create ~account_id ~body () =
            "/stream/watermarks";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Watermarks.jsont))
+    ()
+
+let create_multipart ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/stream/watermarks";
+         ])
+    ~body:
+      (Cloudflare_runtime.Multipart_body (Create_multipart_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Watermarks.jsont))

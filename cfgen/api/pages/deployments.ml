@@ -581,6 +581,80 @@ module List_env = struct
     Jsont.map ~kind:"List_env" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Create_body_commit_dirty = struct
+  type t = True | False | Other of string
+
+  let of_string = function "true" -> True | "false" -> False | s -> Other s
+  let to_string = function True -> "true" | False -> "false" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_commit_dirty" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Create_body = struct
+  type t = {
+    headers : Cloudflare_runtime.Multipart.file option;
+    redirects : Cloudflare_runtime.Multipart.file option;
+    routes_json : Cloudflare_runtime.Multipart.file option;
+    worker_bundle : Cloudflare_runtime.Multipart.file option;
+    worker_js : Cloudflare_runtime.Multipart.file option;
+    branch : string option;
+    commit_dirty : Create_body_commit_dirty.t option;
+    commit_hash : string option;
+    commit_message : string option;
+    functions_filepath_routing_config_json :
+      Cloudflare_runtime.Multipart.file option;
+    manifest : string option;
+    pages_build_output_dir : string option;
+    wrangler_config_hash : string option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.branch with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "branch" v ]
+        | None -> []);
+        (match r.commit_dirty with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "commit_dirty"
+                (Create_body_commit_dirty.to_string v);
+            ]
+        | None -> []);
+        (match r.commit_hash with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "commit_hash" v ]
+        | None -> []);
+        (match r.commit_message with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "commit_message" v ]
+        | None -> []);
+        (match r.manifest with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "manifest" v ]
+        | None -> []);
+        (match r.pages_build_output_dir with
+        | Some v ->
+            [ Cloudflare_runtime.Multipart.text "pages_build_output_dir" v ]
+        | None -> []);
+        (match r.wrangler_config_hash with
+        | Some v ->
+            [ Cloudflare_runtime.Multipart.text "wrangler_config_hash" v ]
+        | None -> []);
+        (match r.headers with Some v -> [ ("_headers", v) ] | None -> []);
+        (match r.redirects with Some v -> [ ("_redirects", v) ] | None -> []);
+        (match r.routes_json with
+        | Some v -> [ ("_routes.json", v) ]
+        | None -> []);
+        (match r.worker_bundle with
+        | Some v -> [ ("_worker.bundle", v) ]
+        | None -> []);
+        (match r.worker_js with Some v -> [ ("_worker.js", v) ] | None -> []);
+        (match r.functions_filepath_routing_config_json with
+        | Some v -> [ ("functions-filepath-routing-config.json", v) ]
+        | None -> []);
+      ]
+end
+
 let list ~project_name ~account_id ?env ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -601,6 +675,23 @@ let list ~project_name ~account_id ?env ?page ?per_page () =
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Deployment.jsont))
+    ()
+
+let create ~project_name ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/pages/projects/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id project_name);
+           "/deployments";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Deployment.jsont))
     ()
 
 let get ~deployment_id ~project_name ~account_id () =

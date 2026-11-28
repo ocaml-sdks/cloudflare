@@ -365,6 +365,12 @@ module Edit_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Upload_body = struct
+  type t = { file : Cloudflare_runtime.Multipart.file }
+
+  let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+end
+
 let list ~account_id ?type_ ?filter ?search ?order_by ?direction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -402,6 +408,21 @@ let create ~account_id ~body () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Create_result.jsont))
+    ()
+
+let upload ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/gateway/lists/upload";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Upload_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Csv_operation.jsont))
     ()
 
 let get ~list_id ~account_id () =

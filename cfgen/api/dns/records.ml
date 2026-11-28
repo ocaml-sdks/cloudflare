@@ -3013,6 +3013,19 @@ module Delete_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Import_body = struct
+  type t = { file : Cloudflare_runtime.Multipart.file; proxied : string option }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.proxied with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "proxied" v ]
+        | None -> []);
+        [ ("file", r.file) ];
+      ]
+end
+
 let list ~zone_id ?name ?name_exact ?name_contains ?name_startswith
     ?name_endswith ?type_ ?content ?content_exact ?content_contains
     ?content_startswith ?content_endswith ?proxied ?match_ ?comment
@@ -3215,6 +3228,21 @@ let export ~zone_id ?include_generated_records ?name ?name_exact ?name_contains
              shadowing_name;
          ])
     ~response:Cloudflare_runtime.Text ()
+
+let import ~zone_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/zones/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
+           "/dns_records/import";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Import_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Import_result.jsont))
+    ()
 
 let scan ~zone_id () =
   Cloudflare_runtime.make ~meth:`POST

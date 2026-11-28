@@ -1,0 +1,94 @@
+== workers_upload
+PUT https://api.cloudflare.com/client/v4/accounts/0123abcd/workers/scripts/my-worker
+Authorization: Bearer TOKEN
+Content-Type: multipart/form-data; boundary=cfgen-cfcd208495d565ef66e7dff9f98764da
+body (926 bytes, lines ending with CRLF):
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="metadata"
+  | Content-Type: application/json
+  | 
+  | {"bindings":[{"type":"plain_text","name":"GREETING","text":"Hello"}],"compatibility_date":"2026-11-01","main_module":"worker.js"}
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="worker.js"; filename="worker.js"
+  | Content-Type: application/javascript+module
+  | 
+  | import { greet } from "./lib/greet.js";
+  | export default { fetch: () => new Response(greet()) };
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="lib/greet.js"; filename="lib/greet.js"
+  | Content-Type: application/javascript+module
+  | 
+  | export const greet = () => "Hello";\x0a
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="add.wasm"; filename="add.wasm"
+  | Content-Type: application/wasm
+  | 
+  | \x00asm\x01\x00\x00\x00
+  | --
+  | \xff
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da--
+  | 
+== images_create
+POST https://api.cloudflare.com/client/v4/accounts/0123abcd/images/v1
+Authorization: Bearer TOKEN
+Content-Type: multipart/form-data; boundary=cfgen-cfcd208495d565ef66e7dff9f98764da
+body (546 bytes, lines ending with CRLF):
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="id"
+  | 
+  | logos/v2
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="metadata"
+  | Content-Type: application/json
+  | 
+  | {"team":"web"}
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="requireSignedURLs"
+  | 
+  | true
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="file"; filename="logo %22v2%22.png"
+  | Content-Type: image/png
+  | 
+  | \x89PNG
+  | \x1a\x0a\x00\x00
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da--
+  | 
+== dns_import
+POST https://api.cloudflare.com/client/v4/zones/z/dns_records/import
+Authorization: Bearer TOKEN
+Content-Type: multipart/form-data; boundary=cfgen-cfcd208495d565ef66e7dff9f98764da
+body (290 bytes, lines ending with CRLF):
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="proxied"
+  | 
+  | true
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="file"; filename="zone.txt"
+  | 
+  | www.example.com. 300 IN A 192.0.2.1\x0a
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da--
+  | 
+== ai_to_markdown
+POST https://api.cloudflare.com/client/v4/accounts/0123abcd/ai/tomarkdown
+Authorization: Bearer TOKEN
+Content-Type: multipart/form-data; boundary=cfgen-cfcd208495d565ef66e7dff9f98764da
+body (306 bytes, lines ending with CRLF):
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="files"; filename="a.html"
+  | Content-Type: text/html
+  | 
+  | <p>A</p>
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da
+  | Content-Disposition: form-data; name="files"; filename="b.csv"
+  | 
+  | x,y\x0a1,2\x0a
+  | --cfgen-cfcd208495d565ef66e7dff9f98764da--
+  | 
+== boundary
+first candidate in the data: skipped; then cfgen-c4ca4238a0b923820dcc509a6f75849b, 2 occurrences of it
+== brand_protection_logo
+POST https://api.cloudflare.com/client/v4/accounts/0123abcd/brand-protection/logos?tag=brand&threshold=0.5
+Authorization: Bearer TOKEN
+Content-Type: application/x-www-form-urlencoded
+image=a%20b%26c%3Dd%2F%FF

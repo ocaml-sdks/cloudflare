@@ -125,6 +125,43 @@ module Set_validation_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_body_validation_enabled = struct
+  type t = True | False | Other of string
+
+  let of_string = function "true" -> True | "false" -> False | s -> Other s
+  let to_string = function True -> "true" | False -> "false" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_validation_enabled" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Create_body = struct
+  type t = {
+    file : Cloudflare_runtime.Multipart.file;
+    kind : string;
+    name : string option;
+    validation_enabled : Create_body_validation_enabled.t option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        [ Cloudflare_runtime.Multipart.text "kind" r.kind ];
+        (match r.name with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "name" v ]
+        | None -> []);
+        (match r.validation_enabled with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "validation_enabled"
+                (Create_body_validation_enabled.to_string v);
+            ]
+        | None -> []);
+        [ ("file", r.file) ];
+      ]
+end
+
 let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -147,6 +184,22 @@ let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Old_public_schema.jsont))
+    ()
+
+let create ~zone_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/zones/";
+           Cloudflare_runtime.path_segment
+             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           "/api_gateway/user_schemas";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Old_schema_upload_response.jsont))
     ()
 
 let get ~zone_id ~schema_id ?omit_source () =

@@ -1380,6 +1380,22 @@ module Namespace_script_and_version_settings_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Edit_body = struct
+  type t = { settings : Namespace_script_and_version_settings_item.t option }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.settings with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.json "settings"
+                Namespace_script_and_version_settings_item.jsont v;
+            ]
+        | None -> []);
+      ]
+end
+
 let get ~account_id ~dispatch_namespace ~script_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -1393,6 +1409,26 @@ let get ~account_id ~dispatch_namespace ~script_name () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
            "/settings";
          ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Namespace_script_and_version_settings_item.jsont))
+    ()
+
+let edit ~account_id ~dispatch_namespace ~script_name ~body () =
+  Cloudflare_runtime.make ~meth:`PATCH
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/workers/dispatch/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id dispatch_namespace);
+           "/scripts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
+           "/settings";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Edit_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont

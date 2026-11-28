@@ -236,6 +236,29 @@ module Key = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Metadata = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
+module Put_multipart_body = struct
+  type t = {
+    metadata : Metadata.t option;
+    value : Cloudflare_runtime.Multipart.file;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.metadata with
+        | Some v ->
+            [ Cloudflare_runtime.Multipart.json "metadata" Metadata.jsont v ]
+        | None -> []);
+        [ ("value", r.value) ];
+      ]
+end
+
 let bulk_put ~namespace_id ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
@@ -349,6 +372,33 @@ let put ~key_name ~namespace_id ~account_id ?expiration ?expiration_ttl ~body ()
     ~body:
       (Cloudflare_runtime.Raw_body
          { content_type = "application/octet-stream"; data = body })
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+    ()
+
+let put_multipart ~key_name ~namespace_id ~account_id ?expiration
+    ?expiration_ttl ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/storage/kv/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace_id);
+           "/values/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id key_name);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "expiration"
+             Cloudflare_runtime.Query.float expiration;
+           Cloudflare_runtime.Query.opt "expiration_ttl"
+             Cloudflare_runtime.Query.float expiration_ttl;
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Put_multipart_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))

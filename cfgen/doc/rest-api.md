@@ -25,6 +25,23 @@ let print_records ~zone_name =
   operations sit at the top (`Cloudflare_api_zones.list`).
 - **Results:** operations return the `result` of Cloudflare's response
   envelope, or a `'a Cloudflare_runtime.page` for paginated lists.
+- **Request bodies** are records for JSON bodies, strings for raw ones,
+  and records with one field per part for `multipart/form-data` (text,
+  JSON, or a `Cloudflare_runtime.Multipart.file` for files). Uploading a
+  module Worker:
+
+  ```ocaml
+  let upload_worker ~account_id ~script_name ~metadata code =
+    Cloudflare_api_workers.Legacy.Scripts.update_multipart ~account_id ~script_name
+      ~body:
+        {
+          metadata;
+          files =
+            [ Cloudflare_runtime.Multipart.file ~filename:"worker.js"
+                ~content_type:"application/javascript+module" code ];
+        }
+      ()
+  ```
 - **Failures** are Lwt failures with `Cloudflare_lwt.Error` (`Api` for API
   errors with their codes, `Unexpected`, `Transport`, `Runtime`).
 - **Retries and timeouts:** as in Cloudflare's official SDKs, requests are

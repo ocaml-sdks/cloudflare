@@ -25,6 +25,24 @@ module Create_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_body = struct
+  type t = { file : Cloudflare_runtime.Multipart.file }
+
+  let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+end
+
+let create ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/cloudforce-one/binary";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+
 let get ~account_id ~hash () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

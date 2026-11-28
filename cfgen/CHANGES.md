@@ -4,11 +4,15 @@ First release.
 
 ### The REST API
 
-- `cloudflare-api`: the whole Cloudflare REST API (144 areas, 3,653
+- `cloudflare-api`: the whole Cloudflare REST API (144 areas, 3,686
   operations), generated from Cloudflare's OpenAPI specification. The
   documentation is converted from it; decoding is lenient, like the
   official Go SDK's; `overrides.json` corrects the spec where the live API
   differs.
+- `multipart/form-data` and `application/x-www-form-urlencoded` request
+  bodies, as typed records of text, JSON and file parts: Worker script
+  uploads, Images uploads, DNS imports, … (31 more operations, none
+  skipped now).
 - Runners: `cloudflare-api-lwt`, with curl or cohttp backends natively and
   a `fetch` one in Workers; `cloudflare-api-eio`; `cloudflare-api-async`.
   Retries with backoff, timeouts, pagination, and streamed request and

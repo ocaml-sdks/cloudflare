@@ -138,6 +138,92 @@ module Direct_upload_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Create_body = struct
+  type t = {
+    creator : string option;
+    file : Cloudflare_runtime.Multipart.file option;
+    id : string option;
+    metadata : Jsont.json option;
+    require_signed_ur_ls : bool option;
+    url : string option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.creator with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "creator" v ]
+        | None -> []);
+        (match r.id with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "id" v ]
+        | None -> []);
+        (match r.metadata with
+        | Some v ->
+            [ Cloudflare_runtime.Multipart.json "metadata" Jsont.json v ]
+        | None -> []);
+        (match r.require_signed_ur_ls with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "requireSignedURLs"
+                (string_of_bool v);
+            ]
+        | None -> []);
+        (match r.url with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "url" v ]
+        | None -> []);
+        (match r.file with Some v -> [ ("file", v) ] | None -> []);
+      ]
+end
+
+module Direct_upload_body = struct
+  type t = {
+    creator : string option;
+    expiry : string option;
+    id : string option;
+    metadata : Jsont.json option;
+    require_signed_ur_ls : bool option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.creator with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "creator" v ]
+        | None -> []);
+        (match r.expiry with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "expiry" v ]
+        | None -> []);
+        (match r.id with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "id" v ]
+        | None -> []);
+        (match r.metadata with
+        | Some v ->
+            [ Cloudflare_runtime.Multipart.json "metadata" Jsont.json v ]
+        | None -> []);
+        (match r.require_signed_ur_ls with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "requireSignedURLs"
+                (string_of_bool v);
+            ]
+        | None -> []);
+      ]
+end
+
+let create ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/images/v1";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Image.jsont))
+    ()
+
 let stats ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -234,6 +320,21 @@ let list ~account_id ?continuation_token ?per_page ?sort_order ?creator
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont List_result.jsont))
+    ()
+
+let direct_upload ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/images/v2/direct_upload";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Direct_upload_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Direct_upload_result.jsont))
     ()
 
 (** {1 Subgroups} *)

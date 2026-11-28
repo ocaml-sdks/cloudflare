@@ -24,6 +24,35 @@ module Snippet = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Update_body_metadata = struct
+  type t = { main_module : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_body_metadata" (fun main_module ->
+        { main_module })
+    |> Jsont.Object.mem "main_module"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.main_module)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Update_body = struct
+  type t = {
+    metadata : Update_body_metadata.t;
+    files : Cloudflare_runtime.Multipart.part list;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        [
+          Cloudflare_runtime.Multipart.json "metadata"
+            Update_body_metadata.jsont r.metadata;
+        ];
+        r.files;
+      ]
+end
+
 let list ~zone_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -53,6 +82,21 @@ let get ~zone_id ~snippet_name () =
            "/snippets/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id snippet_name);
          ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Snippet.jsont))
+    ()
+
+let update ~zone_id ~snippet_name ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/zones/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
+           "/snippets/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id snippet_name);
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Update_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Snippet.jsont))
     ()

@@ -30,3 +30,28 @@ module Request_asset_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
+
+module Create_body = struct
+  type t = { source : Cloudflare_runtime.Multipart.file option }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [ (match r.source with Some v -> [ ("source", v) ] | None -> []) ]
+end
+
+let create ~account_id ~request_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/cloudforce-one/requests/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
+           "/asset/new";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Request_asset_item.jsont))
+    ()

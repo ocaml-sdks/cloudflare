@@ -21,6 +21,20 @@ let print_records ~zone_name =
 {ul
 {- {b Module paths} follow the API's groups: [dns.records] becomes [Cloudflare_api_dns.Records], [dns.analytics.reports.bytimes] becomes [Cloudflare_api_dns.Analytics.Reports.Bytimes], and an area's own operations sit at the top ([Cloudflare_api_zones.list]).}
 {- {b Results:} operations return the [result] of Cloudflare's response envelope, or a ['a Cloudflare_runtime.page] for paginated lists.}
+{- {b Request bodies} are records for JSON bodies, strings for raw ones, and records with one field per part for [multipart/form-data] (text, JSON, or a [Cloudflare_runtime.Multipart.file] for files). Uploading a module Worker:
+
+{@ocaml[
+let upload_worker ~account_id ~script_name ~metadata code =
+  Cloudflare_api_workers.Legacy.Scripts.update_multipart ~account_id ~script_name
+    ~body:
+      {
+        metadata;
+        files =
+          [ Cloudflare_runtime.Multipart.file ~filename:"worker.js"
+              ~content_type:"application/javascript+module" code ];
+      }
+    ()
+]}}
 {- {b Failures} are Lwt failures with [Cloudflare_lwt.Error] ([Api] for API errors with their codes, [Unexpected], [Transport], [Runtime]).}
 {- {b Retries and timeouts:} as in Cloudflare's official SDKs, requests are retried on transport errors and on HTTP 408, 409, 429 and 5xx.
 

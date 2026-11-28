@@ -688,6 +688,30 @@ module Logs_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Upload_body = struct
+  type t = {
+    file : Cloudflare_runtime.Multipart.file;
+    metadata : string option;
+    wait_for_completion : bool option;
+  }
+
+  let to_parts (r : t) =
+    Stdlib.List.concat
+      [
+        (match r.metadata with
+        | Some v -> [ Cloudflare_runtime.Multipart.text "metadata" v ]
+        | None -> []);
+        (match r.wait_for_completion with
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "wait_for_completion"
+                (string_of_bool v);
+            ]
+        | None -> []);
+        [ ("file", r.file) ];
+      ]
+end
+
 let list ~id ~account_id ~namespace ?page ?per_page ?search ?sort_by ?status
     ?source ?metadata_filter ?item_id ?key () =
   Cloudflare_runtime.make ~meth:`GET
@@ -718,6 +742,25 @@ let list ~id ~account_id ~namespace ?page ?per_page ?search ?sort_by ?status
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
+    ()
+
+let upload ~id ~account_id ~namespace ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/ai-search/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace);
+           "/instances/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id id);
+           "/items";
+         ])
+    ~body:(Cloudflare_runtime.Multipart_body (Upload_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Upload_result.jsont))
     ()
 
 let upsert ~id ~account_id ~namespace ~body () =
