@@ -4,5 +4,17 @@ type t = Cloudflare_worker.env
 
 let hyperdrive env = Hyperdrive_binding.of_env env "HYPERDRIVE"
 
+let email env = Send_email_binding.of_env env "EMAIL"
+
 let api_key env = Secrets_store_binding.of_env env "API_KEY"
+
+let artifacts env = Artifacts_binding.of_env env "ARTIFACTS"
+
+let hello env = Hello_world_binding.of_env env "HELLO"
+
+let images env = Images_binding.of_env env "IMAGES"
+
+let stream env = Stream_binding.of_env env "STREAM"
+
+let pipeline env = Pipeline_binding.of_env env "PIPELINE"
 

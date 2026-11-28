@@ -31,6 +31,11 @@ end
 let url_constr : (Js.js_string Js.t -> url Js.t) Js.constr = Js.Unsafe.global##._URL
 
 module Request = struct
+  type t = request
+
+  let to_any (r : t) = Js.Unsafe.inject r
+  let of_any v : t = Js.Unsafe.coerce v
+
   let make ?(meth = "GET") ?(headers = []) ?body url =
     let init = Fetch.empty_request_init () in
     init##._method := Js.string meth;
@@ -153,6 +158,11 @@ module Websocket_base = struct
 end
 
 module Response = struct
+  type t = response
+
+  let to_any (r : t) = Js.Unsafe.inject r
+  let of_any v : t = Js.Unsafe.coerce v
+
   let make ?status ?(headers = []) body =
     let init = Fetch.empty_response_init () in
     Option.iter (fun s -> init##.status := s) status;

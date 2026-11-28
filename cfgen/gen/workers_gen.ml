@@ -73,7 +73,7 @@ let classify ctx classes t =
   | _ -> if member "fn" t <> None then PRaw else PData (T.schema ctx t, nullable)
 
 (* JSDoc to odoc: the description (Markdown), then @param / @return. *)
-let doc_of jsdoc =
+let rec doc_of jsdoc =
   match jsdoc with
   | None -> None
   | Some d ->
@@ -98,10 +98,11 @@ let doc_of jsdoc =
                         Some
                           (Printf.sprintf "@param %s %s"
                              (N.value_name (String.sub rest 0 j))
-                             (String.trim
-                                (String.sub rest j (String.length rest - j))))
+                             (clean_tag
+                                (String.trim
+                                   (String.sub rest j (String.length rest - j)))))
                     | None -> None)
-                | "returns" | "return" -> Some ("@return " ^ rest)
+                | "returns" | "return" -> Some ("@return " ^ clean_tag rest)
                 | _ -> None)
             | _ -> None)
           lines
@@ -113,6 +114,13 @@ let doc_of jsdoc =
         (String.concat "\n\n"
            (List.filter (( <> ) "") [ text; String.concat "\n" tags ]))
 
+(* Tag text, through the same cleaning as descriptions ({@link X}, which
+   odoc would read as a code block, and Markdown). *)
+and clean_tag r =
+  match Markdown_odoc.convert (T.clean_doc r) with
+  | Some s -> String.concat " " (String.split_on_char '\n' s)
+  | None -> r
+
 let comment ~indent = function
   | None -> ""
   | Some d ->
@@ -120,7 +128,12 @@ let comment ~indent = function
       Printf.sprintf "%s(** %s *)\n" indent
         (String.concat ("\n" ^ indent ^ "    ") (String.split_on_char '\n' d))
 
-type param = { name : string; optional : bool; kind : pre }
+type param = {
+  name : string;
+  optional : bool;
+  kind : pre;
+  const : string option;  (** a single string literal: passed as is, not a parameter *)
+}
 
 type meth = {
   ts : string;
@@ -141,7 +154,7 @@ type property = {
 
 (* The members of one class: translated methods and properties, and the
    names of those left out, with why. *)
-let members ctx classes d =
+let members ?(overloads = []) ctx classes d =
   let ms = list "members" d in
   let names =
     List.filter_map
@@ -156,16 +169,28 @@ let members ctx classes d =
     n
   in
   let skipped = ref [] in
+  (* Overloads: "overloads": {"Class.method": [name or null, ...]} in
+     BINDINGS.json gives an OCaml name to each signature, in order. *)
+  let seen = Hashtbl.create 8 in
   let methods =
     List.filter_map
       (fun m ->
         match (str "member" m, str "name" m, member "sig" m) with
         | Some "method", Some ts, Some s when not (T.bool "static" m) ->
             let ps = list "params" s in
-            if count ts > 1 then (
+            let index = Option.value (Hashtbl.find_opt seen ts) ~default:0 in
+            Hashtbl.replace seen ts (index + 1);
+            let overload_name =
+              match List.assoc_opt ts overloads with
+              | Some (`List names) -> (
+                  match List.nth_opt names index with Some (`String n) -> Some (Some n) | _ -> Some None)
+              | _ -> None
+            in
+            if count ts > 1 && overload_name = None then (
               if not (List.mem_assoc ts !skipped) then
                 skipped := (ts, "overloaded") :: !skipped;
               None)
+            else if overload_name = Some None then None
             else if List.exists (fun p -> T.bool "rest" p) ps then (
               skipped := (ts, "rest parameter") :: !skipped;
               None)
@@ -193,6 +218,10 @@ let members ctx classes d =
                           (Option.value (str "name" p) ~default:"arg");
                       optional = T.bool "optional" p || nullable;
                       kind = classify ctx classes pty;
+                      const =
+                        (match member "lit" pty with
+                        | Some (`String l) when not (T.bool "optional" p) -> Some l
+                        | _ -> None);
                     })
                   ps
               in
@@ -210,7 +239,11 @@ let members ctx classes d =
                 Some
                   {
                     ts;
-                    fn = fresh (N.value_name ts);
+                    fn =
+                      fresh
+                        (match overload_name with
+                        | Some (Some n) -> n
+                        | _ -> N.value_name ts);
                     params;
                     ret = classify ctx classes ret_ty;
                     async;
@@ -314,7 +347,9 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
           m.params
       in
       let ret = resolve st ~hint:(N.module_name (m.ts ^ "_result")) m.ret in
-      let opt, req = List.partition (fun (p, _) -> p.optional) params in
+      let opt, req =
+        List.partition (fun (p, _) -> p.optional) (List.filter (fun (p, _) -> p.const = None) params)
+      in
       let sig_ =
         List.map
           (fun (p, k) ->
@@ -330,10 +365,12 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
       let args =
         List.map
           (fun (p, k) ->
-            if p.optional then
-              Printf.sprintf "Stdlib.Option.map (fun x -> %s) %s" (encode "x" k)
-                p.name
-            else Printf.sprintf "Some (%s)" (encode p.name k))
+            match p.const with
+            | Some l -> Printf.sprintf "Some (Cloudflare_js.js_str %S)" l
+            | None ->
+                if p.optional then
+                  Printf.sprintf "Stdlib.Option.map (fun x -> %s) %s" (encode "x" k) p.name
+                else Printf.sprintf "Some (%s)" (encode p.name k))
           params
       in
       let what = cls ^ "." ^ m.ts in
@@ -414,6 +451,20 @@ let () =
   match Sys.argv with
   | [| _; runtime; bindings; outdir |] ->
       let decls = list "decls" (Yojson.Safe.from_file runtime) in
+      (* BINDINGS.json: a list of bindings, or {"externals": {TS type:
+         OCaml module}, "bindings": [...]}, where an external module (with
+         [t], [to_any], [of_any]) stands for a TS type bound elsewhere
+         (e.g. Fetcher: Service_binding). *)
+      let config = Yojson.Safe.from_file bindings in
+      let externals, bindings_list =
+        match config with
+        | `List l -> ([], l)
+        | c ->
+            ( (match member "externals" c with
+              | Some (`Assoc l) -> List.map (fun (k, v) -> { tsname = k; path = Yojson.Safe.Util.to_string v }) l
+              | _ -> []),
+              list "bindings" c )
+      in
       List.iter
         (fun b ->
           let modname = Option.get (str "module" b)
@@ -431,21 +482,72 @@ let () =
           in
           let decls = apply_overrides decls (match member "overrides" b with Some (`Assoc l) -> l | _ -> []) in
           let ctx =
-            T.make ~decls ~handles:(List.map (fun c -> c.tsname) classes)
+            T.make ~decls ~handles:(List.map (fun c -> c.tsname) (classes @ externals))
           in
           let decl n = Hashtbl.find ctx.T.decls n in
           (* First pass: schemas. *)
           let per_class =
-            List.map (fun c -> (c, members ctx classes (decl c.tsname))) classes
+            List.map (fun c -> (c, members
+                  ~overloads:
+                    (List.filter_map
+                       (fun (k, v) ->
+                         match String.index_opt k '.' with
+                         | Some i when String.sub k 0 i = c.tsname ->
+                             Some (String.sub k (i + 1) (String.length k - i - 1), v)
+                         | _ -> None)
+                       (match member "overloads" b with Some (`Assoc l) -> l | _ -> []))
+                  ctx (classes @ externals) (decl c.tsname))) classes
           in
           let st = N.make_state ~spec:(T.spec ctx) ~prefix in
           let mli = Buffer.create 16384 and ml = Buffer.create 16384 in
           let body_mli = Buffer.create 16384
           and body_ml = Buffer.create 16384 in
           (* Handles first (the main class refers to them), then the main class. *)
+          (* Submodules in dependency order, then the main class. In a
+             class, a reference to itself is [t]; a reference to the main
+             class (from a submodule) or to a submodule not defined yet
+             (a cycle) is a raw JS value. *)
+          let handle_paths = List.filter_map (fun c -> if c.path = "" then None else Some c.path) classes in
+          let kinds (methods, properties, _) =
+            List.concat_map (fun (m : meth) -> m.ret :: List.map (fun (p : param) -> p.kind) m.params) methods
+            @ List.map (fun p -> p.pkind) properties
+          in
+          let deps (c, ms) =
+            List.sort_uniq compare
+              (List.filter_map
+                 (function PHandle p when p <> c.path && List.mem p handle_paths -> Some p | _ -> None)
+                 (kinds ms))
+          in
+          let rec topo emitted = function
+            | [] -> List.rev emitted
+            | remaining ->
+                let ready, _ =
+                  List.partition (fun x -> List.for_all (fun d -> List.exists (fun (c, _) -> c.path = d) emitted) (deps x)) remaining
+                in
+                let next = match ready with x :: _ -> x | [] -> List.hd remaining in
+                topo (next :: emitted) (List.filter (fun x -> x != next) remaining)
+          in
+          let handles_sorted = topo [] (List.filter (fun (c, _) -> c.path <> "") per_class) in
+          let normalise before (c, (methods, properties, sk)) =
+            let fix = function
+              | PHandle p when p = c.path -> PHandle ""
+              | PHandle "" when c.path <> "" -> PRaw
+              | PHandle p when List.mem p handle_paths && not (List.mem p before) -> PRaw
+              | k -> k
+            in
+            ( c,
+              ( List.map (fun (m : meth) -> { m with ret = fix m.ret; params = List.map (fun (p : param) -> { p with kind = fix p.kind }) m.params }) methods,
+                List.map (fun p -> { p with pkind = fix p.pkind }) properties,
+                sk ) )
+          in
           let ordered =
-            List.filter (fun (c, _) -> c.path <> "") per_class
-            @ List.filter (fun (c, _) -> c.path = "") per_class
+            let before = ref [] in
+            List.map
+              (fun x ->
+                let r = normalise !before x in
+                before := (fst x).path :: !before;
+                r)
+              (handles_sorted @ List.filter (fun (c, _) -> c.path = "") per_class)
           in
           List.iter
             (fun (c, (methods, properties, _)) ->
@@ -467,10 +569,22 @@ let () =
                 Printf.bprintf body_ml "module %s = struct\n" c.path;
                 emit_class st ~cls:c.tsname ~indent:"  " body_mli body_ml
                   (methods, properties);
+                (* for bindings whose type is this class (e.g. one AI Search
+                   instance) *)
+                Buffer.add_string body_mli
+                  "  val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t\n";
+                Buffer.add_string body_ml
+                  "  let of_env env name = Js_of_ocaml.Js.Unsafe.get env (Js_of_ocaml.Js.string name)\n";
                 Buffer.add_string body_mli "end\n\n";
                 Buffer.add_string body_ml "end\n\n"))
             ordered;
           let entries = N.entries st in
+          List.iter
+            (fun (c : cls) ->
+              if c.path <> "" && List.exists (fun (e : N.entry) -> e.mname = c.path) entries then
+                failwith
+                  (Printf.sprintf "%s: submodule %s (for %s) has the name of a type: choose another in \"handles\"" modname c.path c.tsname))
+            classes;
           let skipped =
             List.concat_map
               (fun (c, (_, _, sk)) ->
@@ -512,7 +626,7 @@ let () =
                (fun acc (_, (m, p, _)) -> acc + List.length m + List.length p)
                0 per_class)
             (List.length skipped))
-        (match Yojson.Safe.from_file bindings with `List l -> l | _ -> [])
+        bindings_list
   | _ ->
       prerr_endline "usage: cfgen-workers RUNTIME.json BINDINGS.json OUTDIR";
       exit 2

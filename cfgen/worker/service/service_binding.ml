@@ -9,3 +9,5 @@ let fetch s (r : Cloudflare_worker.request) : Cloudflare_worker.response Lwt.t =
 
 let call = Cloudflare_rpc.call
 let call_js = Cloudflare_rpc.call_js
+let to_any s = s
+let of_any s = s

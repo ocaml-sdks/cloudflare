@@ -4,8 +4,26 @@
 type t = Cloudflare_worker.env
 
 val hyperdrive : t -> Hyperdrive_binding.t
-(** Hyperdrive configuration [HYPERDRIVE]. *)
+(** Hyperdrive [HYPERDRIVE]. *)
+
+val email : t -> Send_email_binding.t
+(** Email [EMAIL]. *)
 
 val api_key : t -> Secrets_store_binding.t
-(** Secrets Store secret [API_KEY]. *)
+(** Secrets Store [API_KEY]. *)
+
+val artifacts : t -> Artifacts_binding.t
+(** Artifacts [ARTIFACTS]. *)
+
+val hello : t -> Hello_world_binding.t
+(** Hello World [HELLO]. *)
+
+val images : t -> Images_binding.t
+(** Images [IMAGES]. *)
+
+val stream : t -> Stream_binding.t
+(** Stream [STREAM]. *)
+
+val pipeline : t -> Pipeline_binding.t
+(** Pipelines [PIPELINE]. *)
 

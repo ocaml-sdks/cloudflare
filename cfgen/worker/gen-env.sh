@@ -9,4 +9,4 @@ cd "$ROOT"
 npx wrangler types --include-runtime=false -c "$CONFIG" "$TMP/env.d.ts" > "$TMP/wrangler.log" 2>&1 || { cat "$TMP/wrangler.log"; exit 1; }
 node workers/extract/extract.mjs "$TMP/env.d.ts" > "$TMP/env.json"
 dune build ./worker/env/cfgen_env.exe
-./_build/default/worker/env/cfgen_env.exe "$TMP/env.json" "$OUT"
+./_build/default/worker/env/cfgen_env.exe "$TMP/env.json" "$OUT" workers/bindings.json

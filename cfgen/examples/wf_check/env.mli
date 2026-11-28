@@ -4,5 +4,5 @@
 type t = Cloudflare_worker.env
 
 val order : t -> Workflow_binding.t
-(** Workflow [ORDER]. *)
+(** Workflows [ORDER]. *)
 

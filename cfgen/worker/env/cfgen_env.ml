@@ -11,23 +11,50 @@ let known =
     ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database"));
     ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)"));
     ("Fetcher", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
+    (* when wrangler types can see the target Worker's entry point *)
+    ("Service", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
     ("Ai", ("Ai_binding.t", "Ai_binding.of_env", "Workers AI"));
     ("AnalyticsEngineDataset", ("Analytics_engine_binding.t", "Analytics_engine_binding.of_env", "Analytics Engine dataset"));
     ("RateLimit", ("Rate_limit_binding.t", "Rate_limit_binding.of_env", "Rate limiter"));
-    (* generated (worker/generated) *)
-    ("Vectorize", ("Vectorize_binding.t", "Vectorize_binding.of_env", "Vectorize index"));
-    (* wrangler types names every Vectorize binding VectorizeIndex (the beta
+    (* The generated bindings (worker/generated) come from bindings.json,
+       see [generated] below. wrangler types names every Vectorize binding VectorizeIndex (the beta
        API), not knowing the index's version; indexes created today are v2
        (Vectorize). *)
     ("VectorizeIndex", ("Vectorize_binding.t", "Vectorize_binding.of_env", "Vectorize index (v2)"));
-    ("Hyperdrive", ("Hyperdrive_binding.t", "Hyperdrive_binding.of_env", "Hyperdrive configuration"));
-    ("Workflow", ("Workflow_binding.t", "Workflow_binding.of_env", "Workflow"));
-    ("SecretsStoreSecret", ("Secrets_store_binding.t", "Secrets_store_binding.of_env", "Secrets Store secret"));
     ( "DurableObjectNamespace",
       ("Cloudflare_durable_object.Namespace.t", "Cloudflare_durable_object.Namespace.of_env", "Durable Object namespace") ) ]
 
+(* The generated bindings: each class of workers/bindings.json (main
+   classes and handles) and its OCaml module. *)
+let generated file =
+  let j = Yojson.Safe.from_file file in
+  let bindings = match j with `List l -> l | j -> ( match member "bindings" j with Some (`List l) -> l | _ -> []) in
+  List.concat_map
+    (fun b ->
+      match (str "module" b, str "class" b) with
+      | Some m, Some cls ->
+          let m = String.capitalize_ascii m in
+          let title = Option.value (str "title" b) ~default:cls in
+          let what = match String.index_opt title ':' with Some i -> String.sub title 0 i | None -> title in
+          (cls, (m ^ ".t", m ^ ".of_env", what))
+          :: (match member "handles" b with
+             | Some (`Assoc l) ->
+                 List.filter_map
+                   (fun (k, v) -> match v with `String sub -> Some (k, (m ^ "." ^ sub ^ ".t", m ^ "." ^ sub ^ ".of_env", what ^ " (" ^ k ^ ")")) | _ -> None)
+                   l
+             | _ -> [])
+      | _ -> [])
+    bindings
+
+(* [import("cloudflare:pipelines").Pipeline<...>] is [cloudflare:pipelines.Pipeline]. *)
+let import_ref raw =
+  let re = Str.regexp {|import("\([^"]*\)")\.\([A-Za-z_][A-Za-z0-9_]*\)|} in
+  if Str.string_match re raw 0 then Some (Str.matched_group 1 raw ^ "." ^ Str.matched_group 2 raw) else None
+
 let () =
-  match Sys.argv with
+  let argv = Sys.argv in
+  let known = known @ (if Array.length argv = 4 then generated argv.(3) else []) in
+  match (if Array.length argv = 4 then Array.sub argv 0 3 else argv) with
   | [| _; json; outdir |] ->
       let decls = match member "decls" (Yojson.Safe.from_file json) with Some (`List l) -> l | _ -> [] in
       let env =
@@ -49,7 +76,7 @@ let () =
           match (str "member" m, str "name" m, member "type" m) with
           | Some "property", Some name, Some ty ->
               let fn = Cfgen.Normalise.value_name name in
-              let ty_name = match ty with `Assoc _ -> (match str "ref" ty, str "kw" ty, member "lit" ty with Some r, _, _ -> `Ref r | _, Some "string", _ -> `String | _, _, Some (`String v) -> `Lit v | _ -> `Other) | _ -> `Other in
+              let ty_name = match ty with `Assoc _ -> (match str "ref" ty, str "kw" ty, member "lit" ty with Some r, _, _ -> `Ref r | _ when Option.bind (str "raw" ty) import_ref <> None -> `Ref (Option.get (Option.bind (str "raw" ty) import_ref)) | _, Some "string", _ -> `String | _, _, Some (`String v) -> `Lit v | _ -> `Other) | _ -> `Other in
               (match ty_name with
               | `Ref r when List.mem_assoc r known ->
                   let oty, accessor, what = List.assoc r known in
@@ -74,5 +101,5 @@ let () =
       write "env.ml" (Buffer.contents ml);
       Printf.printf "env: %d bindings\n" (List.length members)
   | _ ->
-      prerr_endline "usage: cfgen-env ENV.json OUTDIR";
+      prerr_endline "usage: cfgen-env ENV.json OUTDIR [BINDINGS.json]";
       exit 2

@@ -1,15 +1,193 @@
-[
-  { "module": "vectorize_binding", "class": "Vectorize", "prefix": "Vectorize",
-    "title": "Vectorize: vector search indexes, through a [vectorize] binding.",
-    "overrides": {
-      "VectorizeIndexInfo.processedUpToDatetime": { "kw": "string" },
-      "VectorizeIndexInfo.processedUpToMutation": { "kw": "string" }
-    } },
-  { "module": "hyperdrive_binding", "class": "Hyperdrive", "prefix": "Hyperdrive",
-    "title": "Hyperdrive: connection details of an accelerated database, through a [hyperdrive] binding." },
-  { "module": "workflow_binding", "class": "Workflow", "prefix": "Workflow",
-    "handles": { "WorkflowInstance": "Instance" },
-    "title": "Workflows: creating and managing the instances of a Workflow, through a [workflows] binding." },
-  { "module": "secrets_store_binding", "class": "SecretsStoreSecret", "prefix": "SecretsStore",
-    "title": "Secrets Store: a secret, through a [secrets_store_secrets] binding." }
-]
+{
+  "externals": {
+    "Fetcher": "Service_binding",
+    "Response": "Cloudflare_worker.Response",
+    "Request": "Cloudflare_worker.Request",
+    "ReadableStream": "Cloudflare_stream"
+  },
+  "bindings": [
+    {
+      "module": "vectorize_binding",
+      "class": "Vectorize",
+      "prefix": "Vectorize",
+      "title": "Vectorize: vector search indexes, through a [vectorize] binding.",
+      "overrides": {
+        "VectorizeIndexInfo.processedUpToDatetime": {
+          "kw": "string"
+        },
+        "VectorizeIndexInfo.processedUpToMutation": {
+          "kw": "string"
+        }
+      }
+    },
+    {
+      "module": "hyperdrive_binding",
+      "class": "Hyperdrive",
+      "prefix": "Hyperdrive",
+      "title": "Hyperdrive: connection details of an accelerated database, through a [hyperdrive] binding."
+    },
+    {
+      "module": "workflow_binding",
+      "class": "Workflow",
+      "prefix": "Workflow",
+      "handles": {
+        "WorkflowInstance": "Instance"
+      },
+      "title": "Workflows: creating and managing the instances of a Workflow, through a [workflows] binding.",
+      "overloads": {
+        "Workflow.createBatch": [
+          "create_batch_with_options",
+          "create_batch"
+        ]
+      }
+    },
+    {
+      "module": "secrets_store_binding",
+      "class": "SecretsStoreSecret",
+      "prefix": "SecretsStore",
+      "title": "Secrets Store: a secret, through a [secrets_store_secrets] binding."
+    },
+    {
+      "module": "send_email_binding",
+      "class": "SendEmail",
+      "prefix": "Email",
+      "title": "Email: sending email from a Worker, through a [send_email] binding.",
+      "overloads": {
+        "SendEmail.send": [
+          null,
+          "send"
+        ]
+      }
+    },
+    {
+      "module": "images_binding",
+      "class": "ImagesBinding",
+      "prefix": "Image",
+      "handles": {
+        "HostedImagesBinding": "Hosted",
+        "ImageHandle": "Handle",
+        "ImageTransformer": "Transformer",
+        "ImageTransformationResult": "Transformation_result"
+      },
+      "title": "Images: transforming images, and Cloudflare Images storage, through an [images] binding."
+    },
+    {
+      "module": "browser_run_binding",
+      "class": "BrowserRun",
+      "prefix": "BrowserRun",
+      "title": "Browser Rendering: headless browsers, through a [browser] binding.",
+      "overloads": {
+        "BrowserRun.quickAction": [
+          "screenshot",
+          "pdf",
+          "content",
+          "scrape",
+          "links",
+          "snapshot",
+          "json",
+          "markdown",
+          "accessibility_tree"
+        ],
+        "BrowserRun.script": [
+          "script",
+          "script_in_session"
+        ]
+      }
+    },
+    {
+      "module": "dispatch_namespace_binding",
+      "class": "DispatchNamespace",
+      "prefix": "Dispatch",
+      "title": "Workers for Platforms: the user Workers of a dispatch namespace, through a [dispatch_namespaces] binding."
+    },
+    {
+      "module": "ai_search_binding",
+      "class": "AiSearchNamespace",
+      "prefix": "AiSearch",
+      "handles": {
+        "AiSearchInstance": "Instance",
+        "AiSearchItems": "Items",
+        "AiSearchItem": "Item",
+        "AiSearchJobs": "Jobs",
+        "AiSearchJob": "Job"
+      },
+      "title": "AI Search: search and retrieval-augmented generation over indexed content, through an [ai_search_namespaces] (or, with [Instance], [ai_search]) binding.",
+      "overloads": {
+        "AiSearchNamespace.chatCompletions": [
+          "chat_completions_stream",
+          "chat_completions"
+        ],
+        "AiSearchInstance.chatCompletions": [
+          "chat_completions_stream",
+          "chat_completions"
+        ]
+      }
+    },
+    {
+      "module": "media_binding",
+      "class": "MediaBinding",
+      "prefix": "Media",
+      "handles": {
+        "MediaTransformer": "Transformer",
+        "MediaTransformationGenerator": "Generator",
+        "MediaTransformationResult": "Result"
+      },
+      "title": "Media Transformations: transforming videos, through a [media] binding."
+    },
+    {
+      "module": "stream_binding",
+      "class": "StreamBinding",
+      "prefix": "Stream",
+      "handles": {
+        "StreamVideos": "Videos",
+        "StreamVideoHandle": "Video_handle",
+        "StreamScopedCaptions": "Captions",
+        "StreamScopedDownloads": "Downloads",
+        "StreamWatermarks": "Watermarks"
+      },
+      "title": "Stream: videos, through a [stream] binding.",
+      "overloads": {
+        "StreamWatermarks.generate": [
+          "generate_from_stream",
+          "generate"
+        ]
+      }
+    },
+    {
+      "module": "artifacts_binding",
+      "class": "Artifacts",
+      "prefix": "Artifacts",
+      "handles": {
+        "ArtifactsRepo": "Repo"
+      },
+      "title": "Artifacts: repositories of files, through an [artifacts] binding."
+    },
+    {
+      "module": "agent_memory_binding",
+      "class": "AgentMemoryNamespace",
+      "prefix": "AgentMemory",
+      "handles": {
+        "AgentMemoryProfile": "Profile"
+      },
+      "title": "Agent Memory: memory for AI agents, through an [agent_memory] binding."
+    },
+    {
+      "module": "analytics_sql_binding",
+      "class": "AnalyticsSQLBinding",
+      "prefix": "AnalyticsSQL",
+      "title": "Analytics Engine SQL: querying datasets, through an analytics SQL binding."
+    },
+    {
+      "module": "pipeline_binding",
+      "class": "cloudflare:pipelines.Pipeline",
+      "prefix": "cloudflare:pipelines.Pipeline",
+      "title": "Pipelines: sending records to a pipeline, through a [pipelines] binding."
+    },
+    {
+      "module": "hello_world_binding",
+      "class": "HelloWorldBinding",
+      "prefix": "HelloWorld",
+      "title": "Hello World: the example binding of the Workers runtime, through a [hello_world] binding (handy to test the generator)."
+    }
+  ]
+}

@@ -17,3 +17,7 @@ val call : t -> ('a, 'b) Cloudflare_rpc.Method.t -> 'a -> 'b Lwt.t
     message. *)
 
 val call_js : t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any Lwt.t
+
+val to_any : t -> Js_of_ocaml.Js.Unsafe.any
+val of_any : Js_of_ocaml.Js.Unsafe.any -> t
+(** E.g. a Worker of a dispatch namespace ([Dispatch_namespace_binding.get]). *)

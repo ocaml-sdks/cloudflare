@@ -202,12 +202,38 @@ let rec props ctx (t : json) : prop list option =
               props ctx (instantiate d targs ty))
       | _ -> None)
   | None, _ -> (
-      match (member "object" t, member "inter" t) with
-      | Some (`List ms), _ -> Some (members_props ms)
-      | _, Some (`List l) ->
+      match (member "object" t, member "inter" t, member "union" t) with
+      | Some (`List ms), _, _ -> Some (members_props ms)
+      | _, Some (`List l), _ ->
+          (* a property in several parts: one property, required if any
+             part requires it *)
           let ps = List.map (props ctx) l in
           if List.for_all Option.is_some ps then
-            Some (List.concat_map Option.get ps)
+            Some
+              (List.fold_left
+                 (fun acc p ->
+                   match List.find_opt (fun q -> q.pname = p.pname) acc with
+                   | Some q ->
+                       List.map (fun r -> if r.pname = p.pname then { q with optional = q.optional && p.optional } else r) acc
+                   | None -> acc @ [ p ])
+                 [] (List.concat_map Option.get ps))
+          else None
+      | _, _, Some (`List l) when List.for_all (fun u -> not (is_nullish u)) l ->
+          (* a union of object types (e.g. "at least one of to, cc, bcc"):
+             all their properties, required if required in each *)
+          let ps = List.map (props ctx) l in
+          if ps <> [] && List.for_all Option.is_some ps then
+            let all = List.map Option.get ps in
+            Some
+              (List.fold_left
+                 (fun acc p ->
+                   if List.exists (fun q -> q.pname = p.pname) acc then acc
+                   else
+                     let required_everywhere =
+                       List.for_all (fun alt -> List.exists (fun q -> q.pname = p.pname && not q.optional) alt) all
+                     in
+                     acc @ [ { p with optional = not required_everywhere } ])
+                 [] (List.concat all))
           else None
       | _ -> None)
 

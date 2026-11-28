@@ -7,4 +7,4 @@
  (wrapped false)
  (flags
   (:standard -w -27-33))
- (libraries cloudflare_js cloudflare_runtime js_of_ocaml lwt jsont))
+ (libraries cloudflare_js cloudflare_runtime cloudflare_worker cloudflare_stream service_binding js_of_ocaml lwt jsont))

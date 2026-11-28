@@ -29,6 +29,11 @@ val wait_until : ctx -> unit Lwt.t -> unit
     has been sent. Failures are logged. *)
 
 module Request : sig
+  type t = request
+
+  val to_any : t -> Js_of_ocaml.Js.Unsafe.any
+  val of_any : Js_of_ocaml.Js.Unsafe.any -> t
+
   val make : ?meth:string -> ?headers:(string * string) list -> ?body:string -> string -> request
   (** [make url]: a request, e.g. for {!fetch} or a Durable Object.
       [meth] defaults to [GET]. *)
@@ -113,6 +118,11 @@ module Websocket : sig
 end
 
 module Response : sig
+  type t = response
+
+  val to_any : t -> Js_of_ocaml.Js.Unsafe.any
+  val of_any : Js_of_ocaml.Js.Unsafe.any -> t
+
   val make : ?status:int -> ?headers:(string * string) list -> string -> response
   (** A response whose body is the given bytes. *)
 

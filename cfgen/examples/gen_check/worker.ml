@@ -16,7 +16,7 @@ let show_json j = Result.get_ok (Jsont_bytesrw.encode_string Jsont.json j)
 let vectorize_mock : Js_of_ocaml.Js.Unsafe.any =
   Js_of_ocaml.Js.Unsafe.js_expr
     {|({
-  describe: async () => ({ vectorCount: 3, dimensions: 4, processedUpToDatetime: 1795000000000, processedUpToMutation: 7 }),
+  describe: async () => ({ vectorCount: 3, dimensions: 4, processedUpToDatetime: "2026-11-28T10:00:00.000Z", processedUpToMutation: "3e1464b7-9dcb-4b34-85a2-1357c24eddea" }),
   query: async (vector, options) => ({ count: 1, matches: [
     { id: "doc-1", score: 0.75, values: new Float32Array(vector), namespace: options.namespace,
       metadata: { lang: "ocaml", stars: 5, tags: ["fp", "ml"], typed: true } } ],
@@ -106,4 +106,81 @@ let check env =
   line buf "workflow delete_batch: %d deleted, %d errors" (List.length d.deleted) (List.length d.errors);
   Lwt.return (Buffer.contents buf)
 
-let () = W.run ~fetch:(fun _req env _ctx -> Lwt.map W.Response.text (check env)) ()
+(* Bindings simulated locally by wrangler dev. *)
+(* the bytes of a base64 string (atob gives one char per byte) *)
+let one_pixel_png =
+  Js_of_ocaml.Typed_array.String.of_uint8Array
+    (Js_of_ocaml.Js.Unsafe.fun_call
+       (Js_of_ocaml.Js.Unsafe.js_expr "(function (s) { return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); })")
+       [| Js_of_ocaml.Js.Unsafe.inject
+            (Js_of_ocaml.Js.string
+               "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==") |])
+
+let attempt buf what f =
+  Lwt.catch f (fun e ->
+      line buf "%s: FAILED %s" what
+        (match e with Cloudflare_lwt.Error (Runtime m) -> m | e -> Printexc.to_string e);
+      Lwt.return_unit)
+
+let more env =
+  let buf = Buffer.create 1024 in
+  let run = Printf.sprintf "%08x" (Random.State.bits (Random.State.make_self_init ())) in
+  let* () =
+    attempt buf "hello world" (fun () ->
+        let h = Env.hello env in
+        let* () = Hello_world_binding.set h ("hi from OCaml " ^ run) in
+        let+ r = Hello_world_binding.get h in
+        line buf "hello world: get after set: %S (run matches: %b)" r.value
+          (String.ends_with ~suffix:run r.value))
+  in
+  let* () =
+    attempt buf "send email" (fun () ->
+        let+ r =
+          Send_email_binding.send (Env.email env)
+            { from = String "sender@example.com"; subject = "Hello from OCaml"; reply_to = None; headers = None;
+              text = Some "Sent through the generated binding."; html = None; attachments = None;
+              to_ = Some (String "recipient@example.com"); cc = None; bcc = None }
+        in
+        line buf "send email: message id %s" (if r.message_id = "" then "(empty)" else "present"))
+  in
+  let* () =
+    attempt buf "pipeline" (fun () ->
+        let+ () = Pipeline_binding.send (Env.pipeline env) [ json {|{"event":"click","n":1}|}; json {|{"event":"view"}|} ] in
+        line buf "pipeline: sent 2 records")
+  in
+  let* () =
+    attempt buf "artifacts" (fun () ->
+        let a = Env.artifacts env in
+        let name = "repo-" ^ run in
+        let* c = Artifacts_binding.create a name in
+        let* repo = Artifacts_binding.get a name in
+        let* info = Artifacts_binding.Repo.info repo in
+        let* l = Artifacts_binding.list a in
+        let* d = Artifacts_binding.delete a name in
+        line buf "artifacts: created with the right name %s (default branch %s), info name %s, listed %b, deleted %b" (c.name = name |> string_of_bool)
+          c.default_branch (if info.name = name then "matches" else info.name)
+          (List.exists (fun (r : Artifacts_binding.Repo_list_result_repos_item.t) -> r.name = name) l.repos)
+          d;
+        Lwt.return_unit)
+  in
+  let* () =
+    attempt buf "stream" (fun () ->
+        let s = Env.stream env in
+        let* videos = Stream_binding.Videos.list (Stream_binding.videos s) in
+        let+ marks = Stream_binding.Watermarks.list (Stream_binding.watermarks s) in
+        line buf "stream: %d videos, %d watermarks" (List.length videos) (List.length marks))
+  in
+  let* () =
+    attempt buf "images" (fun () ->
+        let+ i = Images_binding.info (Env.images env) (Cloudflare_stream.of_string one_pixel_png) in
+        line buf "images: info of a 1x1 PNG: %s" (Result.get_ok (Jsont_bytesrw.encode_string Images_binding.Info_response.jsont i)))
+  in
+  Lwt.return (Buffer.contents buf)
+
+let () =
+  W.run
+    ~fetch:(fun req env _ctx ->
+      match W.Request.path req with
+      | "/more" -> Lwt.map W.Response.text (more env)
+      | _ -> Lwt.map W.Response.text (check env))
+    ()
