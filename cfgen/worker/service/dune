@@ -1,0 +1,4 @@
+(library
+ (name service_binding)
+ (public_name cloudflare-worker.service)
+ (libraries cloudflare_rpc cloudflare_worker cloudflare_js js_of_ocaml lwt))

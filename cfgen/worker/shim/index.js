@@ -3,7 +3,7 @@
 import { ready } from "./prelude.js";
 import "./ocaml.js";
 import "./postlude.js";
-import { DurableObject } from "cloudflare:workers";
+import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 
 // Initialisation runs at global scope, where no I/O is possible; wait for
 // it here, before any request. If the OCaml program fails to initialise
@@ -19,11 +19,17 @@ function handler(name) {
   };
 }
 
-export default {
-  fetch: handler("fetch"),
-  queue: handler("queue"),
-  scheduled: handler("scheduled"),
-};
+// The default entry point is a class, so that the OCaml program's RPC
+// methods (Cloudflare_worker.run ~methods) can be called through service
+// bindings. Like those of Durable Objects, they must be on the prototype.
+class Entrypoint extends WorkerEntrypoint {
+  fetch(request) { return handler("fetch")(request, this.env, this.ctx); }
+  queue(batch) { return handler("queue")(batch, this.env, this.ctx); }
+  scheduled(controller) { return handler("scheduled")(controller, this.env, this.ctx); }
+}
+for (const m of Object.keys(handlers.methods ?? {}))
+  Entrypoint.prototype[m] = function (...args) { return handlers.methods[m](this.env, this.ctx, ...args); };
+export default Entrypoint;
 
 // The base of each Durable Object class defined in OCaml (see
 // Cloudflare_durable_object.define); worker-bundle appends one

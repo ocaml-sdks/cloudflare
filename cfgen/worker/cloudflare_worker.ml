@@ -79,6 +79,7 @@ module Response = struct
     | Ok s -> make ?status ~headers:(with_type "application/json" headers) s
     | Error e -> invalid_arg ("Cloudflare_worker.Response.json: " ^ e)
 
+  let clone (r : response) = r##clone
   let status (r : response) = r##.status
   let header (r : response) k = Option.map Js.to_string (Js.Opt.to_option (r##.headers##get (Js.string k)))
   let body (r : response) = Lwt.map Typed_array.String.of_arrayBuffer (Promise.to_lwt r##arrayBuffer)
@@ -91,6 +92,27 @@ end
 let fetch (r : request) : response Lwt.t =
   Lwt.map Js.Unsafe.coerce
     (Cloudflare_js.call ~what:"fetch" (Js.Unsafe.inject Js.Unsafe.global) "fetch" [| Js.Unsafe.inject r |])
+
+module Cache = struct
+  type t = Js.Unsafe.any
+
+  let caches () = Js.Unsafe.get Js.Unsafe.global "caches"
+  let default () = Js.Unsafe.get (caches ()) "default"
+  let open_ name = Cloudflare_js.call ~what:"caches.open" (caches ()) "open" [| Cloudflare_js.js_str name |]
+
+  let options ignore_method =
+    Cloudflare_js.obj [ ("ignoreMethod", Option.map (fun b -> Js.Unsafe.inject (Js.bool b)) ignore_method) ]
+
+  let match_ ?ignore_method c (r : request) : response option Lwt.t =
+    Lwt.map (Cloudflare_js.opt Js.Unsafe.coerce)
+      (Cloudflare_js.call ~what:"cache match" c "match" [| Js.Unsafe.inject r; options ignore_method |])
+
+  let put c (r : request) (resp : response) =
+    Lwt.map ignore (Cloudflare_js.call ~what:"cache put" c "put" [| Js.Unsafe.inject r; Js.Unsafe.inject resp |])
+
+  let delete ?ignore_method c (r : request) =
+    Lwt.map Cloudflare_js.bool (Cloudflare_js.call ~what:"cache delete" c "delete" [| Js.Unsafe.inject r; options ignore_method |])
+end
 
 module Exports = struct
   let registered = ref false
@@ -138,8 +160,20 @@ module Queue_batch = struct
   let retry_all ?delay_seconds b = ignore (Js.Unsafe.meth_call b "retryAll" (delay_options delay_seconds))
 end
 
-let run ?fetch ?scheduled ?queue () =
+let run ?fetch ?(methods = []) ?scheduled ?queue () =
   let handlers = ref [] in
+  (* Called as f(env, ctx, ...args) by the entry point's class. *)
+  let js_method h =
+    Js.Unsafe.inject
+      (Js.Unsafe.callback_with_arguments (fun (args : Js.Unsafe.any_js_array) ->
+           match Cloudflare_js.list (Js.Unsafe.inject args) with
+           | env :: ctx :: args -> Cloudflare_rpc.dispatch h (env, ctx) (Array.of_list args)
+           | _ -> invalid_arg "RPC method called without env and ctx"))
+  in
+  if methods <> [] then
+    handlers :=
+      ("methods", Js.Unsafe.inject (Js.Unsafe.obj (Array.of_list (List.map (fun h -> (Cloudflare_rpc.name h, js_method h)) methods))))
+      :: !handlers;
   Option.iter
     (fun f ->
       let handle req env ctx =

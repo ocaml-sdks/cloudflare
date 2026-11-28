@@ -35,22 +35,7 @@ module Namespace = struct
     J.sync ~what:"getByName" (fun () -> meth ns "getByName" [| J.js_str name; location_options location_hint |])
 end
 
-(* Names the JS class handles itself (see worker/shim/index.js). *)
-let reserved =
-  [ "constructor"; "fetch"; "alarm"; "webSocketMessage"; "webSocketClose"; "webSocketError"; "connect"; "then" ]
-
-let check_name fn name =
-  if List.mem name reserved then invalid_arg (Printf.sprintf "Cloudflare_durable_object.%s: %S is reserved" fn name)
-
-module Method = struct
-  type ('a, 'b) t = { name : string; arg : 'a Jsont.t; result : 'b Jsont.t }
-
-  let v name arg result =
-    check_name "Method.v" name;
-    { name; arg; result }
-
-  let name m = m.name
-end
+module Method = Cloudflare_rpc.Method
 
 module Stub = struct
   type t = stub
@@ -61,11 +46,8 @@ module Stub = struct
   let fetch s (r : Cloudflare_worker.request) : Cloudflare_worker.response Lwt.t =
     Lwt.map Js.Unsafe.coerce (J.call ~what:"Durable Object fetch" s "fetch" [| Js.Unsafe.inject r |])
 
-  let call_js s name args = J.call ~what:("Durable Object method " ^ name) s name args
-
-  let call s (m : _ Method.t) arg =
-    Lwt.bind (Lwt.wrap (fun () -> J.encode m.arg arg)) @@ fun arg ->
-    Lwt.map (J.decode ~what:("result of " ^ m.name) m.result) (call_js s m.name [| arg |])
+  let call_js = Cloudflare_rpc.call_js
+  let call = Cloudflare_rpc.call
 end
 
 module Storage = struct
@@ -184,24 +166,17 @@ type alarm_info = { retry_count : int; is_retry : bool }
    (which workerd logs, and reports to the caller). *)
 let promise f x = Cloudflare_stream.promise_of_lwt (Lwt.apply f x)
 
-type rpc = string * any
+type rpc = unit Cloudflare_rpc.handler
 
-let implement (m : _ Method.t) f : rpc =
-  ( m.name,
-    Js.Unsafe.inject
-      (Js.Unsafe.callback_with_arity 1
-         (promise (fun (arg : any) ->
-              let arg = J.decode ~what:("argument of " ^ m.name) m.arg arg in
-              Lwt.map (J.encode m.result) (f arg)))) )
-
-let implement_js name f : rpc =
-  check_name "implement_js" name;
-  ( name,
-    Js.Unsafe.inject
-      (Js.Unsafe.callback_with_arguments
-         (promise (fun (args : Js.Unsafe.any_js_array) -> f (Array.of_list (J.list (Js.Unsafe.inject args)))))) )
+let implement m f = Cloudflare_rpc.implement m (fun () -> f)
+let implement_js name f = Cloudflare_rpc.implement_js name (fun () -> f)
 
 type instance = any
+
+let js_method h =
+  Js.Unsafe.inject
+    (Js.Unsafe.callback_with_arguments (fun (args : Js.Unsafe.any_js_array) ->
+         Cloudflare_rpc.dispatch h () (Array.of_list (J.list (Js.Unsafe.inject args)))))
 
 let instance ?fetch ?alarm ?(methods = []) () =
   let handler f = Js.Unsafe.inject (Js.Unsafe.callback_with_arity 1 (promise f)) in
@@ -214,7 +189,7 @@ let instance ?fetch ?alarm ?(methods = []) () =
                 let get k d conv = if J.absent info then d else Option.value ~default:d (J.opt conv (Js.Unsafe.get info k)) in
                 f { retry_count = get "retryCount" 0 (fun v -> int_of_float (J.float v)); is_retry = get "isRetry" false J.bool }))
           alarm );
-      ("methods", Some (J.obj (List.map (fun (name, f) -> (name, Some f)) methods))) ]
+      ("methods", Some (J.obj (List.map (fun h -> (Cloudflare_rpc.name h, Some (js_method h))) methods))) ]
 
 let define cls create =
   Cloudflare_worker.Exports.add "durableObjects" cls

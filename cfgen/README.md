@@ -107,7 +107,8 @@ let () =
 - **`Cloudflare_worker`:** `run ~fetch ~scheduled`, `Request` and
   `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
   the `Response` accessors for outgoing requests), `fetch`, `wait_until`,
-  `var`. An exception escaping a handler is logged and answered with a
+  `var`, and the Cache API (`Cache.default`, `open_`, `match_`, `put`,
+  `delete`). An exception escaping a handler is logged and answered with a
   500.
 - **`Cloudflare_stream`:** JS `ReadableStream`s with Lwt (`iter`, `fold`,
   `to_string`, `of_chunks`). Streams can be passed through without
@@ -131,7 +132,31 @@ let () =
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
 
-## Durable Objects
+## RPC, service bindings and Durable Objects
+
+`Cloudflare_rpc` (`cloudflare-worker.rpc`) describes a method once,
+`Method.v name arg_codec result_codec`, for its callers (`call`) and its
+implementation (`implement`). Arguments and results travel as JS values
+(their JSON encoding), so JS code can call OCaml methods
+(`stub.name(arg)`) and the other way round. `call_js`/`implement_js` take
+raw JS values.
+
+- **Service bindings** (`Service_binding`, `cloudflare-worker.service`):
+  - `fetch` goes to the other Worker's `fetch` handler;
+  - `call` calls its RPC methods. For an OCaml Worker, these are
+    `Cloudflare_worker.run ~methods`, implemented with the Worker's `env`
+    and `ctx`.
+  - The entry point's default export is a `WorkerEntrypoint` class, with
+    the methods on its prototype.
+  - `examples/svc_check` binds a Worker to itself. It checks fetch,
+    methods (including 2^40+1 and an exception raised by a method), JS
+    calls, an unknown method, and the Cache API, under both compilers.
+- **Calls on stubs** go through `Cloudflare_js.meth_call`
+  (`o[m](...args)`). `Js.Unsafe.meth_call` uses
+  `Function.prototype.apply`, which an RPC stub takes for a remote method
+  named `apply`.
+
+### Durable Objects
 
 `Cloudflare_durable_object` (`cloudflare-worker.durable-object`) both calls
 Durable Objects and implements them in OCaml.
@@ -139,10 +164,7 @@ Durable Objects and implements them in OCaml.
 - **Callers:** `Namespace` (`id_from_name`, `id_from_string`,
   `new_unique_id`, `get`, `get_by_name`) gives a stub. `Stub.fetch` sends
   it a request, and `Stub.call` calls a method.
-- **Methods** (`Method.v name arg_codec result_codec`) are shared by
-  callers and implementation. Arguments and results travel as JS values
-  (their JSON encoding), so JS code can call them too (`stub.name(arg)`);
-  `call_js`/`implement_js` take raw JS values.
+- **Methods** are `Cloudflare_rpc` methods.
 - **Implementation:** `define "Counter" (fun state env -> instance ~fetch
   ~alarm ~methods ())`, before `Cloudflare_worker.run`.
   - The class must also be exported by the bundle: `worker-bundle
@@ -160,10 +182,6 @@ Durable Objects and implements them in OCaml.
   - `block_concurrency_while`, `wait_until`.
 - **Errors:** an exception inside the object reaches an OCaml caller as
   `Cloudflare_lwt.Error (Runtime "Failure(...)")`, and workerd logs it.
-- **RPC stubs and `apply`:** calls on stubs go through
-  `Cloudflare_js.meth_call` (`o[m](...args)`). `Js.Unsafe.meth_call` uses
-  `Function.prototype.apply`, which an RPC stub takes for a remote method
-  named `apply`.
 - `examples/do_check` checks all this in local workerd, under both
   compilers:
   - isolation between objects;
@@ -312,7 +330,8 @@ locations.
   its backends.
 - `services/{kv,r2,d1}/`: the signatures, with `rest/` and `binding/`
   implementations.
-- `worker/`: `Cloudflare_worker`, `stream/`, `durable_object/`, `js/`
+- `worker/`: `Cloudflare_worker`, `stream/`, `rpc/`, `service/`,
+  `durable_object/`, `js/`
   (`Cloudflare_js`, helpers for bindings), `bundle/` (`worker-bundle`),
   `shim/`, `env/` (`cfgen-env`) and `gen-env.sh`.
 - `workers/`: the Workers runtime declarations.
@@ -325,6 +344,7 @@ locations.
   - `lwt_demo`: one demo, natively and in a Worker;
   - `{kv,r2,d1}_check`: the service scenarios;
   - `do_check`: Durable Objects;
+  - `svc_check`: service bindings and the Cache API;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 

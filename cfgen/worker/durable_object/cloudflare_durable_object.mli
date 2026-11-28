@@ -74,18 +74,8 @@ module Namespace : sig
   val get_by_name : ?location_hint:string -> t -> string -> stub
 end
 
+module Method = Cloudflare_rpc.Method
 (** RPC methods, shared by callers and implementation. *)
-module Method : sig
-  type ('a, 'b) t
-
-  val v : string -> 'a Jsont.t -> 'b Jsont.t -> ('a, 'b) t
-  (** [v name arg result]: a method taking one argument. The argument and
-      the result travel as JS values (their JSON encoding), so JS code can
-      call the method as well, as [stub.name(arg)]. Raises
-      [Invalid_argument] for a reserved name ([fetch], [alarm], …). *)
-
-  val name : ('a, 'b) t -> string
-end
 
 module Stub : sig
   type t = stub
@@ -193,7 +183,7 @@ end
 
 type alarm_info = { retry_count : int; is_retry : bool }
 
-type rpc
+type rpc = unit Cloudflare_rpc.handler
 (** The implementation of one method. *)
 
 val implement : ('a, 'b) Method.t -> ('a -> 'b Lwt.t) -> rpc

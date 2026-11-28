@@ -57,6 +57,10 @@ module Response : sig
 
   (** {2 Reading responses} (e.g. from {!fetch}) *)
 
+  val clone : response -> response
+  (** A copy, e.g. to both cache and send a response (bodies can be read
+      once). *)
+
   val status : response -> int
   val header : response -> string -> string option
   val body : response -> string Lwt.t  (** The body, as bytes. *)
@@ -90,6 +94,26 @@ module Queue_batch : sig
   val retry_all : ?delay_seconds:int -> t -> unit
 end
 
+(** The Cache API: responses cached in the data center, keyed by request
+    URL (only GET requests). *)
+module Cache : sig
+  type t
+
+  val default : unit -> t
+  (** The zone's cache ([caches.default]), shared with [fetch]. *)
+
+  val open_ : string -> t Lwt.t
+  (** A namespace of its own. *)
+
+  val match_ : ?ignore_method:bool -> t -> request -> response option Lwt.t
+  val put : t -> request -> response -> unit Lwt.t
+  (** Consumes the response's body: cache a {!Response.clone} to send the
+      response as well. Its [Cache-Control] headers apply. *)
+
+  val delete : ?ignore_method:bool -> t -> request -> bool Lwt.t
+  (** Whether a response was cached. *)
+end
+
 (** For libraries that add entry points (e.g. Durable Object classes, in
     [Cloudflare_durable_object]). *)
 module Exports : sig
@@ -101,11 +125,14 @@ end
 
 val run :
   ?fetch:(request -> env -> ctx -> response Lwt.t) ->
+  ?methods:(env * ctx) Cloudflare_rpc.handler list ->
   ?scheduled:(scheduled_event -> env -> ctx -> unit Lwt.t) ->
   ?queue:(Queue_batch.t -> env -> ctx -> unit Lwt.t) ->
   unit ->
   unit
-(** Register the handlers; call once, at the end of initialisation. An
+(** Register the handlers; call once, at the end of initialisation.
+    [methods] are RPC methods of the Worker, for Workers bound to it as a
+    service ([Service_binding.call]). An
     exception escaping [fetch] is logged and answered with a 500; one
     escaping [scheduled] or [queue] is logged and makes the invocation fail
     (for [queue], the batch is retried).

@@ -10,6 +10,7 @@ let known =
     ("R2Bucket", ("R2_binding.t", "R2_binding.of_env", "R2 bucket"));
     ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database"));
     ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)"));
+    ("Fetcher", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
     ( "DurableObjectNamespace",
       ("Cloudflare_durable_object.Namespace.t", "Cloudflare_durable_object.Namespace.of_env", "Durable Object namespace") ) ]
 
