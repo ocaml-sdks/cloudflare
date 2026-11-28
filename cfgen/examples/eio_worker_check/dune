@@ -10,7 +10,7 @@
  (modes js wasm)
  (libraries cloudflare_worker cloudflare_runtime cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_ai cloudflare_rpc js_of_ocaml jsont
   (select worker.ml from
-   (cloudflare_worker_eio js_of_ocaml-eio eio cstruct -> worker.real.ml)
+   (cloudflare_worker_eio js_of_ocaml-eio eio -> worker.real.ml)
    (-> worker.missing.ml)))
  (preprocess (pps js_of_ocaml-ppx))
  (js_of_ocaml (flags (:standard --effects=cps)))

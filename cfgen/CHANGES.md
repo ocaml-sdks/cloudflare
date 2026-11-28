@@ -51,8 +51,9 @@ First release.
   Stream, Artifacts, Agent Memory, Analytics Engine SQL, Pipelines,
   Containers, and more.
 - `cloudflare-worker.eio`: Workers and Durable Objects in direct style,
-  with Eio: handlers, bindings, REST, streams (also as Eio flows),
-  WebSockets, the Cache API, RPC and service bindings, AI streaming.
+  with Eio: handlers, bindings, REST, streams, TCP sockets, WebSockets,
+  the Cache API, RPC and service bindings, AI streaming;
+  `cloudflare-worker.eio.flow`: streams and sockets as Eio flows.
 - `worker-bundle` turns compiled OCaml into a Worker; `cfgen-env`
   generates the Worker's typed environment from its wrangler
   configuration.

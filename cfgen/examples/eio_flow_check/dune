@@ -1,0 +1,25 @@
+; JavaScript streams and TCP sockets as Eio flows (see worker.real.ml).
+; Needs js_of_ocaml-eio (eio_js): without it, worker.ml is a stub and dist/
+; is not built. Under wasm_of_ocaml, build dist/ in release mode: Eio's
+; flows link cstruct, whose C primitives wasm_of_ocaml lacks.
+(executable
+ (name worker)
+ (modes js wasm)
+ (libraries cloudflare_worker js_of_ocaml
+  (select worker.ml from
+   (cloudflare_worker_eio_flow cloudflare_worker_eio js_of_ocaml-eio eio cstruct -> worker.real.ml)
+   (-> worker.missing.ml)))
+ (js_of_ocaml (flags (:standard --effects=cps)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.js dist-js)))

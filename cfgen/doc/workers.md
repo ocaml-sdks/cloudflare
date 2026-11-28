@@ -120,25 +120,38 @@ let () =
     edge, the coordination worked in all 10 tries: requests to one object
     reach the same instance, whatever the isolate of their callers.
 - **Streams:** `Stream` reads and writes JavaScript streams from fibers
-  (`reader`, `iter`, `fold`, `to_string`, `of_chunks`), and turns them
-  into Eio flows and back (`to_source`, `of_source`); `R2.get_stream` and
+  (`reader`, `iter`, `fold`, `to_string`, `of_chunks`); `R2.get_stream` and
   `R2.put_stream` use them.
 - **Also in direct style:** `Request.body` and `json`, `Response.body`;
   `Websocket` (event handlers run in new groups of fibers; `connect`);
   `Cache`; the Worker's own RPC methods (`Rpc.implement`, `run ~methods`)
   and service bindings (`Service`); `Ai.stream_text` and
-  `Rest.Ai.stream_text`, which give the generated text piece by piece.
+  `Rest.Ai.stream_text`, which give the generated text piece by piece;
+  TCP sockets (`Socket`); and the R2 binding's object details, ranged and
+  conditional reads, writes with options, and multipart uploads (`R2`).
+- **Eio flows:** `Cloudflare_worker_eio_flow`
+  (`cloudflare-worker.eio.flow`) turns streams and sockets into Eio flows
+  and back (`of_stream`, `to_stream`, `of_socket`). It is a library of its
+  own because Eio's flows link cstruct (see below);
+  `examples/eio_flow_check` uses it.
 - **Effects:** build with `--effects=cps` or `--effects=double-translation`.
   JSPI cannot work, since eio_js resumes fibers from JavaScript callbacks.
 - **Limits.** Direct-style functions must be called from fibers
   (handlers): outside, waiting raises `Effect.Unhandled`.
   - Under wasm_of_ocaml, cstruct's C primitives are missing: cstruct
-    implements them only in JavaScript, for js_of_ocaml. So
-    `Cstruct.create`, `Cstruct.blit*` and `Cstruct.to_string`, and the Eio
-    functions that use them on flows (e.g. `Eio.Buf_read`), fail at run
-    time ("not implemented"). `Stream` avoids them; `Stream.new_buffer`
-    and `Stream.buffer_to_string` replace `Cstruct.create` and
-    `Cstruct.to_string`.
+    implements them only in JavaScript, for js_of_ocaml (a fork,
+    [ocaml-wasm/ocaml-cstruct](https://github.com/ocaml-wasm/ocaml-cstruct),
+    branch `wasm`, adds them). So `Cstruct.create`, `Cstruct.blit*` and
+    `Cstruct.to_string`, and the Eio functions that use them on flows
+    (e.g. `Eio.Buf_read`), fail at run time ("not implemented");
+    `Cloudflare_worker_eio_flow` avoids them, and its `new_buffer` and
+    `buffer_to_string` replace `Cstruct.create` and `Cstruct.to_string`.
+  - Worse, with separately compiled wasm modules (dune's dev profile), a
+    Worker that links cstruct does not start: the cstruct module's
+    imports cannot be resolved, and the Worker fails with "Top-level
+    await in module is unsettled", with no other error. Build Workers
+    that use `Cloudflare_worker_eio_flow` in release mode for wasm.
+    `cloudflare-worker.eio` itself does not link cstruct.
 - **Checked** (2026-11-28, local workerd and Cloudflare's edge, wasm with
   double-translation and js with cps): the KV, R2 and D1 scenarios
   through the bindings; the KV scenario over REST (live); overlapping
@@ -148,7 +161,10 @@ let () =
   read as an Eio flow, 1 MiB through R2 streams, the Cache API, RPC
   methods and `fetch` through a binding of the Worker to itself, a
   WebSocket echo server (with a node client) and a client of it from the
-  Worker, and AI streaming through the binding and over REST.
+  Worker, AI streaming through the binding and over REST, a TCP socket to
+  an echo server, the R2 binding's object options (metadata, checksum,
+  ranges, conditions) and a multipart upload, and Eio flows over a
+  request body, R2 streams and a socket (`examples/eio_flow_check`).
   - On the edge, the waiter and the resolver were in the same isolate in
     2 tries out of 15; it worked both times. In the others they were in
     different isolates, which share no memory (`/wait` times out after

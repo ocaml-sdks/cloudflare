@@ -72,43 +72,6 @@ module Stream = struct
   let to_string s = String.concat "" (List.rev (fold (fun l c -> c :: l) [] s))
   let of_chunks next = Cloudflare_stream.of_chunks (fun () -> to_lwt next)
 
-  (* Without cstruct's C primitives, which wasm_of_ocaml lacks (cstruct
-     only provides them in JavaScript, for js_of_ocaml). *)
-  let new_buffer n = Cstruct.of_bigarray (Bigarray.Array1.create Bigarray.char Bigarray.c_layout n)
-  let buffer_to_string buf n = String.init n (Cstruct.get_char buf)
-
-  module Source = struct
-    type t = { next : unit -> string option; mutable pending : string; mutable off : int }
-
-    let read_methods = []
-
-    let rec single_read t buf =
-      if t.off >= String.length t.pending then (
-        match t.next () with
-        | None -> raise End_of_file
-        | Some c ->
-            t.pending <- c;
-            t.off <- 0;
-            single_read t buf)
-      else
-        let k = min (Cstruct.length buf) (String.length t.pending - t.off) in
-        for i = 0 to k - 1 do
-          Cstruct.set_char buf i t.pending.[t.off + i]
-        done;
-        t.off <- t.off + k;
-        k
-  end
-
-  let to_source s =
-    let ops = Eio.Flow.Pi.source (module Source) in
-    Eio.Resource.T ({ Source.next = reader s; pending = ""; off = 0 }, ops)
-
-  let of_source flow =
-    let buf = new_buffer 65536 in
-    of_chunks (fun () ->
-        match Eio.Flow.single_read flow buf with
-        | n -> Some (buffer_to_string buf n)
-        | exception End_of_file -> None)
 end
 
 module Websocket = struct
@@ -145,6 +108,31 @@ module Cache = struct
   let match_ ?ignore_method t req = await_lwt (C.match_ ?ignore_method t req)
   let put t req resp = await_lwt (C.put t req resp)
   let delete ?ignore_method t req = await_lwt (C.delete ?ignore_method t req)
+end
+
+module Socket = struct
+  module S = Cloudflare_socket
+
+  type t = S.t
+  type secure_transport = S.secure_transport
+  type info = S.info = { remote_address : string option; local_address : string option }
+
+  let connect = S.connect
+  let connect_to = S.connect_to
+  let opened t = await_lwt (S.opened t)
+  let closed t = await_lwt (S.closed t)
+  let secure_transport = S.secure_transport
+  let upgraded = S.upgraded
+  let read t = await_lwt (S.read t)
+  let read_all t = await_lwt (S.read_all t)
+  let readable = S.readable
+  let write t s = await_lwt (S.write t s)
+  let close_write t = await_lwt (S.close_write t)
+  let close t = await_lwt (S.close t)
+  let start_tls = S.start_tls
+  let to_any = S.to_any
+  let of_any = S.of_any
+
 end
 
 module Rpc = struct
@@ -201,6 +189,79 @@ module R2 = struct
   let custom_metadata t k = await_lwt (B.custom_metadata t k)
   let get_stream t k = await_lwt (B.get_stream t k)
   let put_stream ?content_type ?length t k s = await_lwt (B.put_stream ?content_type ?length t k s)
+
+  type checksums = B.checksums = {
+    md5 : string option;
+    sha1 : string option;
+    sha256 : string option;
+    sha384 : string option;
+    sha512 : string option;
+  }
+
+  type http_metadata = B.http_metadata = {
+    content_type : string option;
+    content_language : string option;
+    content_disposition : string option;
+    content_encoding : string option;
+    cache_control : string option;
+    cache_expiry : float option;
+  }
+
+  let http_metadata = B.http_metadata
+
+  type range = B.range = Bytes of { offset : float; length : float option } | Suffix of float
+
+  type object_info = B.object_info = {
+    key : string;
+    version : string;
+    size : float;
+    etag : string;
+    http_etag : string;
+    uploaded : float;
+    storage_class : string;
+    checksums : checksums;
+    http_metadata : http_metadata;
+    custom_metadata : (string * string) list;
+    range : range option;
+  }
+
+  let to_info = B.to_info
+  let head_object t k = await_lwt (B.head_object t k)
+
+  type conditional = B.conditional
+
+  let conditional = B.conditional
+
+  type 'body read = 'body B.read = Body of object_info * 'body | Precondition_failed of object_info | Missing
+
+  let get_object ?range ?only_if t k = await_lwt (B.get_object ?range ?only_if t k)
+  let get_object_stream ?range ?only_if t k = await_lwt (B.get_object_stream ?range ?only_if t k)
+
+  type checksum = B.checksum = Md5 of string | Sha1 of string | Sha256 of string | Sha384 of string | Sha512 of string
+
+  let put_object ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if t k v =
+    await_lwt (B.put_object ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if t k v)
+
+  let put_object_stream ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if ?length t k s =
+    await_lwt (B.put_object_stream ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if ?length t k s)
+
+  module Multipart = struct
+    module M = B.Multipart
+
+    type upload = M.upload
+    type part = M.part = { part_number : int; etag : string }
+
+    let create ?http_metadata ?custom_metadata ?storage_class t k =
+      await_lwt (M.create ?http_metadata ?custom_metadata ?storage_class t k)
+
+    let resume = M.resume
+    let key = M.key
+    let upload_id = M.upload_id
+    let upload_part u n s = await_lwt (M.upload_part u n s)
+    let upload_part_stream ?length u n s = await_lwt (M.upload_part_stream ?length u n s)
+    let complete u parts = await_lwt (M.complete u parts)
+    let abort u = await_lwt (M.abort u)
+  end
 end
 
 module D1 = struct

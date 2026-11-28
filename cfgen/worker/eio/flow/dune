@@ -1,0 +1,9 @@
+; JavaScript streams and TCP sockets of Cloudflare_worker_eio as Eio flows.
+; Separate from cloudflare-worker.eio because Eio's flows use cstruct, whose
+; C primitives wasm_of_ocaml lacks: with separately compiled wasm modules
+; (dev builds), a Worker linking cstruct does not start.
+(library
+ (name cloudflare_worker_eio_flow)
+ (public_name cloudflare-worker.eio.flow)
+ (optional)
+ (libraries cloudflare_worker_eio cloudflare_stream cloudflare_socket eio cstruct))

@@ -104,20 +104,8 @@ module Stream : sig
       fibers) each time the consumer wants more, until [None]. An
       exception errors the stream. *)
 
-  val to_source : t -> Eio.Flow.source_ty Eio.Resource.t
-  (** The stream as an Eio flow. *)
-
-  val of_source : _ Eio.Flow.source -> t
-  (** An Eio flow as a stream (read 64 KiB at a time, as it is consumed). *)
-
-  val new_buffer : int -> Cstruct.t
-  val buffer_to_string : Cstruct.t -> int -> string
-  (** [Cstruct.create] and [Cstruct.to_string ~len] without cstruct's C
-      primitives, which wasm_of_ocaml lacks (cstruct only implements them
-      in JavaScript, for js_of_ocaml): under wasm_of_ocaml, code that uses
-      Eio's buffers must avoid [Cstruct.create], [blit] and
-      [to_string]. *)
 end
+(** As Eio flows: [Cloudflare_worker_eio_flow]. *)
 
 (** WebSockets ([Cloudflare_worker.Websocket]) with direct-style event
     handlers, each event run in a new group of fibers. *)
@@ -155,6 +143,36 @@ module Cache : sig
   val match_ : ?ignore_method:bool -> t -> request -> response option
   val put : t -> request -> response -> unit
   val delete : ?ignore_method:bool -> t -> request -> bool
+end
+
+(** {1 TCP sockets}
+
+    [Cloudflare_socket] in direct style; see there for the details. As an
+    Eio flow: [Cloudflare_worker_eio_flow]. *)
+module Socket : sig
+  type t = Cloudflare_socket.t
+  type secure_transport = Cloudflare_socket.secure_transport
+  type info = Cloudflare_socket.info = { remote_address : string option; local_address : string option }
+
+  val connect : ?secure_transport:secure_transport -> ?allow_half_open:bool -> string -> t
+
+  val connect_to :
+    ?secure_transport:secure_transport -> ?allow_half_open:bool -> hostname:string -> port:int -> unit -> t
+
+  val opened : t -> info
+  val closed : t -> unit
+  val secure_transport : t -> secure_transport
+  val upgraded : t -> bool
+  val read : t -> string option
+  val read_all : t -> string
+  val readable : t -> Stream.t
+  val write : t -> string -> unit
+  val close_write : t -> unit
+  val close : t -> unit
+  val start_tls : ?expected_server_hostname:string -> t -> t
+
+  val to_any : t -> Js_of_ocaml.Js.Unsafe.any
+  val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 end
 
 (** {1 RPC and service bindings} *)
@@ -199,6 +217,120 @@ module R2 : sig
   (** The object's body as a stream (see {!Stream}). *)
 
   val put_stream : ?content_type:string -> ?length:float -> t -> string -> Stream.t -> unit
+
+  (** {2 Beyond [Cloudflare_r2.S]}
+
+      [R2_binding]'s object details, ranged and conditional reads, writes
+      with options, and multipart uploads, in direct style; see there for
+      the details. *)
+
+  type checksums = R2_binding.checksums = {
+    md5 : string option;
+    sha1 : string option;
+    sha256 : string option;
+    sha384 : string option;
+    sha512 : string option;
+  }
+
+  type http_metadata = R2_binding.http_metadata = {
+    content_type : string option;
+    content_language : string option;
+    content_disposition : string option;
+    content_encoding : string option;
+    cache_control : string option;
+    cache_expiry : float option;
+  }
+
+  val http_metadata :
+    ?content_type:string ->
+    ?content_language:string ->
+    ?content_disposition:string ->
+    ?content_encoding:string ->
+    ?cache_control:string ->
+    ?cache_expiry:float ->
+    unit ->
+    http_metadata
+
+  type range = R2_binding.range = Bytes of { offset : float; length : float option } | Suffix of float
+
+  type object_info = R2_binding.object_info = {
+    key : string;
+    version : string;
+    size : float;
+    etag : string;
+    http_etag : string;
+    uploaded : float;
+    storage_class : string;
+    checksums : checksums;
+    http_metadata : http_metadata;
+    custom_metadata : (string * string) list;
+    range : range option;
+  }
+
+  val to_info : object_info -> Cloudflare_r2.info
+  val head_object : t -> string -> object_info option
+
+  type conditional = R2_binding.conditional
+
+  val conditional :
+    ?etag_matches:string ->
+    ?etag_does_not_match:string ->
+    ?uploaded_before:float ->
+    ?uploaded_after:float ->
+    ?seconds_granularity:bool ->
+    unit ->
+    conditional
+
+  type 'body read = 'body R2_binding.read = Body of object_info * 'body | Precondition_failed of object_info | Missing
+
+  val get_object : ?range:range -> ?only_if:conditional -> t -> string -> string read
+  val get_object_stream : ?range:range -> ?only_if:conditional -> t -> string -> Stream.t read
+
+  type checksum = R2_binding.checksum =
+    | Md5 of string
+    | Sha1 of string
+    | Sha256 of string
+    | Sha384 of string
+    | Sha512 of string
+
+  val put_object :
+    ?http_metadata:http_metadata ->
+    ?custom_metadata:(string * string) list ->
+    ?checksum:checksum ->
+    ?storage_class:string ->
+    ?only_if:conditional ->
+    t ->
+    string ->
+    string ->
+    object_info option
+
+  val put_object_stream :
+    ?http_metadata:http_metadata ->
+    ?custom_metadata:(string * string) list ->
+    ?checksum:checksum ->
+    ?storage_class:string ->
+    ?only_if:conditional ->
+    ?length:float ->
+    t ->
+    string ->
+    Stream.t ->
+    object_info option
+
+  module Multipart : sig
+    type upload = R2_binding.Multipart.upload
+    type part = R2_binding.Multipart.part = { part_number : int; etag : string }
+
+    val create :
+      ?http_metadata:http_metadata -> ?custom_metadata:(string * string) list -> ?storage_class:string -> t -> string -> upload
+
+    val resume : t -> string -> string -> upload
+    val key : upload -> string
+    val upload_id : upload -> string
+    val upload_part : upload -> int -> string -> part
+    val upload_part_stream : ?length:float -> upload -> int -> Stream.t -> part
+    val complete : upload -> part list -> object_info
+    val abort : upload -> unit
+  end
 end
 
 module D1 : sig
