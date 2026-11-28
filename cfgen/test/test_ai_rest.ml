@@ -30,3 +30,17 @@ let () =
   with
   | Ok o -> Printf.printf "decoded: %S, %s\n" o.response (match o.usage with Some u -> Printf.sprintf "%.0f tokens" u.total_tokens | None -> "no usage")
   | Error e -> Format.printf "error: %a\n" Cloudflare_runtime.pp_error e
+
+(* Streamed text: server-sent events split anywhere, in both formats. *)
+let () =
+  let p = Cloudflare_ai.Text_stream.parser () in
+  let chunks =
+    [ "data: {\"response\":\"Hel\"}\n\nda"; "ta: {\"response\":\"lo\"}\r\n\r\n";
+      "data: {\"choices\":[{\"delta\":{\"content\":\", world\"}}]}\n"; "\n: a comment\n\ndata: [DONE]\n\n" ]
+  in
+  let texts = List.concat_map (Cloudflare_ai.Text_stream.feed p) chunks in
+  Printf.printf "stream: %s\n" (String.concat " | " (List.map (Printf.sprintf "%S") texts));
+  Printf.printf "stream input: %s\n"
+    (Result.get_ok
+       (Jsont_bytesrw.encode_string Jsont.json
+          (Cloudflare_ai.Text_stream.input (Cloudflare_ai.Text_generation.input [ { role = "user"; content = "Hi" } ]))))

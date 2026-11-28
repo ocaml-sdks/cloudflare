@@ -10,12 +10,18 @@ module Rest_check = Check.Make (Ai_rest)
 
 let fetch req env _ctx =
   match W.Request.path req with
-  | "/ai" -> Lwt.map W.Response.text (Binding_check.run (Env.ai env))
+  | "/ai" ->
+      let* a = Binding_check.run (Env.ai env) in
+      let+ b = Extras.run ~stream_text:Ai_binding.stream_text ~run_bytes:Ai_binding.run_bytes (Env.ai env) in
+      W.Response.text (a ^ b)
   | "/ai-rest" -> (
       match (W.Request.header req "Authorization", W.Request.query req "account") with
       | Some h, Some account_id when String.starts_with ~prefix:"Bearer " h ->
           let token = String.sub h 7 (String.length h - 7) in
-          Lwt.map W.Response.text (Rest_check.run (Ai_rest.v ~auth:(Cloudflare_runtime.Token token) ~account_id ()))
+          let ai = Ai_rest.v ~auth:(Cloudflare_runtime.Token token) ~account_id () in
+          let* a = Rest_check.run ai in
+          let+ b = Extras.run ~stream_text:Ai_rest.stream_text ~run_bytes:Ai_rest.run_bytes ai in
+          W.Response.text (a ^ b)
       | _ -> Lwt.return (W.Response.text ~status:400 "Authorization: Bearer TOKEN and ?account=ID required\n"))
   | "/analytics" ->
       let ds = Env.events env in

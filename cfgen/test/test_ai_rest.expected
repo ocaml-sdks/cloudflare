@@ -4,3 +4,5 @@ POST https://api.cloudflare.com/client/v4/accounts/0123abcd/ai/run/@cf/baai/bge-
 {"text":["a","b"]}
 decoded: "Paris", 27 tokens
 decoded: "Paris", 22 tokens
+stream: "Hel" | "lo" | ", world"
+stream input: {"messages":[{"role":"user","content":"Hi"}],"stream":true}

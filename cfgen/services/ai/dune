@@ -1,4 +1,4 @@
 (library
  (name cloudflare_ai)
  (public_name cloudflare-services.ai)
- (libraries cloudflare_runtime jsont))
+ (libraries str jsont.bytesrw cloudflare_runtime jsont))

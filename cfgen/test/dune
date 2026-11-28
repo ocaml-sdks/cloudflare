@@ -8,4 +8,4 @@
 (test
  (name test_ai_rest)
  (modules test_ai_rest)
- (libraries ai_rest cloudflare_ai cloudflare_runtime cloudflare_lwt_unix))
+ (libraries ai_rest cloudflare_ai cloudflare_runtime cloudflare_lwt_unix jsont jsont.bytesrw))

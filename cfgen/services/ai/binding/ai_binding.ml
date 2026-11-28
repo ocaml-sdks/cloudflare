@@ -23,3 +23,10 @@ let run_bytes ai model input =
   else if Js.instanceof r (global "Uint8Array") then Lwt.return (Typed_array.String.of_uint8Array (Js.Unsafe.coerce r))
   else if Js.instanceof r (global "ArrayBuffer") then Lwt.return (J.bytes_of_buffer r)
   else Lwt.fail (J.error (Printf.sprintf "AI model %s: the output is not binary" model))
+
+let stream_text ai model input =
+  Lwt.bind (call ai model (J.of_json (Cloudflare_ai.Text_stream.input input))) @@ fun r ->
+  let p = Cloudflare_ai.Text_stream.parser () in
+  Lwt.return
+    (Lwt_stream.flatten
+       (Lwt_stream.map (Cloudflare_ai.Text_stream.feed p) (Cloudflare_stream.to_lwt_stream (Cloudflare_stream.of_any r))))

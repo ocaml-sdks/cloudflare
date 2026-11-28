@@ -637,14 +637,20 @@ support.
     `Embeddings` cover common tasks. Text generation decodes both output
     formats: `{"response": …}` (older models) and OpenAI's chat completions
     (`choices[0].message.content`, newer ones).
+  - `Ai_binding.stream_text` and `Ai_rest.stream_text` stream generated
+    text, chunk by chunk (`string Lwt_stream.t`), from the model's
+    server-sent events (`Cloudflare_ai.Text_stream`). They're Lwt-only,
+    outside `Cloudflare_ai.S`.
   - Calls are billed, also from `wrangler dev`, where the binding is
     always remote.
   - `examples/ai_check` ran live on 2026-11-28: text generation (granite
     4.0 micro), embeddings, a sentiment model through `run_json`, and an
     unknown model. It ran natively over REST, and through the binding and
     over REST from a Worker (js and wasm), with identical results.
-    `run_bytes` has not been tried. `test/test_ai_rest` checks the
-    requests and the decoding of both output formats.
+    Streamed text (7 chunks) and `run_bytes` (speech from
+    `@cf/deepgram/aura-1`, an MP3) were also checked live, the same three
+    ways, under both compilers. `test/test_ai_rest` checks the requests,
+    the decoding of both output formats, and the event parser.
   - Model names can work over REST but not through the binding:
     `@cf/meta/llama-3.1-8b-instruct` still answers over REST, but the
     binding maps it to a deprecated variant (error 5028).

@@ -92,6 +92,57 @@ module Embeddings = struct
   let model name = Model.v name input_jsont output_jsont
 end
 
+module Text_stream = struct
+  let input i =
+    match Jsont.Json.encode Text_generation.input_jsont i with
+    | Ok (Jsont.Object (mems, meta)) -> Jsont.Object (mems @ [ Jsont.Json.mem (Jsont.Json.name "stream") (Jsont.Json.bool true) ], meta)
+    | Ok j -> j
+    | Error e -> invalid_arg e
+
+  type parser = { buf : Buffer.t }
+
+  let parser () = { buf = Buffer.create 256 }
+
+  let mem k = function Jsont.Object (mems, _) -> List.find_map (fun ((n, _), v) -> if n = k then Some v else None) mems | _ -> None
+  let string = function Some (Jsont.String (s, _)) -> Some s | _ -> None
+
+  (* The text of one event's data. *)
+  let text data =
+    if data = "[DONE]" then None
+    else
+      match Jsont_bytesrw.decode_string Jsont.json data with
+      | Error _ -> None
+      | Ok j -> (
+          match string (mem "response" j) with
+          | Some s -> Some s
+          | None -> (
+              match mem "choices" j with
+              | Some (Jsont.Array (c :: _, _)) -> string (Option.bind (mem "delta" c) (mem "content"))
+              | _ -> None))
+
+  (* Events end with a blank line; their data is in "data:" lines. *)
+  let feed p bytes =
+    Buffer.add_string p.buf bytes;
+    let s = Str.global_replace (Str.regexp "\r\n") "\n" (Buffer.contents p.buf) in
+    let parts = Str.split_delim (Str.regexp "\n\n") s in
+    let complete, rest = match List.rev parts with last :: before -> (List.rev before, last) | [] -> ([], "") in
+    Buffer.clear p.buf;
+    Buffer.add_string p.buf rest;
+    List.filter_map
+      (fun event ->
+        let data =
+          List.filter_map
+            (fun line ->
+              if String.length line >= 5 && String.sub line 0 5 = "data:" then
+                let d = String.sub line 5 (String.length line - 5) in
+                Some (if String.length d > 0 && d.[0] = ' ' then String.sub d 1 (String.length d - 1) else d)
+              else None)
+            (String.split_on_char '\n' event)
+        in
+        if data = [] then None else text (String.concat "\n" data))
+      complete
+end
+
 module type S = sig
   module Io : Cloudflare_runtime.IO
 

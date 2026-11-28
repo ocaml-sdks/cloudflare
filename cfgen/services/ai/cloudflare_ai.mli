@@ -57,6 +57,24 @@ module Embeddings : sig
   (** The input is the texts to embed. *)
 end
 
+(** Streamed text generation ([stream: true]): the model's output as
+    server-sent events, turned into text chunks. Used by
+    [Ai_binding.stream_text] and [Ai_rest.stream_text]. *)
+module Text_stream : sig
+  val input : Text_generation.input -> Jsont.json
+  (** The input, with [stream: true]. *)
+
+  type parser
+
+  val parser : unit -> parser
+
+  val feed : parser -> string -> string list
+  (** [feed p bytes]: the text chunks of the events completed by [bytes].
+      Events in both formats: [{"response": …}] and OpenAI's
+      [{"choices": [{"delta": {"content": …}}]}]; [[DONE]] ends the
+      stream. *)
+end
+
 module type S = sig
   module Io : Cloudflare_runtime.IO
   (** E.g. [Cloudflare_lwt.Io] for the Lwt implementations. *)
@@ -69,6 +87,6 @@ module type S = sig
   (** [run_json ai model input]: any model, with JSON input and output. *)
 
   val run_bytes : t -> string -> Jsont.json -> string Io.t
-  (** For models whose output is binary (e.g. images from
-      ["@cf/stabilityai/stable-diffusion-xl-base-1.0"]). *)
+  (** For models whose output is binary (e.g. speech, an MP3, from
+      ["@cf/deepgram/aura-1"]). *)
 end

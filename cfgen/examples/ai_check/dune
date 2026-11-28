@@ -2,9 +2,9 @@
 ; billed), Analytics Engine and rate limiting.
 (library
  (name ai_check)
- (modules check)
+ (modules check extras)
  (wrapped false)
- (libraries cloudflare_ai cloudflare_runtime jsont jsont.bytesrw))
+ (libraries cloudflare_ai cloudflare_runtime jsont jsont.bytesrw lwt))
 
 (executable
  (name native)
