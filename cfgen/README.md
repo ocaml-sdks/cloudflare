@@ -21,7 +21,7 @@ This repository provides:
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
 | `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`) and their REST implementations (`.kv.rest`, `.r2.rest`, `.d1.rest`, `.queues.rest`, `.ai.rest`) |
-| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
+| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cfgen` | The generators (`gen-api.sh`; `gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
@@ -172,6 +172,31 @@ let () =
   - an OCaml client through the stub;
   - hibernation itself: after 15 s idle, workerd answers with a new
     instance, and the attachment survived.
+
+## HTMLRewriter
+
+`Html_rewriter` (`cloudflare-worker.html-rewriter`) rewrites HTML as it
+streams through a Worker:
+- `create () |> on selector ~element ~comments ~text |> on_document
+  ~doctype ~comments ~text ~end_ |> transform response`;
+- typed `Element`, `End_tag`, `Text_chunk`, `Comment`, `Doctype` and
+  `Document_end`;
+- inserted content is `Text` (escaped), `Html`, or a `Stream`.
+
+Handlers return `unit Lwt.t`. The rewriter waits for those still running;
+a handler whose thread has already terminated returns nothing to JS, so
+synchronous handlers create no promise. Hand-written: the API is
+callback-based, which `cfgen-workers` does not translate.
+
+`examples/html_check` checks, under both compilers:
+- text replacement, with escaping;
+- removing an element, and keeping only its content;
+- attributes, and renaming a tag;
+- end tags, `:not()` selectors and comments;
+- the doctype and the document end;
+- a handler that waits, and streamed content;
+- a handler that raises (the body fails, with a readable log);
+- an invalid selector.
 
 ## Workflows
 
@@ -509,7 +534,7 @@ locations.
 - `services/{kv,r2,d1,queues,ai}/`: the signatures, with `rest/` and
   `binding/` implementations.
 - `worker/`: `Cloudflare_worker`, `stream/`, `rpc/`, `service/`,
-  `durable_object/`, `workflow/`, `generated/`, `analytics_engine/`, `rate_limit/`, `js/`
+  `durable_object/`, `workflow/`, `html_rewriter/`, `generated/`, `analytics_engine/`, `rate_limit/`, `js/`
   (`Cloudflare_js`, helpers for bindings), `bundle/` (`worker-bundle`),
   `shim/`, `env/` (`cfgen-env`) and `gen-env.sh`.
 - `workers/`: the Workers runtime declarations.
@@ -528,6 +553,7 @@ locations.
   - `init_check`: initialisation failures;
   - `gen_check`: the generated bindings;
   - `wf_check`: Workflows;
+  - `html_check`: HTMLRewriter;
   - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
