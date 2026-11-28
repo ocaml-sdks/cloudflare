@@ -40,10 +40,15 @@ jobs:
           sleep 1
           for v in native native_eio native_async; do
             echo "== $v"
-            ./_build/default/examples/robust_check/$v.exe http://127.0.0.1:8787 | tee out.txt
-            grep -q "timed out after 1s" out.txt
-            test "$(grep -c 'ok, server saw' out.txt)" = 3
+            ./_build/default/examples/robust_check/$v.exe http://127.0.0.1:8787 | tee $v.txt
+            grep -q "timed out after 1s" $v.txt
+            # Each case's outcome (ok or error), without timings.
+            grep -v '^ ' $v.txt | sed -E 's/^(.{34}) (ok|error)[^ ]*.*/\1 \2/' > $v.outcomes
           done
+          test "$(grep -c 'ok, server saw' native.txt)" -ge 3
+          # The Eio and Async runners behave as the Lwt one, case by case.
+          diff native.outcomes native_eio.outcomes
+          diff native.outcomes native_async.outcomes
       # api/ must be what gen-api.sh produces from spec/ and overrides.json.
       - run: opam exec -- ./gen-api.sh && git diff --stat --exit-code -- api
       # worker/generated/ must be what gen-workers.sh produces from
