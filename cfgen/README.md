@@ -134,6 +134,18 @@ signature runs with either. Each signature covers what both ways support.
   - REST accepts typed parameters, although the spec only declares
     strings.
 
+- **Queues** (`Cloudflare_queues.Producer`): `send` and `send_batch` of
+  text or JSON payloads, over the binding (`Queue_binding`, plus
+  `send_bytes`) or REST (`Queue_rest`).
+  - Consumers are a Worker `queue` handler (`Cloudflare_worker.run ~queue`,
+    with `Queue_batch` for per-message `ack`/`retry`), or an HTTP pull
+    consumer (`Queue_rest.pull`/`ack`).
+  - Both give the same message type, whose `attempts` starts at 1. The REST
+    API counts previous attempts from 0; `Queue_rest` adds 1.
+  - `examples/queue_check` checks the Worker producer and consumer locally
+    (text, JSON, bytes, a batch, a retry), and REST push and pull live
+    (queue `cfgen-queue-check`).
+
 `examples/{kv,r2,d1}_check/check.ml` is one scenario per service, run
 through each implementation and in each environment (see "Checks" below).
 
@@ -191,7 +203,8 @@ the packages needs neither. CI checks that regenerating changes nothing.
 
 All of these were run on 2026-11-27, with read-only or test resources
 (zone `vouillon.org`, KV namespace `cfgen-kv-check`, R2 bucket
-`cfgen-r2-check`, D1 database `cfgen-d1-check`):
+`cfgen-r2-check`, D1 database `cfgen-d1-check`, queue
+`cfgen-queue-check`):
 
 - **REST, natively:**
   - DNS records with offset and cursor pagination;
@@ -251,7 +264,6 @@ locations.
 ## Not done yet
 
 - **Streaming on the REST side**, natively.
-- **Queues**, and the `queue` handler.
 - **Worker-only APIs:** Durable Objects (they need JS class exports),
   Workers AI, Vectorize and others. Generating their bindings from
   `workers/` is still to do, as are docs for bindings that have none

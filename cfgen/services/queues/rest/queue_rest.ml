@@ -54,7 +54,9 @@ let pull ?(batch_size = 5) ?(visibility_timeout_ms = 30000) t =
           ( {
               Cloudflare_queues.id = Option.value ~default:"" item.id;
               timestamp_ms = Option.value ~default:0. item.timestamp_ms;
-              attempts = Option.fold ~none:1 ~some:Float.to_int item.attempts;
+              (* The REST API counts previous attempts (0 on the first
+                 delivery); Workers count deliveries, from 1. *)
+              attempts = 1 + Option.fold ~none:0 ~some:Float.to_int item.attempts;
               body = body_of item;
             },
             Option.value ~default:"" item.lease_id ))
