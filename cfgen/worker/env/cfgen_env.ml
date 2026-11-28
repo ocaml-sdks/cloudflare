@@ -11,6 +11,9 @@ let known =
     ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database"));
     ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)"));
     ("Fetcher", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
+    ("Ai", ("Ai_binding.t", "Ai_binding.of_env", "Workers AI"));
+    ("AnalyticsEngineDataset", ("Analytics_engine_binding.t", "Analytics_engine_binding.of_env", "Analytics Engine dataset"));
+    ("RateLimit", ("Rate_limit_binding.t", "Rate_limit_binding.of_env", "Rate limiter"));
     ( "DurableObjectNamespace",
       ("Cloudflare_durable_object.Namespace.t", "Cloudflare_durable_object.Namespace.of_env", "Durable Object namespace") ) ]
 

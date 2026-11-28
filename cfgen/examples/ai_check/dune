@@ -1,0 +1,31 @@
+; Workers AI (one scenario, check.ml, through the binding and the REST API:
+; billed), Analytics Engine and rate limiting.
+(library
+ (name ai_check)
+ (modules check)
+ (wrapped false)
+ (libraries cloudflare_ai cloudflare_lwt cloudflare_runtime lwt jsont jsont.bytesrw))
+
+(executable
+ (name native)
+ (modules native)
+ (libraries ai_check ai_rest cloudflare_lwt_unix lwt.unix))
+
+(executable
+ (name worker)
+ (modules worker env)
+ (modes js wasm)
+ (libraries ai_check ai_binding ai_rest analytics_engine_binding rate_limit_binding cloudflare_worker cloudflare_lwt
+  cloudflare_lwt_js js_of_ocaml lwt)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.js dist-js)))

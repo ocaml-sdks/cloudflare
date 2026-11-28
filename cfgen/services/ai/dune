@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_ai)
+ (public_name cloudflare-services.ai)
+ (libraries lwt jsont))

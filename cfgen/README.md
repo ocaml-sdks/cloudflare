@@ -132,6 +132,20 @@ let () =
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
 
+## Other bindings
+
+- **Analytics Engine** (`Analytics_engine_binding.write_data_point
+  ?indexes ?blobs ?doubles`).
+- **Rate limiting** (`Rate_limit_binding.limit ?delta rl key`, `true` if
+  within the limit).
+- `examples/ai_check` checks both locally, under both compilers, with
+  `wrangler-local.toml` (the configuration without the AI binding). The
+  limiter allows 3 calls per key, then refuses. The local Analytics
+  Engine accepts everything, even invalid points.
+- **`cfgen-env` types:** KV, R2, D1, Queue (producer), Durable Object
+  namespace, service (`Fetcher`), AI, Analytics Engine and rate limiter
+  bindings. Any other binding is a raw JS value.
+
 ## RPC, service bindings and Durable Objects
 
 `Cloudflare_rpc` (`cloudflare-worker.rpc`) describes a method once,
@@ -228,6 +242,17 @@ signature runs with either. Each signature covers what both ways support.
   - `examples/queue_check` checks the Worker producer and consumer locally
     (text, JSON, bytes, a batch, a retry), and REST push and pull live
     (queue `cfgen-queue-check`).
+
+- **Workers AI** (`Cloudflare_ai.S`): `run` with a `Model.t` (a name and
+  jsont codecs for its input and output), `run_json` for any model, and
+  `run_bytes` for binary outputs (images, audio).
+  - It works over the binding (`Ai_binding`) or REST (`Ai_rest`,
+    `POST /accounts/{id}/ai/run/{model}`).
+  - `Text_generation` (chat messages, `max_tokens`, `seed`) and
+    `Embeddings` cover common tasks.
+  - Calls are billed, also from `wrangler dev`, where the binding is
+    always remote. `examples/ai_check` builds, but has not been run
+    against the API yet.
 
 `examples/{kv,r2,d1}_check/check.ml` is one scenario per service, run
 through each implementation and in each environment (see "Checks" below).
@@ -328,10 +353,10 @@ locations.
 - `api/`: the generated API, one directory and library per area.
 - `runtime/`: `Cloudflare_runtime`; `runtime/lwt/`: `Cloudflare_lwt` and
   its backends.
-- `services/{kv,r2,d1}/`: the signatures, with `rest/` and `binding/`
-  implementations.
+- `services/{kv,r2,d1,queues,ai}/`: the signatures, with `rest/` and
+  `binding/` implementations.
 - `worker/`: `Cloudflare_worker`, `stream/`, `rpc/`, `service/`,
-  `durable_object/`, `js/`
+  `durable_object/`, `analytics_engine/`, `rate_limit/`, `js/`
   (`Cloudflare_js`, helpers for bindings), `bundle/` (`worker-bundle`),
   `shim/`, `env/` (`cfgen-env`) and `gen-env.sh`.
 - `workers/`: the Workers runtime declarations.
@@ -345,6 +370,7 @@ locations.
   - `{kv,r2,d1}_check`: the service scenarios;
   - `do_check`: Durable Objects;
   - `svc_check`: service bindings and the Cache API;
+  - `ai_check`: Workers AI, Analytics Engine and rate limiting;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 

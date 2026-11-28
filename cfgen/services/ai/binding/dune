@@ -1,0 +1,4 @@
+(library
+ (name ai_binding)
+ (public_name cloudflare-worker.ai)
+ (libraries cloudflare_ai cloudflare_js cloudflare_stream js_of_ocaml lwt jsont))

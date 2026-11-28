@@ -1,0 +1,4 @@
+(library
+ (name rate_limit_binding)
+ (public_name cloudflare-worker.rate-limit)
+ (libraries cloudflare_js js_of_ocaml lwt))
