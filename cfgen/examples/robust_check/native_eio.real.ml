@@ -11,13 +11,19 @@ let () =
   let id = Printf.sprintf "%08x" (Random.bits ()) in
   let auth = R.Token "unused" in
   let now () = Eio.Time.now (Eio.Stdenv.clock env) in
-  let case ?timeout ?retry ?user_agent ?(base_url = base_url) name path =
+  (* With [~via_client:true], through a client made by [Client.from_env]. *)
+  let getenv base_url = function
+    | "CLOUDFLARE_API_TOKEN" -> Some "unused"
+    | "CLOUDFLARE_BASE_URL" -> Some base_url
+    | _ -> None
+  in
+  let case ?timeout ?retry ?user_agent ?(via_client = false) ?(base_url = base_url) name path =
     let op = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
     let retries = ref [] in
     let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
     let t0 = now () in
     let outcome =
-      try Printf.sprintf "ok, server saw %d request(s)" (Cloudflare_eio.run ~base_url ?timeout ?retry ~on_retry ?user_agent ~auth client op)
+      try Printf.sprintf "ok, server saw %d request(s)" ((if via_client then Cloudflare_eio.Client.run ~on_retry (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent client) op else Cloudflare_eio.run ~base_url ?timeout ?retry ~on_retry ?user_agent ~auth client op))
       with R.Error e -> Format.asprintf "error: %a" R.pp_error e
     in
     Printf.printf "%-34s %-45s %.1fs\n%!" name outcome (now () -. t0);
@@ -32,4 +38,5 @@ let () =
   case "503, Retry-After as an HTTP date" "/retrydate";
   case "always 503, retrying only 429" ~retry:{ Cloudflare_eio.default_retry with retryable = ( = ) 429 } "/always503";
   case "User-Agent" ~user_agent:"robust-check/1" "/ua";
+  case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua";
   case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_eio.default_retry with initial_delay = 0.2 } "/x"
