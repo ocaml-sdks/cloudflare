@@ -6,7 +6,8 @@
 
 include Cloudflare_ai.S with module Io = Cloudflare_lwt.Io
 
-val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> unit -> t
+val v : account_id:string -> Cloudflare_lwt.Client.t -> t
+(** E.g. [v ~account_id ... (Cloudflare_lwt.Client.from_env ())]. *)
 
 val model_op : t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
 (** The operation {!run} performs, e.g. to run it with other options

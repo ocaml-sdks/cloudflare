@@ -6,4 +6,4 @@ let stream_text t model input =
     (fun (d : Cloudflare_lwt.download) ->
       let p = Cloudflare_ai.Text_stream.parser () in
       Lwt_stream.flatten (Lwt_stream.map (Cloudflare_ai.Text_stream.feed p) d.body))
-    (Cloudflare_lwt.download ?base_url:(base_url t) ~auth:(auth t) op)
+    (Cloudflare_lwt.Client.download (client t) op)

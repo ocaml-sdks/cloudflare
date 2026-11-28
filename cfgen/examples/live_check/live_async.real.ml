@@ -69,7 +69,7 @@ let main () =
               loop ())
         in
         let t0 = Unix.gettimeofday () in
-        let r2 = Cloudflare_services_async.R2.v ~auth ~account_id ~bucket () in
+        let r2 = Cloudflare_services_async.R2.v ~account_id ~bucket (Cloudflare_async.Client.make auth) in
         let* () = Cloudflare_services_async.R2.put_stream ?length:(if with_length then Some n else None) r2 key source in
         let t1 = Unix.gettimeofday () in
         let* d = Cloudflare_services_async.R2.get_stream r2 key in

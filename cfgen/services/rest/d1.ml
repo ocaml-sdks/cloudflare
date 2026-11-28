@@ -21,13 +21,13 @@ module Make (R : Rt.RUNNER) = struct
   module Io = R.Io
   include Common.Make (R)
 
-  type t = { base_url : string option; auth : Rt.auth; account_id : string; database_id : string; client : R.client }
+  type t = { account_id : string; database_id : string; client : R.client }
 
-  let v ?base_url ~auth ~account_id ~database_id client = { base_url; auth; account_id; database_id; client }
+  let v ~account_id ~database_id client = { account_id; database_id; client }
 
   let query t body row =
     let op = Api.query ~account_id:t.account_id ~database_id:t.database_id ~body () in
-    run ?base_url:t.base_url ~auth:t.auth t.client
+    run t.client
       { op with response = Rt.Json (Rt.result_jsont (Jsont.list (statement_jsont row))) }
 
   let one ?(params = []) t row sql =

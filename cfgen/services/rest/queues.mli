@@ -4,7 +4,7 @@
 module Make (R : Cloudflare_runtime.RUNNER) : sig
   include Cloudflare_queues.Producer with module Io = R.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> queue_id:string -> R.client -> t
+  val v : account_id:string -> queue_id:string -> R.client -> t
 
   (** {1 HTTP pull consumers}
 

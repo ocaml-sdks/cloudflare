@@ -7,7 +7,7 @@ let () =
   in
   let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
   let q =
-    Cloudflare_services_eio.Queues.v ~auth:(Cloudflare_runtime.Token (Check.token ())) ~account_id:Sys.argv.(1)
-      ~queue_id:Sys.argv.(2) client
+    Cloudflare_services_eio.Queues.v ~account_id:Sys.argv.(1)
+      ~queue_id:Sys.argv.(2) (Cloudflare_eio.Client.make (Cloudflare_runtime.Token (Check.token ())) client)
   in
   try C.run q with Cloudflare_runtime.Error e -> Format.printf "ERROR: %a@." Cloudflare_runtime.pp_error e

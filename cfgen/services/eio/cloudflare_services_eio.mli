@@ -1,6 +1,6 @@
 (** The services over the Cloudflare REST API, with Eio ([Cloudflare_eio]).
-    Each [v] takes a [Cloudflare_eio.t] client, e.g.
-    [Kv.v ~auth ~account_id ~namespace_id client]. The [Io] of each is
+    Each [v] takes a {!Cloudflare_eio.Client.t}, e.g.
+    [Kv.v ~account_id ~namespace_id (Cloudflare_eio.Client.from_env conn)]. The [Io] of each is
     [Cloudflare_eio.Io] (direct style), so code written against the service
     interfaces ([Cloudflare_kv.S], ...) runs with them. Failures raise
     {!Cloudflare_runtime.Error}. *)
@@ -8,13 +8,13 @@
 module Kv : sig
   include Cloudflare_kv.S with module Io = Cloudflare_eio.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> namespace_id:string -> Cloudflare_eio.t -> t
+  val v : account_id:string -> namespace_id:string -> Cloudflare_eio.Client.t -> t
 end
 
 module R2 : sig
   include Cloudflare_r2.S with module Io = Cloudflare_eio.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> bucket:string -> Cloudflare_eio.t -> t
+  val v : account_id:string -> bucket:string -> Cloudflare_eio.Client.t -> t
 
   val get_stream : t -> string -> (Cloudflare_r2.info -> Eio.Flow.source_ty Eio.Resource.t -> 'a) -> 'a option
   (** [get_stream bucket key f] calls [f] with the object's body as a flow,
@@ -29,13 +29,13 @@ end
 module D1 : sig
   include Cloudflare_d1.S with module Io = Cloudflare_eio.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> database_id:string -> Cloudflare_eio.t -> t
+  val v : account_id:string -> database_id:string -> Cloudflare_eio.Client.t -> t
 end
 
 module Queues : sig
   include Cloudflare_queues.Producer with module Io = Cloudflare_eio.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> queue_id:string -> Cloudflare_eio.t -> t
+  val v : account_id:string -> queue_id:string -> Cloudflare_eio.Client.t -> t
 
   type lease
 
@@ -49,7 +49,7 @@ end
 module Ai : sig
   include Cloudflare_ai.S with module Io = Cloudflare_eio.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> Cloudflare_eio.t -> t
+  val v : account_id:string -> Cloudflare_eio.Client.t -> t
   val model_op : t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
 
   val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (string -> unit) -> unit

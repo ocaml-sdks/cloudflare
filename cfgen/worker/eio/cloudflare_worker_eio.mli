@@ -359,43 +359,44 @@ end
 
 (** {1 The REST API, from a Worker}
 
-    Over [fetch] ([Cloudflare_lwt]'s fetch backend), with the default
-    retries and timeout. *)
+    Over [fetch] ([Cloudflare_lwt]'s fetch backend), with the settings of a
+    [Cloudflare_lwt.Client.t], e.g.
+    [Cloudflare_lwt.Client.from_env ~getenv:(Cloudflare_worker.var env) ()]. *)
 
-module Runner : Cloudflare_runtime.RUNNER with module Io = Io and type client = unit
+module Runner : Cloudflare_runtime.RUNNER with module Io = Io and type client = Cloudflare_lwt.Client.t
 
-val run_op : ?base_url:string -> auth:Cloudflare_runtime.auth -> 'a Cloudflare_runtime.op -> 'a
+val run_op : Cloudflare_lwt.Client.t -> 'a Cloudflare_runtime.op -> 'a
 (** Run any generated operation. *)
 
 module Rest : sig
   module Kv : sig
     include Cloudflare_kv.S with module Io = Io
 
-    val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> namespace_id:string -> unit -> t
+    val v : account_id:string -> namespace_id:string -> Cloudflare_lwt.Client.t -> t
   end
 
   module R2 : sig
     include Cloudflare_r2.S with module Io = Io
 
-    val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> bucket:string -> unit -> t
+    val v : account_id:string -> bucket:string -> Cloudflare_lwt.Client.t -> t
   end
 
   module D1 : sig
     include Cloudflare_d1.S with module Io = Io
 
-    val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> database_id:string -> unit -> t
+    val v : account_id:string -> database_id:string -> Cloudflare_lwt.Client.t -> t
   end
 
   module Queue : sig
     include Cloudflare_queues.Producer with module Io = Io
 
-    val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> queue_id:string -> unit -> t
+    val v : account_id:string -> queue_id:string -> Cloudflare_lwt.Client.t -> t
   end
 
   module Ai : sig
     include Cloudflare_ai.S with module Io = Io
 
-    val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> unit -> t
+    val v : account_id:string -> Cloudflare_lwt.Client.t -> t
 
     val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> unit -> string option
     (** As [Ai.stream_text], reading the response body as it arrives. *)

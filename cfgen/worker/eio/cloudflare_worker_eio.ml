@@ -305,13 +305,12 @@ end
 module Runner = struct
   module Io = Io
 
-  type client = unit
+  type client = Cloudflare_lwt.Client.t
 
-  let run ?base_url ~auth () op = await_lwt (Cloudflare_lwt.Runner.run ?base_url ~auth () op)
+  let run client op = await_lwt (Cloudflare_lwt.Runner.run client op)
 end
 
-let run_op ?base_url ~auth op =
-  match Runner.run ?base_url ~auth () op with Ok v -> v | Error e -> raise (Cloudflare_runtime.Error e)
+let run_op client op = match Runner.run client op with Ok v -> v | Error e -> raise (Cloudflare_runtime.Error e)
 
 module Rest = struct
   module Kv = Cloudflare_services_rest.Kv.Make (Runner)
@@ -323,7 +322,7 @@ module Rest = struct
 
     let stream_text t model input =
       let op = text_op t model (Cloudflare_ai.Text_stream.input input) in
-      let d = await_lwt (Cloudflare_lwt.download ?base_url:(base_url t) ~auth:(auth t) op) in
+      let d = await_lwt (Cloudflare_lwt.Client.download (client t) op) in
       let p = Cloudflare_ai.Text_stream.parser () in
       pull_of_lwt_stream (Lwt_stream.flatten (Lwt_stream.map (fun c -> Cloudflare_ai.Text_stream.feed p c) d.body))
   end

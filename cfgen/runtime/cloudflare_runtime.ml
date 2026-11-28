@@ -553,10 +553,7 @@ module type RUNNER = sig
   module Io : IO
 
   type client
-  (** What requests need besides the operation: [unit] for
-      [Cloudflare_lwt] and [Cloudflare_async], a [Cloudflare_eio.t] for
-      [Cloudflare_eio]. *)
 
-  val run : ?base_url:string -> auth:auth -> client -> 'a op -> ('a, error) result Io.t
+  val run : client -> 'a op -> ('a, error) result Io.t
   (** Run an operation, with the runner's default retries and timeout. *)
 end

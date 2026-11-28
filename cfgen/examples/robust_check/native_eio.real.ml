@@ -3,6 +3,22 @@ module R = Cloudflare_runtime
 
 let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
+(* The services (KV, R2), through a client: its logger and base URL must
+   apply to a plain call and to a stream. *)
+let services_summary ~base_url events =
+  let kind = function
+    | R.Log.Request _ -> "request"
+    | R.Log.Response { status; _ } -> "response " ^ string_of_int status
+    | R.Log.Retry _ -> "retry"
+    | R.Log.Failure _ -> "failure"
+  in
+  let url = function
+    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } -> url
+  in
+  Printf.sprintf "services through a client: %s; all at base_url: %b"
+    (String.concat ", " (List.map kind events))
+    (events <> [] && List.for_all (fun e -> String.starts_with ~prefix:base_url (url e)) events)
+
 let () =
   Eio_main.run @@ fun env ->
   let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
@@ -39,4 +55,11 @@ let () =
   case "always 503, retrying only 429" ~retry:{ Cloudflare_eio.default_retry with retryable = ( = ) 429 } "/always503";
   case "User-Agent" ~user_agent:"robust-check/1" "/ua";
   case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua";
-  case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_eio.default_retry with initial_delay = 0.2 } "/x"
+  case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_eio.default_retry with initial_delay = 0.2 } "/x";
+  let events = ref [] in
+  let c = Cloudflare_eio.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") client in
+  ignore (Cloudflare_services_eio.Kv.get (Cloudflare_services_eio.Kv.v ~account_id:"acc" ~namespace_id:id c) "key");
+  ignore
+    (Cloudflare_services_eio.R2.get_stream (Cloudflare_services_eio.R2.v ~account_id:"acc" ~bucket:id c) "key" (fun _ body ->
+         Eio.Buf_read.(parse_exn take_all) body ~max_size:1_000_000));
+  print_endline (services_summary ~base_url (List.rev !events))

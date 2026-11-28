@@ -6,6 +6,22 @@ let ( let* ) d f = Deferred.bind d ~f
 
 let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
+(* The services (KV, R2), through a client: its logger and base URL must
+   apply to a plain call and to a stream. *)
+let services_summary ~base_url events =
+  let kind = function
+    | R.Log.Request _ -> "request"
+    | R.Log.Response { status; _ } -> "response " ^ string_of_int status
+    | R.Log.Retry _ -> "retry"
+    | R.Log.Failure _ -> "failure"
+  in
+  let url = function
+    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } -> url
+  in
+  Printf.sprintf "services through a client: %s; all at base_url: %b"
+    (String.concat ", " (List.map kind events))
+    (events <> [] && List.for_all (fun e -> String.starts_with ~prefix:base_url (url e)) events)
+
 let main () =
   let base_url = Sys.argv.(1) in
   Random.self_init ();
@@ -43,6 +59,13 @@ let main () =
   let* () = case "always 503, retrying only 429" ~retry:{ Cloudflare_async.default_retry with retryable = ( = ) 429 } "/always503" in
   let* () = case "User-Agent" ~user_agent:"robust-check/1" "/ua" in
   let* () = case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua" in
-  case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_async.default_retry with initial_delay = 0.2 } "/x"
+  let* () = case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_async.default_retry with initial_delay = 0.2 } "/x" in
+  let events = ref [] in
+  let c = Cloudflare_async.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") in
+  let* _ = Cloudflare_services_async.Kv.get (Cloudflare_services_async.Kv.v ~account_id:"acc" ~namespace_id:id c) "key" in
+  let* s = Cloudflare_services_async.R2.get_stream (Cloudflare_services_async.R2.v ~account_id:"acc" ~bucket:id c) "key" in
+  let* () = match s with Some (_, d) -> Pipe.drain d.body | None -> Deferred.unit in
+  print_endline (services_summary ~base_url (List.rev !events));
+  Deferred.unit
 
 let () = Async_unix.Thread_safe.block_on_async_exn main

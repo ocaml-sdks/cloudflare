@@ -80,6 +80,7 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 [cloudflare] GET https://api.cloudflare.com/client/v4/zones: attempt 1 failed (HTTP 503; …), retrying in 0.43s
 ]}}
 {- {b User-Agent:} requests send [cloudflare-ocaml/VERSION (OCaml VERSION)], after the application's own name if given ([~user_agent:"my-tool/1.0"]). An operation's own [User-Agent] header wins.}
+{- {b Services} (KV, R2, D1, Queues, Workers AI over REST) take a client: [Kv_rest.v ~account_id ~namespace_id client], and likewise with [Cloudflare_services_eio] and [Cloudflare_services_async]. Their requests, streams included, use the client's settings.}
 {- {b Per-request headers and query parameters} need no option: operations are records, so [{ op with headers = ... }] adds headers and [{ op with query = ... }] adds parameters.}}
 
 {1 Eio and Async}
@@ -111,7 +112,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
 {- Catch errors with [Monitor.try_with ~extract_exn:true].}
 {- A timed-out transfer is aborted (curl's progress callback), instead of running on in its thread.}
 {- Bodies are [string Pipe.Reader.t]s, with pushback. A download's [transfer] tells whether the body was complete.}}}
-{- {b Services:} [Cloudflare_services_eio] and [Cloudflare_services_async] (packages [cloudflare-services-eio], [cloudflare-services-async]) give KV, R2, D1, Queues and Workers AI over the REST API: [Cloudflare_services_eio.Kv.v ~auth ~account_id ~namespace_id client]. R2 also streams: [get_stream]/[put_stream], with flows (Eio) or pipes (Async).
+{- {b Services:} [Cloudflare_services_eio] and [Cloudflare_services_async] (packages [cloudflare-services-eio], [cloudflare-services-async]) give KV, R2, D1, Queues and Workers AI over the REST API: [Cloudflare_services_eio.Kv.v ~account_id ~namespace_id client], with a [Cloudflare_eio.Client.t]. R2 also streams: [get_stream]/[put_stream], with flows (Eio) or pipes (Async).
 
 {ul
 {- The service interfaces ([Cloudflare_kv.S], [Cloudflare_r2.S], [Cloudflare_d1.S], [Cloudflare_queues.Producer], [Cloudflare_ai.S]) have an [Io] submodule, the I/O library of the implementation: [Cloudflare_lwt.Io] for [Kv_rest] and [Kv_binding], [Cloudflare_eio.Io] (direct style), [Cloudflare_async.Io]. Code written against [S] and [S.Io] runs with every implementation ([examples/{kv,r2,d1,queue}_check/check.ml]).}

@@ -116,6 +116,10 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
   `cloudflare-ocaml/VERSION (OCaml VERSION)`, after the application's own
   name if given (`~user_agent:"my-tool/1.0"`). An operation's own
   `User-Agent` header wins.
+- **Services** (KV, R2, D1, Queues, Workers AI over REST) take a client:
+  `Kv_rest.v ~account_id ~namespace_id client`, and likewise with
+  `Cloudflare_services_eio` and `Cloudflare_services_async`. Their
+  requests, streams included, use the client's settings.
 - **Per-request headers and query parameters** need no option:
   operations are records, so `{ op with headers = ... }` adds headers and
   `{ op with query = ... }` adds parameters.
@@ -162,7 +166,8 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
 - **Services:** `Cloudflare_services_eio` and `Cloudflare_services_async`
   (packages `cloudflare-services-eio`, `cloudflare-services-async`) give
   KV, R2, D1, Queues and Workers AI over the REST API:
-  `Cloudflare_services_eio.Kv.v ~auth ~account_id ~namespace_id client`.
+  `Cloudflare_services_eio.Kv.v ~account_id ~namespace_id client`, with a
+  `Cloudflare_eio.Client.t`.
   R2 also streams: `get_stream`/`put_stream`, with flows (Eio) or pipes
   (Async).
   - The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`,

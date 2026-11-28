@@ -8,7 +8,7 @@ module R2 = struct
     (* A 404 of the request, not one raised by [f]. *)
     let in_f = ref false in
     match
-      Cloudflare_eio.download ?base_url:(base_url t) ~auth:(auth t) (client t) (get_op t key) (fun d ->
+      Cloudflare_eio.Client.download (client t) (get_op t key) (fun d ->
           in_f := true;
           f (info_of_headers key d.headers) d.body)
     with
@@ -16,7 +16,7 @@ module R2 = struct
     | exception Rt.Error (Rt.Api { status = 404; _ }) when not !in_f -> None
 
   let put_stream ?content_type ?length t key source =
-    ignore (Cloudflare_eio.upload ?base_url:(base_url t) ~auth:(auth t) ?content_type ?length (client t) source (put_op t key))
+    ignore (Cloudflare_eio.Client.upload ?content_type ?length (client t) source (put_op t key))
 end
 
 module D1 = Cloudflare_services_rest.D1.Make (Cloudflare_eio.Runner)
@@ -26,7 +26,7 @@ module Ai = struct
 
   let stream_text t model input f =
     let op = text_op t model (Cloudflare_ai.Text_stream.input input) in
-    Cloudflare_eio.download ?base_url:(base_url t) ~auth:(auth t) (client t) op (fun d ->
+    Cloudflare_eio.Client.download (client t) op (fun d ->
         let p = Cloudflare_ai.Text_stream.parser () in
         let buf = Cstruct.create 65536 in
         let rec loop () =

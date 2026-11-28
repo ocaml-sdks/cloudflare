@@ -93,7 +93,7 @@ let fetch req env _ctx =
       match Request.header req "authorization" with
       | Some a when String.starts_with ~prefix:"Bearer " a ->
           let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
-          Response.text (Kv_rest_check.run (W.Rest.Kv.v ~auth ~account_id:(q "account") ~namespace_id:(q "namespace") ()))
+          Response.text (Kv_rest_check.run (W.Rest.Kv.v ~account_id:(q "account") ~namespace_id:(q "namespace") (Cloudflare_lwt.Client.make auth)))
       | _ -> Response.text ~status:400 "need a Bearer token\n")
   | "/overlap" ->
       let t0 = now () in
@@ -197,7 +197,7 @@ let fetch req env _ctx =
       match Request.header req "authorization" with
       | Some a when String.starts_with ~prefix:"Bearer " a ->
           let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
-          let ai = W.Rest.Ai.v ~auth ~account_id:(q "account") () in
+          let ai = W.Rest.Ai.v ~account_id:(q "account") (Cloudflare_lwt.Client.make auth) in
           let text, pieces = collect (W.Rest.Ai.stream_text ai llm text_input) in
           Response.text (Printf.sprintf "AI over REST, streamed in %d pieces: %S\n" pieces text)
       | _ -> Response.text ~status:400 "need a Bearer token\n")

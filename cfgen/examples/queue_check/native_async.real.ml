@@ -7,8 +7,8 @@ module C =
 
 let () =
   let q =
-    Cloudflare_services_async.Queues.v ~auth:(Cloudflare_runtime.Token (Check.token ())) ~account_id:Sys.argv.(1)
-      ~queue_id:Sys.argv.(2) ()
+    Cloudflare_services_async.Queues.v ~account_id:Sys.argv.(1)
+      ~queue_id:Sys.argv.(2) (Cloudflare_async.Client.make (Cloudflare_runtime.Token (Check.token ())))
   in
   match Async_unix.Thread_safe.block_on_async (fun () -> C.run q) with
   | Ok () -> ()

@@ -72,7 +72,7 @@ let () =
       let gen = generator n in
       let source = gen_source gen in
       let t0 = Unix.gettimeofday () in
-      let r2 = Cloudflare_services_eio.R2.v ~auth ~account_id ~bucket client in
+      let r2 = Cloudflare_services_eio.R2.v ~account_id ~bucket (Cloudflare_eio.Client.make auth client) in
       Cloudflare_services_eio.R2.put_stream ?length:(if with_length then Some n else None) r2 key source;
       let t1 = Unix.gettimeofday () in
       let bytes, chunks, sum =

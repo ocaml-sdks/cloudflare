@@ -6,6 +6,22 @@ module R = Cloudflare_runtime
 
 let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
+(* The services (KV, R2), through a client: its logger and base URL must
+   apply to a plain call and to a stream. *)
+let services_summary ~base_url events =
+  let kind = function
+    | R.Log.Request _ -> "request"
+    | R.Log.Response { status; _ } -> "response " ^ string_of_int status
+    | R.Log.Retry _ -> "retry"
+    | R.Log.Failure _ -> "failure"
+  in
+  let url = function
+    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } -> url
+  in
+  Printf.sprintf "services through a client: %s; all at base_url: %b"
+    (String.concat ", " (List.map kind events))
+    (events <> [] && List.for_all (fun e -> String.starts_with ~prefix:base_url (url e)) events)
+
 let run ~now ~base_url =
   Random.self_init ();
   let id = Printf.sprintf "%08x" (Random.bits ()) in
@@ -43,4 +59,13 @@ let run ~now ~base_url =
   let* () = case "User-Agent" ~user_agent:"robust-check/1" "/ua" in
   let* () = case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua" in
   let* () = case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_lwt.default_retry with initial_delay = 0.2 } "/x" in
+  let* () =
+    let events = ref [] in
+    let client = Cloudflare_lwt.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") in
+    let* _ = Kv_rest.get (Kv_rest.v ~account_id:"acc" ~namespace_id:id client) "key" in
+    let* s = R2_rest.get_stream (R2_rest.v ~account_id:"acc" ~bucket:id client) "key" in
+    let* () = match s with Some (_, body) -> Lwt_stream.junk_while (fun _ -> true) body | None -> Lwt.return () in
+    line "%s" (services_summary ~base_url (List.rev !events));
+    Lwt.return ()
+  in
   Lwt.return (Buffer.contents buf)

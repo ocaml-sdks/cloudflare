@@ -5,10 +5,10 @@ module Make (R : Rt.RUNNER) = struct
   module Io = R.Io
   include Common.Make (R)
 
-  type t = { base_url : string option; auth : Rt.auth; account_id : string; queue_id : string; client : R.client }
+  type t = { account_id : string; queue_id : string; client : R.client }
 
-  let v ?base_url ~auth ~account_id ~queue_id client = { base_url; auth; account_id; queue_id; client }
-  let run t op = run ?base_url:t.base_url ~auth:t.auth t.client op
+  let v ~account_id ~queue_id client = { account_id; queue_id; client }
+  let run t op = run t.client op
 
   let message ?delay_seconds (p : Cloudflare_queues.payload) : Api.Queue_message.t =
     {

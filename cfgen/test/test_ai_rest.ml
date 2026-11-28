@@ -1,6 +1,6 @@
 (* The REST request of a Workers AI call (no network). *)
 let () =
-  let ai = Ai_rest.v ~auth:(Cloudflare_runtime.Token "TOKEN") ~account_id:"0123abcd" () in
+  let ai = Ai_rest.v ~account_id:"0123abcd" (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token "TOKEN")) in
   let m = Cloudflare_ai.Text_generation.model "@cf/meta/llama-3.1-8b-instruct" in
   let r =
     Cloudflare_runtime.to_http ~auth:(Cloudflare_runtime.Token "TOKEN")

@@ -10,7 +10,7 @@ let token () =
 let () =
   Eio_main.run @@ fun env ->
   let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-  let ai = Cloudflare_services_eio.Ai.v ~auth:(Cloudflare_runtime.Token (token ())) ~account_id:Sys.argv.(1) client in
+  let ai = Cloudflare_services_eio.Ai.v ~account_id:Sys.argv.(1) (Cloudflare_eio.Client.make (Cloudflare_runtime.Token (token ())) client) in
   print_string (Rest_check.run ai);
   let pieces = ref [] in
   Cloudflare_services_eio.Ai.stream_text ai "@cf/ibm-granite/granite-4.0-h-micro"

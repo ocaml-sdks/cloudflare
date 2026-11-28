@@ -4,15 +4,13 @@
 module Make (R : Cloudflare_runtime.RUNNER) : sig
   include Cloudflare_r2.S with module Io = R.Io
 
-  val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> bucket:string -> R.client -> t
+  val v : account_id:string -> bucket:string -> R.client -> t
 
   (** {1 For streaming}
 
       What the runners' streaming functions ([R2_rest.get_stream], ...)
       need. *)
 
-  val base_url : t -> string option
-  val auth : t -> Cloudflare_runtime.auth
   val client : t -> R.client
 
   val get_op : t -> string -> string Cloudflare_runtime.op

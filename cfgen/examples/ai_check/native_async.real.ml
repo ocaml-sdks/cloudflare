@@ -8,7 +8,7 @@ let token () =
   String.trim (In_channel.with_open_bin file In_channel.input_all)
 
 let () =
-  let ai = Cloudflare_services_async.Ai.v ~auth:(Cloudflare_runtime.Token (token ())) ~account_id:Sys.argv.(1) () in
+  let ai = Cloudflare_services_async.Ai.v ~account_id:Sys.argv.(1) (Cloudflare_async.Client.make (Cloudflare_runtime.Token (token ()))) in
   print_string (Async_unix.Thread_safe.block_on_async_exn (fun () -> Rest_check.run ai));
   let pieces =
     Async_unix.Thread_safe.block_on_async_exn (fun () ->

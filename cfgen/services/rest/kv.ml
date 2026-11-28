@@ -6,13 +6,13 @@ module Make (R : Rt.RUNNER) = struct
   module Io = R.Io
   include Common.Make (R)
 
-  type t = { base_url : string option; auth : Rt.auth; account_id : string; namespace_id : string; client : R.client }
+  type t = { account_id : string; namespace_id : string; client : R.client }
 
-  let v ?base_url ~auth ~account_id ~namespace_id client = { base_url; auth; account_id; namespace_id; client }
-  let run t op = run ?base_url:t.base_url ~auth:t.auth t.client op
+  let v ~account_id ~namespace_id client = { account_id; namespace_id; client }
+  let run t op = run t.client op
 
   (* A missing key is a 404. *)
-  let run_opt t op = run_opt ?base_url:t.base_url ~auth:t.auth t.client op
+  let run_opt t op = run_opt t.client op
 
   let get t key = run_opt t (Keys.get ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ())
 

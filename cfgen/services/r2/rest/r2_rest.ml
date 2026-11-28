@@ -6,8 +6,8 @@ let get_stream t key =
     (fun () ->
       Lwt.map
         (fun (d : Cloudflare_lwt.download) -> Some (info_of_headers key d.headers, d.body))
-        (Cloudflare_lwt.download ?base_url:(base_url t) ~auth:(auth t) (get_op t key)))
+        (Cloudflare_lwt.Client.download (client t) (get_op t key)))
     (function Cloudflare_lwt.Error (Cloudflare_runtime.Api { status = 404; _ }) -> Lwt.return None | e -> Lwt.fail e)
 
 let put_stream ?content_type ?length t key chunks =
-  Lwt.map ignore (Cloudflare_lwt.upload ?base_url:(base_url t) ~auth:(auth t) ?content_type ?length chunks (put_op t key))
+  Lwt.map ignore (Cloudflare_lwt.Client.upload ?content_type ?length (client t) chunks (put_op t key))

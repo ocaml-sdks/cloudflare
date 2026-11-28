@@ -24,6 +24,9 @@ First release.
   service keys; request logging (`~log`, or `CLOUDFLARE_LOG=debug|info`);
   a `User-Agent`; `Retry-After` as an HTTP date and `retry-after-ms`;
   custom retry predicates.
+- The REST services and `Cloudflare_runtime.RUNNER` take a runner's
+  client (`Kv_rest.v ~account_id ~namespace_id client`), whose settings
+  apply to every request, streams included.
 
 ### Services
 
