@@ -648,3 +648,11 @@ Delete a configured pool.
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Health = Pools_health
+(** Group [load-balancers.pools.health]. *)
+
+module References = Pools_references
+(** Group [load-balancers.pools.references]. *)

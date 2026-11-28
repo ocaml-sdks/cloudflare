@@ -872,3 +872,14 @@ val timeseries_groups :
    @param os Filters results by operating system.\n\n\
    @param tls_version Filters results by TLS version.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Http_summary
+(** Group [radar.http.summary]. *)
+
+module Timeseries_groups = Http_timeseries_groups
+(** Group [radar.http.timeseries-groups]. *)
+
+module Top = Http_top
+(** Group [radar.http.top]. *)

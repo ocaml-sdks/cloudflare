@@ -207,3 +207,8 @@ Get test details and aggregate performance metrics for an http test for a given 
 @param interval Time interval for aggregate time slots.
 
 @param colo Optionally filter result stats to a Cloudflare colo. Cannot be used in combination with deviceId param. *)
+
+(** {1 Subgroups} *)
+
+module Percentiles = Dex_test_results_http_percentiles
+(** Group [zero-trust.dex.test-results.http.percentiles]. *)

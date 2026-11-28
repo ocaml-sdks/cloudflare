@@ -3467,3 +3467,8 @@ let delete ~account_or_zone ~ruleset_version ~ruleset_id ~account_or_zone_id
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "dry_run" string_of_bool dry_run ])
     ~response:Cloudflare_runtime.Empty ()
+
+(** {1 Subgroups} *)
+
+module By_tag = Versions_by_tag
+(** Group [rulesets.versions.by-tag]. *)

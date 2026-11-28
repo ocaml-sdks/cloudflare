@@ -376,3 +376,11 @@ Deletes a dynamic route from an AI Gateway.
 {b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro. *)
+
+(** {1 Subgroups} *)
+
+module Deployments = Dynamic_routing_deployments
+(** Group [ai-gateway.dynamic-routing.deployments]. *)
+
+module Versions = Dynamic_routing_versions
+(** Group [ai-gateway.dynamic-routing.versions]. *)

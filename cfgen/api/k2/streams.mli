@@ -197,3 +197,8 @@ Delete a K2 stream in an account. Deleting a stream that does not exist also suc
 @param account_id Specifies the public ID of the account.
 
 @param stream_id Specifies the public ID of the K2 stream. *)
+
+(** {1 Subgroups} *)
+
+module Subscriptions = Streams_subscriptions
+(** Group [k2.streams.subscriptions]. *)

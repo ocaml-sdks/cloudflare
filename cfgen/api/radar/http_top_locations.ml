@@ -585,3 +585,29 @@ let get ?limit ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Bot_class = Http_top_locations_bot_class
+(** Group [radar.http.top.locations.bot-class]. *)
+
+module Browser_family = Http_top_locations_browser_family
+(** Group [radar.http.top.locations.browser-family]. *)
+
+module Device_type = Http_top_locations_device_type
+(** Group [radar.http.top.locations.device-type]. *)
+
+module Http_protocol = Http_top_locations_http_protocol
+(** Group [radar.http.top.locations.http-protocol]. *)
+
+module Http_version = Http_top_locations_http_version
+(** Group [radar.http.top.locations.http-version]. *)
+
+module Ip_version = Http_top_locations_ip_version
+(** Group [radar.http.top.locations.ip-version]. *)
+
+module Os = Http_top_locations_os
+(** Group [radar.http.top.locations.os]. *)
+
+module Tls_version = Http_top_locations_tls_version
+(** Group [radar.http.top.locations.tls-version]. *)

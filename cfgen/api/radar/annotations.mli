@@ -487,3 +487,8 @@ Retrieves a single annotation by ID.
 @param id Annotation ID.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Outages = Annotations_outages
+(** Group [radar.annotations.outages]. *)

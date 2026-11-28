@@ -133,3 +133,8 @@ Removes a Zero Trust risk score integration, disconnecting the external risk sig
 {b Request:} [DELETE /accounts/{account_id}/zt_risk_scoring/integrations/{integration_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module References = Risk_scoring_integrations_references
+(** Group [zero-trust.risk-scoring.integrations.references]. *)

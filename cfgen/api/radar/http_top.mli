@@ -491,3 +491,11 @@ Retrieves the top user agents, aggregated in families, by HTTP requests.
 @param tls_version Filters results by TLS version.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Ases = Http_top_ases
+(** Group [radar.http.top.ases]. *)
+
+module Locations = Http_top_locations
+(** Group [radar.http.top.locations]. *)

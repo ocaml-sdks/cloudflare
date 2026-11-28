@@ -147,3 +147,11 @@ let delete ~account_id ~finetune_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Assets = Finetunes_assets
+(** Group [ai.finetunes.assets]. *)
+
+module Public = Finetunes_public
+(** Group [ai.finetunes.public]. *)

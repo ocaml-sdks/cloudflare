@@ -25,13 +25,6 @@ module Waf = struct
   module Overrides = Waf_overrides
   (** Group [firewall.waf.overrides]. *)
 
-  module Packages = struct
-    include Waf_packages
-
-    module Groups = Waf_packages_groups
-    (** Group [firewall.waf.packages.groups]. *)
-
-    module Rules = Waf_packages_rules
-    (** Group [firewall.waf.packages.rules]. *)
-  end
+  module Packages = Waf_packages
+  (** Group [firewall.waf.packages]. *)
 end

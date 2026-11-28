@@ -675,3 +675,13 @@ let rollback ~deployment_id ~project_name ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Deployment.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module History = struct
+  module Logs = Deployments_history_logs
+  (** Group [pages.deployments.history.logs]. *)
+end
+
+module Tails = Deployments_tails
+(** Group [pages.deployments.tails]. *)

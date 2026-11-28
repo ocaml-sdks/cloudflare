@@ -201,3 +201,8 @@ let delete ~account_id ~app_id ~meeting_id ~participant_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id participant_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Tokens = Kit_meetings_participants_tokens
+(** Group [realtime.kit.meetings.participants.tokens]. *)

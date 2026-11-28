@@ -212,3 +212,11 @@ Fetches a validator of any kind by ID.
 {b Request:} [GET /accounts/{account_id}/dlp/validators/{validator_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module Proximity_words = Dlp_validators_proximity_words
+(** Group [zero-trust.dlp.validators.proximity-words]. *)
+
+module Worker = Dlp_validators_worker
+(** Group [zero-trust.dlp.validators.worker]. *)

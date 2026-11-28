@@ -302,3 +302,8 @@ let delete ~domain_name ~project_name ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Validation = Domains_validation
+(** Group [pages.domains.validation]. *)

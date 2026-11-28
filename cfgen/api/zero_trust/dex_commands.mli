@@ -296,3 +296,14 @@ Initiate commands for up to 10 devices per account.
 {b Accepted API token permissions} (at least one required){b :} Cloudflare DEX Write.
 
 @param account_id Unique Cloudflare account ID. *)
+
+(** {1 Subgroups} *)
+
+module Eligible_devices = Dex_commands_eligible_devices
+(** Group [zero-trust.dex.commands.eligible-devices]. *)
+
+module Quota = Dex_commands_quota
+(** Group [zero-trust.dex.commands.quota]. *)
+
+module Results = Dex_commands_results
+(** Group [zero-trust.dex.commands.results]. *)

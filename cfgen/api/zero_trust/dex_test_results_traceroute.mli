@@ -186,3 +186,11 @@ Get test details and aggregate performance metrics for a traceroute test for a g
 @param interval Time interval for aggregate time slots.
 
 @param colo Optionally filter result stats to a Cloudflare colo. Cannot be used in combination with deviceId param. *)
+
+(** {1 Subgroups} *)
+
+module Network_path = Dex_test_results_traceroute_network_path
+(** Group [zero-trust.dex.test-results.traceroute.network-path]. *)
+
+module Percentiles = Dex_test_results_traceroute_percentiles
+(** Group [zero-trust.dex.test-results.traceroute.percentiles]. *)

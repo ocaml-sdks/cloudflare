@@ -278,3 +278,14 @@ Delete a particular address map owned by the account. An Address Map must be dis
 @param address_map_id Identifier of an Address Map.
 
 @param account_id Identifier of a Cloudflare account. *)
+
+(** {1 Subgroups} *)
+
+module Accounts = Address_maps_accounts
+(** Group [addressing.address-maps.accounts]. *)
+
+module Ips = Address_maps_ips
+(** Group [addressing.address-maps.ips]. *)
+
+module Zones = Address_maps_zones
+(** Group [addressing.address-maps.zones]. *)

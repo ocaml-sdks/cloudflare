@@ -235,3 +235,11 @@ Delete a configured monitor.
 {b Request:} [DELETE /user/load_balancers/monitors/{monitor_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write. *)
+
+(** {1 Subgroups} *)
+
+module Preview = Load_balancers_monitors_preview
+(** Group [user.load-balancers.monitors.preview]. *)
+
+module References = Load_balancers_monitors_references
+(** Group [user.load-balancers.monitors.references]. *)

@@ -383,3 +383,32 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?prefix
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Hijacks = struct
+  module Events = Bgp_hijacks_events
+  (** Group [radar.bgp.hijacks.events]. *)
+end
+
+module Ips = Bgp_ips
+(** Group [radar.bgp.ips]. *)
+
+module Leaks = struct
+  module Events = Bgp_leaks_events
+  (** Group [radar.bgp.leaks.events]. *)
+end
+
+module Routes = Bgp_routes
+(** Group [radar.bgp.routes]. *)
+
+module Rpki = struct
+  module Aspa = Bgp_rpki_aspa
+  (** Group [radar.bgp.rpki.aspa]. *)
+
+  module Roas = Bgp_rpki_roas
+  (** Group [radar.bgp.rpki.roas]. *)
+end
+
+module Top = Bgp_top
+(** Group [radar.bgp.top]. *)

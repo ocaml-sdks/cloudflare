@@ -305,3 +305,37 @@ let delete ~bucket_name ~account_id ?cf_r2_jurisdiction () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
+
+(** {1 Subgroups} *)
+
+module Cors = Buckets_cors
+(** Group [r2.buckets.cors]. *)
+
+module Domains = struct
+  module Custom = Buckets_domains_custom
+  (** Group [r2.buckets.domains.custom]. *)
+
+  module Managed = Buckets_domains_managed
+  (** Group [r2.buckets.domains.managed]. *)
+end
+
+module Event_notifications = Buckets_event_notifications
+(** Group [r2.buckets.event-notifications]. *)
+
+module Jobs = Buckets_jobs
+(** Group [r2.buckets.jobs]. *)
+
+module Lifecycle = Buckets_lifecycle
+(** Group [r2.buckets.lifecycle]. *)
+
+module Local_uploads = Buckets_local_uploads
+(** Group [r2.buckets.local-uploads]. *)
+
+module Locks = Buckets_locks
+(** Group [r2.buckets.locks]. *)
+
+module Metrics = Buckets_metrics
+(** Group [r2.buckets.metrics]. *)
+
+module Sippy = Buckets_sippy
+(** Group [r2.buckets.sippy]. *)

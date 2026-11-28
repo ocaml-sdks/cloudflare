@@ -250,3 +250,14 @@ Retrieves the top locations by AS112 DNS queries.
 @param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Dnssec = As112_top_locations_dnssec
+(** Group [radar.as112.top.locations.dnssec]. *)
+
+module Edns = As112_top_locations_edns
+(** Group [radar.as112.top.locations.edns]. *)
+
+module Ip_version = As112_top_locations_ip_version
+(** Group [radar.as112.top.locations.ip-version]. *)

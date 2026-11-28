@@ -183,3 +183,8 @@ Deletes a [worker] validator. Fails with [409] while any detection entry is stil
 {b Request:} [DELETE /accounts/{account_id}/dlp/validators/worker/{validator_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module Status = Dlp_validators_worker_status
+(** Group [zero-trust.dlp.validators.worker.status]. *)

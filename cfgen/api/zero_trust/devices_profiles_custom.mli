@@ -793,3 +793,14 @@ Deletes a device settings profile and fetches a list of the remaining profiles f
 {b Request:} [DELETE /accounts/{account_id}/devices/policy/{policy_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module Excludes = Devices_profiles_custom_excludes
+(** Group [zero-trust.devices.profiles.custom.excludes]. *)
+
+module Fallback_domains = Devices_profiles_custom_fallback_domains
+(** Group [zero-trust.devices.profiles.custom.fallback-domains]. *)
+
+module Includes = Devices_profiles_custom_includes
+(** Group [zero-trust.devices.profiles.custom.includes]. *)

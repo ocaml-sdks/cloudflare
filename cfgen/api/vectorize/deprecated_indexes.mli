@@ -244,3 +244,24 @@ Deletes the specified Vectorize Index.
 @deprecated
 
 @param account_id Identifier *)
+
+(** {1 Subgroups} *)
+
+module Delete_by : sig
+  module Ids = Deprecated_indexes_delete_by_ids
+  (** Group [vectorize.deprecated-indexes.delete-by.ids]. *)
+end
+
+module Get_by : sig
+  module Ids = Deprecated_indexes_get_by_ids
+  (** Group [vectorize.deprecated-indexes.get-by.ids]. *)
+end
+
+module Insert = Deprecated_indexes_insert
+(** Group [vectorize.deprecated-indexes.insert]. *)
+
+module Query = Deprecated_indexes_query
+(** Group [vectorize.deprecated-indexes.query]. *)
+
+module Upsert = Deprecated_indexes_upsert
+(** Group [vectorize.deprecated-indexes.upsert]. *)

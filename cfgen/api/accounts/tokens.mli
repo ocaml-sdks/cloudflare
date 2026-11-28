@@ -560,3 +560,8 @@ Roll the Account Owned API token secret.
 @param account_id Identifier
 
 @param token_id Token identifier tag. *)
+
+(** {1 Subgroups} *)
+
+module Permission_groups = Tokens_permission_groups
+(** Group [accounts.tokens.permission-groups]. *)

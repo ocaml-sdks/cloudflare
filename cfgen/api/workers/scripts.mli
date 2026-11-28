@@ -95,3 +95,8 @@ Search for Worker scripts in an account.
 @param page Current page.
 
 @param per_page Items per page. *)
+
+(** {1 Subgroups} *)
+
+module Schedules = Scripts_schedules
+(** Group [workers.scripts.schedules]. *)

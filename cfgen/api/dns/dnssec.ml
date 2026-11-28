@@ -183,3 +183,8 @@ let delete ~zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
     ()
+
+(** {1 Subgroups} *)
+
+module Zsks = Dnssec_zsks
+(** Group [dns.dnssec.zsks]. *)

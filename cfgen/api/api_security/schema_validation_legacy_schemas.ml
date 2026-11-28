@@ -199,3 +199,11 @@ let delete ~zone_id ~schema_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id schema_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Hosts = Schema_validation_legacy_schemas_hosts
+(** Group [api-security.schema-validation.legacy.schemas.hosts]. *)
+
+module Operations = Schema_validation_legacy_schemas_operations
+(** Group [api-security.schema-validation.legacy.schemas.operations]. *)

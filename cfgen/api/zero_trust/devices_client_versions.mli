@@ -81,3 +81,8 @@ Lists available WARP client versions for a specific target environment and relea
 @param page The page number to return.
 
 @param per_page The maximum number of versions to return per page. *)
+
+(** {1 Subgroups} *)
+
+module Target_environments = Devices_client_versions_target_environments
+(** Group [zero-trust.devices.client-versions.target-environments]. *)

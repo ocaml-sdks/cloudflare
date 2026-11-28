@@ -2511,3 +2511,19 @@ let delete ~account_or_zone ~identity_provider_id ~account_or_zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Federation_grants = Identity_providers_federation_grants
+(** Group [zero-trust.identity-providers.federation-grants]. *)
+
+module Saml_certificate_api = Identity_providers_saml_certificate
+(** Group [zero-trust.identity-providers.saml-certificate]. *)
+
+module Scim = struct
+  module Groups = Identity_providers_scim_groups
+  (** Group [zero-trust.identity-providers.scim.groups]. *)
+
+  module Users = Identity_providers_scim_users
+  (** Group [zero-trust.identity-providers.scim.users]. *)
+end

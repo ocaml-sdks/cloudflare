@@ -393,3 +393,8 @@ let get ~uuid ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Locations = Traffic_anomalies_locations
+(** Group [radar.traffic-anomalies.locations]. *)

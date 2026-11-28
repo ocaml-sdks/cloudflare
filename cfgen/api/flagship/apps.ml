@@ -133,3 +133,17 @@ let delete ~account_id ~app_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_app_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Definitions = Apps_definitions
+(** Group [flagship.apps.definitions]. *)
+
+module Evaluate = Apps_evaluate
+(** Group [flagship.apps.evaluate]. *)
+
+module Flags = Apps_flags
+(** Group [flagship.apps.flags]. *)
+
+module Ofrep = Apps_ofrep
+(** Group [flagship.apps.ofrep]. *)

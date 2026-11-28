@@ -343,3 +343,48 @@ val revoke :
    {b Accepted API token permissions} (at least one required){b :} Zero Trust \
    Write.\n\n\
    @deprecated"]
+
+(** {1 Subgroups} *)
+
+module Client_versions = Devices_client_versions
+(** Group [zero-trust.devices.client-versions]. *)
+
+module Deployment_groups = Devices_deployment_groups
+(** Group [zero-trust.devices.deployment-groups]. *)
+
+module Emergency_disconnect = Devices_emergency_disconnect
+(** Group [zero-trust.devices.emergency-disconnect]. *)
+
+module Ip_profiles = Devices_ip_profiles
+(** Group [zero-trust.devices.ip-profiles]. *)
+
+module Networks = Devices_networks
+(** Group [zero-trust.devices.networks]. *)
+
+module Override_codes = Devices_override_codes
+(** Group [zero-trust.devices.override-codes]. *)
+
+module Posture : sig
+  module Integrations = Devices_posture_integrations
+  (** Group [zero-trust.devices.posture.integrations]. *)
+
+  module Rules = Devices_posture_rules
+  (** Group [zero-trust.devices.posture.rules]. *)
+end
+
+module Profiles : sig
+  module Custom = Devices_profiles_custom
+  (** Group [zero-trust.devices.profiles.custom]. *)
+
+  module Default = Devices_profiles_default
+  (** Group [zero-trust.devices.profiles.default]. *)
+end
+
+module Registrations = Devices_registrations
+(** Group [zero-trust.devices.registrations]. *)
+
+module Settings = Devices_settings
+(** Group [zero-trust.devices.settings]. *)
+
+module V1 = Devices_v1
+(** Group [zero-trust.devices.v1]. *)

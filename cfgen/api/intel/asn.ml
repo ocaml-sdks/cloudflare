@@ -16,3 +16,8 @@ let get ~asn ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:0 Jsont.int))
     ()
+
+(** {1 Subgroups} *)
+
+module Subnets = Asn_subnets
+(** Group [intel.asn.subnets]. *)

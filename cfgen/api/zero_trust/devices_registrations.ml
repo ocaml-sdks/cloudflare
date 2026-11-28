@@ -355,3 +355,8 @@ let delete ~registration_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Override_codes = Devices_registrations_override_codes
+(** Group [zero-trust.devices.registrations.override-codes]. *)

@@ -344,3 +344,8 @@ Retrieves time series data for the announced IP space count, represented as the 
 @param include_delay Includes data delay meta information.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Top = Bgp_ips_top
+(** Group [radar.bgp.ips.top]. *)

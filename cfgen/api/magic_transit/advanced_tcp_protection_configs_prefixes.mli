@@ -160,3 +160,8 @@ Delete the prefix for an account given a UUID.
 @param account_id The ID of the account.
 
 @param prefix_id The UUID of the prefix to delete. *)
+
+(** {1 Subgroups} *)
+
+module Bulk = Advanced_tcp_protection_configs_prefixes_bulk
+(** Group [magic-transit.advanced-tcp-protection.configs.prefixes.bulk]. *)

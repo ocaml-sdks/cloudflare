@@ -1226,3 +1226,8 @@ let update ~zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Zaraz_config_return.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Configs = History_configs
+(** Group [zaraz.history.configs]. *)

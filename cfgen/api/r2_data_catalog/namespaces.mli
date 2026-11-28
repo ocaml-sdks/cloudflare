@@ -88,3 +88,8 @@ val list :
    to true to receive the namespace_uuids array.\n\n\
    @param return_details Whether to include additional metadata (timestamps). \
    When true, response includes created_at and updated_at arrays."]
+
+(** {1 Subgroups} *)
+
+module Tables = Namespaces_tables
+(** Group [r2-data-catalog.namespaces.tables]. *)

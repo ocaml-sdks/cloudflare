@@ -148,3 +148,8 @@ let delete ~account_id ~prefix_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id prefix_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Bulk = Advanced_tcp_protection_configs_prefixes_bulk
+(** Group [magic-transit.advanced-tcp-protection.configs.prefixes.bulk]. *)

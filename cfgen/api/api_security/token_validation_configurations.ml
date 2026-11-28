@@ -560,3 +560,8 @@ let delete ~zone_id ~config_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Credentials_api = Token_validation_configurations_credentials
+(** Group [api-security.token-validation.configurations.credentials]. *)

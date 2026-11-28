@@ -295,3 +295,11 @@ Downloads a receipt as a PDF document.
 @param receipt_id Receipt identifier.
 
 @param doctype The document type to generate. *)
+
+(** {1 Subgroups} *)
+
+module History = Billing_history
+(** Group [accounts.billing.history]. *)
+
+module Payment_methods = Billing_payment_methods
+(** Group [accounts.billing.payment-methods]. *)

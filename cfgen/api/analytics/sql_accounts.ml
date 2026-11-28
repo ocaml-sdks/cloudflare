@@ -329,3 +329,8 @@ let post ~account_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Introspection = Sql_accounts_introspection
+(** Group [analytics.sql.accounts.introspection]. *)

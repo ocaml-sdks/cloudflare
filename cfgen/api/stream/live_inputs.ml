@@ -606,3 +606,8 @@ let rotate_keys ~live_input_identifier ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Live_input.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Outputs = Live_inputs_outputs
+(** Group [stream.live-inputs.outputs]. *)

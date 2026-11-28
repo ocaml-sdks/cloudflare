@@ -309,3 +309,11 @@ Disables sending on a subdomain and removes its DNS records. If routing is still
 @param subdomain_id Sending subdomain identifier.
 
 @param zone_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Dns = Subdomains_dns
+(** Group [email-sending.subdomains.dns]. *)
+
+module Reputation = Subdomains_reputation
+(** Group [email-sending.subdomains.reputation]. *)

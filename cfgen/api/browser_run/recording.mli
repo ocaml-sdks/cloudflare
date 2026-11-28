@@ -45,3 +45,8 @@ Returns the recording data for a given session as a dictionary of events per tar
 @param account_id Account ID.
 
 @param session_id Session ID. *)
+
+(** {1 Subgroups} *)
+
+module Network = Recording_network
+(** Group [browser-run.recording.network]. *)

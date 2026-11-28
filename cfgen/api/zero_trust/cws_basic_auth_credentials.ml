@@ -150,3 +150,8 @@ let delete ~account_id ~credential_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Deleted_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Secrets = Cws_basic_auth_credentials_secrets
+(** Group [zero-trust.cws.basic-auth-credentials.secrets]. *)

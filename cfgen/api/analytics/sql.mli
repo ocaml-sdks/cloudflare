@@ -96,3 +96,8 @@ Executes a SQL query against the analytics datasets available to the caller. SQL
 {b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
 
 @param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
+
+(** {1 Subgroups} *)
+
+module Accounts = Sql_accounts
+(** Group [analytics.sql.accounts]. *)

@@ -517,3 +517,8 @@ Rotates the credentials for a live input without changing its identifier. Old cr
 @param live_input_identifier A unique identifier for a live input.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Outputs = Live_inputs_outputs
+(** Group [stream.live-inputs.outputs]. *)

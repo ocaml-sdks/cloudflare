@@ -20,12 +20,8 @@ end
 module History = History
 (** Group [alerting.history]. *)
 
-module Policies = struct
-  include Policies
-
-  module Email = Policies_email
-  (** Group [alerting.policies.email]. *)
-end
+module Policies = Policies
+(** Group [alerting.policies]. *)
 
 module Silences = Silences
 (** Group [alerting.silences]. *)

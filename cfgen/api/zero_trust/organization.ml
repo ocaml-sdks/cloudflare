@@ -938,3 +938,11 @@ let edit ~account_or_zone ~account_or_zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Organizations.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Doh = Organization_doh
+(** Group [zero-trust.organization.doh]. *)
+
+module Trust_settings = Organization_trust_settings
+(** Group [zero-trust.organization.trust-settings]. *)

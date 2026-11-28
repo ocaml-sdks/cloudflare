@@ -151,3 +151,8 @@ Delete the region configuration for a specific Regional Hostname.
 @param zone_id Identifier.
 
 @param hostname DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g [*.example.com] *)
+
+(** {1 Subgroups} *)
+
+module Regions = Regional_hostnames_regions
+(** Group [addressing.regional-hostnames.regions]. *)

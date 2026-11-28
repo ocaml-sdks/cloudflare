@@ -72,3 +72,11 @@ let records ~subscription_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Records_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Batches = Data_consume_batches
+(** Group [k2.data.consume.batches]. *)
+
+module Subscriptions = Data_consume_subscriptions
+(** Group [k2.data.consume.subscriptions]. *)

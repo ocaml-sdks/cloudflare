@@ -979,3 +979,8 @@ Update the severity of a Finding. This will update the [severity_override] field
 @param account_id Cloudflare account ID for the user making the request.
 
 @param finding_id The [id] of a finding, as returned in each item of the List posture findings response. It is a base64-encoded identifier. *)
+
+(** {1 Subgroups} *)
+
+module Instances = Casb_findings_instances
+(** Group [zero-trust.casb.findings.instances]. *)

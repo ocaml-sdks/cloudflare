@@ -6,9 +6,5 @@
 module Account_assets = Account_assets
 (** Group [custom-pages.account-assets]. *)
 
-module Account_custom_pages = struct
-  include Account_custom_pages
-
-  module Preview_tokens = Account_custom_pages_preview_tokens
-  (** Group [custom-pages.account-custom-pages.preview-tokens]. *)
-end
+module Account_custom_pages = Account_custom_pages
+(** Group [custom-pages.account-custom-pages]. *)

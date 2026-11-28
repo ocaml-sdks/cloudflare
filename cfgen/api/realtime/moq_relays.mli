@@ -267,3 +267,8 @@ Soft-deletes a MoQ relay. The relay ID goes in the URL path — [DELETE /account
 @param account_id Cloudflare account identifier.
 
 @param relay_id Relay unique identifier (32 hex characters). *)
+
+(** {1 Subgroups} *)
+
+module Tokens = Moq_relays_tokens
+(** Group [realtime.moq.relays.tokens]. *)

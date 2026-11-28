@@ -1464,3 +1464,14 @@ let delete ~account_id ~entry_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Custom = Dlp_entries_custom
+(** Group [zero-trust.dlp.entries.custom]. *)
+
+module Integration = Dlp_entries_integration
+(** Group [zero-trust.dlp.entries.integration]. *)
+
+module Predefined = Dlp_entries_predefined
+(** Group [zero-trust.dlp.entries.predefined]. *)

@@ -114,3 +114,8 @@ let update ~identifier ~zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Content_list_details.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Entries = Hostnames_ipfs_universal_paths_content_lists_entries
+(** Group [web3.hostnames.ipfs-universal-paths.content-lists.entries]. *)

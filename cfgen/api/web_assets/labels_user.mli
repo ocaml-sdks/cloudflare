@@ -236,3 +236,8 @@ Deletes a user-defined label and removes its associations with web and API opera
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway.
 
 @param name The label name *)
+
+(** {1 Subgroups} *)
+
+module Operations = Labels_user_operations
+(** Group [web-assets.labels.user.operations]. *)

@@ -47,3 +47,11 @@ Lists the target industries referenced by events in the datasets given by [datas
 @param account_id Account ID.
 
 @param dataset_ids Array of dataset IDs to query target industries from. If not provided, uses the default dataset. *)
+
+(** {1 Subgroups} *)
+
+module Catalog = Threat_intel_events_target_industries_catalog
+(** Group [cloudforce-one.threat-intel.events.target-industries.catalog]. *)
+
+module Legacy = Threat_intel_events_target_industries_legacy
+(** Group [cloudforce-one.threat-intel.events.target-industries.legacy]. *)

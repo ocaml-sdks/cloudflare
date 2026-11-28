@@ -381,3 +381,8 @@ let edit ~account_or_zone ~account_or_zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Account_settings.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Nameserver_sets = Settings_account_nameserver_sets
+(** Group [dns.settings.account.nameserver-sets]. *)

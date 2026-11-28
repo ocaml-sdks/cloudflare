@@ -9,32 +9,11 @@ module Colo = Colo
 module Dashboard = Dashboard
 (** Group [analytics.dashboard]. *)
 
-module Latency = struct
-  include Latency
+module Latency = Latency
+(** Group [analytics.latency]. *)
 
-  module Colos = Latency_colos
-  (** Group [analytics.latency.colos]. *)
-end
+module Query = Query
+(** Group [analytics.query]. *)
 
-module Query = struct
-  include Query
-
-  module Data_security = struct
-    module Content_findings = Query_data_security_content_findings
-    (** Group [analytics.query.data-security.content-findings]. *)
-
-    module Findings = Query_data_security_findings
-    (** Group [analytics.query.data-security.findings]. *)
-  end
-end
-
-module Sql = struct
-  include Sql
-
-  module Accounts = struct
-    include Sql_accounts
-
-    module Introspection = Sql_accounts_introspection
-    (** Group [analytics.sql.accounts.introspection]. *)
-  end
-end
+module Sql = Sql
+(** Group [analytics.sql]. *)

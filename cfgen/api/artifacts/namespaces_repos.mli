@@ -289,3 +289,26 @@ Imports an HTTPS Git repository into an Artifacts repository.
 @param namespace Artifacts namespace name.
 
 @param name Repository name. *)
+
+(** {1 Subgroups} *)
+
+module Blobs = Namespaces_repos_blobs
+(** Group [artifacts.namespaces.repos.blobs]. *)
+
+module Commits = Namespaces_repos_commits
+(** Group [artifacts.namespaces.repos.commits]. *)
+
+module Files = Namespaces_repos_files
+(** Group [artifacts.namespaces.repos.files]. *)
+
+module Logs = Namespaces_repos_logs
+(** Group [artifacts.namespaces.repos.logs]. *)
+
+module Raw = Namespaces_repos_raw
+(** Group [artifacts.namespaces.repos.raw]. *)
+
+module Tokens = Namespaces_repos_tokens
+(** Group [artifacts.namespaces.repos.tokens]. *)
+
+module Trees = Namespaces_repos_trees
+(** Group [artifacts.namespaces.repos.trees]. *)

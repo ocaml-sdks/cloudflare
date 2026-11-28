@@ -304,3 +304,8 @@ let query ~account_id ~id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Query_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Objects = Namespaces_objects
+(** Group [durable-objects.namespaces.objects]. *)

@@ -264,3 +264,11 @@ Delete a configured monitor.
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Previews = Monitors_previews
+(** Group [load-balancers.monitors.previews]. *)
+
+module References = Monitors_references
+(** Group [load-balancers.monitors.references]. *)

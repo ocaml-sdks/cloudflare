@@ -913,3 +913,25 @@ Delete a script from a Workers for Platforms dispatch namespace. This call has n
 @param script_name Name of the script.
 
 @param force If true, delete the script even when other Workers still reference it. Service bindings in those Workers may be left broken. Durable Object namespaces implemented by the deleted script are deleted even if other Workers reference them. *)
+
+(** {1 Subgroups} *)
+
+module Assets : sig
+  module Upload = Dispatch_namespaces_scripts_assets_upload
+  (** Group [workers-for-platforms.dispatch-namespaces.scripts.assets.upload]. *)
+end
+
+module Bindings = Dispatch_namespaces_scripts_bindings
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.bindings]. *)
+
+module Content = Dispatch_namespaces_scripts_content
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.content]. *)
+
+module Secrets = Dispatch_namespaces_scripts_secrets
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.secrets]. *)
+
+module Settings = Dispatch_namespaces_scripts_settings
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.settings]. *)
+
+module Tags = Dispatch_namespaces_scripts_tags
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.tags]. *)

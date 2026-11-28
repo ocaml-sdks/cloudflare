@@ -184,7 +184,7 @@ module State : sig
 
       Sockets accepted here keep their connection while the object is
       evicted from memory; their events go to the [websocket_*] handlers
-      of {!instance} (of a new instance, if the object was evicted). Keep
+      of {!val-instance} (of a new instance, if the object was evicted). Keep
       per-connection state in the socket's attachment
       ([Cloudflare_worker.Websocket.set_attachment]). *)
 

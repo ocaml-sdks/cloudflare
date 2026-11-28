@@ -610,3 +610,11 @@ Test a structured email rule against sample email JSON.
 @param account_id Cloudflare account ID.
 
 @param id The unique identifier for the rule. *)
+
+(** {1 Subgroups} *)
+
+module Approvals = Rules_email_approvals
+(** Group [cloudforce-one.rules.email.approvals]. *)
+
+module Schema = Rules_email_schema
+(** Group [cloudforce-one.rules.email.schema]. *)

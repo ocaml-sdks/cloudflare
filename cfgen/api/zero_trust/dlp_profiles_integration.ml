@@ -19,3 +19,8 @@ let delete ~account_id ~profile_id ?recursive () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module References = Dlp_profiles_integration_references
+(** Group [zero-trust.dlp.profiles.integration.references]. *)

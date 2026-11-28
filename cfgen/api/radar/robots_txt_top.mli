@@ -243,3 +243,8 @@ Retrieves the top domain categories by the number of robots.txt files parsed.
 @param date Filters results by the specified array of dates.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module User_agents = Robots_txt_top_user_agents
+(** Group [radar.robots-txt.top.user-agents]. *)

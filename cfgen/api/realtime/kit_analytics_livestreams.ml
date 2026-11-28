@@ -21,3 +21,8 @@ let get ~account_id ~app_id ?start_time ?end_time ?filters () =
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Daily = Kit_analytics_livestreams_daily
+(** Group [realtime.kit.analytics.livestreams.daily]. *)

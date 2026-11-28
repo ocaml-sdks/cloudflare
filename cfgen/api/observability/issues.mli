@@ -693,3 +693,8 @@ List the retained error occurrences grouped into an issue, newest first.
 @param issue_id Issue ID returned by the issues API.
 
 @param cursor Opaque cursor returned in result_info.cursors.after. *)
+
+(** {1 Subgroups} *)
+
+module Automations = Issues_automations
+(** Group [observability.issues.automations]. *)

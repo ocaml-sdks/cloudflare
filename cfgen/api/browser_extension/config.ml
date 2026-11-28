@@ -121,3 +121,10 @@ let delete ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Logs = struct
+  module Extension_events = Config_logs_extension_events
+  (** Group [browser-extension.config.logs.extension-events]. *)
+end

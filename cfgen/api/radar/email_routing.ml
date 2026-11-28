@@ -624,3 +624,11 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_groups_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Summary = Email_routing_summary
+(** Group [radar.email.routing.summary]. *)
+
+module Timeseries_groups = Email_routing_timeseries_groups
+(** Group [radar.email.routing.timeseries-groups]. *)

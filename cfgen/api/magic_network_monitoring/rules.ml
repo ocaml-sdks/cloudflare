@@ -362,3 +362,11 @@ let delete ~rule_id ~account_id () =
          (Cloudflare_runtime.result_jsont ~zero:None
             (Jsont.option Mnm_rule.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Advertisements = Rules_advertisements
+(** Group [magic-network-monitoring.rules.advertisements]. *)
+
+module Bulk = Rules_bulk
+(** Group [magic-network-monitoring.rules.bulk]. *)

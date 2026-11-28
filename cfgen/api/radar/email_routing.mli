@@ -498,3 +498,11 @@ val timeseries_groups :
    high-cardinality dimensions; otherwise the request is rejected. Minimum \
    value is 2.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Email_routing_summary
+(** Group [radar.email.routing.summary]. *)
+
+module Timeseries_groups = Email_routing_timeseries_groups
+(** Group [radar.email.routing.timeseries-groups]. *)

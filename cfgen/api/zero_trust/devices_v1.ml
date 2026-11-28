@@ -402,3 +402,8 @@ let get ~device_id ~account_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Device.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Settings = Devices_v1_settings
+(** Group [zero-trust.devices.v1.settings]. *)

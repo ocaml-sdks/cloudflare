@@ -385,3 +385,11 @@ let get_receipt_pdf ~account_id ~receipt_id ?doctype () =
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "doctype" Stdlib.Fun.id doctype ])
     ~response:Cloudflare_runtime.Text ()
+
+(** {1 Subgroups} *)
+
+module History = Billing_history
+(** Group [accounts.billing.history]. *)
+
+module Payment_methods = Billing_payment_methods
+(** Group [accounts.billing.payment-methods]. *)

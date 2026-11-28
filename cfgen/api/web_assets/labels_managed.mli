@@ -72,3 +72,8 @@ Returns a managed label and the web and API operations associated with it.
 @param name The label name
 
 @param with_mapped_resource_counts Include [mapped_resources] for each label *)
+
+(** {1 Subgroups} *)
+
+module Operations = Labels_managed_operations
+(** Group [web-assets.labels.managed.operations]. *)

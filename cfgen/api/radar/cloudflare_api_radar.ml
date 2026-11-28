@@ -7,24 +7,11 @@ module Agent_readiness = Agent_readiness
 (** Group [radar.agent-readiness]. *)
 
 module Ai = struct
-  module Bots = struct
-    include Ai_bots
+  module Bots = Ai_bots
+  (** Group [radar.ai.bots]. *)
 
-    module Summary = Ai_bots_summary
-    (** Group [radar.ai.bots.summary]. *)
-  end
-
-  module Inference = struct
-    include Ai_inference
-
-    module Summary = Ai_inference_summary
-    (** Group [radar.ai.inference.summary]. *)
-
-    module Timeseries_groups = struct
-      module Summary = Ai_inference_timeseries_groups_summary
-      (** Group [radar.ai.inference.timeseries-groups.summary]. *)
-    end
-  end
+  module Inference = Ai_inference
+  (** Group [radar.ai.inference]. *)
 
   module Markdown_for_agents = Ai_markdown_for_agents
   (** Group [radar.ai.markdown-for-agents]. *)
@@ -33,191 +20,41 @@ module Ai = struct
   (** Group [radar.ai.timeseries-groups]. *)
 end
 
-module Annotations = struct
-  include Annotations
+module Annotations = Annotations
+(** Group [radar.annotations]. *)
 
-  module Outages = Annotations_outages
-  (** Group [radar.annotations.outages]. *)
-end
-
-module As112 = struct
-  include As112
-
-  module Summary = As112_summary
-  (** Group [radar.as112.summary]. *)
-
-  module Timeseries_groups = As112_timeseries_groups
-  (** Group [radar.as112.timeseries-groups]. *)
-
-  module Top = struct
-    module Locations = struct
-      include As112_top_locations
-
-      module Dnssec = As112_top_locations_dnssec
-      (** Group [radar.as112.top.locations.dnssec]. *)
-
-      module Edns = As112_top_locations_edns
-      (** Group [radar.as112.top.locations.edns]. *)
-
-      module Ip_version = As112_top_locations_ip_version
-      (** Group [radar.as112.top.locations.ip-version]. *)
-    end
-  end
-end
+module As112 = As112
+(** Group [radar.as112]. *)
 
 module Attacks = struct
-  module Layer3 = struct
-    include Attacks_layer3
+  module Layer3 = Attacks_layer3
+  (** Group [radar.attacks.layer3]. *)
 
-    module Summary = Attacks_layer3_summary
-    (** Group [radar.attacks.layer3.summary]. *)
-
-    module Timeseries_groups = Attacks_layer3_timeseries_groups
-    (** Group [radar.attacks.layer3.timeseries-groups]. *)
-
-    module Top = struct
-      include Attacks_layer3_top
-
-      module Locations = Attacks_layer3_top_locations
-      (** Group [radar.attacks.layer3.top.locations]. *)
-    end
-  end
-
-  module Layer7 = struct
-    include Attacks_layer7
-
-    module Summary = Attacks_layer7_summary
-    (** Group [radar.attacks.layer7.summary]. *)
-
-    module Timeseries_groups = Attacks_layer7_timeseries_groups
-    (** Group [radar.attacks.layer7.timeseries-groups]. *)
-
-    module Top = struct
-      include Attacks_layer7_top
-
-      module Ases = Attacks_layer7_top_ases
-      (** Group [radar.attacks.layer7.top.ases]. *)
-
-      module Locations = Attacks_layer7_top_locations
-      (** Group [radar.attacks.layer7.top.locations]. *)
-    end
-  end
+  module Layer7 = Attacks_layer7
+  (** Group [radar.attacks.layer7]. *)
 end
 
-module Bgp = struct
-  include Bgp
+module Bgp = Bgp
+(** Group [radar.bgp]. *)
 
-  module Hijacks = struct
-    module Events = Bgp_hijacks_events
-    (** Group [radar.bgp.hijacks.events]. *)
-  end
+module Bots = Bots
+(** Group [radar.bots]. *)
 
-  module Ips = struct
-    include Bgp_ips
-
-    module Top = Bgp_ips_top
-    (** Group [radar.bgp.ips.top]. *)
-  end
-
-  module Leaks = struct
-    module Events = Bgp_leaks_events
-    (** Group [radar.bgp.leaks.events]. *)
-  end
-
-  module Routes = struct
-    include Bgp_routes
-
-    module Paths = Bgp_routes_paths
-    (** Group [radar.bgp.routes.paths]. *)
-
-    module Upstreams = Bgp_routes_upstreams
-    (** Group [radar.bgp.routes.upstreams]. *)
-  end
-
-  module Rpki = struct
-    module Aspa = Bgp_rpki_aspa
-    (** Group [radar.bgp.rpki.aspa]. *)
-
-    module Roas = Bgp_rpki_roas
-    (** Group [radar.bgp.rpki.roas]. *)
-  end
-
-  module Top = struct
-    include Bgp_top
-
-    module Ases = Bgp_top_ases
-    (** Group [radar.bgp.top.ases]. *)
-  end
-end
-
-module Bots = struct
-  include Bots
-
-  module Crawlers = Bots_crawlers
-  (** Group [radar.bots.crawlers]. *)
-end
-
-module Ct = struct
-  include Ct
-
-  module Authorities = Ct_authorities
-  (** Group [radar.ct.authorities]. *)
-
-  module Logs = Ct_logs
-  (** Group [radar.ct.logs]. *)
-end
+module Ct = Ct
+(** Group [radar.ct]. *)
 
 module Datasets = Datasets
 (** Group [radar.datasets]. *)
 
-module Dns = struct
-  include Dns
-
-  module Summary = Dns_summary
-  (** Group [radar.dns.summary]. *)
-
-  module Timeseries_groups = Dns_timeseries_groups
-  (** Group [radar.dns.timeseries-groups]. *)
-
-  module Top = Dns_top
-  (** Group [radar.dns.top]. *)
-end
+module Dns = Dns
+(** Group [radar.dns]. *)
 
 module Email = struct
-  module Routing = struct
-    include Email_routing
+  module Routing = Email_routing
+  (** Group [radar.email.routing]. *)
 
-    module Summary = Email_routing_summary
-    (** Group [radar.email.routing.summary]. *)
-
-    module Timeseries_groups = Email_routing_timeseries_groups
-    (** Group [radar.email.routing.timeseries-groups]. *)
-  end
-
-  module Security = struct
-    include Email_security
-
-    module Summary = Email_security_summary
-    (** Group [radar.email.security.summary]. *)
-
-    module Timeseries_groups = Email_security_timeseries_groups
-    (** Group [radar.email.security.timeseries-groups]. *)
-
-    module Top = struct
-      module Tlds = struct
-        include Email_security_top_tlds
-
-        module Malicious = Email_security_top_tlds_malicious
-        (** Group [radar.email.security.top.tlds.malicious]. *)
-
-        module Spam = Email_security_top_tlds_spam
-        (** Group [radar.email.security.top.tlds.spam]. *)
-
-        module Spoof = Email_security_top_tlds_spoof
-        (** Group [radar.email.security.top.tlds.spoof]. *)
-      end
-    end
-  end
+  module Security = Email_security
+  (** Group [radar.email.security]. *)
 end
 
 module Entities = struct
@@ -234,92 +71,14 @@ end
 module Geolocations = Geolocations
 (** Group [radar.geolocations]. *)
 
-module Http = struct
-  include Http
+module Http = Http
+(** Group [radar.http]. *)
 
-  module Summary = Http_summary
-  (** Group [radar.http.summary]. *)
+module Leaked_credentials = Leaked_credentials
+(** Group [radar.leaked-credentials]. *)
 
-  module Timeseries_groups = Http_timeseries_groups
-  (** Group [radar.http.timeseries-groups]. *)
-
-  module Top = struct
-    include Http_top
-
-    module Ases = struct
-      include Http_top_ases
-
-      module Bot_class = Http_top_ases_bot_class
-      (** Group [radar.http.top.ases.bot-class]. *)
-
-      module Browser_family = Http_top_ases_browser_family
-      (** Group [radar.http.top.ases.browser-family]. *)
-
-      module Device_type = Http_top_ases_device_type
-      (** Group [radar.http.top.ases.device-type]. *)
-
-      module Http_protocol = Http_top_ases_http_protocol
-      (** Group [radar.http.top.ases.http-protocol]. *)
-
-      module Http_version = Http_top_ases_http_version
-      (** Group [radar.http.top.ases.http-version]. *)
-
-      module Ip_version = Http_top_ases_ip_version
-      (** Group [radar.http.top.ases.ip-version]. *)
-
-      module Os = Http_top_ases_os
-      (** Group [radar.http.top.ases.os]. *)
-
-      module Tls_version = Http_top_ases_tls_version
-      (** Group [radar.http.top.ases.tls-version]. *)
-    end
-
-    module Locations = struct
-      include Http_top_locations
-
-      module Bot_class = Http_top_locations_bot_class
-      (** Group [radar.http.top.locations.bot-class]. *)
-
-      module Browser_family = Http_top_locations_browser_family
-      (** Group [radar.http.top.locations.browser-family]. *)
-
-      module Device_type = Http_top_locations_device_type
-      (** Group [radar.http.top.locations.device-type]. *)
-
-      module Http_protocol = Http_top_locations_http_protocol
-      (** Group [radar.http.top.locations.http-protocol]. *)
-
-      module Http_version = Http_top_locations_http_version
-      (** Group [radar.http.top.locations.http-version]. *)
-
-      module Ip_version = Http_top_locations_ip_version
-      (** Group [radar.http.top.locations.ip-version]. *)
-
-      module Os = Http_top_locations_os
-      (** Group [radar.http.top.locations.os]. *)
-
-      module Tls_version = Http_top_locations_tls_version
-      (** Group [radar.http.top.locations.tls-version]. *)
-    end
-  end
-end
-
-module Leaked_credentials = struct
-  include Leaked_credentials
-
-  module Summary = Leaked_credentials_summary
-  (** Group [radar.leaked-credentials.summary]. *)
-
-  module Timeseries_groups = Leaked_credentials_timeseries_groups
-  (** Group [radar.leaked-credentials.timeseries-groups]. *)
-end
-
-module Netflows = struct
-  include Netflows
-
-  module Top = Netflows_top
-  (** Group [radar.netflows.top]. *)
-end
+module Netflows = Netflows
+(** Group [radar.netflows]. *)
 
 module Origins = Origins
 (** Group [radar.origins]. *)
@@ -336,31 +95,16 @@ module Quality = struct
   module Iqi = Quality_iqi
   (** Group [radar.quality.iqi]. *)
 
-  module Speed = struct
-    include Quality_speed
-
-    module Top = Quality_speed_top
-    (** Group [radar.quality.speed.top]. *)
-  end
+  module Speed = Quality_speed
+  (** Group [radar.quality.speed]. *)
 end
 
-module Ranking = struct
-  include Ranking
-
-  module Domain = Ranking_domain
-  (** Group [radar.ranking.domain]. *)
-
-  module Internet_services = Ranking_internet_services
-  (** Group [radar.ranking.internet-services]. *)
-end
+module Ranking = Ranking
+(** Group [radar.ranking]. *)
 
 module Robots_txt = struct
-  module Top = struct
-    include Robots_txt_top
-
-    module User_agents = Robots_txt_top_user_agents
-    (** Group [radar.robots-txt.top.user-agents]. *)
-  end
+  module Top = Robots_txt_top
+  (** Group [radar.robots-txt.top]. *)
 end
 
 module Search = Search
@@ -369,19 +113,11 @@ module Search = Search
 module Tcp_resets_timeouts = Tcp_resets_timeouts
 (** Group [radar.tcp-resets-timeouts]. *)
 
-module Tlds = struct
-  include Tlds
+module Tlds = Tlds
+(** Group [radar.tlds]. *)
 
-  module Performance = Tlds_performance
-  (** Group [radar.tlds.performance]. *)
-end
-
-module Traffic_anomalies = struct
-  include Traffic_anomalies
-
-  module Locations = Traffic_anomalies_locations
-  (** Group [radar.traffic-anomalies.locations]. *)
-end
+module Traffic_anomalies = Traffic_anomalies
+(** Group [radar.traffic-anomalies]. *)
 
 module Verified_bots = struct
   module Top = Verified_bots_top

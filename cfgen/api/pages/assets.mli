@@ -57,3 +57,8 @@ Upload one or more files to the Pages asset store. Each file is identified by it
 Authenticate with the JWT obtained from the upload-token endpoint: GET /accounts/\{account_id\}/pages/projects/\{project_name\}/upload-token
 
 {b Request:} [POST /pages/assets/upload] *)
+
+(** {1 Subgroups} *)
+
+module Hashes = Assets_hashes
+(** Group [pages.assets.hashes]. *)

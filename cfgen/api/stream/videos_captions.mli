@@ -68,3 +68,8 @@ Lists the available captions or subtitles for a specific video.
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Language = Videos_captions_language
+(** Group [stream.videos.captions.language]. *)

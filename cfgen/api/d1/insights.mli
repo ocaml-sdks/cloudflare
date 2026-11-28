@@ -366,3 +366,8 @@ Recommendations are only generated and returned while [ai_enabled] is true in th
 @param limit Maximum number of recommendations to return in a page.
 
 @param cursor [result_info.next_cursor] from the previous page. Pass the same [database_id] values as that request, or the request will fail. *)
+
+(** {1 Subgroups} *)
+
+module Settings = Insights_settings
+(** Group [d1.insights.settings]. *)

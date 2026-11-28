@@ -586,3 +586,14 @@ Updates a meeting in an App for the given meeting ID.
 @param meeting_id ID of the meeting. Fetch the meeting ID using the create a meeting API.
 
 @param body Update meeting body *)
+
+(** {1 Subgroups} *)
+
+module Active = Kit_meetings_active
+(** Group [realtime.kit.meetings.active]. *)
+
+module Livestream = Kit_meetings_livestream
+(** Group [realtime.kit.meetings.livestream]. *)
+
+module Participants = Kit_meetings_participants
+(** Group [realtime.kit.meetings.participants]. *)

@@ -261,3 +261,16 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 @deprecated
 
 @param account_id Account ID. *)
+
+(** {1 Subgroups} *)
+
+module Get : sig
+  module Urlscanner = Scan_get_urlscanner
+  (** Group [url-scanner.scan.get.urlscanner]. *)
+end
+
+module Har = Scan_har
+(** Group [url-scanner.scan.har]. *)
+
+module Screenshot = Scan_screenshot
+(** Group [url-scanner.scan.screenshot]. *)

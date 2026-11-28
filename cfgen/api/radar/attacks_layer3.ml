@@ -729,3 +729,14 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_groups_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Summary = Attacks_layer3_summary
+(** Group [radar.attacks.layer3.summary]. *)
+
+module Timeseries_groups = Attacks_layer3_timeseries_groups
+(** Group [radar.attacks.layer3.timeseries-groups]. *)
+
+module Top = Attacks_layer3_top
+(** Group [radar.attacks.layer3.top]. *)

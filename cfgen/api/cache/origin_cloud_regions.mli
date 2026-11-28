@@ -537,3 +537,8 @@ Removes the cloud region mapping for a single origin IP address. The IP path par
 @param zone_id Identifier.
 
 @param origin_ip Origin IP address whose mapping should be deleted. *)
+
+(** {1 Subgroups} *)
+
+module Regions = Origin_cloud_regions_regions
+(** Group [cache.origin-cloud-regions.regions]. *)

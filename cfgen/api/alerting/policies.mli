@@ -593,3 +593,8 @@ Send a test notification for a policy to verify delivery mechanisms are working 
 @param policy_id The unique identifier of a notification policy
 
 @param body Optional configuration for the test notification. When omitted, a default INFO-severity test alert is sent. *)
+
+(** {1 Subgroups} *)
+
+module Email = Policies_email
+(** Group [alerting.policies.email]. *)

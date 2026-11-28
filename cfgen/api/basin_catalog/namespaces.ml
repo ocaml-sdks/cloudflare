@@ -87,3 +87,8 @@ let list ~account_id ~bucket_name ?page_token ?page_size ?parent ?return_uuids
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Namespace_list_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Tables = Namespaces_tables
+(** Group [basin-catalog.namespaces.tables]. *)

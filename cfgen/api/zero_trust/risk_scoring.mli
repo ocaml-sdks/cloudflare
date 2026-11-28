@@ -164,3 +164,17 @@ Resets the risk score of one user. Risk events before the reset do not count tow
 @param account_id Cloudflare account tag.
 
 @param user_id User ID (UUID v4). *)
+
+(** {1 Subgroups} *)
+
+module Behaviours = Risk_scoring_behaviours
+(** Group [zero-trust.risk-scoring.behaviours]. *)
+
+module Event_clusters = Risk_scoring_event_clusters
+(** Group [zero-trust.risk-scoring.event-clusters]. *)
+
+module Integrations = Risk_scoring_integrations
+(** Group [zero-trust.risk-scoring.integrations]. *)
+
+module Summary = Risk_scoring_summary
+(** Group [zero-trust.risk-scoring.summary]. *)

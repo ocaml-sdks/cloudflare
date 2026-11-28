@@ -117,3 +117,8 @@ let list_operations ?cursor ?per_page ?application ?api ?name ?variants () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Category_name.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Versions = Cws_categories_versions
+(** Group [zero-trust.cws.categories.versions]. *)

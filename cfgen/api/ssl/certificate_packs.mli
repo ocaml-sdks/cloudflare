@@ -506,3 +506,8 @@ For a given zone, delete an advanced certificate pack.
 @param certificate_pack_id The unique identifier for a certificate_pack.
 
 @param zone_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Quota = Certificate_packs_quota
+(** Group [ssl.certificate-packs.quota]. *)

@@ -103,3 +103,11 @@ Fetches routes that contain the given IP address.
 @param virtual_network_id UUID of the virtual network.
 
 @param default_virtual_network_fallback When the virtual_network_id parameter is not provided the request filter will default search routes that are in the default virtual network for the account. If this parameter is set to false, the search will include routes that do not have a virtual network. *)
+
+(** {1 Subgroups} *)
+
+module Cidr = Routes_cidr
+(** Group [network.routes.cidr]. *)
+
+module Hostname = Routes_hostname
+(** Group [network.routes.hostname]. *)

@@ -533,3 +533,8 @@ Roll the token secret.
 {b Plans:} business, enterprise, free, pro.
 
 @param token_id Token identifier tag. *)
+
+(** {1 Subgroups} *)
+
+module Permission_groups = Tokens_permission_groups
+(** Group [user.tokens.permission-groups]. *)

@@ -206,3 +206,11 @@ Permanently removes an uploaded OpenAPI schema from API Shield schema validation
 @deprecated
 
 @param schema_id Identifier for the schema-ID *)
+
+(** {1 Subgroups} *)
+
+module Hosts = Schema_validation_legacy_schemas_hosts
+(** Group [api-security.schema-validation.legacy.schemas.hosts]. *)
+
+module Operations = Schema_validation_legacy_schemas_operations
+(** Group [api-security.schema-validation.legacy.schemas.operations]. *)

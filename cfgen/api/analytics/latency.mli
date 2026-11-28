@@ -25,3 +25,8 @@ Retrieves aggregate Argo Smart Routing analytics for a zone, including latency i
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier *)
+
+(** {1 Subgroups} *)
+
+module Colos = Latency_colos
+(** Group [analytics.latency.colos]. *)

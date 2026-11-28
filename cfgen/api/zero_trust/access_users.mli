@@ -236,3 +236,14 @@ Revokes a user's access across all applications.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
 @param devices When set to [true], all devices associated with the user will be revoked. *)
+
+(** {1 Subgroups} *)
+
+module Active_sessions = Access_users_active_sessions
+(** Group [zero-trust.access.users.active-sessions]. *)
+
+module Failed_logins = Access_users_failed_logins
+(** Group [zero-trust.access.users.failed-logins]. *)
+
+module Last_seen_identity = Access_users_last_seen_identity
+(** Group [zero-trust.access.users.last-seen-identity]. *)

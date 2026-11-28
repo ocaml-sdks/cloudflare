@@ -139,3 +139,8 @@ Delete an existing network monitoring configuration.
 {b Request:} [DELETE /accounts/{account_id}/mnm/config]
 
 {b Accepted API token permissions} (at least one required){b :} Magic Network Monitoring Admin. *)
+
+(** {1 Subgroups} *)
+
+module Full = Configs_full
+(** Group [magic-network-monitoring.configs.full]. *)

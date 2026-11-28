@@ -1212,3 +1212,8 @@ Delete a configured account or zone-scoped load balancer.
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Usage = Account_usage
+(** Group [load-balancers.account.usage]. *)

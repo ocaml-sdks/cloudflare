@@ -190,3 +190,8 @@ Partially updates global schema validation settings for a zone using PATCH seman
 {b Request:} [PATCH /zones/{zone_id}/schema_validation/settings]
 
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
+
+(** {1 Subgroups} *)
+
+module Operations = Schema_validation_settings_operations
+(** Group [api-security.schema-validation.settings.operations]. *)

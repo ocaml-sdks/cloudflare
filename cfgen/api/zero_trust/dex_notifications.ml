@@ -233,3 +233,8 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Client_notification.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Outcomes = Dex_notifications_outcomes
+(** Group [zero-trust.dex.notifications.outcomes]. *)

@@ -229,3 +229,8 @@ let delete ~account_id ~stream_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
+
+(** {1 Subgroups} *)
+
+module Subscriptions = Streams_subscriptions
+(** Group [k2.streams.subscriptions]. *)

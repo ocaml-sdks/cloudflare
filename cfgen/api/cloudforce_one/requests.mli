@@ -897,3 +897,38 @@ Updates an existing RFI with the provided fields. Only provided fields will be u
 @param project_type RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo
 
 @param request_id RFI UUID *)
+
+(** {1 Subgroups} *)
+
+module Asset_new = Requests_asset_new
+(** Group [cloudforce-one.requests.asset-new]. *)
+
+module Assets = Requests_assets
+(** Group [cloudforce-one.requests.assets]. *)
+
+module Constants = Requests_constants
+(** Group [cloudforce-one.requests.constants]. *)
+
+module Legal_response = Requests_legal_response
+(** Group [cloudforce-one.requests.legal-response]. *)
+
+module Message = Requests_message
+(** Group [cloudforce-one.requests.message]. *)
+
+module Messages = Requests_messages
+(** Group [cloudforce-one.requests.messages]. *)
+
+module Metadata = Requests_metadata
+(** Group [cloudforce-one.requests.metadata]. *)
+
+module Priority_api = Requests_priority
+(** Group [cloudforce-one.requests.priority]. *)
+
+module Quota_api = Requests_quota
+(** Group [cloudforce-one.requests.quota]. *)
+
+module Types = Requests_types
+(** Group [cloudforce-one.requests.types]. *)
+
+module User = Requests_user
+(** Group [cloudforce-one.requests.user]. *)

@@ -259,3 +259,11 @@ Deletes a custom log transformer. Returns 409 Conflict if any active logpush job
 @param account_id Identifier.
 
 @param transformer_id The transformer ID. *)
+
+(** {1 Subgroups} *)
+
+module Content = Transformers_content
+(** Group [logpush.transformers.content]. *)
+
+module Versions = Transformers_versions
+(** Group [logpush.transformers.versions]. *)

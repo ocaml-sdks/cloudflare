@@ -579,3 +579,8 @@ Deletes a web or API operation from endpoint management so its feature configura
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway.
 
 @param operation_id Identifier for the operation *)
+
+(** {1 Subgroups} *)
+
+module Labels = Operations_labels
+(** Group [web-assets.operations.labels]. *)

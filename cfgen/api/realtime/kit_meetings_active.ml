@@ -117,3 +117,8 @@ let mute_all ~account_id ~app_id ~meeting_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Mute_all_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Polls = Kit_meetings_active_polls
+(** Group [realtime.kit.meetings.active.polls]. *)

@@ -240,3 +240,13 @@ Returns the top N results for a dataset by a specified stat. Includes an array o
 @param account_id Cloudflare account identifier.
 
 @param dataset Dataset name to query. Examples: [access-logins], [gateway-http], [gateway-dns], [gateway-http], [shadow-it]. *)
+
+(** {1 Subgroups} *)
+
+module Data_security : sig
+  module Content_findings = Query_data_security_content_findings
+  (** Group [analytics.query.data-security.content-findings]. *)
+
+  module Findings = Query_data_security_findings
+  (** Group [analytics.query.data-security.findings]. *)
+end

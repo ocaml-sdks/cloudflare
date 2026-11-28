@@ -112,3 +112,8 @@ let prefixes ?limit ?name ?date_range ?date_start ?date_end ?asn ?update_type
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Prefixes_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Ases = Bgp_top_ases
+(** Group [radar.bgp.top.ases]. *)

@@ -17,12 +17,8 @@ module Certificate_authorities = struct
   (** Group [ssl.certificate-authorities.hostname-associations]. *)
 end
 
-module Certificate_packs = struct
-  include Certificate_packs
-
-  module Quota = Certificate_packs_quota
-  (** Group [ssl.certificate-packs.quota]. *)
-end
+module Certificate_packs = Certificate_packs
+(** Group [ssl.certificate-packs]. *)
 
 module Client_certificates = Client_certificates
 (** Group [ssl.client-certificates]. *)
@@ -30,12 +26,8 @@ module Client_certificates = Client_certificates
 module Ct_alerting = Ct_alerting
 (** Group [ssl.ct-alerting]. *)
 
-module Custom_certificates = struct
-  include Custom_certificates
-
-  module Prioritize = Custom_certificates_prioritize
-  (** Group [ssl.custom-certificates.prioritize]. *)
-end
+module Custom_certificates = Custom_certificates
+(** Group [ssl.custom-certificates]. *)
 
 module Dcv_delegation = Dcv_delegation
 (** Group [ssl.dcv-delegation]. *)
@@ -43,12 +35,8 @@ module Dcv_delegation = Dcv_delegation
 module Keyless_certificates = Keyless_certificates
 (** Group [ssl.keyless-certificates]. *)
 
-module Mtls_certificates = struct
-  include Mtls_certificates
-
-  module Associations = Mtls_certificates_associations
-  (** Group [ssl.mtls-certificates.associations]. *)
-end
+module Mtls_certificates = Mtls_certificates
+(** Group [ssl.mtls-certificates]. *)
 
 module Origin_ca_certificates = Origin_ca_certificates
 (** Group [ssl.origin-ca-certificates]. *)

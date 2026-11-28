@@ -122,3 +122,8 @@ See {{:https://developers.cloudflare.com/dns/reference/analytics-api-properties/
 @param sort A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending).
 
 @param filters Segmentation filter in 'attribute operator value' format. *)
+
+(** {1 Subgroups} *)
+
+module Bytimes = Analytics_reports_bytimes
+(** Group [dns.analytics.reports.bytimes]. *)

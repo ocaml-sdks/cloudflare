@@ -46,3 +46,8 @@ let list ~account_id () =
          (Cloudflare_runtime.result_jsont ~zero:[]
             (Jsont.list Zone_config_item.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Workers = Transformations_workers
+(** Group [accounts.transformations.workers]. *)

@@ -63,3 +63,11 @@ let destination_exists_delete ~account_or_zone ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont ~zero:None
             (Jsont.option Destination_exists_delete_result.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Destination = Account_validate_destination
+(** Group [logpush.account-validate.destination]. *)
+
+module Origin = Account_validate_origin
+(** Group [logpush.account-validate.origin]. *)

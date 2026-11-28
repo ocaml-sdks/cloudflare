@@ -1019,3 +1019,14 @@ let delete ~account_id ~application_id () =
          (Cloudflare_runtime.result_jsont
             Containers_delete_application_response_body.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Instances = Applications_instances
+(** Group [containers.applications.instances]. *)
+
+module Rollouts = Applications_rollouts
+(** Group [containers.applications.rollouts]. *)
+
+module Versions = Applications_versions
+(** Group [containers.applications.versions]. *)

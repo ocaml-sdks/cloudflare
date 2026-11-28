@@ -4333,3 +4333,20 @@ Revokes all tokens issued for an application.
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Policies = Access_applications_policies
+(** Group [zero-trust.access.applications.policies]. *)
+
+module Policy_tests = Access_applications_policy_tests
+(** Group [zero-trust.access.applications.policy-tests]. *)
+
+module Settings = Access_applications_settings
+(** Group [zero-trust.access.applications.settings]. *)
+
+module Short_lived_certificates = Access_applications_short_lived_certificates
+(** Group [zero-trust.access.applications.short-lived-certificates]. *)
+
+module User_policy_checks = Access_applications_user_policy_checks
+(** Group [zero-trust.access.applications.user-policy-checks]. *)

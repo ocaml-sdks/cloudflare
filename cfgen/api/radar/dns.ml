@@ -1209,3 +1209,14 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_groups_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Summary = Dns_summary
+(** Group [radar.dns.summary]. *)
+
+module Timeseries_groups = Dns_timeseries_groups
+(** Group [radar.dns.timeseries-groups]. *)
+
+module Top = Dns_top
+(** Group [radar.dns.top]. *)

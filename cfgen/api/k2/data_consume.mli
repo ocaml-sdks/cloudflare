@@ -78,3 +78,11 @@ Send to the stream's [endpoint], [https://<stream_id>.k2.cloudflarestorage.com].
 {b Plans:} business, enterprise, pro.
 
 @param subscription_id Specifies the ID of the subscription. *)
+
+(** {1 Subgroups} *)
+
+module Batches = Data_consume_batches
+(** Group [k2.data.consume.batches]. *)
+
+module Subscriptions = Data_consume_subscriptions
+(** Group [k2.data.consume.subscriptions]. *)

@@ -4,23 +4,12 @@
     submodule corresponds to a group of operations of the API. *)
 
 module Data = struct
-  module Consume = struct
-    include Data_consume
-
-    module Batches = Data_consume_batches
-    (** Group [k2.data.consume.batches]. *)
-
-    module Subscriptions = Data_consume_subscriptions
-    (** Group [k2.data.consume.subscriptions]. *)
-  end
+  module Consume = Data_consume
+  (** Group [k2.data.consume]. *)
 
   module Produce = Data_produce
   (** Group [k2.data.produce]. *)
 end
 
-module Streams = struct
-  include Streams
-
-  module Subscriptions = Streams_subscriptions
-  (** Group [k2.streams.subscriptions]. *)
-end
+module Streams = Streams
+(** Group [k2.streams]. *)

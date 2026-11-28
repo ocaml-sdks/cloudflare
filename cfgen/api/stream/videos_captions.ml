@@ -61,3 +61,8 @@ let list ~identifier ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Captions.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Language = Videos_captions_language
+(** Group [stream.videos.captions.language]. *)

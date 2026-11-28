@@ -454,3 +454,8 @@ let trend ~zone_id ~url ~region ~device_type ~start ?end_ ~tz ~metrics () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Trend.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Tests = Pages_tests
+(** Group [speed.pages.tests]. *)

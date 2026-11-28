@@ -657,3 +657,8 @@ val timeseries_groups :
    Normalization methods}. [PERCENTAGE_CHANGE] requires exactly one comparison \
    series (e.g. a [control] date range).\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Ai_bots_summary
+(** Group [radar.ai.bots.summary]. *)

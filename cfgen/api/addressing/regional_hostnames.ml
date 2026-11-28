@@ -131,3 +131,8 @@ let delete ~zone_id ~hostname () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id hostname);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Regions = Regional_hostnames_regions
+(** Group [addressing.regional-hostnames.regions]. *)

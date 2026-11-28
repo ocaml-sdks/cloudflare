@@ -526,3 +526,11 @@ List trigger UUIDs and build settings associated with a Worker tag.
 @param account_id Account identifier.
 
 @param external_script_id System-generated tag of the Worker. This is not the Worker name. *)
+
+(** {1 Subgroups} *)
+
+module Cache = Triggers_cache
+(** Group [builds.triggers.cache]. *)
+
+module Environment_variables = Triggers_environment_variables
+(** Group [builds.triggers.environment-variables]. *)

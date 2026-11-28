@@ -416,3 +416,8 @@ val evaluate_existing :
    Zero Trust Write.\n\n\
    @param account_id Cloudflare account ID for the user making the request.\n\n\
    @param webhook_id A UUID identifying the webhook configuration."]
+
+(** {1 Subgroups} *)
+
+module Jobs = Casb_webhooks_jobs
+(** Group [zero-trust.casb.webhooks.jobs]. *)

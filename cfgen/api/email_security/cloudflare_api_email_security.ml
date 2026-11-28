@@ -14,50 +14,20 @@ end
 module Block_senders = Block_senders
 (** Group [email-security.block-senders]. *)
 
-module Bulk_actions = struct
-  include Bulk_actions
-
-  module Messages = Bulk_actions_messages
-  (** Group [email-security.bulk-actions.messages]. *)
-end
+module Bulk_actions = Bulk_actions
+(** Group [email-security.bulk-actions]. *)
 
 module Content_policies = Content_policies
 (** Group [email-security.content-policies]. *)
 
-module Domains = struct
-  include Domains
-
-  module Verification = Domains_verification
-  (** Group [email-security.domains.verification]. *)
-end
+module Domains = Domains
+(** Group [email-security.domains]. *)
 
 module Impersonation_registry = Impersonation_registry
 (** Group [email-security.impersonation-registry]. *)
 
-module Investigate = struct
-  include Investigate
-
-  module Action_log = Investigate_action_log
-  (** Group [email-security.investigate.action-log]. *)
-
-  module Detections = Investigate_detections
-  (** Group [email-security.investigate.detections]. *)
-
-  module Move = Investigate_move
-  (** Group [email-security.investigate.move]. *)
-
-  module Preview = Investigate_preview
-  (** Group [email-security.investigate.preview]. *)
-
-  module Raw = Investigate_raw
-  (** Group [email-security.investigate.raw]. *)
-
-  module Reclassify = Investigate_reclassify
-  (** Group [email-security.investigate.reclassify]. *)
-
-  module Trace = Investigate_trace
-  (** Group [email-security.investigate.trace]. *)
-end
+module Investigate = Investigate
+(** Group [email-security.investigate]. *)
 
 module Phishguard = struct
   module Reports = Phishguard_reports

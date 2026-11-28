@@ -95,3 +95,8 @@ let bulk_delete ~account_id () =
            "/magic/advanced_tcp_protection/configs/allowlist";
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Prefix = Advanced_tcp_protection_configs_allowlist_prefix
+(** Group [magic-transit.advanced-tcp-protection.configs.allowlist.prefix]. *)

@@ -27,3 +27,8 @@ Deletes a DLP integration profile whose integration no longer exists. If the pro
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
 @param recursive Set to [1] to also delete the entries owned by the profile and remove all references to them, as listed by the references endpoint. Required if the profile owns any entries. Defaults to [0]. *)
+
+(** {1 Subgroups} *)
+
+module References = Dlp_profiles_integration_references
+(** Group [zero-trust.dlp.profiles.integration.references]. *)

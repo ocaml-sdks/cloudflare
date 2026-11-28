@@ -648,3 +648,11 @@ Updates only the fields included in the request body. Omitted fields keep their 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Doh = Organization_doh
+(** Group [zero-trust.organization.doh]. *)
+
+module Trust_settings = Organization_trust_settings
+(** Group [zero-trust.organization.trust-settings]. *)

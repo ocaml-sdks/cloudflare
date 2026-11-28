@@ -289,3 +289,20 @@ let delete ~prefix_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id prefix_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Advertisement_status = Prefixes_advertisement_status
+(** Group [addressing.prefixes.advertisement-status]. *)
+
+module Bgp_prefixes = Prefixes_bgp_prefixes
+(** Group [addressing.prefixes.bgp-prefixes]. *)
+
+module Delegations = Prefixes_delegations
+(** Group [addressing.prefixes.delegations]. *)
+
+module Service_bindings = Prefixes_service_bindings
+(** Group [addressing.prefixes.service-bindings]. *)
+
+module Validate = Prefixes_validate
+(** Group [addressing.prefixes.validate]. *)

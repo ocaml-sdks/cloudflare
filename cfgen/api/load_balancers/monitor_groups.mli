@@ -158,3 +158,8 @@ Delete a configured monitor group.
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module References = Monitor_groups_references
+(** Group [load-balancers.monitor-groups.references]. *)

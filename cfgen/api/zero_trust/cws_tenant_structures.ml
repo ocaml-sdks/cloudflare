@@ -258,3 +258,8 @@ let delete ~account_id ~structure_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Deleted_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Nodes = Cws_tenant_structures_nodes
+(** Group [zero-trust.cws.tenant-structures.nodes]. *)

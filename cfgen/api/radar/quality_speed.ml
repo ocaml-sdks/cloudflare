@@ -552,3 +552,8 @@ let summary ?name ?date_end ?asn ?location ?continent ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Summary_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Top = Quality_speed_top
+(** Group [radar.quality.speed.top]. *)

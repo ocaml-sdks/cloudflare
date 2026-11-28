@@ -604,3 +604,8 @@ let resume ~account_id ~job_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
     ()
+
+(** {1 Subgroups} *)
+
+module Logs = Super_slurper_jobs_logs
+(** Group [r2.super-slurper.jobs.logs]. *)

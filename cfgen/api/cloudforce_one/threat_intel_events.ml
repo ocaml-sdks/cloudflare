@@ -2030,3 +2030,29 @@ let update ~account_id ~event_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Attackers = Threat_intel_events_attackers
+(** Group [cloudforce-one.threat-intel.events.attackers]. *)
+
+module Categories = Threat_intel_events_categories
+(** Group [cloudforce-one.threat-intel.events.categories]. *)
+
+module Countries = Threat_intel_events_countries
+(** Group [cloudforce-one.threat-intel.events.countries]. *)
+
+module Legacy = Threat_intel_events_legacy
+(** Group [cloudforce-one.threat-intel.events.legacy]. *)
+
+module Queries = Threat_intel_events_queries
+(** Group [cloudforce-one.threat-intel.events.queries]. *)
+
+module Raw = Threat_intel_events_raw
+(** Group [cloudforce-one.threat-intel.events.raw]. *)
+
+module Relationships = Threat_intel_events_relationships
+(** Group [cloudforce-one.threat-intel.events.relationships]. *)
+
+module Target_industries = Threat_intel_events_target_industries
+(** Group [cloudforce-one.threat-intel.events.target-industries]. *)

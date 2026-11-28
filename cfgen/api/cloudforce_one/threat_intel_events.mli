@@ -1099,3 +1099,29 @@ Updates the given fields of an event and leaves the other fields unchanged. [dat
 @param account_id Account ID.
 
 @param event_id Event UUID. *)
+
+(** {1 Subgroups} *)
+
+module Attackers = Threat_intel_events_attackers
+(** Group [cloudforce-one.threat-intel.events.attackers]. *)
+
+module Categories = Threat_intel_events_categories
+(** Group [cloudforce-one.threat-intel.events.categories]. *)
+
+module Countries = Threat_intel_events_countries
+(** Group [cloudforce-one.threat-intel.events.countries]. *)
+
+module Legacy = Threat_intel_events_legacy
+(** Group [cloudforce-one.threat-intel.events.legacy]. *)
+
+module Queries = Threat_intel_events_queries
+(** Group [cloudforce-one.threat-intel.events.queries]. *)
+
+module Raw = Threat_intel_events_raw
+(** Group [cloudforce-one.threat-intel.events.raw]. *)
+
+module Relationships = Threat_intel_events_relationships
+(** Group [cloudforce-one.threat-intel.events.relationships]. *)
+
+module Target_industries = Threat_intel_events_target_industries
+(** Group [cloudforce-one.threat-intel.events.target-industries]. *)

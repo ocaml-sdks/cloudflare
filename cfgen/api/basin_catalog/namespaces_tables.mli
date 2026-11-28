@@ -162,3 +162,11 @@ val get :
    @param namespace The namespace identifier. For nested namespaces, use %1F \
    as separator (e.g., \"bronze%1Fanalytics\").\n\n\
    @param table_name The table name within the given namespace."]
+
+(** {1 Subgroups} *)
+
+module Maintenance_configs = Namespaces_tables_maintenance_configs
+(** Group [basin-catalog.namespaces.tables.maintenance-configs]. *)
+
+module Maintenance_runs = Namespaces_tables_maintenance_runs
+(** Group [basin-catalog.namespaces.tables.maintenance-runs]. *)

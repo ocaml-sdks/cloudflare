@@ -960,3 +960,8 @@ let get ~id ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Outages = Annotations_outages
+(** Group [radar.annotations.outages]. *)

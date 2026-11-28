@@ -653,3 +653,14 @@ Deletes a DLP custom entry.
 {b Request:} [DELETE /accounts/{account_id}/dlp/entries/{entry_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module Custom = Dlp_entries_custom
+(** Group [zero-trust.dlp.entries.custom]. *)
+
+module Integration = Dlp_entries_integration
+(** Group [zero-trust.dlp.entries.integration]. *)
+
+module Predefined = Dlp_entries_predefined
+(** Group [zero-trust.dlp.entries.predefined]. *)

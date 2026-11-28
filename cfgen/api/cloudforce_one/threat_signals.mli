@@ -59,3 +59,20 @@ Searches the account's Threat Signals articles using keyword and semantic retrie
 @param max_results Maximum search matches to request, an integer from 1 to 50. Defaults to 20 when omitted or empty; multiple matches from one article can produce fewer returned articles.
 
 @param feed_id Optional repeatable feed UUID filter, up to 40 feeds. Results come only from articles in the selected feeds. *)
+
+(** {1 Subgroups} *)
+
+module Articles = Threat_signals_articles
+(** Group [cloudforce-one.threat-signals.articles]. *)
+
+module Categories = Threat_signals_categories
+(** Group [cloudforce-one.threat-signals.categories]. *)
+
+module Feeds = Threat_signals_feeds
+(** Group [cloudforce-one.threat-signals.feeds]. *)
+
+module Indicators = Threat_signals_indicators
+(** Group [cloudforce-one.threat-signals.indicators]. *)
+
+module Skills = Threat_signals_skills
+(** Group [cloudforce-one.threat-signals.skills]. *)

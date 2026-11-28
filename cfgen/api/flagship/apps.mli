@@ -138,3 +138,17 @@ Deletes an app and all its flags and changelog history. Returns 409 if any Worke
 @param account_id Cloudflare account ID that owns the Flagship app.
 
 @param app_id Flagship app ID returned when the app was created. *)
+
+(** {1 Subgroups} *)
+
+module Definitions = Apps_definitions
+(** Group [flagship.apps.definitions]. *)
+
+module Evaluate = Apps_evaluate
+(** Group [flagship.apps.evaluate]. *)
+
+module Flags = Apps_flags
+(** Group [flagship.apps.flags]. *)
+
+module Ofrep = Apps_ofrep
+(** Group [flagship.apps.ofrep]. *)

@@ -221,3 +221,8 @@ let delete ~account_id ~app_id ~webhook_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id webhook_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Events = Kit_webhooks_events
+(** Group [realtime.kit.webhooks.events]. *)

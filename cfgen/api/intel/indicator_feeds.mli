@@ -259,3 +259,20 @@ Retrieves the raw data entries in a custom threat indicator feed.
 @param account_id Identifier
 
 @param feed_id Indicator feed ID *)
+
+(** {1 Subgroups} *)
+
+module Downloads = Indicator_feeds_downloads
+(** Group [intel.indicator-feeds.downloads]. *)
+
+module Permissions = Indicator_feeds_permissions
+(** Group [intel.indicator-feeds.permissions]. *)
+
+module Providers = Indicator_feeds_providers
+(** Group [intel.indicator-feeds.providers]. *)
+
+module Snapshots = Indicator_feeds_snapshots
+(** Group [intel.indicator-feeds.snapshots]. *)
+
+module Uploads = Indicator_feeds_uploads
+(** Group [intel.indicator-feeds.uploads]. *)

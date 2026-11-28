@@ -377,3 +377,8 @@ let domain_categories ?limit ?name ?user_agent_category ?date ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Domain_categories_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module User_agents = Robots_txt_top_user_agents
+(** Group [radar.robots-txt.top.user-agents]. *)

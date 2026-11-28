@@ -497,3 +497,8 @@ Remove a SSL certificate from a zone.
 @param custom_certificate_id Custom certificate identifier tag.
 
 @param zone_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Prioritize = Custom_certificates_prioritize
+(** Group [ssl.custom-certificates.prioritize]. *)

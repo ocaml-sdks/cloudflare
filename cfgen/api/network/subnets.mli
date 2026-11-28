@@ -186,3 +186,14 @@ Lists and filters subnets in an account.
 @param per_page Number of results to display.
 
 @param page Page number of paginated results. *)
+
+(** {1 Subgroups} *)
+
+module Cloudflare_source = Subnets_cloudflare_source
+(** Group [network.subnets.cloudflare-source]. *)
+
+module Initial_resolved_ip = Subnets_initial_resolved_ip
+(** Group [network.subnets.initial-resolved-ip]. *)
+
+module Warp = Subnets_warp
+(** Group [network.subnets.warp]. *)

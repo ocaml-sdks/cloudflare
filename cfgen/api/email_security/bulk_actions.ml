@@ -624,3 +624,8 @@ let cancel ~account_id ~job_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Bulk_job_detail.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Messages = Bulk_actions_messages
+(** Group [email-security.bulk-actions.messages]. *)

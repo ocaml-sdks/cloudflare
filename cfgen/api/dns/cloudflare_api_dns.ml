@@ -4,20 +4,12 @@
     submodule corresponds to a group of operations of the API. *)
 
 module Analytics = struct
-  module Reports = struct
-    include Analytics_reports
-
-    module Bytimes = Analytics_reports_bytimes
-    (** Group [dns.analytics.reports.bytimes]. *)
-  end
+  module Reports = Analytics_reports
+  (** Group [dns.analytics.reports]. *)
 end
 
-module Dnssec = struct
-  include Dnssec
-
-  module Zsks = Dnssec_zsks
-  (** Group [dns.dnssec.zsks]. *)
-end
+module Dnssec = Dnssec
+(** Group [dns.dnssec]. *)
 
 module Domainconnect = Domainconnect
 (** Group [dns.domainconnect]. *)
@@ -26,12 +18,8 @@ module Records = Records
 (** Group [dns.records]. *)
 
 module Settings = struct
-  module Account = struct
-    include Settings_account
-
-    module Nameserver_sets = Settings_account_nameserver_sets
-    (** Group [dns.settings.account.nameserver-sets]. *)
-  end
+  module Account = Settings_account
+  (** Group [dns.settings.account]. *)
 end
 
 module Usage = struct
@@ -42,21 +30,5 @@ end
 module Views = Views
 (** Group [dns.views]. *)
 
-module Zone_transfers = struct
-  include Zone_transfers
-
-  module Acls = Zone_transfers_acls
-  (** Group [dns.zone-transfers.acls]. *)
-
-  module Incoming = Zone_transfers_incoming
-  (** Group [dns.zone-transfers.incoming]. *)
-
-  module Outgoing = Zone_transfers_outgoing
-  (** Group [dns.zone-transfers.outgoing]. *)
-
-  module Peers = Zone_transfers_peers
-  (** Group [dns.zone-transfers.peers]. *)
-
-  module Tsigs = Zone_transfers_tsigs
-  (** Group [dns.zone-transfers.tsigs]. *)
-end
+module Zone_transfers = Zone_transfers
+(** Group [dns.zone-transfers]. *)

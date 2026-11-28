@@ -564,3 +564,8 @@ let delete ~custom_certificate_id ~zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Prioritize = Custom_certificates_prioritize
+(** Group [ssl.custom-certificates.prioritize]. *)

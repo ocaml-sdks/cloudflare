@@ -293,3 +293,11 @@ Delete a network monitoring rule for account.
 {b Accepted API token permissions} (at least one required){b :} Magic Network Monitoring Admin.
 
 @param rule_id The id of the rule. Must be unique. *)
+
+(** {1 Subgroups} *)
+
+module Advertisements = Rules_advertisements
+(** Group [magic-network-monitoring.rules.advertisements]. *)
+
+module Bulk = Rules_bulk
+(** Group [magic-network-monitoring.rules.bulk]. *)

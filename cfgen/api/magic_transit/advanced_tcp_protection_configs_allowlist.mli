@@ -95,3 +95,8 @@ Delete all allowlist prefixes for an account.
 {b Accepted API token permissions} (at least one required){b :} DDoS Protection Write.
 
 @param account_id The ID of the account. *)
+
+(** {1 Subgroups} *)
+
+module Prefix = Advanced_tcp_protection_configs_allowlist_prefix
+(** Group [magic-transit.advanced-tcp-protection.configs.allowlist.prefix]. *)

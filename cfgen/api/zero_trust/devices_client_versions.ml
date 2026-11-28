@@ -63,3 +63,8 @@ let list ~account_id ~target_environment ~release_track ?page ?per_page () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Client_version.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Target_environments = Devices_client_versions_target_environments
+(** Group [zero-trust.devices.client-versions.target-environments]. *)

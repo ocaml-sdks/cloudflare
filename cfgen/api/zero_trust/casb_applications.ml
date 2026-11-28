@@ -547,3 +547,11 @@ let get ~account_id ~application_id ?environment () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Application_detail.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Auth_methods = Casb_applications_auth_methods
+(** Group [zero-trust.casb.applications.auth-methods]. *)
+
+module Setup_flows = Casb_applications_setup_flows
+(** Group [zero-trust.casb.applications.setup-flows]. *)

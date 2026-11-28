@@ -160,3 +160,8 @@ let delete ~account_id ~domain () =
          (Cloudflare_runtime.result_jsont
             Containers_delete_image_registry_response_body.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Credentials = Registries_credentials
+(** Group [containers.registries.credentials]. *)

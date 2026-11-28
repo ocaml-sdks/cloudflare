@@ -155,3 +155,8 @@ Mutes the microphone of all participants of an active session for the given meet
 @param meeting_id ID of the meeting
 
 @param body Request body for muting all participants in an active session. *)
+
+(** {1 Subgroups} *)
+
+module Polls = Kit_meetings_active_polls
+(** Group [realtime.kit.meetings.active.polls]. *)

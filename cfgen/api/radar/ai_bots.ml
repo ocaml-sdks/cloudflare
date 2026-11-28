@@ -761,3 +761,8 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_groups_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Summary = Ai_bots_summary
+(** Group [radar.ai.bots.summary]. *)

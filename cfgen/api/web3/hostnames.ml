@@ -218,3 +218,10 @@ let delete ~identifier ~zone_id () =
          (Cloudflare_runtime.result_jsont ~zero:None
             (Jsont.option Delete_result.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Ipfs_universal_paths = struct
+  module Content_lists = Hostnames_ipfs_universal_paths_content_lists
+  (** Group [web3.hostnames.ipfs-universal-paths.content-lists]. *)
+end

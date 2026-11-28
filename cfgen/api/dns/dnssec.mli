@@ -167,3 +167,8 @@ Delete DNSSEC.
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Zsks = Dnssec_zsks
+(** Group [dns.dnssec.zsks]. *)

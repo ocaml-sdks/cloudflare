@@ -864,3 +864,17 @@ val list :
    issued for a different entity, an unsupported version, or a dataset that \
    has since been reconfigured as analytics-only yields a 400 \
    [InvalidCursorError]."]
+
+(** {1 Subgroups} *)
+
+module Legacy = Threat_intel_indicators_legacy
+(** Group [cloudforce-one.threat-intel.indicators.legacy]. *)
+
+module Relationships = Threat_intel_indicators_relationships
+(** Group [cloudforce-one.threat-intel.indicators.relationships]. *)
+
+module Tags = Threat_intel_indicators_tags
+(** Group [cloudforce-one.threat-intel.indicators.tags]. *)
+
+module Types = Threat_intel_indicators_types
+(** Group [cloudforce-one.threat-intel.indicators.types]. *)

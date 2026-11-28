@@ -43,3 +43,8 @@ let get ~zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Operations = Discovery_operations
+(** Group [web-assets.discovery.operations]. *)

@@ -395,3 +395,8 @@ let create ~account_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Legacy = Threat_intel_tags_categories_legacy
+(** Group [cloudforce-one.threat-intel.tags.categories.legacy]. *)

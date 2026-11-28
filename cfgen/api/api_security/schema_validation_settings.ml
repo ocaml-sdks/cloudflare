@@ -177,3 +177,8 @@ let edit ~zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Global_settings.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Operations = Schema_validation_settings_operations
+(** Group [api-security.schema-validation.settings.operations]. *)

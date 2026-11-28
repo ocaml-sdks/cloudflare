@@ -433,3 +433,8 @@ let delete ~account_id ~id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Costs = Custom_providers_costs
+(** Group [ai-gateway.custom-providers.costs]. *)

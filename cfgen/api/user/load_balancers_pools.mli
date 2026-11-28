@@ -615,3 +615,14 @@ Delete a configured pool.
 {b Request:} [DELETE /user/load_balancers/pools/{pool_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write. *)
+
+(** {1 Subgroups} *)
+
+module Health = Load_balancers_pools_health
+(** Group [user.load-balancers.pools.health]. *)
+
+module Preview = Load_balancers_pools_preview
+(** Group [user.load-balancers.pools.preview]. *)
+
+module References = Load_balancers_pools_references
+(** Group [user.load-balancers.pools.references]. *)

@@ -617,3 +617,8 @@ Restores a historical published Zaraz configuration by ID for a zone.
 {b Accepted API token permissions} (at least one required){b :} Zaraz Edit, Zaraz Admin.
 
 @param zone_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Configs = History_configs
+(** Group [zaraz.history.configs]. *)

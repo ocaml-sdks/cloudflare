@@ -114,3 +114,8 @@ Generate captions or subtitles for provided language via AI.
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Vtt = Videos_captions_language_vtt
+(** Group [stream.videos.captions.language.vtt]. *)

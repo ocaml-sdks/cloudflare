@@ -446,3 +446,11 @@ Pause/Resume/Stop a given recording ID.
 @param app_id The app identifier tag.
 
 @param recording_id ID of the recording *)
+
+(** {1 Subgroups} *)
+
+module Active = Kit_recordings_active
+(** Group [realtime.kit.recordings.active]. *)
+
+module Tracks = Kit_recordings_tracks
+(** Group [realtime.kit.recordings.tracks]. *)

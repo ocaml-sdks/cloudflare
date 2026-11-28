@@ -51,3 +51,8 @@ Returns a list of Image Resizing configurations across all zones for the account
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Workers = Transformations_workers
+(** Group [accounts.transformations.workers]. *)

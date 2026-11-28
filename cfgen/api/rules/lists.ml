@@ -124,3 +124,11 @@ let delete ~list_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont List_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Bulk_operations = Lists_bulk_operations
+(** Group [rules.lists.bulk-operations]. *)
+
+module Items = Lists_items
+(** Group [rules.lists.items]. *)

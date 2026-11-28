@@ -371,3 +371,14 @@ let get ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Dnssec = As112_top_locations_dnssec
+(** Group [radar.as112.top.locations.dnssec]. *)
+
+module Edns = As112_top_locations_edns
+(** Group [radar.as112.top.locations.edns]. *)
+
+module Ip_version = As112_top_locations_ip_version
+(** Group [radar.as112.top.locations.ip-version]. *)

@@ -284,3 +284,8 @@ let delete ~mtls_certificate_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Certificate_object_3.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Associations = Mtls_certificates_associations
+(** Group [ssl.mtls-certificates.associations]. *)

@@ -121,3 +121,8 @@ Returns distinct active operation names across every path and supports independe
 @param name Case-insensitive substring search over operation names.
 
 @param variants Include the routing identities represented by each operation name. Defaults to false. *)
+
+(** {1 Subgroups} *)
+
+module Versions = Cws_categories_versions
+(** Group [zero-trust.cws.categories.versions]. *)

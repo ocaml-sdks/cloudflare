@@ -18,9 +18,5 @@ module Resource_groups = Resource_groups
 module Sso = Sso
 (** Group [iam.sso]. *)
 
-module User_groups = struct
-  include User_groups
-
-  module Members = User_groups_members
-  (** Group [iam.user-groups.members]. *)
-end
+module User_groups = User_groups
+(** Group [iam.user-groups]. *)

@@ -177,3 +177,8 @@ let delete ~account_id ~integration_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module References = Risk_scoring_integrations_references
+(** Group [zero-trust.risk-scoring.integrations.references]. *)

@@ -2450,3 +2450,8 @@ Updates an account or zone entry point ruleset, creating a new version.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
+
+(** {1 Subgroups} *)
+
+module Versions = Entrypoint_versions
+(** Group [rulesets.entrypoint.versions]. *)

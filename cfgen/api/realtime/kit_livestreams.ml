@@ -142,3 +142,8 @@ let start ~account_id ~app_id ~meeting_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Start_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Sessions = Kit_livestreams_sessions
+(** Group [realtime.kit.livestreams.sessions]. *)

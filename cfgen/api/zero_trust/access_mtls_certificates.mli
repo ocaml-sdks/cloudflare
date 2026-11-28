@@ -205,3 +205,8 @@ Deletes an mTLS certificate.
 @param certificate_id UUID.
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Settings = Access_mtls_certificates_settings
+(** Group [zero-trust.access.mtls-certificates.settings]. *)

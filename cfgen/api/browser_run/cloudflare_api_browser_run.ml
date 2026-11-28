@@ -7,15 +7,8 @@ module Crawl = Crawl
 (** Group [browser-run.crawl]. *)
 
 module Devtools = struct
-  module Browser = struct
-    include Devtools_browser
-
-    module Live_view = Devtools_browser_live_view
-    (** Group [browser-run.devtools.browser.live-view]. *)
-
-    module Targets = Devtools_browser_targets
-    (** Group [browser-run.devtools.browser.targets]. *)
-  end
+  module Browser = Devtools_browser
+  (** Group [browser-run.devtools.browser]. *)
 
   module Json = Devtools_json
   (** Group [browser-run.devtools.json]. *)
@@ -27,12 +20,8 @@ end
 module Quick_action = Quick_action
 (** Group [browser-run.quick-action]. *)
 
-module Recording = struct
-  include Recording
-
-  module Network = Recording_network
-  (** Group [browser-run.recording.network]. *)
-end
+module Recording = Recording
+(** Group [browser-run.recording]. *)
 
 module Script = Script
 (** Group [browser-run.script]. *)

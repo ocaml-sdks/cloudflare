@@ -17,3 +17,8 @@ let get ~zone_id ?bins () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
+
+(** {1 Subgroups} *)
+
+module Colos = Latency_colos
+(** Group [analytics.latency.colos]. *)

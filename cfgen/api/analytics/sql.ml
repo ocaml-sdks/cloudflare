@@ -160,3 +160,8 @@ let get ~query () =
     ~path:(Stdlib.String.concat "" [ "/analytics/sql" ])
     ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Accounts = Sql_accounts
+(** Group [analytics.sql.accounts]. *)

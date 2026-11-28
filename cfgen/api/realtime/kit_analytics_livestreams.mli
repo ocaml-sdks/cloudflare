@@ -37,3 +37,8 @@ Returns livestream analytics for the specified time range.
 @param end_time Specify the end time as a Unix timestamp in seconds to access the livestream analytics.
 
 @param filters Optional filters for livestream analytics. *)
+
+(** {1 Subgroups} *)
+
+module Daily = Kit_analytics_livestreams_daily
+(** Group [realtime.kit.analytics.livestreams.daily]. *)

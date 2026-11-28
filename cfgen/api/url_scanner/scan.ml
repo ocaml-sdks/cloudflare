@@ -530,3 +530,16 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Get = struct
+  module Urlscanner = Scan_get_urlscanner
+  (** Group [url-scanner.scan.get.urlscanner]. *)
+end
+
+module Har = Scan_har
+(** Group [url-scanner.scan.har]. *)
+
+module Screenshot = Scan_screenshot
+(** Group [url-scanner.scan.screenshot]. *)

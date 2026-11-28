@@ -590,3 +590,11 @@ let control ~account_id ~app_id ~recording_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Control_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Active = Kit_recordings_active
+(** Group [realtime.kit.recordings.active]. *)
+
+module Tracks = Kit_recordings_tracks
+(** Group [realtime.kit.recordings.tracks]. *)

@@ -901,3 +901,11 @@ let list ~account_id ~external_script_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Trigger_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Cache = Triggers_cache
+(** Group [builds.triggers.cache]. *)
+
+module Environment_variables = Triggers_environment_variables
+(** Group [builds.triggers.environment-variables]. *)

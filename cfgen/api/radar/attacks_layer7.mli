@@ -729,3 +729,14 @@ val timeseries_groups :
    high-cardinality dimensions; otherwise the request is rejected. Minimum \
    value is 2.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Attacks_layer7_summary
+(** Group [radar.attacks.layer7.summary]. *)
+
+module Timeseries_groups = Attacks_layer7_timeseries_groups
+(** Group [radar.attacks.layer7.timeseries-groups]. *)
+
+module Top = Attacks_layer7_top
+(** Group [radar.attacks.layer7.top]. *)

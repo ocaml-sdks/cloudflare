@@ -704,3 +704,8 @@ Permanently deletes an AI Gateway, its configuration, and its stored logs.
 {b Plans:} business, enterprise, free, pro.
 
 @param id Unique identifier of the AI Gateway within the account. *)
+
+(** {1 Subgroups} *)
+
+module Providers = Gateways_providers
+(** Group [ai-gateway.gateways.providers]. *)

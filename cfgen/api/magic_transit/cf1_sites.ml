@@ -147,3 +147,8 @@ let delete ~account_id ~cf1_site_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Cf1_site.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Ramps = Cf1_sites_ramps
+(** Group [magic-transit.cf1-sites.ramps]. *)

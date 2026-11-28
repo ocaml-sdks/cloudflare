@@ -688,3 +688,8 @@ let roll ~token_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
     ()
+
+(** {1 Subgroups} *)
+
+module Permission_groups = Tokens_permission_groups
+(** Group [user.tokens.permission-groups]. *)

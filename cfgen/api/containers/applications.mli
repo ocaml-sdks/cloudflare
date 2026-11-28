@@ -721,3 +721,14 @@ Deletes a single application by id.
 @param account_id Account identifier.
 
 @param application_id An Application ID represents an identifier of an application. *)
+
+(** {1 Subgroups} *)
+
+module Instances = Applications_instances
+(** Group [containers.applications.instances]. *)
+
+module Rollouts = Applications_rollouts
+(** Group [containers.applications.rollouts]. *)
+
+module Versions = Applications_versions
+(** Group [containers.applications.versions]. *)

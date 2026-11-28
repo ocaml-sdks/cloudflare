@@ -415,3 +415,11 @@ let edit ~package_id ~zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Anomaly_package.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Groups = Waf_packages_groups
+(** Group [firewall.waf.packages.groups]. *)
+
+module Rules = Waf_packages_rules
+(** Group [firewall.waf.packages.rules]. *)

@@ -186,3 +186,8 @@ Deletes a custom provider and every pricing rule that belongs to it.
 {b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro. *)
+
+(** {1 Subgroups} *)
+
+module Costs = Custom_providers_costs
+(** Group [ai-gateway.custom-providers.costs]. *)

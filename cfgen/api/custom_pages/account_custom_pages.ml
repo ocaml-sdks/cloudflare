@@ -206,3 +206,8 @@ let update ~account_or_zone ~identifier ~account_or_zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Custom_page.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Preview_tokens = Account_custom_pages_preview_tokens
+(** Group [custom-pages.account-custom-pages.preview-tokens]. *)

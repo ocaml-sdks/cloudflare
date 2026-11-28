@@ -109,3 +109,8 @@ let get ~dns_firewall_id ~account_id ?metrics ?dimensions ?since ?until ?limit
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Report.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Bytimes = Analytics_reports_bytimes
+(** Group [dns-firewall.analytics.reports.bytimes]. *)

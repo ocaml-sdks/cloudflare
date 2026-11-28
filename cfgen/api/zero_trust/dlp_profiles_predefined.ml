@@ -982,3 +982,8 @@ let delete ~account_id ~profile_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Config = Dlp_profiles_predefined_config
+(** Group [zero-trust.dlp.profiles.predefined.config]. *)

@@ -488,3 +488,8 @@ This endpoint is deprecated. To continue getting this data, switch to the summar
 @param protocol Filters the results by layer 3/4 protocol.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Locations = Attacks_layer3_top_locations
+(** Group [radar.attacks.layer3.top.locations]. *)

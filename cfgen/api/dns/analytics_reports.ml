@@ -106,3 +106,8 @@ let get ~zone_id ?metrics ?dimensions ?since ?until ?limit ?sort ?filters () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Report.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Bytimes = Analytics_reports_bytimes
+(** Group [dns.analytics.reports.bytimes]. *)

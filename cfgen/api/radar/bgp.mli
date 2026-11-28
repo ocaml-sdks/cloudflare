@@ -267,3 +267,32 @@ Retrieves BGP updates over time. When requesting updates for an autonomous syste
 @param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Hijacks : sig
+  module Events = Bgp_hijacks_events
+  (** Group [radar.bgp.hijacks.events]. *)
+end
+
+module Ips = Bgp_ips
+(** Group [radar.bgp.ips]. *)
+
+module Leaks : sig
+  module Events = Bgp_leaks_events
+  (** Group [radar.bgp.leaks.events]. *)
+end
+
+module Routes = Bgp_routes
+(** Group [radar.bgp.routes]. *)
+
+module Rpki : sig
+  module Aspa = Bgp_rpki_aspa
+  (** Group [radar.bgp.rpki.aspa]. *)
+
+  module Roas = Bgp_rpki_roas
+  (** Group [radar.bgp.rpki.roas]. *)
+end
+
+module Top = Bgp_top
+(** Group [radar.bgp.top]. *)

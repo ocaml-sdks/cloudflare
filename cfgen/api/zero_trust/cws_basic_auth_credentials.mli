@@ -152,3 +152,8 @@ Deletes the credential and its secrets if it is not attached to a deployment.
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param credential_id ID of the credential to delete *)
+
+(** {1 Subgroups} *)
+
+module Secrets = Cws_basic_auth_credentials_secrets
+(** Group [zero-trust.cws.basic-auth-credentials.secrets]. *)

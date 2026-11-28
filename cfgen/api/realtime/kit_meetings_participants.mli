@@ -225,3 +225,8 @@ Deletes a participant for the given meeting and participant ID.
 @param meeting_id ID of the meeting. You can fetch the meeting ID using the create a meeting API.
 
 @param participant_id ID of the participant. You can fetch the participant ID using the add a participant API. *)
+
+(** {1 Subgroups} *)
+
+module Tokens = Kit_meetings_participants_tokens
+(** Group [realtime.kit.meetings.participants.tokens]. *)

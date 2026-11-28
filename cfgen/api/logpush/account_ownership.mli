@@ -73,3 +73,8 @@ Gets a new ownership challenge sent to your destination.
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Validate = Account_ownership_validate
+(** Group [logpush.account-ownership.validate]. *)

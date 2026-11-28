@@ -340,3 +340,8 @@ Retrieves the feed document fetched by the most recent poll as text/plain by def
 @param feed_id UUID of the Threat Signals feed
 
 @param format Response format. Use xml for application/xml; omit it for the default text/plain response. *)
+
+(** {1 Subgroups} *)
+
+module Skills = Threat_signals_feeds_skills
+(** Group [cloudforce-one.threat-signals.feeds.skills]. *)

@@ -357,3 +357,8 @@ Deletes a JWT validation configuration from the zone.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway.
 
 @param config_id Token Configuration ID *)
+
+(** {1 Subgroups} *)
+
+module Credentials_api = Token_validation_configurations_credentials
+(** Group [api-security.token-validation.configurations.credentials]. *)

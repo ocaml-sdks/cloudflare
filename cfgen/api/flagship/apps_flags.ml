@@ -850,3 +850,8 @@ let delete ~account_id ~app_id ~flag_key () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_flag_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Changelog = Apps_flags_changelog
+(** Group [flagship.apps.flags.changelog]. *)

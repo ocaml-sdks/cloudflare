@@ -146,3 +146,11 @@ Returns all managed and user-defined labels available for web and API operations
 @param filter Filter for labels where the name or description matches using substring match
 
 @param with_mapped_resource_counts Include [mapped_resources] for each label *)
+
+(** {1 Subgroups} *)
+
+module Managed = Labels_managed
+(** Group [web-assets.labels.managed]. *)
+
+module User = Labels_user
+(** Group [web-assets.labels.user]. *)

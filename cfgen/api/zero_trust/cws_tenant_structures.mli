@@ -239,3 +239,8 @@ Deletes the tenant structure and all nodes in its hierarchy.
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param structure_id ID of the tenant structure to delete *)
+
+(** {1 Subgroups} *)
+
+module Nodes = Cws_tenant_structures_nodes
+(** Group [zero-trust.cws.tenant-structures.nodes]. *)

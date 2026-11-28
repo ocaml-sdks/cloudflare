@@ -189,3 +189,11 @@ Permanently removes an uploaded OpenAPI schema from API Security. Operations usi
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway.
 
 @param schema_id The unique identifier of the schema *)
+
+(** {1 Subgroups} *)
+
+module Hosts = Schema_validation_schemas_hosts
+(** Group [api-security.schema-validation.schemas.hosts]. *)
+
+module Operations = Schema_validation_schemas_operations
+(** Group [api-security.schema-validation.schemas.operations]. *)

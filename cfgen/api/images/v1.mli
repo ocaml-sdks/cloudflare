@@ -76,3 +76,11 @@ val list :
    @param per_page Number of items per page.\n\n\
    @param creator Internal user ID set within the creator field. Setting to \
    empty string \"\" will return images where creator field is not set"]
+
+(** {1 Subgroups} *)
+
+module Direct_uploads = V1_direct_uploads
+(** Group [images.v1.direct-uploads]. *)
+
+module Variants_flat = V1_variants_flat
+(** Group [images.v1.variants-flat]. *)

@@ -1005,3 +1005,17 @@ let subscribe_token ~workflow_name ~instance_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Subscribe_token_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Batch = Instances_batch
+(** Group [workflows.instances.batch]. *)
+
+module Events = Instances_events
+(** Group [workflows.instances.events]. *)
+
+module Status = Instances_status
+(** Group [workflows.instances.status]. *)
+
+module Step = Instances_step
+(** Group [workflows.instances.step]. *)

@@ -349,3 +349,17 @@ let failover ~account_id ~tunnel_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Configurations = Nodes_configurations
+(** Group [mesh.nodes.configurations]. *)
+
+module Connections = Nodes_connections
+(** Group [mesh.nodes.connections]. *)
+
+module Connectors = Nodes_connectors
+(** Group [mesh.nodes.connectors]. *)
+
+module Token = Nodes_token
+(** Group [mesh.nodes.token]. *)

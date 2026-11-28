@@ -46,3 +46,8 @@ Returns the latest API operations discovered from zone traffic, rendered as Open
 {b Request:} [GET /zones/{zone_id}/api_gateway/discovery]
 
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read. *)
+
+(** {1 Subgroups} *)
+
+module Operations = Discovery_operations
+(** Group [web-assets.discovery.operations]. *)

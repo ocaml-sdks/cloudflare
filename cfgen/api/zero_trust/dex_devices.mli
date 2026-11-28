@@ -306,3 +306,16 @@ List details of devices using WARP.
 {- [hourly] - device details aggregated hourly, up to 7 days prior}
 {- [last_seen] - device details, up to 60 minutes prior. Time windows exceeding 60 minutes will be rejected from June 1st, 2026. Please use 'hourly' or 'raw' instead for longer time ranges.}
 {- [raw] - device details, up to 7 days prior}} *)
+
+(** {1 Subgroups} *)
+
+module Aggregates : sig
+  module Live = Dex_devices_aggregates_live
+  (** Group [zero-trust.dex.devices.aggregates.live]. *)
+
+  module Over_time = Dex_devices_aggregates_over_time
+  (** Group [zero-trust.dex.devices.aggregates.over-time]. *)
+end
+
+module Over_time = Dex_devices_over_time
+(** Group [zero-trust.dex.devices.over-time]. *)

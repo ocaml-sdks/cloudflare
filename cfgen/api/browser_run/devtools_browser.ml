@@ -257,3 +257,11 @@ let version ~account_id ~session_id () =
            "/json/version";
          ])
     ~response:(Cloudflare_runtime.Json Version_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Live_view = Devtools_browser_live_view
+(** Group [browser-run.devtools.browser.live-view]. *)
+
+module Targets = Devtools_browser_targets
+(** Group [browser-run.devtools.browser.targets]. *)

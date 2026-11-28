@@ -396,3 +396,8 @@ let list ~account_id ?colo ?test_name ?device_id ?registration_id ?page
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Tests_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Unique_devices = Dex_overview_tests_unique_devices
+(** Group [zero-trust.dex.overview.tests.unique-devices]. *)

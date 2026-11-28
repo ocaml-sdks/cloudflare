@@ -277,3 +277,11 @@ let get ~account_id ~test_id ?device_id ~from ~to_ ~interval ?colo () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Traceroute_details_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Network_path = Dex_test_results_traceroute_network_path
+(** Group [zero-trust.dex.test-results.traceroute.network-path]. *)
+
+module Percentiles = Dex_test_results_traceroute_percentiles
+(** Group [zero-trust.dex.test-results.traceroute.percentiles]. *)

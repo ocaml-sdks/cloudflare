@@ -44,3 +44,8 @@ let upload ~body () =
       (Cloudflare_runtime.Json_body
          (Jsont.list Pages_assets_upload_request_item.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Hashes = Assets_hashes
+(** Group [pages.assets.hashes]. *)

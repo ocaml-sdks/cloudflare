@@ -138,3 +138,8 @@ let delete ~account_id ~user_population_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Users = Access_user_populations_users
+(** Group [zero-trust.access.user-populations.users]. *)

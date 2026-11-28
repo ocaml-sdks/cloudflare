@@ -446,3 +446,8 @@ let evaluate_existing ~account_id ~webhook_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Evaluate_new_webhook_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Jobs = Casb_webhooks_jobs
+(** Group [zero-trust.casb.webhooks.jobs]. *)

@@ -271,3 +271,8 @@ Retrieves a single Internet traffic anomaly by UUID.
 @param uuid Traffic anomaly UUID.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Locations = Traffic_anomalies_locations
+(** Group [radar.traffic-anomalies.locations]. *)

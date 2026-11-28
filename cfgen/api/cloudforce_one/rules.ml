@@ -1104,3 +1104,23 @@ let delete ~account_id ~id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Delete_rule_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Approvals = Rules_approvals
+(** Group [cloudforce-one.rules.approvals]. *)
+
+module Email = Rules_email
+(** Group [cloudforce-one.rules.email]. *)
+
+module Exemptions = Rules_exemptions
+(** Group [cloudforce-one.rules.exemptions]. *)
+
+module Managed = Rules_managed
+(** Group [cloudforce-one.rules.managed]. *)
+
+module Stats = Rules_stats
+(** Group [cloudforce-one.rules.stats]. *)
+
+module Tree = Rules_tree
+(** Group [cloudforce-one.rules.tree]. *)

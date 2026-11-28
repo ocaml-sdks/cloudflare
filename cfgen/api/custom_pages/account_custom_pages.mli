@@ -167,3 +167,8 @@ Updates the configuration for a custom page type.
 @param identifier Custom page type.
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Preview_tokens = Account_custom_pages_preview_tokens
+(** Group [custom-pages.account-custom-pages.preview-tokens]. *)

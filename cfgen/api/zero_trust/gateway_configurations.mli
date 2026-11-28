@@ -481,3 +481,8 @@ Update (PATCH) a single subcollection of settings such as [antivirus], [tls_decr
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
 @param account_id Specify the Cloudflare account identifier. *)
+
+(** {1 Subgroups} *)
+
+module Custom_certificate = Gateway_configurations_custom_certificate
+(** Group [zero-trust.gateway.configurations.custom-certificate]. *)

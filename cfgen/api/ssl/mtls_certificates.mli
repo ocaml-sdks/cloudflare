@@ -252,3 +252,8 @@ Deletes the mTLS certificate unless the certificate is in use by one or more Clo
 @param mtls_certificate_id Certificate identifier tag.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Associations = Mtls_certificates_associations
+(** Group [ssl.mtls-certificates.associations]. *)

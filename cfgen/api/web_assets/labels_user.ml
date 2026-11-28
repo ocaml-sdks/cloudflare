@@ -255,3 +255,8 @@ let delete ~zone_id ~name () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Label.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Operations = Labels_user_operations
+(** Group [web-assets.labels.user.operations]. *)

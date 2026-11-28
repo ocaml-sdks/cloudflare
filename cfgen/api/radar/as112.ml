@@ -987,3 +987,16 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_groups_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Summary = As112_summary
+(** Group [radar.as112.summary]. *)
+
+module Timeseries_groups = As112_timeseries_groups
+(** Group [radar.as112.timeseries-groups]. *)
+
+module Top = struct
+  module Locations = As112_top_locations
+  (** Group [radar.as112.top.locations]. *)
+end

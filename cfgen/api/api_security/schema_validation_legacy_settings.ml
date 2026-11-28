@@ -213,3 +213,8 @@ let edit ~zone_id ~body () =
          (Old_zone_schema_validation_settings_patch.jsont, body))
     ~response:
       (Cloudflare_runtime.Json Old_zone_schema_validation_settings.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Operations = Schema_validation_legacy_settings_operations
+(** Group [api-security.schema-validation.legacy.settings.operations]. *)

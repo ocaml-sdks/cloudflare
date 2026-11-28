@@ -219,3 +219,8 @@ Deletes a Custom Skill. The skill's stored outputs on articles are deleted with 
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param skill_id Custom Skill UUID or a Managed Default Skill ID *)
+
+(** {1 Subgroups} *)
+
+module Tag_categories = Threat_signals_skills_tag_categories
+(** Group [cloudforce-one.threat-signals.skills.tag-categories]. *)

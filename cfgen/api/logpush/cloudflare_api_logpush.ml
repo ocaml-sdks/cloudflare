@@ -14,32 +14,14 @@ end
 module Account_jobs = Account_jobs
 (** Group [logpush.account-jobs]. *)
 
-module Account_ownership = struct
-  include Account_ownership
+module Account_ownership = Account_ownership
+(** Group [logpush.account-ownership]. *)
 
-  module Validate = Account_ownership_validate
-  (** Group [logpush.account-ownership.validate]. *)
-end
-
-module Account_validate = struct
-  include Account_validate
-
-  module Destination = Account_validate_destination
-  (** Group [logpush.account-validate.destination]. *)
-
-  module Origin = Account_validate_origin
-  (** Group [logpush.account-validate.origin]. *)
-end
+module Account_validate = Account_validate
+(** Group [logpush.account-validate]. *)
 
 module Edge = Edge
 (** Group [logpush.edge]. *)
 
-module Transformers = struct
-  include Transformers
-
-  module Content = Transformers_content
-  (** Group [logpush.transformers.content]. *)
-
-  module Versions = Transformers_versions
-  (** Group [logpush.transformers.versions]. *)
-end
+module Transformers = Transformers
+(** Group [logpush.transformers]. *)

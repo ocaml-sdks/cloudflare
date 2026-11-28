@@ -127,3 +127,8 @@ val get :
    format in which response timestamps are returned. Possible values are: \
    [unix], [unixnano], [rfc3339]. Note that [unix] and [unixnano] return \
    timestamps as integers; [rfc3339] returns timestamps as strings."]
+
+(** {1 Subgroups} *)
+
+module Fields = Received_fields
+(** Group [logs.received.fields]. *)

@@ -150,3 +150,8 @@ Deletes a user population that is not attached to an application.
 @param account_id Identifier.
 
 @param user_population_id UUID. *)
+
+(** {1 Subgroups} *)
+
+module Users = Access_user_populations_users
+(** Group [zero-trust.access.user-populations.users]. *)

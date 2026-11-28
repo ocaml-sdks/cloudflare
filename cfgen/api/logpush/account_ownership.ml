@@ -71,3 +71,8 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont ~zero:None
             (Jsont.option Create_result.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Validate = Account_ownership_validate
+(** Group [logpush.account-ownership.validate]. *)

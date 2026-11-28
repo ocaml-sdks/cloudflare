@@ -493,3 +493,11 @@ let stop ~pcap_id ~account_id () =
            "/stop";
          ])
     ~response:Cloudflare_runtime.Empty ()
+
+(** {1 Subgroups} *)
+
+module Download = Pcaps_download
+(** Group [magic-transit.pcaps.download]. *)
+
+module Ownership = Pcaps_ownership
+(** Group [magic-transit.pcaps.ownership]. *)

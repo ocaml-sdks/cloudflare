@@ -767,3 +767,17 @@ let update ~account_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Default_device_settings_policy.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Certificates = Devices_profiles_default_certificates
+(** Group [zero-trust.devices.profiles.default.certificates]. *)
+
+module Excludes = Devices_profiles_default_excludes
+(** Group [zero-trust.devices.profiles.default.excludes]. *)
+
+module Fallback_domains = Devices_profiles_default_fallback_domains
+(** Group [zero-trust.devices.profiles.default.fallback-domains]. *)
+
+module Includes = Devices_profiles_default_includes
+(** Group [zero-trust.devices.profiles.default.includes]. *)

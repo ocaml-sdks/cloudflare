@@ -544,3 +544,8 @@ let logs ~account_id ~migration_id ?offset ?limit () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Logs_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Sources = Import_sources
+(** Group [images.import.sources]. *)

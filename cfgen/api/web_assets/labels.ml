@@ -146,3 +146,11 @@ let list ~zone_id ?page ?per_page ?order ?direction ?source ?filter
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Full_label.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Managed = Labels_managed
+(** Group [web-assets.labels.managed]. *)
+
+module User = Labels_user
+(** Group [web-assets.labels.user]. *)

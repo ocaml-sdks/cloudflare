@@ -124,3 +124,23 @@ Returns data of the given session ID including recording details.
 @param include_breakout_rooms List all breakout rooms
 
 @param session_id ID of the session *)
+
+(** {1 Subgroups} *)
+
+module Chat = Kit_sessions_chat
+(** Group [realtime.kit.sessions.chat]. *)
+
+module Livestreams = Kit_sessions_livestreams
+(** Group [realtime.kit.sessions.livestreams]. *)
+
+module Participants = Kit_sessions_participants
+(** Group [realtime.kit.sessions.participants]. *)
+
+module Peers = Kit_sessions_peers
+(** Group [realtime.kit.sessions.peers]. *)
+
+module Summaries = Kit_sessions_summaries
+(** Group [realtime.kit.sessions.summaries]. *)
+
+module Transcripts = Kit_sessions_transcripts
+(** Group [realtime.kit.sessions.transcripts]. *)

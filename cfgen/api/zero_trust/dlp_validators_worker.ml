@@ -221,3 +221,8 @@ let delete ~account_id ~validator_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Status = Dlp_validators_worker_status
+(** Group [zero-trust.dlp.validators.worker.status]. *)

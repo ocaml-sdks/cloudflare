@@ -863,3 +863,8 @@ let status ~account_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Topup_status_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Config = Billing_topup_config
+(** Group [ai-gateway.billing.topup.config]. *)

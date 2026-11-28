@@ -2019,3 +2019,8 @@ val profile :
    recently created version, which may not be deployed. Use \
    \"latest-deployed\" to profile a version in the active deployment. Versions \
    are tried in order of traffic share until one has a loaded isolate."]
+
+(** {1 Subgroups} *)
+
+module Latest = Versions_latest
+(** Group [workers.versions.latest]. *)

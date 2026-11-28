@@ -120,3 +120,8 @@ Updates the IPFS Universal Path Gateway content list for a Web3 hostname.
 @param identifier Specify the identifier of the hostname.
 
 @param zone_id Specify the identifier of the hostname. *)
+
+(** {1 Subgroups} *)
+
+module Entries = Hostnames_ipfs_universal_paths_content_lists_entries
+(** Group [web3.hostnames.ipfs-universal-paths.content-lists.entries]. *)

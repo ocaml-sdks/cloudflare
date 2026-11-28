@@ -605,3 +605,8 @@ let get_raw ~account_id ~feed_id ?format () =
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "format" Stdlib.Fun.id format ])
     ~response:Cloudflare_runtime.Text ()
+
+(** {1 Subgroups} *)
+
+module Skills = Threat_signals_feeds_skills
+(** Group [cloudforce-one.threat-signals.feeds.skills]. *)

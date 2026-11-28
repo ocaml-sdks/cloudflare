@@ -614,3 +614,8 @@ let edit ~account_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Custom_certificate = Gateway_configurations_custom_certificate
+(** Group [zero-trust.gateway.configurations.custom-certificate]. *)

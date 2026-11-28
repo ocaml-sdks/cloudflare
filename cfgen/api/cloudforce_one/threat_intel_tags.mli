@@ -705,3 +705,17 @@ Deletes a tag by its UUID.
 @param account_id Account ID.
 
 @param tag_uuid Tag UUID. *)
+
+(** {1 Subgroups} *)
+
+module Actors = Threat_intel_tags_actors
+(** Group [cloudforce-one.threat-intel.tags.actors]. *)
+
+module Categories = Threat_intel_tags_categories
+(** Group [cloudforce-one.threat-intel.tags.categories]. *)
+
+module Indicators = Threat_intel_tags_indicators
+(** Group [cloudforce-one.threat-intel.tags.indicators]. *)
+
+module Relationships = Threat_intel_tags_relationships
+(** Group [cloudforce-one.threat-intel.tags.relationships]. *)

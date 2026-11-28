@@ -2798,3 +2798,8 @@ let profile ~account_id ~worker_id ~version_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Profile_body.jsont, body))
     ~response:Cloudflare_runtime.Text ()
+
+(** {1 Subgroups} *)
+
+module Latest = Versions_latest
+(** Group [workers.versions.latest]. *)

@@ -233,3 +233,8 @@ let delete ~account_or_zone ~certificate_id ~account_or_zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Settings = Access_mtls_certificates_settings
+(** Group [zero-trust.access.mtls-certificates.settings]. *)

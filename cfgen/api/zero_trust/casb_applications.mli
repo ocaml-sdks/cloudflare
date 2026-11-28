@@ -383,3 +383,11 @@ Returns full application details including auth methods, use cases, and permissi
 @param application_id Application/vendor identifier.
 
 @param environment Environment to request (standard, fedramp). The result follows the account's FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP applications and other accounts receive standard applications. Any other non-empty value returns 400. *)
+
+(** {1 Subgroups} *)
+
+module Auth_methods = Casb_applications_auth_methods
+(** Group [zero-trust.casb.applications.auth-methods]. *)
+
+module Setup_flows = Casb_applications_setup_flows
+(** Group [zero-trust.casb.applications.setup-flows]. *)

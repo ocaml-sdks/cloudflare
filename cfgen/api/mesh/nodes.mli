@@ -316,3 +316,17 @@ Triggers a manual failover for a specific Mesh node, setting the specified clien
 @param account_id Cloudflare account ID
 
 @param tunnel_id UUID of the tunnel. *)
+
+(** {1 Subgroups} *)
+
+module Configurations = Nodes_configurations
+(** Group [mesh.nodes.configurations]. *)
+
+module Connections = Nodes_connections
+(** Group [mesh.nodes.connections]. *)
+
+module Connectors = Nodes_connectors
+(** Group [mesh.nodes.connectors]. *)
+
+module Token = Nodes_token
+(** Group [mesh.nodes.token]. *)

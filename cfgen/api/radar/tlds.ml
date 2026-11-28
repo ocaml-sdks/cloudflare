@@ -127,3 +127,8 @@ let get ~tld ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Performance = Tlds_performance
+(** Group [radar.tlds.performance]. *)

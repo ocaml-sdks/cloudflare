@@ -589,3 +589,11 @@ let delete ~account_id ~gateway_id ~id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Deployments = Dynamic_routing_deployments
+(** Group [ai-gateway.dynamic-routing.deployments]. *)
+
+module Versions = Dynamic_routing_versions
+(** Group [ai-gateway.dynamic-routing.versions]. *)

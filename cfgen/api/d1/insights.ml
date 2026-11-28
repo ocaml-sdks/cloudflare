@@ -396,3 +396,8 @@ let recommendations ~account_id ?database_id ?limit ?cursor () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Recommendations_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Settings = Insights_settings
+(** Group [d1.insights.settings]. *)

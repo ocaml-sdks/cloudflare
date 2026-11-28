@@ -54,3 +54,44 @@ Create a Zero Trust account for an existing Cloudflare account.
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
 @param account_id Specify the Cloudflare account identifier. *)
+
+(** {1 Subgroups} *)
+
+module App_types = Gateway_app_types
+(** Group [zero-trust.gateway.app-types]. *)
+
+module Categories = Gateway_categories
+(** Group [zero-trust.gateway.categories]. *)
+
+module Certificates = Gateway_certificates
+(** Group [zero-trust.gateway.certificates]. *)
+
+module Configurations = Gateway_configurations
+(** Group [zero-trust.gateway.configurations]. *)
+
+module Dns_destination_ips = Gateway_dns_destination_ips
+(** Group [zero-trust.gateway.dns-destination-ips]. *)
+
+module Egress_cidr_pairs = Gateway_egress_cidr_pairs
+(** Group [zero-trust.gateway.egress-cidr-pairs]. *)
+
+module Lists = Gateway_lists
+(** Group [zero-trust.gateway.lists]. *)
+
+module Locations = Gateway_locations
+(** Group [zero-trust.gateway.locations]. *)
+
+module Logging = Gateway_logging
+(** Group [zero-trust.gateway.logging]. *)
+
+module Operations = Gateway_operations
+(** Group [zero-trust.gateway.operations]. *)
+
+module Pacfiles = Gateway_pacfiles
+(** Group [zero-trust.gateway.pacfiles]. *)
+
+module Proxy_endpoints = Gateway_proxy_endpoints
+(** Group [zero-trust.gateway.proxy-endpoints]. *)
+
+module Rules = Gateway_rules
+(** Group [zero-trust.gateway.rules]. *)

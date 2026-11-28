@@ -522,3 +522,13 @@ Roll back production to a previous successful Cloudflare Pages deployment.
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module History : sig
+  module Logs = Deployments_history_logs
+  (** Group [pages.deployments.history.logs]. *)
+end
+
+module Tails = Deployments_tails
+(** Group [pages.deployments.tails]. *)

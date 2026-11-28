@@ -315,3 +315,14 @@ Retrieves the top TLDs by number of email messages.
 @param tld_category Filters results by TLD category.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Malicious = Email_security_top_tlds_malicious
+(** Group [radar.email.security.top.tlds.malicious]. *)
+
+module Spam = Email_security_top_tlds_spam
+(** Group [radar.email.security.top.tlds.spam]. *)
+
+module Spoof = Email_security_top_tlds_spoof
+(** Group [radar.email.security.top.tlds.spoof]. *)

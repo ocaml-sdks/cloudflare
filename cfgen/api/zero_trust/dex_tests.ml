@@ -241,3 +241,8 @@ let delete ~account_id ~dex_test_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Network_path = Dex_tests_network_path
+(** Group [zero-trust.dex.tests.network-path]. *)

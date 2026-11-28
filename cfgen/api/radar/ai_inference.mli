@@ -457,3 +457,13 @@ val timeseries_groups :
    {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
    Normalization methods}.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Ai_inference_summary
+(** Group [radar.ai.inference.summary]. *)
+
+module Timeseries_groups : sig
+  module Summary = Ai_inference_timeseries_groups_summary
+  (** Group [radar.ai.inference.timeseries-groups.summary]. *)
+end

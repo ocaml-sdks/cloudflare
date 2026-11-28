@@ -150,3 +150,8 @@ Deletes an account group by its ID.
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Account ID. *)
+
+(** {1 Subgroups} *)
+
+module Members = Threat_intel_datasets_access_groups_members
+(** Group [cloudforce-one.threat-intel.datasets.access.groups.members]. *)

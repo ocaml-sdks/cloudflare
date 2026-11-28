@@ -430,3 +430,8 @@ let delete ~account_id ~user_group_id () =
          (Cloudflare_runtime.result_jsont ~zero:None
             (Jsont.option Delete_result.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Members = User_groups_members
+(** Group [iam.user-groups.members]. *)

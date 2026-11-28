@@ -576,3 +576,8 @@ let delete ~zone_id ~origin_ip () =
          (Cloudflare_runtime.result_jsont
             Origin_cloud_region_v2_delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Regions = Origin_cloud_regions_regions
+(** Group [cache.origin-cloud-regions.regions]. *)

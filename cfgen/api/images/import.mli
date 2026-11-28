@@ -346,3 +346,8 @@ List log entries for a CF Images import.
 @param offset Number of items to skip before returning results.
 
 @param limit Maximum number of items to return. *)
+
+(** {1 Subgroups} *)
+
+module Sources = Import_sources
+(** Group [images.import.sources]. *)

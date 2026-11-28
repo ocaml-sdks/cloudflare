@@ -381,3 +381,8 @@ let delete ~account_id ~policy_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_policy_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Logs = Casb_policies_logs
+(** Group [zero-trust.casb.policies.logs]. *)

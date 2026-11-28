@@ -461,3 +461,8 @@ let delete ~list_id ~account_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
+
+(** {1 Subgroups} *)
+
+module Items = Gateway_lists_items
+(** Group [zero-trust.gateway.lists.items]. *)

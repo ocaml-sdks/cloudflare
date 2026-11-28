@@ -22,3 +22,8 @@ Gets an overview of the Autonomous System Number (ASN) and a list of subnets for
 {b Accepted API token permissions} (at least one required){b :} Intel Write, Intel Read.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Subnets = Asn_subnets
+(** Group [intel.asn.subnets]. *)

@@ -6,12 +6,8 @@
 module Availabilities = Availabilities
 (** Group [speed.availabilities]. *)
 
-module Pages = struct
-  include Pages
-
-  module Tests = Pages_tests
-  (** Group [speed.pages.tests]. *)
-end
+module Pages = Pages
+(** Group [speed.pages]. *)
 
 module Schedule = Schedule
 (** Group [speed.schedule]. *)

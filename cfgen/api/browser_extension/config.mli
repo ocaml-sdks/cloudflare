@@ -102,3 +102,10 @@ Deletes the browser extension configuration for an account. The shard mapping is
 {b Request:} [DELETE /accounts/{account_id}/browser-extension/config]
 
 @param account_id Cloudflare account ID. *)
+
+(** {1 Subgroups} *)
+
+module Logs : sig
+  module Extension_events = Config_logs_extension_events
+  (** Group [browser-extension.config.logs.extension-events]. *)
+end

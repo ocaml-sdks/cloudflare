@@ -417,3 +417,8 @@ Deletes a Zero Trust list.
 @param list_id Identify the API resource with a UUID.
 
 @param account_id Specify the Cloudflare account identifier. *)
+
+(** {1 Subgroups} *)
+
+module Items = Gateway_lists_items
+(** Group [zero-trust.gateway.lists.items]. *)

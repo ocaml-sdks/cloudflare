@@ -534,3 +534,8 @@ let edit ~account_id ~worker_id ~preview_id ~body () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Preview.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Deployments = Previews_deployments
+(** Group [workers.previews.deployments]. *)

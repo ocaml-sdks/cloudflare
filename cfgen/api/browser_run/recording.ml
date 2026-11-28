@@ -41,3 +41,8 @@ let get ~account_id ~session_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Network = Recording_network
+(** Group [browser-run.recording.network]. *)

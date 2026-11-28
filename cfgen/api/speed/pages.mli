@@ -304,3 +304,8 @@ Lists the core web vital metrics trend over time for a specific page.
 @param tz The timezone of the start and end timestamps.
 
 @param metrics A comma-separated list of metrics to include in the results. *)
+
+(** {1 Subgroups} *)
+
+module Tests = Pages_tests
+(** Group [speed.pages.tests]. *)

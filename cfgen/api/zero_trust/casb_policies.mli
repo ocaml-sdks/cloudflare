@@ -321,3 +321,8 @@ Deletes a policy configuration.
 @param account_id Cloudflare account ID for the user making the request.
 
 @param policy_id A UUID identifying the policy. *)
+
+(** {1 Subgroups} *)
+
+module Logs = Casb_policies_logs
+(** Group [zero-trust.casb.policies.logs]. *)

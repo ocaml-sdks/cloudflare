@@ -243,3 +243,11 @@ let delete ~account_id ~transformer_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Content = Transformers_content
+(** Group [logpush.transformers.content]. *)
+
+module Versions = Transformers_versions
+(** Group [logpush.transformers.versions]. *)

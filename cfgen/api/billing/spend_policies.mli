@@ -300,3 +300,11 @@ val delete :
    @param if_match The policy [version] the change is based on, as returned in \
    [ETag]. Quoted ([\"3\"]) and bare ([3]) values are both accepted. Weak \
    ETags ([W/\"3\"]) and [*] are not."]
+
+(** {1 Subgroups} *)
+
+module Activity = Spend_policies_activity
+(** Group [billing.spend-policies.activity]. *)
+
+module Audit = Spend_policies_audit
+(** Group [billing.spend-policies.audit]. *)

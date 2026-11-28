@@ -375,3 +375,8 @@ Cancels the job, marking it as cancelled and stopping any pending message proces
 @param account_id Account identifier tag.
 
 @param job_id Identifier of the bulk action job to cancel. *)
+
+(** {1 Subgroups} *)
+
+module Messages = Bulk_actions_messages
+(** Group [email-security.bulk-actions.messages]. *)

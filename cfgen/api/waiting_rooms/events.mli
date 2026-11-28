@@ -275,3 +275,8 @@ Deletes an event for a waiting room.
 {b Plans:} enterprise.
 
 @param zone_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Details = Events_details
+(** Group [waiting-rooms.events.details]. *)

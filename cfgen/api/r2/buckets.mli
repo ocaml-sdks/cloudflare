@@ -283,3 +283,37 @@ Deletes an empty R2 bucket and its configuration. The bucket must have no object
 @param account_id Cloudflare account ID that owns the R2 resource.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
+
+(** {1 Subgroups} *)
+
+module Cors = Buckets_cors
+(** Group [r2.buckets.cors]. *)
+
+module Domains : sig
+  module Custom = Buckets_domains_custom
+  (** Group [r2.buckets.domains.custom]. *)
+
+  module Managed = Buckets_domains_managed
+  (** Group [r2.buckets.domains.managed]. *)
+end
+
+module Event_notifications = Buckets_event_notifications
+(** Group [r2.buckets.event-notifications]. *)
+
+module Jobs = Buckets_jobs
+(** Group [r2.buckets.jobs]. *)
+
+module Lifecycle = Buckets_lifecycle
+(** Group [r2.buckets.lifecycle]. *)
+
+module Local_uploads = Buckets_local_uploads
+(** Group [r2.buckets.local-uploads]. *)
+
+module Locks = Buckets_locks
+(** Group [r2.buckets.locks]. *)
+
+module Metrics = Buckets_metrics
+(** Group [r2.buckets.metrics]. *)
+
+module Sippy = Buckets_sippy
+(** Group [r2.buckets.sippy]. *)

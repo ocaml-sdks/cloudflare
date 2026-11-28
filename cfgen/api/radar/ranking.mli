@@ -406,3 +406,11 @@ Retrieves the top or trending domains based on their rank. Popular domains are d
 @param ranking_type The ranking type.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Domain = Ranking_domain
+(** Group [radar.ranking.domain]. *)
+
+module Internet_services = Ranking_internet_services
+(** Group [radar.ranking.internet-services]. *)

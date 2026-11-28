@@ -1120,3 +1120,8 @@ let test ~account_id ~policy_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Test_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Email = Policies_email
+(** Group [alerting.policies.email]. *)

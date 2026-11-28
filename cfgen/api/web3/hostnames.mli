@@ -229,3 +229,10 @@ Deletes a Web3 hostname and its configuration from the zone.
 @param identifier Specify the identifier of the hostname.
 
 @param zone_id Specify the identifier of the hostname. *)
+
+(** {1 Subgroups} *)
+
+module Ipfs_universal_paths : sig
+  module Content_lists = Hostnames_ipfs_universal_paths_content_lists
+  (** Group [web3.hostnames.ipfs-universal-paths.content-lists]. *)
+end

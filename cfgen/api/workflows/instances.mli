@@ -609,3 +609,17 @@ Creates a short-lived token for connecting to the workflow instance event WebSoc
 {b Plans:} business, enterprise, free, pro.
 
 @param instance_id Instance identifier. User-created instances match [^[a-zA-Z0-9_][a-zA-Z0-9-_]*$] (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. *)
+
+(** {1 Subgroups} *)
+
+module Batch = Instances_batch
+(** Group [workflows.instances.batch]. *)
+
+module Events = Instances_events
+(** Group [workflows.instances.events]. *)
+
+module Status = Instances_status
+(** Group [workflows.instances.status]. *)
+
+module Step = Instances_step
+(** Group [workflows.instances.step]. *)

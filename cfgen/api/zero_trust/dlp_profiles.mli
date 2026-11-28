@@ -384,3 +384,14 @@ Fetches a DLP profile by ID.
 {b Request:} [GET /accounts/{account_id}/dlp/profiles/{profile_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module Custom = Dlp_profiles_custom
+(** Group [zero-trust.dlp.profiles.custom]. *)
+
+module Integration = Dlp_profiles_integration
+(** Group [zero-trust.dlp.profiles.integration]. *)
+
+module Predefined = Dlp_profiles_predefined
+(** Group [zero-trust.dlp.profiles.predefined]. *)

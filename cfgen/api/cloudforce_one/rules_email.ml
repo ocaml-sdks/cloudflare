@@ -1002,3 +1002,11 @@ let test ~account_id ~id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Test_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Test_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Approvals = Rules_email_approvals
+(** Group [cloudforce-one.rules.email.approvals]. *)
+
+module Schema = Rules_email_schema
+(** Group [cloudforce-one.rules.email.schema]. *)

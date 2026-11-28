@@ -12,12 +12,8 @@ module Default = Default
 module Export = Export
 (** Group [zaraz.export]. *)
 
-module History = struct
-  include History
-
-  module Configs = History_configs
-  (** Group [zaraz.history.configs]. *)
-end
+module History = History
+(** Group [zaraz.history]. *)
 
 module Publish = Publish
 (** Group [zaraz.publish]. *)

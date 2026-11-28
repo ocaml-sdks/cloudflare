@@ -172,3 +172,8 @@ Starts livestream of a meeting associated with the given meeting ID. Retreive th
 @param app_id The app identifier tag.
 
 @param meeting_id ID of the meeting *)
+
+(** {1 Subgroups} *)
+
+module Sessions = Kit_livestreams_sessions
+(** Group [realtime.kit.livestreams.sessions]. *)

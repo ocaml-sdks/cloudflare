@@ -210,3 +210,8 @@ Removes a webhook for the given webhook ID.
 @param app_id The app identifier tag.
 
 @param webhook_id ID of the webhook *)
+
+(** {1 Subgroups} *)
+
+module Events = Kit_webhooks_events
+(** Group [realtime.kit.webhooks.events]. *)

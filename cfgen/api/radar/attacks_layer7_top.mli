@@ -570,3 +570,11 @@ This endpoint is deprecated. To continue getting this data, switch to the summar
 @param mitigation_product Filters the results by layer 7 mitigation product.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Ases = Attacks_layer7_top_ases
+(** Group [radar.attacks.layer7.top.ases]. *)
+
+module Locations = Attacks_layer7_top_locations
+(** Group [radar.attacks.layer7.top.locations]. *)

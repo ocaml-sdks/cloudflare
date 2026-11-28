@@ -393,3 +393,8 @@ let delete ~event_id ~waiting_room_id ~zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Details = Events_details
+(** Group [waiting-rooms.events.details]. *)

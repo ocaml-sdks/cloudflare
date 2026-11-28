@@ -463,3 +463,8 @@ This is a no-op as predefined profiles can't be deleted but is needed for our ge
 {b Request:} [DELETE /accounts/{account_id}/dlp/profiles/predefined/{profile_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
+
+(** {1 Subgroups} *)
+
+module Config = Dlp_profiles_predefined_config
+(** Group [zero-trust.dlp.profiles.predefined.config]. *)

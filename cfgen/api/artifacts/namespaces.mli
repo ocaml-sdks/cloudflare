@@ -150,3 +150,11 @@ Deletes an empty Artifacts namespace.
 @param account_id Cloudflare account ID.
 
 @param namespace Artifacts namespace name. *)
+
+(** {1 Subgroups} *)
+
+module Repos = Namespaces_repos
+(** Group [artifacts.namespaces.repos]. *)
+
+module Tokens = Namespaces_tokens
+(** Group [artifacts.namespaces.tokens]. *)

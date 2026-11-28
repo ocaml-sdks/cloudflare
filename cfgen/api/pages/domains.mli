@@ -247,3 +247,8 @@ Remove a custom domain from a Cloudflare Pages project.
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Validation = Domains_validation
+(** Group [pages.domains.validation]. *)

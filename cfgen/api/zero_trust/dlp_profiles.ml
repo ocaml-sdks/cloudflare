@@ -836,3 +836,14 @@ let get ~account_id ~profile_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Profile.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Custom = Dlp_profiles_custom
+(** Group [zero-trust.dlp.profiles.custom]. *)
+
+module Integration = Dlp_profiles_integration
+(** Group [zero-trust.dlp.profiles.integration]. *)
+
+module Predefined = Dlp_profiles_predefined
+(** Group [zero-trust.dlp.profiles.predefined]. *)

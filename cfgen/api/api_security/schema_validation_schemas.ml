@@ -188,3 +188,11 @@ let delete ~zone_id ~schema_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Hosts = Schema_validation_schemas_hosts
+(** Group [api-security.schema-validation.schemas.hosts]. *)
+
+module Operations = Schema_validation_schemas_operations
+(** Group [api-security.schema-validation.schemas.operations]. *)

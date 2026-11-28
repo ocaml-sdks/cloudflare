@@ -122,3 +122,11 @@ Updates the configuration of one or more risk behaviors for an account. The serv
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
 @param account_id Cloudflare account tag. *)
+
+(** {1 Subgroups} *)
+
+module High_dlp = Risk_scoring_behaviours_high_dlp
+(** Group [zero-trust.risk-scoring.behaviours.high-dlp]. *)
+
+module Single = Risk_scoring_behaviours_single
+(** Group [zero-trust.risk-scoring.behaviours.single]. *)

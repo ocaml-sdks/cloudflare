@@ -1253,3 +1253,17 @@ let list ~account_id ?dataset_ids ?page ?page_size ?search ?name ?indicator_type
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Legacy = Threat_intel_indicators_legacy
+(** Group [cloudforce-one.threat-intel.indicators.legacy]. *)
+
+module Relationships = Threat_intel_indicators_relationships
+(** Group [cloudforce-one.threat-intel.indicators.relationships]. *)
+
+module Tags = Threat_intel_indicators_tags
+(** Group [cloudforce-one.threat-intel.indicators.tags]. *)
+
+module Types = Threat_intel_indicators_types
+(** Group [cloudforce-one.threat-intel.indicators.types]. *)

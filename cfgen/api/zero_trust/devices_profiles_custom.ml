@@ -1158,3 +1158,14 @@ let delete ~policy_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Device_settings_policy.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Excludes = Devices_profiles_custom_excludes
+(** Group [zero-trust.devices.profiles.custom.excludes]. *)
+
+module Fallback_domains = Devices_profiles_custom_fallback_domains
+(** Group [zero-trust.devices.profiles.custom.fallback-domains]. *)
+
+module Includes = Devices_profiles_custom_includes
+(** Group [zero-trust.devices.profiles.custom.includes]. *)

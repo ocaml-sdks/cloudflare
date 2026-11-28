@@ -132,3 +132,11 @@ let resolve ~ip ~account_id ?virtual_network_id
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Teamnet.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Cidr = Routes_cidr
+(** Group [network.routes.cidr]. *)
+
+module Hostname = Routes_hostname
+(** Group [network.routes.hostname]. *)

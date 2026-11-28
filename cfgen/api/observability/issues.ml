@@ -1437,3 +1437,8 @@ let occurrences ~account_id ~issue_id ?cursor ?per_page () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Issue_occurrence.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Automations = Issues_automations
+(** Group [observability.issues.automations]. *)

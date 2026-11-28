@@ -1184,3 +1184,8 @@ let tune_severity ~account_id ~finding_id ~body () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Finding.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Instances = Casb_findings_instances
+(** Group [zero-trust.casb.findings.instances]. *)

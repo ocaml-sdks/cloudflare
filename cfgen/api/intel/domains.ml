@@ -189,3 +189,8 @@ let get ~account_id ?domain ?skip_dns ?skip_ranking () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Domain.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Bulks = Domains_bulks
+(** Group [intel.domains.bulks]. *)

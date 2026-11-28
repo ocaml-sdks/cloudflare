@@ -9,20 +9,8 @@ module Response = Response
 module Responses = Responses
 (** Group [url-scanner.responses]. *)
 
-module Scan = struct
-  include Scan
-
-  module Get = struct
-    module Urlscanner = Scan_get_urlscanner
-    (** Group [url-scanner.scan.get.urlscanner]. *)
-  end
-
-  module Har = Scan_har
-  (** Group [url-scanner.scan.har]. *)
-
-  module Screenshot = Scan_screenshot
-  (** Group [url-scanner.scan.screenshot]. *)
-end
+module Scan = Scan
+(** Group [url-scanner.scan]. *)
 
 module Scans = Scans
 (** Group [url-scanner.scans]. *)

@@ -814,3 +814,8 @@ Retrieves the requested bot information.
 @param bot_slug Bot slug.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Crawlers = Bots_crawlers
+(** Group [radar.bots.crawlers]. *)

@@ -1000,3 +1000,8 @@ let get ~bot_slug ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Crawlers = Bots_crawlers
+(** Group [radar.bots.crawlers]. *)

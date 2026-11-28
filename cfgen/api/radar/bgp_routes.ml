@@ -698,3 +698,11 @@ let stats ?asn ?location ?format () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Stats_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Paths = Bgp_routes_paths
+(** Group [radar.bgp.routes.paths]. *)
+
+module Upstreams = Bgp_routes_upstreams
+(** Group [radar.bgp.routes.upstreams]. *)

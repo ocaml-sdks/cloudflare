@@ -669,3 +669,8 @@ Removes email security protection from a domain. After deletion, emails for this
 @param account_id Account identifier tag.
 
 @param domain_id Domain identifier. *)
+
+(** {1 Subgroups} *)
+
+module Verification = Domains_verification
+(** Group [email-security.domains.verification]. *)

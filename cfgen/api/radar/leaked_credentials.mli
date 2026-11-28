@@ -531,3 +531,11 @@ val timeseries_groups :
    Normalization methods}. [PERCENTAGE_CHANGE] requires exactly one comparison \
    series (e.g. a [control] date range).\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Leaked_credentials_summary
+(** Group [radar.leaked-credentials.summary]. *)
+
+module Timeseries_groups = Leaked_credentials_timeseries_groups
+(** Group [radar.leaked-credentials.timeseries-groups]. *)

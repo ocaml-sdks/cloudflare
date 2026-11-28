@@ -681,3 +681,8 @@ Get the payment processing status of a top-up by its top-up identifier.
 {b Plans:} business, enterprise, free, pro.
 
 @param account_id Cloudflare account ID. *)
+
+(** {1 Subgroups} *)
+
+module Config = Billing_topup_config
+(** Group [ai-gateway.billing.topup.config]. *)

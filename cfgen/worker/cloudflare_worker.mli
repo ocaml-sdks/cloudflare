@@ -45,13 +45,13 @@ end
 
 (** WebSockets.
 
-    A server creates a {!pair}, answers the request with
-    [Response.websocket client] and uses [server]: {!accept} it and handle
-    its events here, or, in a Durable Object, hand it to
+    A server creates a {!Websocket.pair}, answers the request with
+    {!Response.websocket}[ client] and uses [server]: {!Websocket.accept}
+    it and handle its events here, or, in a Durable Object, hand it to
     [Cloudflare_durable_object.State.accept_websocket] (hibernation: the
     object can be evicted while the connection stays open). A client gets
     its end from the response to a request with [Upgrade: websocket]
-    ({!of_response}, {!connect}). *)
+    ({!Websocket.of_response}, {!Websocket.connect}). *)
 module Websocket : sig
   type t
   type message = Text of string | Binary of string
@@ -128,7 +128,9 @@ module Response : sig
   (** [101 Switching Protocols], handing the client end of a
       {!Websocket.pair} to the client. *)
 
-  (** {2 Reading responses} (e.g. from {!fetch}) *)
+  (** {2 Reading responses}
+
+      E.g. from {!val-fetch}. *)
 
   val clone : response -> response
   (** A copy, e.g. to both cache and send a response (bodies can be read

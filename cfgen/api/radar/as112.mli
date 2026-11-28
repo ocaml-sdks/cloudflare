@@ -652,3 +652,16 @@ val timeseries_groups :
    high-cardinality dimensions; otherwise the request is rejected. Minimum \
    value is 2.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = As112_summary
+(** Group [radar.as112.summary]. *)
+
+module Timeseries_groups = As112_timeseries_groups
+(** Group [radar.as112.timeseries-groups]. *)
+
+module Top : sig
+  module Locations = As112_top_locations
+  (** Group [radar.as112.top.locations]. *)
+end

@@ -12,15 +12,8 @@ module Profiles = Profiles
 module Rate_plans = Rate_plans
 (** Group [billing.rate-plans]. *)
 
-module Spend_policies = struct
-  include Spend_policies
-
-  module Activity = Spend_policies_activity
-  (** Group [billing.spend-policies.activity]. *)
-
-  module Audit = Spend_policies_audit
-  (** Group [billing.spend-policies.audit]. *)
-end
+module Spend_policies = Spend_policies
+(** Group [billing.spend-policies]. *)
 
 module Usage = Usage
 (** Group [billing.usage]. *)

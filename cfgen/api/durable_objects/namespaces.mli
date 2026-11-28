@@ -207,3 +207,8 @@ Executes one or more SQL queries against a Durable Object.
 @param account_id Identifier.
 
 @param id ID of the namespace. *)
+
+(** {1 Subgroups} *)
+
+module Objects = Namespaces_objects
+(** Group [durable-objects.namespaces.objects]. *)

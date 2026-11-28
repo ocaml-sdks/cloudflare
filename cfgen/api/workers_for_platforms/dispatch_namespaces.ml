@@ -198,3 +198,8 @@ let delete ~account_id ~dispatch_namespace () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Scripts = Dispatch_namespaces_scripts
+(** Group [workers-for-platforms.dispatch-namespaces.scripts]. *)

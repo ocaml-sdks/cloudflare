@@ -126,3 +126,8 @@ Delete the specified sinkhole. The sinkhole must not have any active ingress rul
 @param account_id The unique identifier for the Cloudflare account.
 
 @param sinkhole_id The unique identifier for the sinkhole. *)
+
+(** {1 Subgroups} *)
+
+module Ingresses = Sinkholes_ingresses
+(** Group [intel.sinkholes.ingresses]. *)

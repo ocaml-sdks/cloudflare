@@ -131,3 +131,8 @@ Retrieves the top network prefixes by BGP updates.
 @param update_type Filters results by BGP update type.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Ases = Bgp_top_ases
+(** Group [radar.bgp.top.ases]. *)

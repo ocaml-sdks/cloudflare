@@ -1035,3 +1035,8 @@ let delete ~account_id ~domain_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Deleted_domain.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Verification = Domains_verification
+(** Group [email-security.domains.verification]. *)

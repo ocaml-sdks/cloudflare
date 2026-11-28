@@ -324,3 +324,14 @@ let delete ~address_map_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id address_map_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Accounts = Address_maps_accounts
+(** Group [addressing.address-maps.accounts]. *)
+
+module Ips = Address_maps_ips
+(** Group [addressing.address-maps.ips]. *)
+
+module Zones = Address_maps_zones
+(** Group [addressing.address-maps.zones]. *)

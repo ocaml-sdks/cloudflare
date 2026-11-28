@@ -392,3 +392,11 @@ let delete ~subdomain_id ~zone_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id subdomain_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Dns = Subdomains_dns
+(** Group [email-sending.subdomains.dns]. *)
+
+module Reputation = Subdomains_reputation
+(** Group [email-sending.subdomains.reputation]. *)

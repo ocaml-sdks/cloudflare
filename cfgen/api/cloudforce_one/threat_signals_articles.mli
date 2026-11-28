@@ -851,3 +851,11 @@ Synchronously re-runs every processing step for a Threat Signals article: pull c
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param article_id Threat Signals article UUID *)
+
+(** {1 Subgroups} *)
+
+module Skills = Threat_signals_articles_skills
+(** Group [cloudforce-one.threat-signals.articles.skills]. *)
+
+module Tags = Threat_signals_articles_tags
+(** Group [cloudforce-one.threat-signals.articles.tags]. *)

@@ -444,3 +444,11 @@ Retrieves the BGP routing table stats.
 @param location Filters results by location. Specify an alpha-2 location code.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Paths = Bgp_routes_paths
+(** Group [radar.bgp.routes.paths]. *)
+
+module Upstreams = Bgp_routes_upstreams
+(** Group [radar.bgp.routes.upstreams]. *)

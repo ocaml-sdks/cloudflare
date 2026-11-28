@@ -380,3 +380,8 @@ Perform a partial update on a Preview, where omitted properties are left unchang
 @param preview_id Identifier for the Preview, which can be ID, slug, or URL-encoded name.
 
 @param body Preview partial update parameters. *)
+
+(** {1 Subgroups} *)
+
+module Deployments = Previews_deployments
+(** Group [workers.previews.deployments]. *)

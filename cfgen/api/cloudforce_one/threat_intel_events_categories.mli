@@ -181,3 +181,11 @@ Deletes an event category by its ID.
 @param account_id Account ID.
 
 @param category_id Category UUID. *)
+
+(** {1 Subgroups} *)
+
+module Catalog = Threat_intel_events_categories_catalog
+(** Group [cloudforce-one.threat-intel.events.categories.catalog]. *)
+
+module Legacy = Threat_intel_events_categories_legacy
+(** Group [cloudforce-one.threat-intel.events.categories.legacy]. *)

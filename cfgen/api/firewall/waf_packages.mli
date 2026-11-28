@@ -342,3 +342,11 @@ Updates a WAF package. You can update the sensitivity and the action of an anoma
 @param package_id Defines a package identifier.
 
 @param zone_id Defines an identifier. *)
+
+(** {1 Subgroups} *)
+
+module Groups = Waf_packages_groups
+(** Group [firewall.waf.packages.groups]. *)
+
+module Rules = Waf_packages_rules
+(** Group [firewall.waf.packages.rules]. *)

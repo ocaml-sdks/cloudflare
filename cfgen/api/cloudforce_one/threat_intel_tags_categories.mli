@@ -271,3 +271,8 @@ Creates a tag category. Use [schema] to define the custom fields its tags can ha
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
 
 @param account_id Account ID. *)
+
+(** {1 Subgroups} *)
+
+module Legacy = Threat_intel_tags_categories_legacy
+(** Group [cloudforce-one.threat-intel.tags.categories.legacy]. *)

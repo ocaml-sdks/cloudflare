@@ -306,3 +306,8 @@ Fetches a single WARP device. Not supported when {{:https://developers.cloudflar
 @deprecated
 
 @param device_id Registration ID. Equal to Device ID except for accounts which enabled {{:https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/warp/deployment/mdm-deployment/windows-multiuser/} multi-user mode}. *)
+
+(** {1 Subgroups} *)
+
+module Settings = Devices_v1_settings
+(** Group [zero-trust.devices.v1.settings]. *)

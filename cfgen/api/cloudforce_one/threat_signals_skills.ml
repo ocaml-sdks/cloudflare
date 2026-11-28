@@ -335,3 +335,8 @@ let delete ~account_id ~skill_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Tag_categories = Threat_signals_skills_tag_categories
+(** Group [cloudforce-one.threat-signals.skills.tag-categories]. *)

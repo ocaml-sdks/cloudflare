@@ -224,3 +224,8 @@ Delete a Workers for Platforms dispatch namespace.
 @param account_id Identifier.
 
 @param dispatch_namespace Name of the Workers for Platforms dispatch namespace. *)
+
+(** {1 Subgroups} *)
+
+module Scripts = Dispatch_namespaces_scripts
+(** Group [workers-for-platforms.dispatch-namespaces.scripts]. *)

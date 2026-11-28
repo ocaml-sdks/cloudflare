@@ -669,3 +669,8 @@ let delete ~certificate_pack_id ~zone_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Quota = Certificate_packs_quota
+(** Group [ssl.certificate-packs.quota]. *)

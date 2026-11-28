@@ -95,3 +95,8 @@ let generate ~language ~identifier ~account_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Vtt = Videos_captions_language_vtt
+(** Group [stream.videos.captions.language.vtt]. *)

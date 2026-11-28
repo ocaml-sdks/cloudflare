@@ -214,3 +214,17 @@ Searches the articles, actors, tags, events, and indicators you can read and ret
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Account ID. *)
+
+(** {1 Subgroups} *)
+
+module Datasets = Threat_intel_datasets
+(** Group [cloudforce-one.threat-intel.datasets]. *)
+
+module Events = Threat_intel_events
+(** Group [cloudforce-one.threat-intel.events]. *)
+
+module Indicators = Threat_intel_indicators
+(** Group [cloudforce-one.threat-intel.indicators]. *)
+
+module Tags = Threat_intel_tags
+(** Group [cloudforce-one.threat-intel.tags]. *)

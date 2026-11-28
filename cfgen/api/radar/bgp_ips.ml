@@ -550,3 +550,8 @@ let timeseries ?name ?date_range ?date_start ?date_end ?asn ?location
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Timeseries_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Top = Bgp_ips_top
+(** Group [radar.bgp.ips.top]. *)

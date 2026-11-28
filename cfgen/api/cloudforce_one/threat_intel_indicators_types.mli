@@ -90,3 +90,8 @@ Lists the indicator types used in the datasets given by [datasetIds], which acce
 @param account_id Account ID.
 
 @param dataset_ids Dataset UUIDs to query, or one standalone scope value: 'operational' for readable intelligence datasets (isAnalytics=false), 'analytics' for readable analytics datasets (isAnalytics=true), or 'all'/'*' for every readable dataset including analytics datasets. If not provided, queries all accessible datasets, including analytics datasets. *)
+
+(** {1 Subgroups} *)
+
+module Legacy = Threat_intel_indicators_types_legacy
+(** Group [cloudforce-one.threat-intel.indicators.types.legacy]. *)

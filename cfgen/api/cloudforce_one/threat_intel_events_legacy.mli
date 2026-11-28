@@ -111,3 +111,17 @@ Legacy. Use [threat-intel events graphql] ([POST /events/graphql]) instead. Both
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Account ID. *)
+
+(** {1 Subgroups} *)
+
+module Raw = Threat_intel_events_legacy_raw
+(** Group [cloudforce-one.threat-intel.events.legacy.raw]. *)
+
+module References = Threat_intel_events_legacy_references
+(** Group [cloudforce-one.threat-intel.events.legacy.references]. *)
+
+module Relationships = Threat_intel_events_legacy_relationships
+(** Group [cloudforce-one.threat-intel.events.legacy.relationships]. *)
+
+module Tags = Threat_intel_events_legacy_tags
+(** Group [cloudforce-one.threat-intel.events.legacy.tags]. *)

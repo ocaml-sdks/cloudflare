@@ -420,3 +420,14 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Post_commands_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Eligible_devices = Dex_commands_eligible_devices
+(** Group [zero-trust.dex.commands.eligible-devices]. *)
+
+module Quota = Dex_commands_quota
+(** Group [zero-trust.dex.commands.quota]. *)
+
+module Results = Dex_commands_results
+(** Group [zero-trust.dex.commands.results]. *)

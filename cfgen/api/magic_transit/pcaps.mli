@@ -333,3 +333,11 @@ Stop full PCAP.
 @param pcap_id Identifier.
 
 @param account_id Identifier. *)
+
+(** {1 Subgroups} *)
+
+module Download = Pcaps_download
+(** Group [magic-transit.pcaps.download]. *)
+
+module Ownership = Pcaps_ownership
+(** Group [magic-transit.pcaps.ownership]. *)

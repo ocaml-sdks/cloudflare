@@ -227,3 +227,8 @@ Delete a Device DEX test. Returns the remaining device dex tests for the account
 @param account_id Unique Cloudflare account ID.
 
 @param dex_test_id Unique identifier for a DEX test. *)
+
+(** {1 Subgroups} *)
+
+module Network_path = Dex_tests_network_path
+(** Group [zero-trust.dex.tests.network-path]. *)

@@ -325,3 +325,8 @@ let delete ~account_id ~relay_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Tokens = Moq_relays_tokens
+(** Group [realtime.moq.relays.tokens]. *)

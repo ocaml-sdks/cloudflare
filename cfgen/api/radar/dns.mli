@@ -894,3 +894,14 @@ val timeseries_groups :
    [TLD_DNS_MAGNITUDE] dimension, where it ranks TLDs by DNS query magnitude \
    at each timestamp; for other dimensions it has no effect.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Summary = Dns_summary
+(** Group [radar.dns.summary]. *)
+
+module Timeseries_groups = Dns_timeseries_groups
+(** Group [radar.dns.timeseries-groups]. *)
+
+module Top = Dns_top
+(** Group [radar.dns.top]. *)

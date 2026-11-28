@@ -3819,3 +3819,8 @@ let update ~account_or_zone ~ruleset_phase ~account_or_zone_id ?dry_run ~body ()
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Versions = Entrypoint_versions
+(** Group [rulesets.entrypoint.versions]. *)

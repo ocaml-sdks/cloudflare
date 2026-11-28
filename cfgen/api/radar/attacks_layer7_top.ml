@@ -791,3 +791,11 @@ let vertical ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Vertical_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Ases = Attacks_layer7_top_ases
+(** Group [radar.attacks.layer7.top.ases]. *)
+
+module Locations = Attacks_layer7_top_locations
+(** Group [radar.attacks.layer7.top.locations]. *)

@@ -694,3 +694,8 @@ val timeseries_groups :
    starting on or after 2023-05-01.\n\n\
    @param product Filters the results by network traffic product types.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Top = Netflows_top
+(** Group [radar.netflows.top]. *)

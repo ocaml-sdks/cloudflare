@@ -163,3 +163,8 @@ Delete a registry from the account, this will prevent Containers from pulling im
 @param account_id Account identifier.
 
 @param domain The domain to delete. *)
+
+(** {1 Subgroups} *)
+
+module Credentials = Registries_credentials
+(** Group [containers.registries.credentials]. *)

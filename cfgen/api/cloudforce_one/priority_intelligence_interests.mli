@@ -133,3 +133,11 @@ Deletes a structured account interest so later Priority Intelligence Option 2 ev
 @param account_id Account ID
 
 @param interest_id Interest UUID *)
+
+(** {1 Subgroups} *)
+
+module Backtests = Priority_intelligence_interests_backtests
+(** Group [cloudforce-one.priority-intelligence.interests.backtests]. *)
+
+module Evaluations = Priority_intelligence_interests_evaluations
+(** Group [cloudforce-one.priority-intelligence.interests.evaluations]. *)

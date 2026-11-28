@@ -420,3 +420,11 @@ Retrieve AI Gateway usage cost, in US dollars, aggregated by hour or day for the
 @param start_time Start time as Unix timestamp in milliseconds.
 
 @param end_time End time as Unix timestamp in milliseconds. *)
+
+(** {1 Subgroups} *)
+
+module Spending_limit = Billing_spending_limit
+(** Group [ai-gateway.billing.spending-limit]. *)
+
+module Topup = Billing_topup
+(** Group [ai-gateway.billing.topup]. *)

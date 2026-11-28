@@ -260,3 +260,8 @@ Updates zone level schema validation settings on the zone. Deprecated; use [/zon
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway.
 
 @deprecated *)
+
+(** {1 Subgroups} *)
+
+module Operations = Schema_validation_legacy_settings_operations
+(** Group [api-security.schema-validation.legacy.settings.operations]. *)

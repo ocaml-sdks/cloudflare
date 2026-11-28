@@ -140,3 +140,8 @@ let delete ~account_id ~sinkhole_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
+
+(** {1 Subgroups} *)
+
+module Ingresses = Sinkholes_ingresses
+(** Group [intel.sinkholes.ingresses]. *)

@@ -875,3 +875,11 @@ let delete ~pool_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Health = Pools_health
+(** Group [load-balancers.pools.health]. *)
+
+module References = Pools_references
+(** Group [load-balancers.pools.references]. *)

@@ -930,3 +930,11 @@ val timeseries_groups :
    @param unique_entries Specifies whether to filter out duplicate \
    certificates and pre-certificates. Set to true for unique entries only.\n\n\
    @param format Format in which results will be returned."]
+
+(** {1 Subgroups} *)
+
+module Authorities = Ct_authorities
+(** Group [radar.ct.authorities]. *)
+
+module Logs = Ct_logs
+(** Group [radar.ct.logs]. *)

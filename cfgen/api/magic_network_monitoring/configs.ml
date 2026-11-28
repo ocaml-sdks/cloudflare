@@ -175,3 +175,8 @@ let delete ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Mnm_config.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Full = Configs_full
+(** Group [magic-network-monitoring.configs.full]. *)

@@ -577,3 +577,8 @@ Lists existing routing rules across all zones in the account or zone.
 @param per_page Maximum number of results per page.
 
 @param enabled Filter by enabled routing rules. *)
+
+(** {1 Subgroups} *)
+
+module Catch_all = Rules_catch_all
+(** Group [email-routing.rules.catch-all]. *)

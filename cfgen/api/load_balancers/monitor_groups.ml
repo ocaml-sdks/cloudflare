@@ -171,3 +171,8 @@ let delete ~monitor_group_id ~account_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Monitor_group.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module References = Monitor_groups_references
+(** Group [load-balancers.monitor-groups.references]. *)

@@ -144,3 +144,11 @@ Deletes a specific list and all its items.
 @param list_id The unique ID of the list.
 
 @param account_id The Account ID for this resource. *)
+
+(** {1 Subgroups} *)
+
+module Bulk_operations = Lists_bulk_operations
+(** Group [rules.lists.bulk-operations]. *)
+
+module Items = Lists_items
+(** Group [rules.lists.items]. *)

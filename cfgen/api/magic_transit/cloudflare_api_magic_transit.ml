@@ -16,19 +16,11 @@ end
 
 module Advanced_tcp_protection = struct
   module Configs = struct
-    module Allowlist = struct
-      include Advanced_tcp_protection_configs_allowlist
+    module Allowlist = Advanced_tcp_protection_configs_allowlist
+    (** Group [magic-transit.advanced-tcp-protection.configs.allowlist]. *)
 
-      module Prefix = Advanced_tcp_protection_configs_allowlist_prefix
-      (** Group [magic-transit.advanced-tcp-protection.configs.allowlist.prefix]. *)
-    end
-
-    module Prefixes = struct
-      include Advanced_tcp_protection_configs_prefixes
-
-      module Bulk = Advanced_tcp_protection_configs_prefixes_bulk
-      (** Group [magic-transit.advanced-tcp-protection.configs.prefixes.bulk]. *)
-    end
+    module Prefixes = Advanced_tcp_protection_configs_prefixes
+    (** Group [magic-transit.advanced-tcp-protection.configs.prefixes]. *)
 
     module Syn = struct
       module Protection = struct
@@ -73,12 +65,8 @@ module Bgp_settings = Bgp_settings
 module Cf_interconnects = Cf_interconnects
 (** Group [magic-transit.cf-interconnects]. *)
 
-module Cf1_sites = struct
-  include Cf1_sites
-
-  module Ramps = Cf1_sites_ramps
-  (** Group [magic-transit.cf1-sites.ramps]. *)
-end
+module Cf1_sites = Cf1_sites
+(** Group [magic-transit.cf1-sites]. *)
 
 module Gre_tunnels = Gre_tunnels
 (** Group [magic-transit.gre-tunnels]. *)
@@ -86,15 +74,8 @@ module Gre_tunnels = Gre_tunnels
 module Ipsec_tunnels = Ipsec_tunnels
 (** Group [magic-transit.ipsec-tunnels]. *)
 
-module Pcaps = struct
-  include Pcaps
-
-  module Download = Pcaps_download
-  (** Group [magic-transit.pcaps.download]. *)
-
-  module Ownership = Pcaps_ownership
-  (** Group [magic-transit.pcaps.ownership]. *)
-end
+module Pcaps = Pcaps
+(** Group [magic-transit.pcaps]. *)
 
 module Redundancy_groups = Redundancy_groups
 (** Group [magic-transit.redundancy-groups]. *)
@@ -102,21 +83,5 @@ module Redundancy_groups = Redundancy_groups
 module Routes = Routes
 (** Group [magic-transit.routes]. *)
 
-module Sites = struct
-  include Sites
-
-  module Acls = Sites_acls
-  (** Group [magic-transit.sites.acls]. *)
-
-  module App_configuration = Sites_app_configuration
-  (** Group [magic-transit.sites.app-configuration]. *)
-
-  module Lans = Sites_lans
-  (** Group [magic-transit.sites.lans]. *)
-
-  module Netflow_config = Sites_netflow_config
-  (** Group [magic-transit.sites.netflow-config]. *)
-
-  module Wans = Sites_wans
-  (** Group [magic-transit.sites.wans]. *)
-end
+module Sites = Sites
+(** Group [magic-transit.sites]. *)

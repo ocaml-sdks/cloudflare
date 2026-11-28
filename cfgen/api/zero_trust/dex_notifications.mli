@@ -198,3 +198,8 @@ Creates an account-wide notification or a notification for selected device regis
 {b Accepted API token permissions} (at least one required){b :} Cloudflare DEX Write.
 
 @param account_id Unique Cloudflare account ID. *)
+
+(** {1 Subgroups} *)
+
+module Outcomes = Dex_notifications_outcomes
+(** Group [zero-trust.dex.notifications.outcomes]. *)

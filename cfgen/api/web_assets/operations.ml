@@ -779,3 +779,8 @@ let delete ~zone_id ~operation_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Labels = Operations_labels
+(** Group [web-assets.operations.labels]. *)

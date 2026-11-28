@@ -268,3 +268,8 @@ List DEX tests with overview metrics.
 @param per_page Number of items per page
 
 @param kind Filter by test type. *)
+
+(** {1 Subgroups} *)
+
+module Unique_devices = Dex_overview_tests_unique_devices
+(** Group [zero-trust.dex.overview.tests.unique-devices]. *)

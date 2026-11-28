@@ -553,3 +553,8 @@ Deletes a flag permanently. After deletion propagates, direct evaluations return
 @param app_id Flagship app ID returned when the app was created.
 
 @param flag_key Case-sensitive key identifying the flag within the app. *)
+
+(** {1 Subgroups} *)
+
+module Changelog = Apps_flags_changelog
+(** Group [flagship.apps.flags.changelog]. *)

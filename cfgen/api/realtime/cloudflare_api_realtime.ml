@@ -5,12 +5,8 @@
 
 module Kit = struct
   module Analytics = struct
-    module Livestreams = struct
-      include Kit_analytics_livestreams
-
-      module Daily = Kit_analytics_livestreams_daily
-      (** Group [realtime.kit.analytics.livestreams.daily]. *)
-    end
+    module Livestreams = Kit_analytics_livestreams
+    (** Group [realtime.kit.analytics.livestreams]. *)
 
     module Usage = Kit_analytics_usage
     (** Group [realtime.kit.analytics.usage]. *)
@@ -19,84 +15,28 @@ module Kit = struct
   module Apps = Kit_apps
   (** Group [realtime.kit.apps]. *)
 
-  module Livestreams = struct
-    include Kit_livestreams
+  module Livestreams = Kit_livestreams
+  (** Group [realtime.kit.livestreams]. *)
 
-    module Sessions = Kit_livestreams_sessions
-    (** Group [realtime.kit.livestreams.sessions]. *)
-  end
-
-  module Meetings = struct
-    include Kit_meetings
-
-    module Active = struct
-      include Kit_meetings_active
-
-      module Polls = Kit_meetings_active_polls
-      (** Group [realtime.kit.meetings.active.polls]. *)
-    end
-
-    module Livestream = Kit_meetings_livestream
-    (** Group [realtime.kit.meetings.livestream]. *)
-
-    module Participants = struct
-      include Kit_meetings_participants
-
-      module Tokens = Kit_meetings_participants_tokens
-      (** Group [realtime.kit.meetings.participants.tokens]. *)
-    end
-  end
+  module Meetings = Kit_meetings
+  (** Group [realtime.kit.meetings]. *)
 
   module Presets = Kit_presets
   (** Group [realtime.kit.presets]. *)
 
-  module Recordings = struct
-    include Kit_recordings
+  module Recordings = Kit_recordings
+  (** Group [realtime.kit.recordings]. *)
 
-    module Active = Kit_recordings_active
-    (** Group [realtime.kit.recordings.active]. *)
+  module Sessions = Kit_sessions
+  (** Group [realtime.kit.sessions]. *)
 
-    module Tracks = Kit_recordings_tracks
-    (** Group [realtime.kit.recordings.tracks]. *)
-  end
-
-  module Sessions = struct
-    include Kit_sessions
-
-    module Chat = Kit_sessions_chat
-    (** Group [realtime.kit.sessions.chat]. *)
-
-    module Livestreams = Kit_sessions_livestreams
-    (** Group [realtime.kit.sessions.livestreams]. *)
-
-    module Participants = Kit_sessions_participants
-    (** Group [realtime.kit.sessions.participants]. *)
-
-    module Peers = Kit_sessions_peers
-    (** Group [realtime.kit.sessions.peers]. *)
-
-    module Summaries = Kit_sessions_summaries
-    (** Group [realtime.kit.sessions.summaries]. *)
-
-    module Transcripts = Kit_sessions_transcripts
-    (** Group [realtime.kit.sessions.transcripts]. *)
-  end
-
-  module Webhooks = struct
-    include Kit_webhooks
-
-    module Events = Kit_webhooks_events
-    (** Group [realtime.kit.webhooks.events]. *)
-  end
+  module Webhooks = Kit_webhooks
+  (** Group [realtime.kit.webhooks]. *)
 end
 
 module Moq = struct
-  module Relays = struct
-    include Moq_relays
-
-    module Tokens = Moq_relays_tokens
-    (** Group [realtime.moq.relays.tokens]. *)
-  end
+  module Relays = Moq_relays
+  (** Group [realtime.moq.relays]. *)
 end
 
 module Sfu = struct

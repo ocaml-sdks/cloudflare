@@ -592,3 +592,11 @@ let browser_family ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Browser_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Ases = Http_top_ases
+(** Group [radar.http.top.ases]. *)
+
+module Locations = Http_top_locations
+(** Group [radar.http.top.locations]. *)

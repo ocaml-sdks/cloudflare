@@ -10,64 +10,34 @@ end
 
 module Schema_validation = struct
   module Legacy = struct
-    module Schemas = struct
-      include Schema_validation_legacy_schemas
+    module Schemas = Schema_validation_legacy_schemas
+    (** Group [api-security.schema-validation.legacy.schemas]. *)
 
-      module Hosts = Schema_validation_legacy_schemas_hosts
-      (** Group [api-security.schema-validation.legacy.schemas.hosts]. *)
-
-      module Operations = Schema_validation_legacy_schemas_operations
-      (** Group [api-security.schema-validation.legacy.schemas.operations]. *)
-    end
-
-    module Settings = struct
-      include Schema_validation_legacy_settings
-
-      module Operations = Schema_validation_legacy_settings_operations
-      (** Group [api-security.schema-validation.legacy.settings.operations]. *)
-    end
+    module Settings = Schema_validation_legacy_settings
+    (** Group [api-security.schema-validation.legacy.settings]. *)
   end
 
-  module Schemas = struct
-    include Schema_validation_schemas
+  module Schemas = Schema_validation_schemas
+  (** Group [api-security.schema-validation.schemas]. *)
 
-    module Hosts = Schema_validation_schemas_hosts
-    (** Group [api-security.schema-validation.schemas.hosts]. *)
-
-    module Operations = Schema_validation_schemas_operations
-    (** Group [api-security.schema-validation.schemas.operations]. *)
-  end
-
-  module Settings = struct
-    include Schema_validation_settings
-
-    module Operations = Schema_validation_settings_operations
-    (** Group [api-security.schema-validation.settings.operations]. *)
-  end
+  module Settings = Schema_validation_settings
+  (** Group [api-security.schema-validation.settings]. *)
 end
 
 module Session_identifiers = Session_identifiers
 (** Group [api-security.session-identifiers]. *)
 
 module Token_validation = struct
-  module Configurations = struct
-    include Token_validation_configurations
-
-    module Credentials_api = Token_validation_configurations_credentials
-    (** Group [api-security.token-validation.configurations.credentials]. *)
-  end
+  module Configurations = Token_validation_configurations
+  (** Group [api-security.token-validation.configurations]. *)
 
   module Rules = Token_validation_rules
   (** Group [api-security.token-validation.rules]. *)
 end
 
 module Vulnerability_scanner = struct
-  module Credential_sets = struct
-    include Vulnerability_scanner_credential_sets
-
-    module Credentials = Vulnerability_scanner_credential_sets_credentials
-    (** Group [api-security.vulnerability-scanner.credential-sets.credentials]. *)
-  end
+  module Credential_sets = Vulnerability_scanner_credential_sets
+  (** Group [api-security.vulnerability-scanner.credential-sets]. *)
 
   module Scans = Vulnerability_scanner_scans
   (** Group [api-security.vulnerability-scanner.scans]. *)

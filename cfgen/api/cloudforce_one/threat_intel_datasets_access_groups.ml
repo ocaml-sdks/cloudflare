@@ -192,3 +192,8 @@ let delete ~account_id ~group_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id group_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+(** {1 Subgroups} *)
+
+module Members = Threat_intel_datasets_access_groups_members
+(** Group [cloudforce-one.threat-intel.datasets.access.groups.members]. *)

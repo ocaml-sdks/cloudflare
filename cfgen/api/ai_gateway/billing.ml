@@ -572,3 +572,11 @@ let usage_history ~account_id ~value_grouping_window ?start_time ?end_time () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_usage_history_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Spending_limit = Billing_spending_limit
+(** Group [ai-gateway.billing.spending-limit]. *)
+
+module Topup = Billing_topup
+(** Group [ai-gateway.billing.topup]. *)

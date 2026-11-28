@@ -996,3 +996,8 @@ Fetches the current status of a given Access policy test.
 @param account_id Identifier.
 
 @param policy_test_id The UUID of the policy test. *)
+
+(** {1 Subgroups} *)
+
+module Users = Access_applications_policy_tests_users
+(** Group [zero-trust.access.applications.policy-tests.users]. *)

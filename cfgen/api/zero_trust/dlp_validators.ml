@@ -271,3 +271,11 @@ let get ~account_id ~validator_id () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Validator.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Proximity_words = Dlp_validators_proximity_words
+(** Group [zero-trust.dlp.validators.proximity-words]. *)
+
+module Worker = Dlp_validators_worker
+(** Group [zero-trust.dlp.validators.worker]. *)

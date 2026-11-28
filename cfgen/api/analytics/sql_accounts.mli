@@ -211,3 +211,8 @@ Executes a SQL query scoped to the account in the path. An accountTag predicate 
 {b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
 
 @param account_id 32-character hexadecimal account identifier (account tag). *)
+
+(** {1 Subgroups} *)
+
+module Introspection = Sql_accounts_introspection
+(** Group [analytics.sql.accounts.introspection]. *)

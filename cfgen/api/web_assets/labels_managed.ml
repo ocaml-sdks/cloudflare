@@ -84,3 +84,8 @@ let get ~zone_id ~name ?with_mapped_resource_counts () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Full_managed_label.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Operations = Labels_managed_operations
+(** Group [web-assets.labels.managed.operations]. *)

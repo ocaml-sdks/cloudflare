@@ -1131,3 +1131,23 @@ let delete ~account_id ~script_name ?force () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Content = Legacy_scripts_content
+(** Group [workers.legacy.scripts.content]. *)
+
+module Script_and_version_settings = Legacy_scripts_script_and_version_settings
+(** Group [workers.legacy.scripts.script-and-version-settings]. *)
+
+module Settings = Legacy_scripts_settings
+(** Group [workers.legacy.scripts.settings]. *)
+
+module Subdomain = Legacy_scripts_subdomain
+(** Group [workers.legacy.scripts.subdomain]. *)
+
+module Usage_model_api = Legacy_scripts_usage_model
+(** Group [workers.legacy.scripts.usage-model]. *)
+
+module Versions = Legacy_scripts_versions
+(** Group [workers.legacy.scripts.versions]. *)

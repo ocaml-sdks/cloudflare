@@ -97,3 +97,8 @@ let search ~account_id ?name ?id ?order_by ?page ?per_page () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Search_item.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Schedules = Scripts_schedules
+(** Group [workers.scripts.schedules]. *)

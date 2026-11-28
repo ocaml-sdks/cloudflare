@@ -40,3 +40,11 @@ let list ~account_id ?dataset_ids () =
              dataset_ids;
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Catalog = Threat_intel_events_target_industries_catalog
+(** Group [cloudforce-one.threat-intel.events.target-industries.catalog]. *)
+
+module Legacy = Threat_intel_events_target_industries_legacy
+(** Group [cloudforce-one.threat-intel.events.target-industries.legacy]. *)

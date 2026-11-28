@@ -153,3 +153,17 @@ let reset ~account_id ~user_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Behaviours = Risk_scoring_behaviours
+(** Group [zero-trust.risk-scoring.behaviours]. *)
+
+module Event_clusters = Risk_scoring_event_clusters
+(** Group [zero-trust.risk-scoring.event-clusters]. *)
+
+module Integrations = Risk_scoring_integrations
+(** Group [zero-trust.risk-scoring.integrations]. *)
+
+module Summary = Risk_scoring_summary
+(** Group [zero-trust.risk-scoring.summary]. *)

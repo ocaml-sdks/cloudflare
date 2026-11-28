@@ -91,3 +91,8 @@ let list ~account_id ?dataset_ids () =
              dataset_ids;
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Legacy = Threat_intel_indicators_types_legacy
+(** Group [cloudforce-one.threat-intel.indicators.types.legacy]. *)

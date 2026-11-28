@@ -162,3 +162,8 @@ Deletes a specific CF1 Site for an account.
 @param account_id Identifier
 
 @param cf1_site_id Identifier *)
+
+(** {1 Subgroups} *)
+
+module Ramps = Cf1_sites_ramps
+(** Group [magic-transit.cf1-sites.ramps]. *)

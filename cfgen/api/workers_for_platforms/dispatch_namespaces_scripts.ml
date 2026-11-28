@@ -1203,3 +1203,25 @@ let delete ~account_id ~dispatch_namespace ~script_name ?force () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
     ()
+
+(** {1 Subgroups} *)
+
+module Assets = struct
+  module Upload = Dispatch_namespaces_scripts_assets_upload
+  (** Group [workers-for-platforms.dispatch-namespaces.scripts.assets.upload]. *)
+end
+
+module Bindings = Dispatch_namespaces_scripts_bindings
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.bindings]. *)
+
+module Content = Dispatch_namespaces_scripts_content
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.content]. *)
+
+module Secrets = Dispatch_namespaces_scripts_secrets
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.secrets]. *)
+
+module Settings = Dispatch_namespaces_scripts_settings
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.settings]. *)
+
+module Tags = Dispatch_namespaces_scripts_tags
+(** Group [workers-for-platforms.dispatch-namespaces.scripts.tags]. *)

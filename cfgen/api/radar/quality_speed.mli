@@ -358,3 +358,8 @@ Retrieves a summary of bandwidth, latency, jitter, and packet loss, from the pre
 @param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Top = Quality_speed_top
+(** Group [radar.quality.speed.top]. *)

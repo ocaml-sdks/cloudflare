@@ -102,3 +102,11 @@ Delete a finetune. Any in-flight requests referencing the lora will fail after t
 {b Request:} [DELETE /accounts/{account_id}/ai/finetunes/{finetune_id}]
 
 {b Plans:} business, enterprise, free, pro. *)
+
+(** {1 Subgroups} *)
+
+module Assets = Finetunes_assets
+(** Group [ai.finetunes.assets]. *)
+
+module Public = Finetunes_public
+(** Group [ai.finetunes.public]. *)

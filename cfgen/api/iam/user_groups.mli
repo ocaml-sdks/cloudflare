@@ -420,3 +420,8 @@ Remove a user group from an account.
 @param account_id Identifier
 
 @param user_group_id Identifier *)
+
+(** {1 Subgroups} *)
+
+module Members = User_groups_members
+(** Group [iam.user-groups.members]. *)

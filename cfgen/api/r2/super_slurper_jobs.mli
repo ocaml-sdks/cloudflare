@@ -317,3 +317,8 @@ val resume :
 Resumes a paused R2 Super Slurper migration job, continuing the transfer from where it stopped.
 
 {b Request:} [PUT /accounts/{account_id}/slurper/jobs/{job_id}/resume] *)
+
+(** {1 Subgroups} *)
+
+module Logs = Super_slurper_jobs_logs
+(** Group [r2.super-slurper.jobs.logs]. *)

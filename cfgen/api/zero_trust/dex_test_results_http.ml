@@ -331,3 +331,8 @@ let get ~account_id ~test_id ?device_id ~from ~to_ ~interval ?colo () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Http_details_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Percentiles = Dex_test_results_http_percentiles
+(** Group [zero-trust.dex.test-results.http.percentiles]. *)

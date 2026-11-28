@@ -4,29 +4,8 @@
     submodule corresponds to a group of operations of the API. *)
 
 module Access = struct
-  module Applications = struct
-    include Access_applications
-
-    module Policies = Access_applications_policies
-    (** Group [zero-trust.access.applications.policies]. *)
-
-    module Policy_tests = struct
-      include Access_applications_policy_tests
-
-      module Users = Access_applications_policy_tests_users
-      (** Group [zero-trust.access.applications.policy-tests.users]. *)
-    end
-
-    module Settings = Access_applications_settings
-    (** Group [zero-trust.access.applications.settings]. *)
-
-    module Short_lived_certificates =
-      Access_applications_short_lived_certificates
-    (** Group [zero-trust.access.applications.short-lived-certificates]. *)
-
-    module User_policy_checks = Access_applications_user_policy_checks
-    (** Group [zero-trust.access.applications.user-policy-checks]. *)
-  end
+  module Applications = Access_applications
+  (** Group [zero-trust.access.applications]. *)
 
   module Bookmarks = Access_bookmarks
   (** Group [zero-trust.access.bookmarks]. *)
@@ -60,12 +39,8 @@ module Access = struct
     (** Group [zero-trust.access.mfa.authenticator-catalog]. *)
   end
 
-  module Mtls_certificates = struct
-    include Access_mtls_certificates
-
-    module Settings = Access_mtls_certificates_settings
-    (** Group [zero-trust.access.mtls-certificates.settings]. *)
-  end
+  module Mtls_certificates = Access_mtls_certificates
+  (** Group [zero-trust.access.mtls-certificates]. *)
 
   module Policies = Access_policies
   (** Group [zero-trust.access.policies]. *)
@@ -88,25 +63,11 @@ module Access = struct
   module Targets = Access_targets
   (** Group [zero-trust.access.targets]. *)
 
-  module User_populations = struct
-    include Access_user_populations
+  module User_populations = Access_user_populations
+  (** Group [zero-trust.access.user-populations]. *)
 
-    module Users = Access_user_populations_users
-    (** Group [zero-trust.access.user-populations.users]. *)
-  end
-
-  module Users = struct
-    include Access_users
-
-    module Active_sessions = Access_users_active_sessions
-    (** Group [zero-trust.access.users.active-sessions]. *)
-
-    module Failed_logins = Access_users_failed_logins
-    (** Group [zero-trust.access.users.failed-logins]. *)
-
-    module Last_seen_identity = Access_users_last_seen_identity
-    (** Group [zero-trust.access.users.last-seen-identity]. *)
-  end
+  module Users = Access_users
+  (** Group [zero-trust.access.users]. *)
 end
 
 module Apps = struct
@@ -117,15 +78,8 @@ module Apps = struct
 end
 
 module Casb = struct
-  module Applications = struct
-    include Casb_applications
-
-    module Auth_methods = Casb_applications_auth_methods
-    (** Group [zero-trust.casb.applications.auth-methods]. *)
-
-    module Setup_flows = Casb_applications_setup_flows
-    (** Group [zero-trust.casb.applications.setup-flows]. *)
-  end
+  module Applications = Casb_applications
+  (** Group [zero-trust.casb.applications]. *)
 
   module Asset_schemas = Casb_asset_schemas
   (** Group [zero-trust.casb.asset-schemas]. *)
@@ -136,60 +90,36 @@ module Casb = struct
   module Exports = Casb_exports
   (** Group [zero-trust.casb.exports]. *)
 
-  module Finding_types = struct
-    include Casb_finding_types
+  module Finding_types = Casb_finding_types
+  (** Group [zero-trust.casb.finding-types]. *)
 
-    module Remediation_types = Casb_finding_types_remediation_types
-    (** Group [zero-trust.casb.finding-types.remediation-types]. *)
-  end
-
-  module Findings = struct
-    include Casb_findings
-
-    module Instances = Casb_findings_instances
-    (** Group [zero-trust.casb.findings.instances]. *)
-  end
+  module Findings = Casb_findings
+  (** Group [zero-trust.casb.findings]. *)
 
   module Integrations = Casb_integrations
   (** Group [zero-trust.casb.integrations]. *)
 
-  module Policies = struct
-    include Casb_policies
-
-    module Logs = Casb_policies_logs
-    (** Group [zero-trust.casb.policies.logs]. *)
-  end
+  module Policies = Casb_policies
+  (** Group [zero-trust.casb.policies]. *)
 
   module Remediations = struct
     module Jobs = Casb_remediations_jobs
     (** Group [zero-trust.casb.remediations.jobs]. *)
   end
 
-  module Webhooks = struct
-    include Casb_webhooks
-
-    module Jobs = Casb_webhooks_jobs
-    (** Group [zero-trust.casb.webhooks.jobs]. *)
-  end
+  module Webhooks = Casb_webhooks
+  (** Group [zero-trust.casb.webhooks]. *)
 end
 
 module Connectivity_settings = Connectivity_settings
 (** Group [zero-trust.connectivity-settings]. *)
 
 module Cws = struct
-  module Basic_auth_credentials = struct
-    include Cws_basic_auth_credentials
+  module Basic_auth_credentials = Cws_basic_auth_credentials
+  (** Group [zero-trust.cws.basic-auth-credentials]. *)
 
-    module Secrets = Cws_basic_auth_credentials_secrets
-    (** Group [zero-trust.cws.basic-auth-credentials.secrets]. *)
-  end
-
-  module Categories = struct
-    include Cws_categories
-
-    module Versions = Cws_categories_versions
-    (** Group [zero-trust.cws.categories.versions]. *)
-  end
+  module Categories = Cws_categories
+  (** Group [zero-trust.cws.categories]. *)
 
   module Deployments = Cws_deployments
   (** Group [zero-trust.cws.deployments]. *)
@@ -212,178 +142,50 @@ module Cws = struct
   module Rego_modules = Cws_rego_modules
   (** Group [zero-trust.cws.rego-modules]. *)
 
-  module Tenant_structures = struct
-    include Cws_tenant_structures
-
-    module Nodes = Cws_tenant_structures_nodes
-    (** Group [zero-trust.cws.tenant-structures.nodes]. *)
-  end
+  module Tenant_structures = Cws_tenant_structures
+  (** Group [zero-trust.cws.tenant-structures]. *)
 
   module Workloads = Cws_workloads
   (** Group [zero-trust.cws.workloads]. *)
 end
 
-module Devices = struct
-  include Devices
-
-  module Client_versions = struct
-    include Devices_client_versions
-
-    module Target_environments = Devices_client_versions_target_environments
-    (** Group [zero-trust.devices.client-versions.target-environments]. *)
-  end
-
-  module Deployment_groups = Devices_deployment_groups
-  (** Group [zero-trust.devices.deployment-groups]. *)
-
-  module Emergency_disconnect = Devices_emergency_disconnect
-  (** Group [zero-trust.devices.emergency-disconnect]. *)
-
-  module Ip_profiles = Devices_ip_profiles
-  (** Group [zero-trust.devices.ip-profiles]. *)
-
-  module Networks = Devices_networks
-  (** Group [zero-trust.devices.networks]. *)
-
-  module Override_codes = Devices_override_codes
-  (** Group [zero-trust.devices.override-codes]. *)
-
-  module Posture = struct
-    module Integrations = Devices_posture_integrations
-    (** Group [zero-trust.devices.posture.integrations]. *)
-
-    module Rules = Devices_posture_rules
-    (** Group [zero-trust.devices.posture.rules]. *)
-  end
-
-  module Profiles = struct
-    module Custom = struct
-      include Devices_profiles_custom
-
-      module Excludes = Devices_profiles_custom_excludes
-      (** Group [zero-trust.devices.profiles.custom.excludes]. *)
-
-      module Fallback_domains = Devices_profiles_custom_fallback_domains
-      (** Group [zero-trust.devices.profiles.custom.fallback-domains]. *)
-
-      module Includes = Devices_profiles_custom_includes
-      (** Group [zero-trust.devices.profiles.custom.includes]. *)
-    end
-
-    module Default = struct
-      include Devices_profiles_default
-
-      module Certificates = Devices_profiles_default_certificates
-      (** Group [zero-trust.devices.profiles.default.certificates]. *)
-
-      module Excludes = Devices_profiles_default_excludes
-      (** Group [zero-trust.devices.profiles.default.excludes]. *)
-
-      module Fallback_domains = Devices_profiles_default_fallback_domains
-      (** Group [zero-trust.devices.profiles.default.fallback-domains]. *)
-
-      module Includes = Devices_profiles_default_includes
-      (** Group [zero-trust.devices.profiles.default.includes]. *)
-    end
-  end
-
-  module Registrations = struct
-    include Devices_registrations
-
-    module Override_codes = Devices_registrations_override_codes
-    (** Group [zero-trust.devices.registrations.override-codes]. *)
-  end
-
-  module Settings = Devices_settings
-  (** Group [zero-trust.devices.settings]. *)
-
-  module V1 = struct
-    include Devices_v1
-
-    module Settings = Devices_v1_settings
-    (** Group [zero-trust.devices.v1.settings]. *)
-  end
-end
+module Devices = Devices
+(** Group [zero-trust.devices]. *)
 
 module Dex = struct
   module Colos = Dex_colos
   (** Group [zero-trust.dex.colos]. *)
 
-  module Commands = struct
-    include Dex_commands
+  module Commands = Dex_commands
+  (** Group [zero-trust.dex.commands]. *)
 
-    module Eligible_devices = Dex_commands_eligible_devices
-    (** Group [zero-trust.dex.commands.eligible-devices]. *)
-
-    module Quota = Dex_commands_quota
-    (** Group [zero-trust.dex.commands.quota]. *)
-
-    module Results = Dex_commands_results
-    (** Group [zero-trust.dex.commands.results]. *)
-  end
-
-  module Devices = struct
-    include Dex_devices
-
-    module Aggregates = struct
-      module Live = Dex_devices_aggregates_live
-      (** Group [zero-trust.dex.devices.aggregates.live]. *)
-
-      module Over_time = Dex_devices_aggregates_over_time
-      (** Group [zero-trust.dex.devices.aggregates.over-time]. *)
-    end
-
-    module Over_time = Dex_devices_over_time
-    (** Group [zero-trust.dex.devices.over-time]. *)
-  end
+  module Devices = Dex_devices
+  (** Group [zero-trust.dex.devices]. *)
 
   module Isps = Dex_isps
   (** Group [zero-trust.dex.isps]. *)
 
-  module Notifications = struct
-    include Dex_notifications
-
-    module Outcomes = Dex_notifications_outcomes
-    (** Group [zero-trust.dex.notifications.outcomes]. *)
-  end
+  module Notifications = Dex_notifications
+  (** Group [zero-trust.dex.notifications]. *)
 
   module Overview = struct
-    module Tests = struct
-      include Dex_overview_tests
-
-      module Unique_devices = Dex_overview_tests_unique_devices
-      (** Group [zero-trust.dex.overview.tests.unique-devices]. *)
-    end
+    module Tests = Dex_overview_tests
+    (** Group [zero-trust.dex.overview.tests]. *)
   end
 
   module Rules = Dex_rules
   (** Group [zero-trust.dex.rules]. *)
 
   module Test_results = struct
-    module Http = struct
-      include Dex_test_results_http
+    module Http = Dex_test_results_http
+    (** Group [zero-trust.dex.test-results.http]. *)
 
-      module Percentiles = Dex_test_results_http_percentiles
-      (** Group [zero-trust.dex.test-results.http.percentiles]. *)
-    end
-
-    module Traceroute = struct
-      include Dex_test_results_traceroute
-
-      module Network_path = Dex_test_results_traceroute_network_path
-      (** Group [zero-trust.dex.test-results.traceroute.network-path]. *)
-
-      module Percentiles = Dex_test_results_traceroute_percentiles
-      (** Group [zero-trust.dex.test-results.traceroute.percentiles]. *)
-    end
+    module Traceroute = Dex_test_results_traceroute
+    (** Group [zero-trust.dex.test-results.traceroute]. *)
   end
 
-  module Tests = struct
-    include Dex_tests
-
-    module Network_path = Dex_tests_network_path
-    (** Group [zero-trust.dex.tests.network-path]. *)
-  end
+  module Tests = Dex_tests
+  (** Group [zero-trust.dex.tests]. *)
 
   module Warp_change_events = Dex_warp_change_events
   (** Group [zero-trust.dex.warp-change-events]. *)
@@ -419,18 +221,8 @@ module Dlp = struct
     (** Group [zero-trust.dlp.email.rules]. *)
   end
 
-  module Entries = struct
-    include Dlp_entries
-
-    module Custom = Dlp_entries_custom
-    (** Group [zero-trust.dlp.entries.custom]. *)
-
-    module Integration = Dlp_entries_integration
-    (** Group [zero-trust.dlp.entries.integration]. *)
-
-    module Predefined = Dlp_entries_predefined
-    (** Group [zero-trust.dlp.entries.predefined]. *)
-  end
+  module Entries = Dlp_entries
+  (** Group [zero-trust.dlp.entries]. *)
 
   module Limits = Dlp_limits
   (** Group [zero-trust.dlp.limits]. *)
@@ -441,26 +233,8 @@ module Dlp = struct
   module Payload_logs = Dlp_payload_logs
   (** Group [zero-trust.dlp.payload-logs]. *)
 
-  module Profiles = struct
-    include Dlp_profiles
-
-    module Custom = Dlp_profiles_custom
-    (** Group [zero-trust.dlp.profiles.custom]. *)
-
-    module Integration = struct
-      include Dlp_profiles_integration
-
-      module References = Dlp_profiles_integration_references
-      (** Group [zero-trust.dlp.profiles.integration.references]. *)
-    end
-
-    module Predefined = struct
-      include Dlp_profiles_predefined
-
-      module Config = Dlp_profiles_predefined_config
-      (** Group [zero-trust.dlp.profiles.predefined.config]. *)
-    end
-  end
+  module Profiles = Dlp_profiles
+  (** Group [zero-trust.dlp.profiles]. *)
 
   module Sensitivity_group_templates = Dlp_sensitivity_group_templates
   (** Group [zero-trust.dlp.sensitivity-group-templates]. *)
@@ -474,99 +248,18 @@ module Dlp = struct
   module Settings = Dlp_settings
   (** Group [zero-trust.dlp.settings]. *)
 
-  module Validators = struct
-    include Dlp_validators
-
-    module Proximity_words = Dlp_validators_proximity_words
-    (** Group [zero-trust.dlp.validators.proximity-words]. *)
-
-    module Worker = struct
-      include Dlp_validators_worker
-
-      module Status = Dlp_validators_worker_status
-      (** Group [zero-trust.dlp.validators.worker.status]. *)
-    end
-  end
+  module Validators = Dlp_validators
+  (** Group [zero-trust.dlp.validators]. *)
 end
 
-module Gateway = struct
-  include Gateway
+module Gateway = Gateway
+(** Group [zero-trust.gateway]. *)
 
-  module App_types = Gateway_app_types
-  (** Group [zero-trust.gateway.app-types]. *)
+module Identity_providers = Identity_providers
+(** Group [zero-trust.identity-providers]. *)
 
-  module Categories = Gateway_categories
-  (** Group [zero-trust.gateway.categories]. *)
-
-  module Certificates = Gateway_certificates
-  (** Group [zero-trust.gateway.certificates]. *)
-
-  module Configurations = struct
-    include Gateway_configurations
-
-    module Custom_certificate = Gateway_configurations_custom_certificate
-    (** Group [zero-trust.gateway.configurations.custom-certificate]. *)
-  end
-
-  module Dns_destination_ips = Gateway_dns_destination_ips
-  (** Group [zero-trust.gateway.dns-destination-ips]. *)
-
-  module Egress_cidr_pairs = Gateway_egress_cidr_pairs
-  (** Group [zero-trust.gateway.egress-cidr-pairs]. *)
-
-  module Lists = struct
-    include Gateway_lists
-
-    module Items = Gateway_lists_items
-    (** Group [zero-trust.gateway.lists.items]. *)
-  end
-
-  module Locations = Gateway_locations
-  (** Group [zero-trust.gateway.locations]. *)
-
-  module Logging = Gateway_logging
-  (** Group [zero-trust.gateway.logging]. *)
-
-  module Operations = Gateway_operations
-  (** Group [zero-trust.gateway.operations]. *)
-
-  module Pacfiles = Gateway_pacfiles
-  (** Group [zero-trust.gateway.pacfiles]. *)
-
-  module Proxy_endpoints = Gateway_proxy_endpoints
-  (** Group [zero-trust.gateway.proxy-endpoints]. *)
-
-  module Rules = Gateway_rules
-  (** Group [zero-trust.gateway.rules]. *)
-end
-
-module Identity_providers = struct
-  include Identity_providers
-
-  module Federation_grants = Identity_providers_federation_grants
-  (** Group [zero-trust.identity-providers.federation-grants]. *)
-
-  module Saml_certificate_api = Identity_providers_saml_certificate
-  (** Group [zero-trust.identity-providers.saml-certificate]. *)
-
-  module Scim = struct
-    module Groups = Identity_providers_scim_groups
-    (** Group [zero-trust.identity-providers.scim.groups]. *)
-
-    module Users = Identity_providers_scim_users
-    (** Group [zero-trust.identity-providers.scim.users]. *)
-  end
-end
-
-module Organization = struct
-  include Organization
-
-  module Doh = Organization_doh
-  (** Group [zero-trust.organization.doh]. *)
-
-  module Trust_settings = Organization_trust_settings
-  (** Group [zero-trust.organization.trust-settings]. *)
-end
+module Organization = Organization
+(** Group [zero-trust.organization]. *)
 
 module Region = Region
 (** Group [zero-trust.region]. *)
@@ -574,32 +267,8 @@ module Region = Region
 module Regions = Regions
 (** Group [zero-trust.regions]. *)
 
-module Risk_scoring = struct
-  include Risk_scoring
-
-  module Behaviours = struct
-    include Risk_scoring_behaviours
-
-    module High_dlp = Risk_scoring_behaviours_high_dlp
-    (** Group [zero-trust.risk-scoring.behaviours.high-dlp]. *)
-
-    module Single = Risk_scoring_behaviours_single
-    (** Group [zero-trust.risk-scoring.behaviours.single]. *)
-  end
-
-  module Event_clusters = Risk_scoring_event_clusters
-  (** Group [zero-trust.risk-scoring.event-clusters]. *)
-
-  module Integrations = struct
-    include Risk_scoring_integrations
-
-    module References = Risk_scoring_integrations_references
-    (** Group [zero-trust.risk-scoring.integrations.references]. *)
-  end
-
-  module Summary = Risk_scoring_summary
-  (** Group [zero-trust.risk-scoring.summary]. *)
-end
+module Risk_scoring = Risk_scoring
+(** Group [zero-trust.risk-scoring]. *)
 
 module Seats = Seats
 (** Group [zero-trust.seats]. *)

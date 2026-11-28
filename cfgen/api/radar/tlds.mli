@@ -153,3 +153,8 @@ Retrieves the requested TLD information.
 @param tld Top-level domain.
 
 @param format Format in which results will be returned. *)
+
+(** {1 Subgroups} *)
+
+module Performance = Tlds_performance
+(** Group [radar.tlds.performance]. *)

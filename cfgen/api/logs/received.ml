@@ -111,3 +111,8 @@ let get ~zone_id ?start ~end_ ?fields ?sample ?count ?timestamps () =
              timestamps;
          ])
     ~response:(Cloudflare_runtime.Json Logs_response_json_lines.jsont) ()
+
+(** {1 Subgroups} *)
+
+module Fields = Received_fields
+(** Group [logs.received.fields]. *)

@@ -616,3 +616,8 @@ Delete an existing custom finding type.
 @param account_id Cloudflare account ID for the user making the request.
 
 @param finding_type_id A UUID string identifying the finding type. *)
+
+(** {1 Subgroups} *)
+
+module Remediation_types = Casb_finding_types_remediation_types
+(** Group [zero-trust.casb.finding-types.remediation-types]. *)

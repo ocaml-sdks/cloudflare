@@ -69,3 +69,11 @@ Checks if there is an existing job with a destination.
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+
+(** {1 Subgroups} *)
+
+module Destination = Account_validate_destination
+(** Group [logpush.account-validate.destination]. *)
+
+module Origin = Account_validate_origin
+(** Group [logpush.account-validate.origin]. *)

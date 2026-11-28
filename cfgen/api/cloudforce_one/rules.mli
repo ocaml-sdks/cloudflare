@@ -673,3 +673,23 @@ Delete an existing rule.
 @param account_id Cloudflare account ID.
 
 @param id The unique identifier for the rule. *)
+
+(** {1 Subgroups} *)
+
+module Approvals = Rules_approvals
+(** Group [cloudforce-one.rules.approvals]. *)
+
+module Email = Rules_email
+(** Group [cloudforce-one.rules.email]. *)
+
+module Exemptions = Rules_exemptions
+(** Group [cloudforce-one.rules.exemptions]. *)
+
+module Managed = Rules_managed
+(** Group [cloudforce-one.rules.managed]. *)
+
+module Stats = Rules_stats
+(** Group [cloudforce-one.rules.stats]. *)
+
+module Tree = Rules_tree
+(** Group [cloudforce-one.rules.tree]. *)
