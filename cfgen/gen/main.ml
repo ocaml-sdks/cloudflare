@@ -187,9 +187,127 @@ let tree spec outdir =
     areas;
   Printf.printf "%d areas, %d groups, %d operations (%d skipped)\n" (List.length areas) (List.length groups) !total_ops !total_skipped
 
+(* Groups for the operations of the spec that have none (their first tag,
+   mapped by groups.json, or $CFGEN_GROUPS), and method names derived from
+   the HTTP method and the path below the group's common base, in the
+   style of Cloudflare's SDKs: GET /rulesets -> list, GET /rulesets/{id} ->
+   get, POST /access/apps/{id}/revoke_tokens -> revoke_tokens. A name that
+   is already taken in the group gets the scope as a suffix (_account,
+   _zone): existing functions keep their names. *)
+let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
+  let open Cfgen.Normalise in
+  let file = Option.value ~default:"groups.json" (Sys.getenv_opt "CFGEN_GROUPS") in
+  if not (Sys.file_exists file) then spec
+  else
+    let table =
+      match member "groups" (Yojson.Safe.from_file file) with
+      | Some (`Assoc l) -> List.filter_map (fun (k, v) -> match v with `String g -> Some (k, g) | _ -> None) l
+      | _ -> []
+    in
+    let paths = match member "paths" spec with Some (`Assoc l) -> l | _ -> [] in
+    let ops =
+      List.concat_map
+        (fun (path, item) -> List.filter_map (fun m -> Option.map (fun o -> (path, m, o)) (member m item)) methods)
+        paths
+    in
+    let existing = Hashtbl.create 256 in
+    List.iter
+      (fun (_, _, o) ->
+        match (str "x-fern-sdk-group-name" o, str "x-fern-sdk-method-name" o) with
+        | Some g, Some n -> Hashtbl.add existing g (value_name n)
+        | _ -> ())
+      ops;
+    let is_param s = String.length s > 0 && s.[0] = '{' in
+    (* path segments below the scope (/accounts/{id}, /zones/{id}) *)
+    let segments path =
+      match List.filter (( <> ) "") (String.split_on_char '/' path) with
+      | ("accounts" | "zones") :: _ :: rest -> rest
+      | l -> l
+    in
+    let scope path =
+      match List.filter (( <> ) "") (String.split_on_char '/' path) with
+      | "accounts" :: _ -> "account"
+      | "zones" :: _ -> "zone"
+      | _ -> "other"
+    in
+    let tag o = match member "tags" o with Some (`List (`String t :: _)) -> Some t | _ -> None in
+    let fresh =
+      List.filter_map
+        (fun (path, m, o) ->
+          if str "x-fern-sdk-group-name" o <> None then None
+          else Option.map (fun g -> (path, m, g)) (Option.bind (tag o) (fun t -> List.assoc_opt t table)))
+        ops
+    in
+    (* common base of the new operations of a group *)
+    let base_len g =
+      let segs = List.filter_map (fun (p, _, g') -> if g = g' then Some (List.map (fun s -> if is_param s then "{}" else s) (segments p)) else None) fresh in
+      let common = function
+        | [] -> []
+        | first :: rest ->
+            let rec go i = function
+              | x :: xs when List.for_all (fun l -> List.length l > i && List.nth l i = x) rest -> x :: go (i + 1) xs
+              | _ -> []
+            in
+            go 0 first
+      in
+      List.length (common segs)
+    in
+    let assigned = Hashtbl.create 256 in
+    let taken g n = List.mem n (Hashtbl.find_all existing g) || List.mem n (Hashtbl.find_all assigned g) in
+    let names =
+      List.map
+        (fun (path, m, g) ->
+          let segs = segments path in
+          let rest = List.filteri (fun i _ -> i >= base_len g) segs in
+          let statics = List.map value_name (List.filter (fun s -> not (is_param s)) rest) in
+          let st = String.concat "_" statics in
+          let ends_param = match List.rev segs with s :: _ -> is_param s | [] -> false in
+          let plural = match List.rev statics with s :: _ -> String.length s > 1 && s.[String.length s - 1] = 's' | [] -> false in
+          let verb =
+            match m with
+            | "get" -> if ends_param || not plural then "get" else "list"
+            | "post" -> if statics = [] || plural then "create" else ""
+            | "put" -> "update"
+            | "patch" -> "edit"
+            | _ -> "delete"
+          in
+          let base =
+            match (verb, st) with
+            | "", s -> s
+            | v, "" -> v
+            | v, s -> v ^ "_" ^ s
+          in
+          let base = if base = "" then m else base in
+          let name = if taken g base then base ^ "_" ^ scope path else base in
+          let name = Cfgen.Normalise.uniq (Hashtbl.find_all existing g @ Hashtbl.find_all assigned g) name in
+          Hashtbl.add assigned g name;
+          ((path, m), (g, name)))
+        fresh
+    in
+    let paths =
+      List.map
+        (fun (path, item) ->
+          match item with
+          | `Assoc ms ->
+              ( path,
+                `Assoc
+                  (List.map
+                     (fun (m, o) ->
+                       match (List.assoc_opt (path, m) names, o) with
+                       | Some (g, n), `Assoc fields ->
+                           (m, `Assoc (fields @ [ ("x-fern-sdk-group-name", `String g); ("x-fern-sdk-method-name", `String n) ]))
+                       | _ -> (m, o))
+                     ms) )
+          | j -> (path, j))
+        paths
+    in
+    match spec with
+    | `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "paths" then (k, `Assoc paths) else (k, v)) l)
+    | j -> j
+
 let () =
   match Array.to_list Sys.argv with
-  | [ _; "--tree"; spec; outdir ] -> tree (Cfgen.Overrides.apply (Yojson.Safe.from_file spec)) outdir
+  | [ _; "--tree"; spec; outdir ] -> tree (assign_groups (Cfgen.Overrides.apply (Yojson.Safe.from_file spec))) outdir
   | [ _; "--all"; spec; outdir ] -> all (Cfgen.Overrides.apply (Yojson.Safe.from_file spec)) outdir
   | [ _; spec; group; prefix; modname; outdir; title ] ->
       let spec = Cfgen.Overrides.apply (Yojson.Safe.from_file spec) in

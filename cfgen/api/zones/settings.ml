@@ -4812,3 +4812,8 @@ let edit ~zone_id ~setting_id ~body () =
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Setting.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Nel_api = Settings_nel
+(** Group [zones.settings.nel]. *)

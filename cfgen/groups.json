@@ -1,0 +1,6 @@
+{
+  "_comment": "Groups (x-fern-sdk-group-name) for operations of the spec that have none, by their first tag; read by gen/main.ml (CFGEN_GROUPS), which derives method names from the HTTP method and path. Most ungrouped operations (271 of 273 in the 2026-11 spec) are account- or zone-specific copies of operations that also exist with a combined /{account_or_zone}/{account_or_zone_id} path, which is grouped and generated: they need no entry here.",
+  "groups": {
+    "NEL Settings": "zones.settings.nel"
+  }
+}

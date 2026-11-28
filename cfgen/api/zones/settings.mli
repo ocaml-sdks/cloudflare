@@ -2636,3 +2636,8 @@ Updates a single zone setting by the identifier
 @param zone_id Identifier
 
 @param setting_id Setting name *)
+
+(** {1 Subgroups} *)
+
+module Nel_api = Settings_nel
+(** Group [zones.settings.nel]. *)
