@@ -122,7 +122,11 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `dns_records`: the same code natively and in a Worker (the DNS
     records of a zone, through the REST API);
   - `kv_counter`: a Worker with a typed environment, counting visits in
-    Workers KV through its binding.
+    Workers KV through its binding;
+  - `do_counter`: exact counters with a Durable Object written in OCaml;
+  - `zone_report`: the DNS records of each zone counted by type, read
+    concurrently with Eio (native);
+  - `r2_copy`: copying files to and from R2, streamed, with Lwt (native).
 - `checks/`: what the [checks](doc/checks.md) run, locally, live and on
   the edge:
   - `robust_check`: retries, timeouts and clients against

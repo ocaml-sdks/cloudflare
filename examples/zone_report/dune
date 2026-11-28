@@ -1,0 +1,6 @@
+; The DNS records of each zone, counted by type: a native Eio program.
+; Built only if eio_main is installed.
+(executable
+ (name zone_report)
+ (optional)
+ (libraries cloudflare_eio cloudflare_api_zones cloudflare_api_dns cloudflare_runtime eio eio_main jsont))

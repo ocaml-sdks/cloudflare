@@ -1,0 +1,4 @@
+; Copy files to and from R2, streaming them: a native Lwt program.
+(executable
+ (name r2_copy)
+ (libraries cloudflare_services_lwt cloudflare_lwt cloudflare_lwt_unix lwt lwt.unix))

@@ -18,13 +18,18 @@ let count kv path =
   let key = prefix ^ path in
   let* n = Kv.get kv key in
   let n = 1 + Option.value ~default:0 (Option.bind n int_of_string_opt) in
-  let* () = Kv.put ~metadata:(Jsont.Json.number (float n)) kv key (string_of_int n) in
+  let* () =
+    Kv.put ~metadata:(Jsont.Json.number (float n)) kv key (string_of_int n)
+  in
   Lwt.return n
 
 let counts kv =
   let* page = Kv.list ~prefix kv in
   let line (k : Cloudflare_kv.key) =
-    let path = String.sub k.name (String.length prefix) (String.length k.name - String.length prefix) in
+    let path =
+      String.sub k.name (String.length prefix)
+        (String.length k.name - String.length prefix)
+    in
     match k.metadata with
     | Some (Jsont.Number (n, _)) -> Printf.sprintf "%6.0f  %s\n" n path
     | _ -> Printf.sprintf "     ?  %s\n" path
@@ -38,6 +43,9 @@ let fetch req env _ctx =
   | "/favicon.ico" -> Lwt.return (Response.text ~status:404 "")
   | path ->
       let* n = count kv path in
-      Lwt.return (Response.text (Printf.sprintf "%s: %d visit%s\n" path n (if n = 1 then "" else "s")))
+      Lwt.return
+        (Response.text
+           (Printf.sprintf "%s: %d visit%s\n" path n
+              (if n = 1 then "" else "s")))
 
 let () = run ~fetch ()

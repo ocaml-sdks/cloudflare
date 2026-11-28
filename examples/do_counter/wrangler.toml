@@ -1,0 +1,14 @@
+# Run with: npx wrangler dev -c examples/do_counter/wrangler.toml (after
+# dune build ./examples/do_counter/dist). env.ml and env.mli come from this
+# file: sh worker/gen-env.sh examples/do_counter/wrangler.toml examples/do_counter
+name = "do-counter"
+main = "../../_build/default/examples/do_counter/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]
