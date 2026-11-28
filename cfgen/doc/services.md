@@ -55,8 +55,12 @@ support.
     (`choices[0].message.content`, newer ones).
   - `Ai_binding.stream_text` and `Ai_rest.stream_text` stream generated
     text, chunk by chunk (`string Lwt_stream.t`), from the model's
-    server-sent events (`Cloudflare_ai.Text_stream`). They're Lwt-only,
-    outside `Cloudflare_ai.S`.
+    server-sent events (`Cloudflare_ai.Text_stream`). They're outside
+    `Cloudflare_ai.S`, so each implementation has its own:
+    `Cloudflare_services_eio.Ai.stream_text` (a callback),
+    `Cloudflare_services_async.Ai.stream_text` (a pipe), and in Workers
+    with Eio, `Cloudflare_worker_eio.Ai.stream_text` and
+    `Rest.Ai.stream_text` (pull functions).
   - Calls are billed, also from `wrangler dev`, where the binding is
     always remote.
   - `examples/ai_check` ran live on 2026-11-28: text generation (granite

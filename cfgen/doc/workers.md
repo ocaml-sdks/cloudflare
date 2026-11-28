@@ -116,19 +116,39 @@ let () =
     cancelled as hung while waiting.
   - `examples/do_eio_check` runs the scenario of `examples/do_check`
     (methods, ids, errors, `fetch`, storage, SQL, alarms) and this
-    coordination, in local workerd (wasm and js).
+    coordination, in local workerd and on the edge (wasm and js). On the
+    edge, the coordination worked in all 10 tries: requests to one object
+    reach the same instance, whatever the isolate of their callers.
+- **Streams:** `Stream` reads and writes JavaScript streams from fibers
+  (`reader`, `iter`, `fold`, `to_string`, `of_chunks`), and turns them
+  into Eio flows and back (`to_source`, `of_source`); `R2.get_stream` and
+  `R2.put_stream` use them.
+- **Also in direct style:** `Request.body` and `json`, `Response.body`;
+  `Websocket` (event handlers run in new groups of fibers; `connect`);
+  `Cache`; the Worker's own RPC methods (`Rpc.implement`, `run ~methods`)
+  and service bindings (`Service`); `Ai.stream_text` and
+  `Rest.Ai.stream_text`, which give the generated text piece by piece.
 - **Effects:** build with `--effects=cps` or `--effects=double-translation`.
   JSPI cannot work, since eio_js resumes fibers from JavaScript callbacks.
-- **Not yet:** RPC methods of the Worker itself, streams
-  (`Cloudflare_stream`), WebSockets outside Durable Objects, and Workers
-  AI's `stream_text` are Lwt only. Direct-style functions must be called
-  from fibers (handlers): outside, waiting raises `Effect.Unhandled`.
+- **Limits.** Direct-style functions must be called from fibers
+  (handlers): outside, waiting raises `Effect.Unhandled`.
+  - Under wasm_of_ocaml, cstruct's C primitives are missing: cstruct
+    implements them only in JavaScript, for js_of_ocaml. So
+    `Cstruct.create`, `Cstruct.blit*` and `Cstruct.to_string`, and the Eio
+    functions that use them on flows (e.g. `Eio.Buf_read`), fail at run
+    time ("not implemented"). `Stream` avoids them; `Stream.new_buffer`
+    and `Stream.buffer_to_string` replace `Cstruct.create` and
+    `Cstruct.to_string`.
 - **Checked** (2026-11-28, local workerd and Cloudflare's edge, wasm with
   double-translation and js with cps): the KV, R2 and D1 scenarios
   through the bindings; the KV scenario over REST (live); overlapping
   requests with sequential and parallel fetches; a request woken by
   another one through an `Eio.Promise`, which then fetches; an exception
-  in a handler (500).
+  in a handler (500). Locally also: a streamed response, a 1 MiB upload
+  read as an Eio flow, 1 MiB through R2 streams, the Cache API, RPC
+  methods and `fetch` through a binding of the Worker to itself, a
+  WebSocket echo server (with a node client) and a client of it from the
+  Worker, and AI streaming through the binding and over REST.
   - On the edge, the waiter and the resolver were in the same isolate in
     2 tries out of 15; it worked both times. In the others they were in
     different isolates, which share no memory (`/wait` times out after
