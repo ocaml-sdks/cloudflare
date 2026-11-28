@@ -35,14 +35,19 @@ let info_of_headers key headers =
     content_type = h "content-type";
   }
 
+module type S = R2_intf.S
+
 module Make (R : Rt.RUNNER) = struct
   module Io = R.Io
   include Common.Make (R)
 
+  type client = R.client
   type t = { account_id : string; bucket : string; client : R.client }
 
   let v ~account_id ~bucket client = { account_id; bucket; client }
   let client t = t.client
+  let account_id t = t.account_id
+  let bucket t = t.bucket
   let run t op = run t.client op
   let run_opt t op = run_opt t.client op
   let get_op t key = Api.get ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()
@@ -77,6 +82,6 @@ module Make (R : Rt.RUNNER) = struct
   let put ?content_type t key body =
     Io.map ignore (run t (Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ?content_type ~body ()))
 
-  let delete t key =
-    Io.map ignore (run_opt t (Api.delete ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()))
+  let delete_op t key = Api.delete ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()
+  let delete t key = Io.map ignore (run_opt t (delete_op t key))
 end

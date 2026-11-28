@@ -6,15 +6,11 @@
     {!Cloudflare_runtime.Error}. *)
 
 module Kv : sig
-  include Cloudflare_kv.S with module Io = Cloudflare_eio.Io
-
-  val v : account_id:string -> namespace_id:string -> Cloudflare_eio.Client.t -> t
+  include Cloudflare_services_rest.Kv.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 end
 
 module R2 : sig
-  include Cloudflare_r2.S with module Io = Cloudflare_eio.Io
-
-  val v : account_id:string -> bucket:string -> Cloudflare_eio.Client.t -> t
+  include Cloudflare_services_rest.R2.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 
   val get_stream : t -> string -> (Cloudflare_r2.info -> Eio.Flow.source_ty Eio.Resource.t -> 'a) -> 'a option
   (** [get_stream bucket key f] calls [f] with the object's body as a flow,
@@ -27,30 +23,15 @@ module R2 : sig
 end
 
 module D1 : sig
-  include Cloudflare_d1.S with module Io = Cloudflare_eio.Io
-
-  val v : account_id:string -> database_id:string -> Cloudflare_eio.Client.t -> t
+  include Cloudflare_services_rest.D1.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 end
 
 module Queues : sig
-  include Cloudflare_queues.Producer with module Io = Cloudflare_eio.Io
-
-  val v : account_id:string -> queue_id:string -> Cloudflare_eio.Client.t -> t
-
-  type lease
-
-  val pull : ?batch_size:int -> ?visibility_timeout_ms:int -> t -> (Cloudflare_queues.message * lease) list
-  (** See [Cloudflare_services_lwt.Queues.pull]. *)
-
-  val ack : ?retry:(lease * int option) list -> t -> lease list -> unit
-  (** See [Cloudflare_services_lwt.Queues.ack]. *)
+  include Cloudflare_services_rest.Queues.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 end
 
 module Ai : sig
-  include Cloudflare_ai.S with module Io = Cloudflare_eio.Io
-
-  val v : account_id:string -> Cloudflare_eio.Client.t -> t
-  val model_op : t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
+  include Cloudflare_services_rest.Ai.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 
   val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (string -> unit) -> unit
   (** [stream_text ai model input f] calls [f] on each piece of the

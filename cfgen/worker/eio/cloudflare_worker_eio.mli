@@ -370,33 +370,23 @@ val run_op : Cloudflare_lwt.Client.t -> 'a Cloudflare_runtime.op -> 'a
 
 module Rest : sig
   module Kv : sig
-    include Cloudflare_kv.S with module Io = Io
-
-    val v : account_id:string -> namespace_id:string -> Cloudflare_lwt.Client.t -> t
+    include Cloudflare_services_rest.Kv.S with module Io = Io and type client := Cloudflare_lwt.Client.t
   end
 
   module R2 : sig
-    include Cloudflare_r2.S with module Io = Io
-
-    val v : account_id:string -> bucket:string -> Cloudflare_lwt.Client.t -> t
+    include Cloudflare_services_rest.R2.S with module Io = Io and type client := Cloudflare_lwt.Client.t
   end
 
   module D1 : sig
-    include Cloudflare_d1.S with module Io = Io
-
-    val v : account_id:string -> database_id:string -> Cloudflare_lwt.Client.t -> t
+    include Cloudflare_services_rest.D1.S with module Io = Io and type client := Cloudflare_lwt.Client.t
   end
 
   module Queues : sig
-    include Cloudflare_queues.Producer with module Io = Io
-
-    val v : account_id:string -> queue_id:string -> Cloudflare_lwt.Client.t -> t
+    include Cloudflare_services_rest.Queues.S with module Io = Io and type client := Cloudflare_lwt.Client.t
   end
 
   module Ai : sig
-    include Cloudflare_ai.S with module Io = Io
-
-    val v : account_id:string -> Cloudflare_lwt.Client.t -> t
+    include Cloudflare_services_rest.Ai.S with module Io = Io and type client := Cloudflare_lwt.Client.t
 
     val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> unit -> string option
     (** As [Ai.stream_text], reading the response body as it arrives. *)

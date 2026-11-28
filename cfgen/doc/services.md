@@ -4,10 +4,11 @@ KV, R2, D1, Queues and Workers AI, over Worker bindings or the REST API.
 
 
 Each signature has an implementation over Worker bindings
-(`cloudflare-worker`) and one over the REST API (`cloudflare-services`,
-which works anywhere `Cloudflare_lwt` does; with Eio and Async, see
-`cloudflare-services-eio` and `cloudflare-services-async` in
-[Eio and Async](#eio-and-async)). Code written against the signature, and
+(`Cloudflare_worker.Kv`, ..., in `cloudflare-worker`) and one over the
+REST API, with the same module names for every I/O library:
+`Cloudflare_services_lwt.Kv` (`cloudflare-services-lwt`, which works
+anywhere `Cloudflare_lwt` does), `Cloudflare_services_eio.Kv` and
+`Cloudflare_services_async.Kv` (see [Eio and Async](#eio-and-async)). Code written against the signature, and
 its `Io` submodule (the implementation's I/O library), runs with any of
 them; code that uses Lwt directly constrains it
 (`S with type 'a Io.t = 'a Lwt.t`). Each signature covers what both ways
@@ -95,6 +96,25 @@ support.
   - Model names can work over REST but not through the binding:
     `@cf/meta/llama-3.1-8b-instruct` still answers over REST, but the
     binding maps it to a deprecated variant (error 5028).
+
+**Dropping down to the generated layer.** The REST implementations expose
+what they are built on: their client (`client`), their identifiers
+(`account_id`, `namespace_id`, `bucket`, ...), and the operations they run
+(`Kv.get_op`, `put_op`, `delete_op`, `list_op`, `D1.query_op`,
+`batch_op`, `Queues.send_op`, `pull_op`, `ack_op`, `R2.get_op`,
+`Ai.model_op`, ...). An operation can be changed (other headers, query
+parameters, response decoding) and run with the runner's `Client.run`, as
+can any other operation of the generated API (`Cloudflare_api_kv`, ...):
+
+```ocaml
+let kv = Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client in
+(* The value with its response headers, with no retries. *)
+let op = { (Cloudflare_services_lwt.Kv.get_op kv key) with response = Cloudflare_runtime.Raw } in
+Cloudflare_lwt.Client.run ~retry:Cloudflare_lwt.no_retry (Cloudflare_services_lwt.Kv.client kv) op
+```
+
+The signatures are `Cloudflare_services_rest.Kv.S` and the others, shared
+by every instance; `test/test_service_ops` pins the requests.
 
 `examples/{kv,r2,d1,ai}_check/check.ml` is one scenario per service, run
 through each implementation and in each environment (see [Checks](checks.md)).

@@ -24,3 +24,9 @@
  (name test_client)
  (modules test_client)
  (libraries cloudflare_runtime))
+
+; The requests of the services' exposed operations ([*_op]).
+(test
+ (name test_service_ops)
+ (modules test_service_ops)
+ (libraries cloudflare_services_lwt cloudflare_runtime cloudflare_lwt_unix jsont))

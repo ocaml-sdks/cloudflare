@@ -2,10 +2,8 @@
     permissions), with Lwt. Works wherever [Cloudflare_lwt] does. For Eio
     and Async: [Cloudflare_services_eio.R2], [Cloudflare_services_async.R2]. *)
 
-include Cloudflare_r2.S with module Io = Cloudflare_lwt.Io
-
-val v : account_id:string -> bucket:string -> Cloudflare_lwt.Client.t -> t
-(** E.g. [v ~account_id ... (Cloudflare_lwt.Client.from_env ())]. *)
+include Cloudflare_services_rest.R2.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
+(** [v] takes e.g. [Cloudflare_lwt.Client.from_env ()]. *)
 
 (** {1 Streaming} *)
 

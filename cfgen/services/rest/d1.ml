@@ -17,21 +17,32 @@ let statement_jsont row =
   |> Jsont.Object.mem "meta" Cloudflare_d1.meta_jsont ~enc:snd
   |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
+module type S = D1_intf.S
+
 module Make (R : Rt.RUNNER) = struct
   module Io = R.Io
   include Common.Make (R)
 
+  type client = R.client
   type t = { account_id : string; database_id : string; client : R.client }
 
   let v ~account_id ~database_id client = { account_id; database_id; client }
+  let client t = t.client
+  let account_id t = t.account_id
+  let database_id t = t.database_id
+  let exec t op = run t.client op
 
-  let query t body row =
+  let body_op t body row =
     let op = Api.query ~account_id:t.account_id ~database_id:t.database_id ~body () in
-    run t.client
-      { op with response = Rt.Json (Rt.result_jsont (Jsont.list (statement_jsont row))) }
+    { op with response = Rt.Json (Rt.result_jsont (Jsont.list (statement_jsont row))) }
 
-  let one ?(params = []) t row sql =
-    let* results = query t (Api.Batch_query.Single_query (single (sql, params))) row in
+  let query_op ?(params = []) t row sql = body_op t (Api.Batch_query.Single_query (single (sql, params))) row
+
+  let batch_op t stmts =
+    body_op t (Api.Batch_query.Batch_query_multiple_queries { batch = List.map single stmts }) Jsont.ignore
+
+  let one ?params t row sql =
+    let* results = exec t (query_op ?params t row sql) in
     match results with
     | [ r ] -> Io.return r
     | l -> Io.fail (Failure (Printf.sprintf "D1: %d results for one statement" (List.length l)))
@@ -40,7 +51,5 @@ module Make (R : Rt.RUNNER) = struct
   let first ?params t row sql = Io.map (fun (rows, _) -> match rows with r :: _ -> Some r | [] -> None) (one ?params t row sql)
   let run ?params t sql = Io.map snd (one ?params t Jsont.ignore sql)
 
-  let batch t stmts =
-    let body = Api.Batch_query.Batch_query_multiple_queries { batch = List.map single stmts } in
-    Io.map (List.map snd) (query t body Jsont.ignore)
+  let batch t stmts = Io.map (List.map snd) (exec t (batch_op t stmts))
 end

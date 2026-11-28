@@ -3,7 +3,5 @@
     does. For Eio and Async: [Cloudflare_services_eio.Kv],
     [Cloudflare_services_async.Kv]. *)
 
-include Cloudflare_kv.S with module Io = Cloudflare_lwt.Io
-
-val v : account_id:string -> namespace_id:string -> Cloudflare_lwt.Client.t -> t
-(** E.g. [v ~account_id ... (Cloudflare_lwt.Client.from_env ())]. *)
+include Cloudflare_services_rest.Kv.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
+(** [v] takes e.g. [Cloudflare_lwt.Client.from_env ()]. *)

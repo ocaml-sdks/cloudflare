@@ -36,6 +36,10 @@ First release.
   `Cloudflare_services_eio.Kv`, `Cloudflare_services_async.Kv`, and over
   Worker bindings `Cloudflare_worker.Kv` (likewise `R2`, `D1`, `Queues`,
   `Ai`).
+- The REST implementations expose their client, identifiers and the
+  operations they run (`Kv.get_op`, `D1.query_op`, `Queues.send_op`, ...),
+  to drop down to the generated API; one signature per service
+  (`Cloudflare_services_rest.Kv.S`, ...) for every runner.
 - R2 through the binding: multipart uploads, ranged and conditional reads,
   writes with checksums and preconditions, and full object details
   (`Cloudflare_worker.R2.head_object`, `get_object`, `put_object`, `Multipart`).

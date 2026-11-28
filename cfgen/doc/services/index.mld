@@ -2,7 +2,7 @@
 
 KV, R2, D1, Queues and Workers AI, each with one interface, implemented
 over the REST API for any I/O library. Instances: [cloudflare-services-lwt]
-({!Cloudflare_services_lwt}), [cloudflare-services-eio],
+([Cloudflare_services_lwt]), [cloudflare-services-eio],
 [cloudflare-services-async]; over Worker bindings: [cloudflare-worker].
 The guide ("Services: one interface, two ways in") is with the other
 guides, in the documentation of [cloudflare-api].

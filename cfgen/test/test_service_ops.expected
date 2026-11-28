@@ -1,0 +1,40 @@
+Kv: acc ns
+Kv.get_op: GET https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/a%2Fb%20c
+Kv.metadata_op: GET https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/metadata/k
+Kv.put_op: PUT https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k?expiration_ttl=60 [application/octet-stream]
+  value
+Kv.put_op ~metadata: PUT https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k [multipart/form-data; boundary=cfgen-1bcea7ee4261c46f6e8996be8c453cc6]
+  --cfgen-1bcea7ee4261c46f6e8996be8c453cc6
+  Content-Disposition: form-data; name="value"
+  
+  value
+  --cfgen-1bcea7ee4261c46f6e8996be8c453cc6
+  Content-Disposition: form-data; name="metadata"
+  
+  {}
+  --cfgen-1bcea7ee4261c46f6e8996be8c453cc6--
+  
+Kv.delete_op: DELETE https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k
+Kv.list_op: GET https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/keys?limit=10&prefix=p%2F&cursor=c
+R2: acc b
+R2.get_op: GET https://api.cloudflare.com/client/v4/accounts/acc/r2/buckets/b/objects/dir%2Fx.txt
+R2.put_op: PUT https://api.cloudflare.com/client/v4/accounts/acc/r2/buckets/b/objects/x [application/octet-stream]
+  
+R2.delete_op: DELETE https://api.cloudflare.com/client/v4/accounts/acc/r2/buckets/b/objects/x
+D1: acc db
+D1.query_op: POST https://api.cloudflare.com/client/v4/accounts/acc/d1/database/db/query [application/json]
+  {"params":[1,"a",null],"sql":"SELECT ?, ?, ?"}
+D1.batch_op: POST https://api.cloudflare.com/client/v4/accounts/acc/d1/database/db/query [application/json]
+  {"batch":[{"params":[1],"sql":"INSERT INTO t VALUES (?)"},{"params":[],"sql":"DELETE FROM t"}]}
+Queues: acc q
+Queues.send_op: POST https://api.cloudflare.com/client/v4/accounts/acc/queues/q/messages [application/json]
+  {"content_type":"text","delay_seconds":5,"body":"hello"}
+Queues.send_batch_op: POST https://api.cloudflare.com/client/v4/accounts/acc/queues/q/messages/batch [application/json]
+  {"messages":[{"content_type":"text","body":"a"},{"content_type":"json","body":1}]}
+Queues.pull_op: POST https://api.cloudflare.com/client/v4/accounts/acc/queues/q/messages/pull [application/json]
+  {"batch_size":10,"visibility_timeout_ms":30000}
+Ai: acc
+Ai.json_op: POST https://api.cloudflare.com/client/v4/accounts/acc/ai/run/@cf/meta/llama-3.1-8b-instruct [application/json]
+  {}
+Ai.text_op: POST https://api.cloudflare.com/client/v4/accounts/acc/ai/run/@cf/myshell-ai/melotts [application/json]
+  {}

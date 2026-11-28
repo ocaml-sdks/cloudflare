@@ -4,14 +4,8 @@
     permission. For Eio and Async: [Cloudflare_services_eio.Ai],
     [Cloudflare_services_async.Ai]. *)
 
-include Cloudflare_ai.S with module Io = Cloudflare_lwt.Io
-
-val v : account_id:string -> Cloudflare_lwt.Client.t -> t
-(** E.g. [v ~account_id ... (Cloudflare_lwt.Client.from_env ())]. *)
-
-val model_op : t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
-(** The operation {!run} performs, e.g. to run it with other options
-    ([Cloudflare_lwt.run ~retry]). *)
+include Cloudflare_services_rest.Ai.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
+(** [v] takes e.g. [Cloudflare_lwt.Client.from_env ()]. *)
 
 val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> string Lwt_stream.t Lwt.t
 (** [stream_text ai model input]: the generated text, chunk by chunk, as

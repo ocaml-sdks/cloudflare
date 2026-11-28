@@ -1,13 +1,19 @@
 module Rt = Cloudflare_runtime
 module Api = Cloudflare_api_queues.Messages
 
+module type S = Queues_intf.S
+
 module Make (R : Rt.RUNNER) = struct
   module Io = R.Io
   include Common.Make (R)
 
+  type client = R.client
   type t = { account_id : string; queue_id : string; client : R.client }
 
   let v ~account_id ~queue_id client = { account_id; queue_id; client }
+  let client t = t.client
+  let account_id t = t.account_id
+  let queue_id t = t.queue_id
   let run t op = run t.client op
 
   let message ?delay_seconds (p : Cloudflare_queues.payload) : Api.Queue_message.t =
@@ -19,14 +25,18 @@ module Make (R : Rt.RUNNER) = struct
         | `Json j -> Json { Api.Queue_message_json.body = Some j });
     }
 
-  let send ?delay_seconds t p =
-    Io.map ignore (run t (Api.push ~queue_id:t.queue_id ~account_id:t.account_id ~body:(message ?delay_seconds p) ()))
+  let send_op ?delay_seconds t p =
+    Api.push ~queue_id:t.queue_id ~account_id:t.account_id ~body:(message ?delay_seconds p) ()
 
-  let send_batch ?delay_seconds t ps =
+  let send ?delay_seconds t p = Io.map ignore (run t (send_op ?delay_seconds t p))
+
+  let send_batch_op ?delay_seconds t ps =
     let body : Api.Queue_batch.t =
       { delay_seconds = Option.map float delay_seconds; messages = Some (List.map (fun p -> message p) ps) }
     in
-    Io.map ignore (run t (Api.bulk_push ~queue_id:t.queue_id ~account_id:t.account_id ~body ()))
+    Api.bulk_push ~queue_id:t.queue_id ~account_id:t.account_id ~body ()
+
+  let send_batch ?delay_seconds t ps = Io.map ignore (run t (send_batch_op ?delay_seconds t ps))
 
   type lease = string
 
@@ -47,10 +57,13 @@ module Make (R : Rt.RUNNER) = struct
         match Jsont_bytesrw.decode_string Jsont.json s with Ok j -> `Json j | Error _ -> `Text s)
     | _ -> `Text s
 
-  let pull ?(batch_size = 5) ?(visibility_timeout_ms = 30000) t =
+  let pull_op ?(batch_size = 5) ?(visibility_timeout_ms = 30000) t =
     let body : Api.Pull_body.t =
       { batch_size = Some (float batch_size); visibility_timeout_ms = Some (float visibility_timeout_ms) }
     in
+    Api.pull ~queue_id:t.queue_id ~account_id:t.account_id ~body ()
+
+  let pull ?batch_size ?visibility_timeout_ms t =
     Io.map
       (fun (r : Api.Pull_result.t) ->
         List.map
@@ -65,9 +78,9 @@ module Make (R : Rt.RUNNER) = struct
               },
               Option.value ~default:"" item.lease_id ))
           (Option.value ~default:[] r.messages))
-      (run t (Api.pull ~queue_id:t.queue_id ~account_id:t.account_id ~body ()))
+      (run t (pull_op ?batch_size ?visibility_timeout_ms t))
 
-  let ack ?(retry = []) t leases =
+  let ack_op ?(retry = []) t leases =
     let body : Api.Ack_body.t =
       {
         acks = Some (List.map (fun l -> { Api.Ack_body_acks_item.lease_id = Some l }) leases);
@@ -78,5 +91,7 @@ module Make (R : Rt.RUNNER) = struct
                retry);
       }
     in
-    Io.map ignore (run t (Api.ack ~queue_id:t.queue_id ~account_id:t.account_id ~body ()))
+    Api.ack ~queue_id:t.queue_id ~account_id:t.account_id ~body ()
+
+  let ack ?retry t leases = Io.map ignore (run t (ack_op ?retry t leases))
 end

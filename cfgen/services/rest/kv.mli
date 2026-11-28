@@ -1,8 +1,8 @@
 (** Workers KV over the REST API, for any runner (needs an API token with
     "Workers KV Storage" permissions). *)
 
-module Make (R : Cloudflare_runtime.RUNNER) : sig
-  include Cloudflare_kv.S with module Io = R.Io
+(** What every instance gives ([Cloudflare_services_lwt.Kv],
+    [Cloudflare_services_eio.Kv], ...). *)
+module type S = Kv_intf.S
 
-  val v : account_id:string -> namespace_id:string -> R.client -> t
-end
+module Make (R : Cloudflare_runtime.RUNNER) : S with module Io = R.Io and type client = R.client
