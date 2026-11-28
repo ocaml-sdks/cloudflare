@@ -4,7 +4,7 @@ This repository provides:
 - the whole Cloudflare REST API, generated from Cloudflare's OpenAPI
   specification;
 - one Lwt API to run it, natively and inside Cloudflare Workers compiled
-  with js_of_ocaml or wasm_of_ocaml;
+  with js_of_ocaml or wasm_of_ocaml, plus Eio and Async ones (native);
 - libraries for writing Workers in OCaml: handlers, Durable Objects
   (implemented in OCaml), RPC and service bindings, the Cache API, and
   bindings for Analytics Engine and rate limiting;
@@ -20,6 +20,10 @@ This repository provides:
 | `cloudflare-api-lwt-curl` | Native backend: libcurl (ezcurl) in Lwt's thread pool |
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
 | `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
+| `cloudflare-api-eio` | `Cloudflare_eio`: the same with Eio, natively (cohttp-eio, TLS from tls-eio) |
+| `cloudflare-api-async` | `Cloudflare_async`: the same with Async (libcurl in Async's thread pool) |
+| `cloudflare-services-eio` | `Cloudflare_services_eio`: KV, R2, D1, Queues and Workers AI over the REST API, with Eio |
+| `cloudflare-services-async` | `Cloudflare_services_async`: the same with Async |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`) and their REST implementations (`.kv.rest`, `.r2.rest`, `.d1.rest`, `.queues.rest`, `.ai.rest`) |
 | `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cfgen` | The generators (`gen-api.sh`; `gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
@@ -81,6 +85,74 @@ let print_records ~zone_name =
 - **Same code natively and in a Worker:** `examples/lwt_demo/demo.ml` is
   linked with the curl backend in `native.ml` and with the fetch backend in
   `worker.ml`.
+
+## Eio and Async
+
+`Cloudflare_eio` and `Cloudflare_async` run the same operations natively,
+with the same retries, timeouts and streaming as `Cloudflare_lwt`. All
+three raise `Cloudflare_runtime.Error` (`Cloudflare_lwt.Error` is the same
+exception), and share `Cloudflare_runtime.Retry`.
+
+```ocaml
+(* Eio: direct style; a client holds the network, the clock and TLS. *)
+Eio_main.run @@ fun env ->
+let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+let zones = Cloudflare_eio.all ~auth client (Cloudflare_api_zones.list ()) in
+...
+
+(* Async *)
+let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
+...
+```
+
+- **Eio** (`cloudflare-api-eio`): cohttp-eio, with TLS from tls-eio,
+  checking certificates against the system's CA certificates
+  (`?authenticator` to change that). `make` seeds mirage-crypto's random
+  number generator if needed.
+  - Each request has its own connection, on a switch that is finished
+    when the request is over.
+  - `download ~auth client op f` calls `f` with the response; its body (an
+    `Eio.Flow.source`) can only be read within `f`. `upload` reads its
+    body from any `Eio.Flow.source`.
+  - Uploads write the request themselves (through cohttp's IO functors
+    and `Cohttp_eio.Private.IO`): cohttp-eio's client only sends a
+    `Content-Length` with string bodies.
+- **Async** (`cloudflare-api-async`): libcurl in Async's thread pool, as
+  in `cloudflare-api-lwt-curl`. cohttp-async is not used: its only TLS
+  path is async_ssl, which does not build against OpenSSL 4.
+  - Catch errors with `Monitor.try_with ~extract_exn:true`.
+  - A timed-out transfer is aborted (curl's progress callback), instead of
+    running on in its thread.
+  - Bodies are `string Pipe.Reader.t`s, with pushback. A download's
+    `transfer` tells whether the body was complete.
+- **Services:** `Cloudflare_services_eio` and `Cloudflare_services_async`
+  (packages `cloudflare-services-eio`, `cloudflare-services-async`) give
+  KV, R2, D1, Queues and Workers AI over the REST API:
+  `Cloudflare_services_eio.Kv.v ~auth ~account_id ~namespace_id client`.
+  R2 also streams: `get_stream`/`put_stream`, with flows (Eio) or pipes
+  (Async).
+  - The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`,
+    `Cloudflare_d1.S`, `Cloudflare_queues.Producer`, `Cloudflare_ai.S`)
+    have an `Io` submodule, the I/O library of the implementation:
+    `Cloudflare_lwt.Io` for `Kv_rest` and `Kv_binding`,
+    `Cloudflare_eio.Io` (direct style), `Cloudflare_async.Io`. Code
+    written against `S` and `S.Io` runs with every implementation
+    (`examples/{kv,r2,d1,queue}_check/check.ml`).
+  - Code that uses Lwt with a service must say so:
+    `module F (K : Cloudflare_kv.S with type 'a Io.t = 'a Lwt.t)`.
+  - The REST implementations are functors over a runner
+    (`Cloudflare_runtime.RUNNER`), in `cloudflare-services.rest`, which
+    does not depend on any I/O library. `Kv_rest` and the others are its
+    Lwt instances, with the same interfaces as before.
+- **Checks** (2026-11-28): `examples/robust_check` (`native_eio`,
+  `native_async`, against `fault_server.py`); `examples/live_check`
+  (DNS pagination, TLS rejections on badssl.com, 64 MiB through R2's
+  REST API and back with and without a length, peak memory 23 MiB with
+  Eio and about 70 MiB with Async, mostly Async itself); the KV, R2, D1
+  and Queues scenarios live with Lwt, Eio and Async (`native`,
+  `native_eio`, `native_async` in `examples/{kv,r2,d1,queue}_check`),
+  and through the bindings in local workerd; the Workers AI scenario
+  once each with Eio and Async (`examples/ai_check`).
 
 ## Writing Workers
 
@@ -421,8 +493,13 @@ Durable Objects and implements them in OCaml.
 
 Each signature has an implementation over Worker bindings
 (`cloudflare-worker`) and one over the REST API (`cloudflare-services`,
-which works anywhere `Cloudflare_lwt` does). Code written against the
-signature runs with either. Each signature covers what both ways support.
+which works anywhere `Cloudflare_lwt` does; with Eio and Async, see
+`cloudflare-services-eio` and `cloudflare-services-async` in
+[Eio and Async](#eio-and-async)). Code written against the signature, and
+its `Io` submodule (the implementation's I/O library), runs with any of
+them; code that uses Lwt directly constrains it
+(`S with type 'a Io.t = 'a Lwt.t`). Each signature covers what both ways
+support.
 
 - **KV** (`Cloudflare_kv.S`): `get`, `get_with_metadata`, `put`, `delete`
   and `list`, plus `get_json`, `put_json` and `fold_keys` from `Make`.
@@ -432,8 +509,11 @@ signature runs with either. Each signature covers what both ways support.
     the old value, and on the edge so can the binding's `list`.
 - **R2** (`Cloudflare_r2.S`): `head`, `get`, `put ?content_type`, `delete`,
   `list ?prefix ?delimiter`.
-  - Custom metadata and streaming exist only on the binding
-    (`put_with_metadata`, `get_stream`, `put_stream`).
+  - Custom metadata exists only on the binding (`put_with_metadata`).
+    Streaming is outside the signature, in each implementation's own
+    terms: `R2_binding` (JS streams), `R2_rest` (`Lwt_stream`),
+    `Cloudflare_services_eio.R2` (flows), `Cloudflare_services_async.R2`
+    (pipes).
   - Sizes are floats, since they can exceed wasm_of_ocaml's 31-bit ints.
 - **D1** (`Cloudflare_d1.S`): `all` and `first` decode rows with a jsont
   codec, plus `run` and `batch` (one transaction).
@@ -583,7 +663,8 @@ locations.
     from TypeScript declarations (`worker/generated/`).
 - `api/`: the generated API, one directory and library per area.
 - `runtime/`: `Cloudflare_runtime`; `runtime/lwt/`: `Cloudflare_lwt` and
-  its backends.
+  its backends; `runtime/eio/`: `Cloudflare_eio`; `runtime/async/`:
+  `Cloudflare_async`.
 - `services/{kv,r2,d1,queues,ai}/`: the signatures, with `rest/` and
   `binding/` implementations.
 - `worker/`: `Cloudflare_worker`, `stream/`, `rpc/`, `service/`,
@@ -598,6 +679,9 @@ locations.
   - `README.md`: notes on generating these bindings.
 - `examples/`:
   - `lwt_demo`: one demo, natively and in a Worker;
+  - `robust_check`: retries and timeouts against `fault_server.py`, with
+    every runner;
+  - `live_check`: Eio and Async against the live API;
   - `{kv,r2,d1,queue}_check`: the service scenarios;
   - `do_check`: Durable Objects;
   - `svc_check`: service bindings and the Cache API;

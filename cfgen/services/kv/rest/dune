@@ -1,4 +1,4 @@
 (library
  (name kv_rest)
  (public_name cloudflare-services.kv.rest)
- (libraries cloudflare_kv cloudflare_lwt cloudflare_runtime cloudflare_api_kv lwt jsont))
+ (libraries cloudflare_kv cloudflare_services_rest cloudflare_lwt cloudflare_runtime lwt))

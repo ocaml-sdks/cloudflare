@@ -1,5 +1,7 @@
 open Js_of_ocaml
 
+module Io = Cloudflare_lwt.Io
+
 type t = Js.Unsafe.any
 
 let of_env env name = Js.Unsafe.get env (Js.string name)
@@ -34,7 +36,7 @@ let put ?expiration ?expiration_ttl ?metadata kv key value =
 let delete kv key = call kv "delete" [| Js.Unsafe.inject (Js.string key) |] ignore
 
 let list ?prefix ?limit ?cursor kv =
-  Lwt.bind (Cloudflare_kv.check_limit limit) @@ fun () ->
+  Lwt.bind (Lwt.wrap1 Cloudflare_kv.check_limit limit) @@ fun () ->
   let options =
     obj
       [ ("prefix", Option.map (fun p -> Js.Unsafe.inject (Js.string p)) prefix);

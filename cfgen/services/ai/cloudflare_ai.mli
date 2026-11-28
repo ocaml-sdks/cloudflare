@@ -9,9 +9,9 @@
     and {!Embeddings} cover common tasks, and {!S.run_json} takes and
     returns any JSON value.
 
-    Calls run on Cloudflare's GPUs and are billed (in "neurons"), also
-    from [wrangler dev]. Failures are Lwt failures with exception
-    [Cloudflare_lwt.Error]. *)
+    Calls run on Cloudflare's GPUs and are billed (in "neurons"), also from
+    [wrangler dev]. Failures are failures of [Io] with exception
+    {!Cloudflare_runtime.Error}. *)
 
 module Model : sig
   type ('a, 'b) t
@@ -58,14 +58,17 @@ module Embeddings : sig
 end
 
 module type S = sig
+  module Io : Cloudflare_runtime.IO
+  (** E.g. [Cloudflare_lwt.Io] for the Lwt implementations. *)
+
   type t
 
-  val run : t -> ('a, 'b) Model.t -> 'a -> 'b Lwt.t
+  val run : t -> ('a, 'b) Model.t -> 'a -> 'b Io.t
 
-  val run_json : t -> string -> Jsont.json -> Jsont.json Lwt.t
+  val run_json : t -> string -> Jsont.json -> Jsont.json Io.t
   (** [run_json ai model input]: any model, with JSON input and output. *)
 
-  val run_bytes : t -> string -> Jsont.json -> string Lwt.t
+  val run_bytes : t -> string -> Jsont.json -> string Io.t
   (** For models whose output is binary (e.g. images from
       ["@cf/stabilityai/stable-diffusion-xl-base-1.0"]). *)
 end

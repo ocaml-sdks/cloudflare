@@ -5,8 +5,8 @@
     custom metadata is only possible through the binding
     ([R2_binding.put_with_metadata]).
 
-    Bodies are byte strings (no streaming yet). Failures are Lwt failures
-    with exception [Cloudflare_lwt.Error]. *)
+    Bodies are byte strings (no streaming yet). Failures are failures of
+    [Io] with exception {!Cloudflare_runtime.Error}. *)
 
 type info = {
   key : string;
@@ -22,16 +22,19 @@ type page = {
 }
 
 module type S = sig
+  module Io : Cloudflare_runtime.IO
+  (** E.g. [Cloudflare_lwt.Io] for the Lwt implementations. *)
+
   type t
   (** A bucket. *)
 
-  val head : t -> string -> info option Lwt.t
-  val get : t -> string -> (info * string) option Lwt.t
-  val put : ?content_type:string -> t -> string -> string -> unit Lwt.t
-  val delete : t -> string -> unit Lwt.t
+  val head : t -> string -> info option Io.t
+  val get : t -> string -> (info * string) option Io.t
+  val put : ?content_type:string -> t -> string -> string -> unit Io.t
+  val delete : t -> string -> unit Io.t
   (** Deleting a missing object is not an error. *)
 
-  val list : ?prefix:string -> ?delimiter:string -> ?limit:int -> ?cursor:string -> t -> page Lwt.t
+  val list : ?prefix:string -> ?delimiter:string -> ?limit:int -> ?cursor:string -> t -> page Io.t
   (** [limit]: 1 to 1000. *)
 end
 

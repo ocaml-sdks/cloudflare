@@ -15,10 +15,12 @@ let meta_jsont =
   |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
 module type S = sig
+  module Io : Cloudflare_runtime.IO
+
   type t
 
-  val all : ?params:param list -> t -> 'a Jsont.t -> string -> 'a list Lwt.t
-  val first : ?params:param list -> t -> 'a Jsont.t -> string -> 'a option Lwt.t
-  val run : ?params:param list -> t -> string -> meta Lwt.t
-  val batch : t -> (string * param list) list -> meta list Lwt.t
+  val all : ?params:param list -> t -> 'a Jsont.t -> string -> 'a list Io.t
+  val first : ?params:param list -> t -> 'a Jsont.t -> string -> 'a option Io.t
+  val run : ?params:param list -> t -> string -> meta Io.t
+  val batch : t -> (string * param list) list -> meta list Io.t
 end

@@ -1,4 +1,4 @@
 (library
  (name queue_rest)
  (public_name cloudflare-services.queues.rest)
- (libraries cloudflare_queues cloudflare_lwt cloudflare_runtime cloudflare_api_queues lwt jsont jsont.bytesrw))
+ (libraries cloudflare_queues cloudflare_services_rest cloudflare_lwt cloudflare_runtime cloudflare_api_queues lwt jsont jsont.bytesrw))

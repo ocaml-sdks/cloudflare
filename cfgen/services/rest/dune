@@ -1,0 +1,8 @@
+; The REST implementations of the services, as functors over a runner
+; (Cloudflare_runtime.RUNNER): no I/O library. Instances: Kv_rest, R2_rest,
+; ... (Lwt), Cloudflare_services_eio, Cloudflare_services_async.
+(library
+ (name cloudflare_services_rest)
+ (public_name cloudflare-services.rest)
+ (libraries cloudflare_runtime cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_queues cloudflare_ai
+  cloudflare_api_kv cloudflare_api_r2 cloudflare_api_d1 cloudflare_api_queues jsont jsont.bytesrw))

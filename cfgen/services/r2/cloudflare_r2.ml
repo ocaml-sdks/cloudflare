@@ -2,13 +2,15 @@ type info = { key : string; size : float; etag : string; content_type : string o
 type page = { objects : info list; prefixes : string list; cursor : string option }
 
 module type S = sig
+  module Io : Cloudflare_runtime.IO
+
   type t
 
-  val head : t -> string -> info option Lwt.t
-  val get : t -> string -> (info * string) option Lwt.t
-  val put : ?content_type:string -> t -> string -> string -> unit Lwt.t
-  val delete : t -> string -> unit Lwt.t
-  val list : ?prefix:string -> ?delimiter:string -> ?limit:int -> ?cursor:string -> t -> page Lwt.t
+  val head : t -> string -> info option Io.t
+  val get : t -> string -> (info * string) option Io.t
+  val put : ?content_type:string -> t -> string -> string -> unit Io.t
+  val delete : t -> string -> unit Io.t
+  val list : ?prefix:string -> ?delimiter:string -> ?limit:int -> ?cursor:string -> t -> page Io.t
 end
 
 let unquote s =

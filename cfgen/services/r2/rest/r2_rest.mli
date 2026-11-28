@@ -1,7 +1,8 @@
 (** R2 over the Cloudflare REST API (API token with "Workers R2 Storage"
-    permissions). Works wherever [Cloudflare_lwt] does. *)
+    permissions), with Lwt. Works wherever [Cloudflare_lwt] does. For Eio
+    and Async: [Cloudflare_services_eio.R2], [Cloudflare_services_async.R2]. *)
 
-include Cloudflare_r2.S
+include Cloudflare_r2.S with module Io = Cloudflare_lwt.Io
 
 val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> bucket:string -> unit -> t
 

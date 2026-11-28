@@ -1,6 +1,8 @@
 open Js_of_ocaml
 module J = Cloudflare_js
 
+module Io = Cloudflare_lwt.Io
+
 type t = Js.Unsafe.any
 
 let of_env env name = Js.Unsafe.get env (Js.string name)

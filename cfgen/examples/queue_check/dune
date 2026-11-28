@@ -20,4 +20,23 @@
 (executable
  (name native)
  (modules native)
- (libraries queue_rest cloudflare_queues cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime lwt.unix jsont jsont.bytesrw))
+ (libraries queue_check queue_rest cloudflare_lwt_unix cloudflare_runtime lwt.unix))
+
+(library
+ (name queue_check)
+ (modules check)
+ (wrapped false)
+ (libraries cloudflare_queues cloudflare_runtime jsont jsont.bytesrw))
+
+; The same through Cloudflare_services_eio and Cloudflare_services_async.
+(executable
+ (name native_eio)
+ (modules native_eio)
+ (optional)
+ (libraries queue_check cloudflare_services_eio cloudflare_eio cloudflare_runtime eio_main))
+
+(executable
+ (name native_async)
+ (modules native_async)
+ (optional)
+ (libraries queue_check cloudflare_services_async cloudflare_runtime async_kernel async_unix core))

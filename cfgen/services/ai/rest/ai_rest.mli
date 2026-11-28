@@ -1,9 +1,10 @@
-(** Workers AI through the Cloudflare REST API
+(** Workers AI through the Cloudflare REST API, with Lwt
     ([POST /accounts/{account_id}/ai/run/{model}]), anywhere
     [Cloudflare_lwt] runs. The API token needs the "Workers AI Read"
-    permission. *)
+    permission. For Eio and Async: [Cloudflare_services_eio.Ai],
+    [Cloudflare_services_async.Ai]. *)
 
-include Cloudflare_ai.S
+include Cloudflare_ai.S with module Io = Cloudflare_lwt.Io
 
 val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> unit -> t
 

@@ -21,15 +21,29 @@ jobs:
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-lwt-curl.opam
-          ./cloudflare-api-lwt-cohttp.opam ./cloudflare-services.opam ./cfgen.opam
-      # gen-api.sh and gen-workers.sh format their output. Not with
-      # --deps-only above, which would only install its dependencies.
-      - run: opam install ocamlformat.0.30.0
+          ./cloudflare-api-lwt-cohttp.opam ./cloudflare-api-eio.opam
+          ./cloudflare-api-async.opam ./cloudflare-services.opam
+          ./cloudflare-services-eio.opam ./cloudflare-services-async.opam ./cfgen.opam
+      # Not dependencies of any package (--deps-only above would only
+      # install their dependencies): gen-api.sh and gen-workers.sh format
+      # their output; eio_main runs the Eio examples.
+      - run: opam install ocamlformat.0.30.0 eio_main
       - run: >
           opam exec -- dune build
-          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-services,cfgen
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-eio,cloudflare-services-async,cfgen
           @install
       - run: opam exec -- dune test test
+      # Retries, Retry-After and timeouts against a fault-injection server.
+      - run: |
+          opam exec -- dune build ./examples/robust_check/native.exe ./examples/robust_check/native_eio.exe ./examples/robust_check/native_async.exe
+          python3 examples/robust_check/fault_server.py 8787 &
+          sleep 1
+          for v in native native_eio native_async; do
+            echo "== $v"
+            ./_build/default/examples/robust_check/$v.exe http://127.0.0.1:8787 | tee out.txt
+            grep -q "timed out after 1s" out.txt
+            test "$(grep -c 'ok, server saw' out.txt)" = 3
+          done
       # api/ must be what gen-api.sh produces from spec/ and overrides.json.
       - run: opam exec -- ./gen-api.sh && git diff --stat --exit-code -- api
       # worker/generated/ must be what gen-workers.sh produces from

@@ -1,7 +1,8 @@
 (** Queues over the Cloudflare REST API (API token with "Queues: Edit").
-    Works wherever [Cloudflare_lwt] does. *)
+    Works wherever [Cloudflare_lwt] does. For Eio and Async:
+    [Cloudflare_services_eio.Queues], [Cloudflare_services_async.Queues]. *)
 
-include Cloudflare_queues.Producer
+include Cloudflare_queues.Producer with module Io = Cloudflare_lwt.Io
 
 val v : ?base_url:string -> auth:Cloudflare_runtime.auth -> account_id:string -> queue_id:string -> unit -> t
 

@@ -207,3 +207,86 @@ val to_http : ?base_url:string -> auth:auth -> 'a op -> http_request
 
 val of_http : ?headers:(string * string) list -> 'a op -> status:int -> string -> ('a, error) result
 (** Decode the HTTP response (status, headers and body) of an operation. *)
+
+(** {1 Runners}
+
+    Shared by the runners ([Cloudflare_lwt], [Cloudflare_eio],
+    [Cloudflare_async]), which perform the requests. *)
+
+exception Error of error
+(** How the runners report failures: an API error, an undecodable response,
+    a transport failure (including a timeout), or a failed Worker binding
+    call. *)
+
+(** Retries, as in Cloudflare's official SDKs: on transport errors
+    (including timeouts) and on HTTP statuses 408, 409, 429 and 5xx, with
+    exponential backoff and jitter, honouring [Retry-After]. *)
+module Retry : sig
+  type t = {
+    max_retries : int;  (** Retries after the first attempt. *)
+    initial_delay : float;  (** Seconds before the first retry. *)
+    max_delay : float;  (** Cap on the delay between attempts, and on [Retry-After]. *)
+  }
+
+  val default : t
+  (** 2 retries, 0.5 s doubling up to 8 s. *)
+
+  val none : t
+
+  val retryable_status : int -> bool
+
+  val retry_after : (string * string) list -> float option
+  (** The [Retry-After] header, in seconds. *)
+
+  val delay : t -> attempt:int -> retry_after:float option -> float option
+  (** The delay before retrying after attempt number [attempt] (from 1)
+      failed with a retryable error, or [None] to give up. *)
+
+  val decode :
+    headers:(string * string) list ->
+    'a op ->
+    status:int ->
+    string ->
+    [ `Ok of 'a | `Retry of error * float option | `Fail of error ]
+  (** {!of_http}, and whether a failure is retryable (with [Retry-After]). *)
+
+  val failure : headers:(string * string) list -> status:int -> string -> error
+  (** The error for a non-2xx response with this body. *)
+
+  val timed_out : float -> error
+end
+
+(** {1 I/O libraries}
+
+    What code written once for every runner (e.g. the REST implementations
+    of the services) needs from an I/O library: [Cloudflare_lwt.Io],
+    [Cloudflare_eio.Io] ([type 'a t = 'a], direct style) and
+    [Cloudflare_async.Io]. *)
+
+module type IO = sig
+  type 'a t
+
+  val return : 'a -> 'a t
+  val bind : 'a t -> ('a -> 'b t) -> 'b t
+  val map : ('a -> 'b) -> 'a t -> 'b t
+
+  val fail : exn -> 'a t
+  (** A failure with this exception. *)
+
+  val catch : (unit -> 'a t) -> (exn -> 'a t) -> 'a t
+  (** [catch f h] is [f ()], or [h e] if it fails with [e]. *)
+end
+
+(** A runner, as seen by such code: [Cloudflare_lwt.Runner],
+    [Cloudflare_eio.Runner], [Cloudflare_async.Runner]. *)
+module type RUNNER = sig
+  module Io : IO
+
+  type client
+  (** What requests need besides the operation: [unit] for
+      [Cloudflare_lwt] and [Cloudflare_async], a [Cloudflare_eio.t] for
+      [Cloudflare_eio]. *)
+
+  val run : ?base_url:string -> auth:auth -> client -> 'a op -> ('a, error) result Io.t
+  (** Run an operation, with the runner's default retries and timeout. *)
+end

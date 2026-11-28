@@ -1,10 +1,14 @@
-(* One KV scenario, written once against Cloudflare_kv.S. All keys live
-   under [prefix], and are deleted at the end. *)
-
-let ( let* ) = Lwt.bind
+(* One KV scenario, written once against Cloudflare_kv.S, for any
+   implementation and I/O library (K.Io). All keys live under [prefix], and
+   are deleted at the end. *)
 
 module Make (K : Cloudflare_kv.S) = struct
   module Kv = Cloudflare_kv.Make (K)
+  module Io = K.Io
+
+  let ( let* ) = Io.bind
+
+  let rec iter_s f = function [] -> Io.return () | x :: l -> Io.bind (f x) (fun () -> iter_s f l)
 
   type doc = { a : int; b : string list }
 
@@ -49,31 +53,31 @@ module Make (K : Cloudflare_kv.S) = struct
       let* () = Kv.put_json kv doc_jsont (k "json") { a = 42; b = [ "x"; "y" ] } in
       let* d = Kv.get_json kv doc_jsont (k "json") in
       line "json: %s" (match d with Some d -> Printf.sprintf "{a=%d; b=[%s]}" d.a (String.concat ";" d.b) | None -> "None");
-      let* () = Lwt_list.iter_s (fun i -> Kv.put kv (k (Printf.sprintf "p/%02d" i)) "x") (List.init 12 succ) in
+      let* () = iter_s (fun i -> Kv.put kv (k (Printf.sprintf "p/%02d" i)) "x") (List.init 12 succ) in
       let* first = Kv.list ~prefix:(k "p/") ~limit:10 kv in
       let* second = Kv.list ~prefix:(k "p/") ~limit:10 ?cursor:first.cursor kv in
       let names (p : Cloudflare_kv.page) = List.map (fun (x : Cloudflare_kv.key) -> Filename.basename x.name) p.keys in
       line "list p/ limit 10: page 1 [%s], page 2 [%s] (cursor then %s)"
         (String.concat "," (names first)) (String.concat "," (names second))
         (if second.cursor = None then "none" else "present");
-      let* too_small = Lwt.catch (fun () -> Lwt.map (fun _ -> "accepted") (Kv.list ~limit:2 kv)) (function Invalid_argument _ -> Lwt.return "rejected" | e -> Lwt.fail e) in
+      let* too_small = Io.catch (fun () -> Io.map (fun _ -> "accepted") (Kv.list ~limit:2 kv)) (function Invalid_argument _ -> Io.return "rejected" | e -> Io.fail e) in
       line "list ~limit:2: %s" too_small;
-      let* n = Kv.fold_keys ~prefix kv (fun n _ -> Lwt.return (n + 1)) 0 in
+      let* n = Kv.fold_keys ~prefix kv (fun n _ -> Io.return (n + 1)) 0 in
       line "fold_keys over %s: %d keys" prefix n;
-      let* names = Kv.fold_keys ~prefix kv (fun acc (x : Cloudflare_kv.key) -> Lwt.return (x.name :: acc)) [] in
-      let* () = Lwt_list.iter_s (Kv.delete kv) names in
+      let* names = Kv.fold_keys ~prefix kv (fun acc (x : Cloudflare_kv.key) -> Io.return (x.name :: acc)) [] in
+      let* () = iter_s (Kv.delete kv) names in
       let* () = Kv.delete kv (k "never-existed") in
       let* v = Kv.get kv (k "text") in
-      let* n = Kv.fold_keys ~prefix kv (fun n _ -> Lwt.return (n + 1)) 0 in
+      let* n = Kv.fold_keys ~prefix kv (fun n _ -> Io.return (n + 1)) 0 in
       (* KV is eventually consistent: through the REST API, a read right
          after a delete may still see the old value for a minute or so. *)
       line "after deleting: %d keys left; get text: %s" n
         (match v with None -> "None" | Some _ -> "still visible (eventual consistency)");
-      Lwt.return ()
+      Io.return ()
     in
-    Lwt.map
+    Io.map
       (fun () -> Buffer.contents b)
-      (Lwt.catch scenario (function
-        | Cloudflare_lwt.Error e -> Lwt.return (line "ERROR: %s" (Format.asprintf "%a" Cloudflare_runtime.pp_error e))
-        | e -> Lwt.return (line "EXCEPTION: %s" (Printexc.to_string e))))
+      (Io.catch scenario (function
+        | Cloudflare_runtime.Error e -> Io.return (line "ERROR: %s" (Format.asprintf "%a" Cloudflare_runtime.pp_error e))
+        | e -> Io.return (line "EXCEPTION: %s" (Printexc.to_string e))))
 end

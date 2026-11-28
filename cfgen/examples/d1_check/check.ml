@@ -1,7 +1,6 @@
-(* One D1 scenario, written once against Cloudflare_d1.S, on a fresh table
+(* One D1 scenario, written once against Cloudflare_d1.S (any
+   implementation and I/O library), on a fresh table
    that is dropped at the end. *)
-
-let ( let* ) = Lwt.bind
 
 type row = { id : int; name : string; score : float; flag : int; note : string option }
 
@@ -17,6 +16,12 @@ let row_jsont =
 let count_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "n" Jsont.int ~enc:Fun.id |> Jsont.Object.finish
 
 module Make (D : Cloudflare_d1.S) = struct
+  module Io = D.Io
+
+  let ( let* ) = Io.bind
+
+  let rec iter_s f = function [] -> Io.return () | x :: l -> Io.bind (f x) (fun () -> iter_s f l)
+
   let run db =
     Random.self_init ();
     let table = Printf.sprintf "cfgen_test_%08x" (Random.bits ()) in
@@ -45,22 +50,22 @@ module Make (D : Cloudflare_d1.S) = struct
       line "batch: %d results, changes [%s]" (List.length ms) (String.concat "," (List.map (fun (m : Cloudflare_d1.meta) -> Printf.sprintf "%.0f" m.changes) ms));
       (* A failing batch leaves nothing behind. *)
       let* failed =
-        Lwt.catch
-          (fun () -> Lwt.map (fun _ -> "accepted?") (D.batch db [ (insert, [ Text "b3"; Int 3; Bool true; Null ]); (sql "INSERT INTO %s (nope) VALUES (1)", []) ]))
-          (function Cloudflare_lwt.Error e -> Lwt.return ("rejected: " ^ Format.asprintf "%a" Cloudflare_runtime.pp_error e) | e -> Lwt.fail e)
+        Io.catch
+          (fun () -> Io.map (fun _ -> "accepted?") (D.batch db [ (insert, [ Text "b3"; Int 3; Bool true; Null ]); (sql "INSERT INTO %s (nope) VALUES (1)", []) ]))
+          (function Cloudflare_runtime.Error e -> Io.return ("rejected: " ^ Format.asprintf "%a" Cloudflare_runtime.pp_error e) | e -> Io.fail e)
       in
       line "failing batch: %s" (if String.length failed > 70 then String.sub failed 0 70 ^ "..." else failed);
       let* n = D.first db count_jsont (sql "SELECT count(*) AS n FROM %s") in
       line "rows: %s (b3 rolled back: %b)" (match n with Some n -> string_of_int n | None -> "?") (n = Some 4);
-      let* err = Lwt.catch (fun () -> Lwt.map (fun _ -> "no error?") (D.run db "SELEC oops")) (function Cloudflare_lwt.Error _ -> Lwt.return "Cloudflare_lwt.Error" | e -> Lwt.fail e) in
+      let* err = Io.catch (fun () -> Io.map (fun _ -> "no error?") (D.run db "SELEC oops")) (function Cloudflare_runtime.Error _ -> Io.return "Cloudflare_runtime.Error" | e -> Io.fail e) in
       line "SQL syntax error: %s" err;
       let* _ = D.run db (sql "DROP TABLE %s") in
       line "dropped %s" table;
-      Lwt.return ()
+      Io.return ()
     in
-    Lwt.map
+    Io.map
       (fun () -> Buffer.contents buf)
-      (Lwt.catch scenario (function
-        | Cloudflare_lwt.Error e -> Lwt.return (line "ERROR: %s" (Format.asprintf "%a" Cloudflare_runtime.pp_error e))
-        | e -> Lwt.return (line "EXCEPTION: %s" (Printexc.to_string e))))
+      (Io.catch scenario (function
+        | Cloudflare_runtime.Error e -> Io.return (line "ERROR: %s" (Format.asprintf "%a" Cloudflare_runtime.pp_error e))
+        | e -> Io.return (line "EXCEPTION: %s" (Printexc.to_string e))))
 end

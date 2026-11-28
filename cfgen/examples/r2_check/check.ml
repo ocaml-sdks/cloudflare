@@ -1,9 +1,14 @@
-(* One R2 scenario, written once against Cloudflare_r2.S. Objects live
+(* One R2 scenario, written once against Cloudflare_r2.S, for any
+   implementation and I/O library. Objects live
    under a fresh prefix and are deleted at the end. *)
 
-let ( let* ) = Lwt.bind
-
 module Make (B : Cloudflare_r2.S) = struct
+  module Io = B.Io
+
+  let ( let* ) = Io.bind
+
+  let rec iter_s f = function [] -> Io.return () | x :: l -> Io.bind (f x) (fun () -> iter_s f l)
+
   let run ?prefix bucket =
     let prefix =
       match prefix with
@@ -31,7 +36,7 @@ module Make (B : Cloudflare_r2.S) = struct
       let* h = B.head bucket (k "missing") in
       let* g = B.get bucket (k "missing") in
       line "missing: head %s, get %s" (if h = None then "None" else "Some?") (if g = None then "None" else "Some?");
-      let* () = Lwt_list.iter_s (fun n -> B.put bucket (k n) "x") [ "dir/a"; "dir/b"; "other/c" ] in
+      let* () = iter_s (fun n -> B.put bucket (k n) "x") [ "dir/a"; "dir/b"; "other/c" ] in
       let* p = B.list ~prefix ~delimiter:"/" bucket in
       let rel s = String.sub s (String.length prefix) (String.length s - String.length prefix) in
       line "list with delimiter: objects [%s], prefixes [%s]"
@@ -40,19 +45,19 @@ module Make (B : Cloudflare_r2.S) = struct
       let rec all acc cursor pages =
         let* p = B.list ~prefix ~limit:2 ?cursor bucket in
         let acc = acc @ p.objects in
-        match p.cursor with Some c -> all acc (Some c) (pages + 1) | None -> Lwt.return (acc, pages + 1)
+        match p.cursor with Some c -> all acc (Some c) (pages + 1) | None -> Io.return (acc, pages + 1)
       in
       let* objects, pages = all [] None 0 in
       line "list by 2: %d objects in %d pages" (List.length objects) pages;
-      let* () = Lwt_list.iter_s (fun (i : Cloudflare_r2.info) -> B.delete bucket i.key) objects in
+      let* () = iter_s (fun (i : Cloudflare_r2.info) -> B.delete bucket i.key) objects in
       let* () = B.delete bucket (k "never-existed") in
       let* p = B.list ~prefix bucket in
       line "after deleting: %d objects left" (List.length p.objects);
-      Lwt.return ()
+      Io.return ()
     in
-    Lwt.map
+    Io.map
       (fun () -> Buffer.contents buf)
-      (Lwt.catch scenario (function
-        | Cloudflare_lwt.Error e -> Lwt.return (line "ERROR: %s" (Format.asprintf "%a" Cloudflare_runtime.pp_error e))
-        | e -> Lwt.return (line "EXCEPTION: %s" (Printexc.to_string e))))
+      (Io.catch scenario (function
+        | Cloudflare_runtime.Error e -> Io.return (line "ERROR: %s" (Format.asprintf "%a" Cloudflare_runtime.pp_error e))
+        | e -> Io.return (line "EXCEPTION: %s" (Printexc.to_string e))))
 end

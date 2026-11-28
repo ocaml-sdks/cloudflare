@@ -93,9 +93,11 @@ module Embeddings = struct
 end
 
 module type S = sig
+  module Io : Cloudflare_runtime.IO
+
   type t
 
-  val run : t -> ('a, 'b) Model.t -> 'a -> 'b Lwt.t
-  val run_json : t -> string -> Jsont.json -> Jsont.json Lwt.t
-  val run_bytes : t -> string -> Jsont.json -> string Lwt.t
+  val run : t -> ('a, 'b) Model.t -> 'a -> 'b Io.t
+  val run_json : t -> string -> Jsont.json -> Jsont.json Io.t
+  val run_bytes : t -> string -> Jsont.json -> string Io.t
 end

@@ -9,7 +9,8 @@
     ([Cloudflare_worker.run ~queue]); elsewhere, with an HTTP pull consumer
     ([Queue_rest.pull] and [Queue_rest.ack]). Both give {!message}s.
 
-    Failures are Lwt failures with exception [Cloudflare_lwt.Error]. *)
+    Failures are failures of [Io] with exception
+    {!Cloudflare_runtime.Error}. *)
 
 type payload = [ `Text of string | `Json of Jsont.json ]
 (** What both ways of producing support. Raw bytes can only be sent through
@@ -25,11 +26,14 @@ type message = {
 }
 
 module type Producer = sig
+  module Io : Cloudflare_runtime.IO
+  (** E.g. [Cloudflare_lwt.Io] for the Lwt implementations. *)
+
   type t
   (** A queue. *)
 
-  val send : ?delay_seconds:int -> t -> payload -> unit Lwt.t
+  val send : ?delay_seconds:int -> t -> payload -> unit Io.t
 
-  val send_batch : ?delay_seconds:int -> t -> payload list -> unit Lwt.t
+  val send_batch : ?delay_seconds:int -> t -> payload list -> unit Io.t
   (** At most 100 messages. *)
 end

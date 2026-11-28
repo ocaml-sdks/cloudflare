@@ -1,4 +1,4 @@
 (library
  (name cloudflare_r2)
  (public_name cloudflare-services.r2)
- (libraries lwt))
+ (libraries cloudflare_runtime))

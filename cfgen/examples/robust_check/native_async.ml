@@ -1,0 +1,38 @@
+(* native_async BASE_URL: the checks of check.ml, with Cloudflare_async. *)
+module R = Cloudflare_runtime
+open Async_kernel
+
+let ( let* ) d f = Deferred.bind d ~f
+
+let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+let main () =
+  let base_url = Sys.argv.(1) in
+  Random.self_init ();
+  let id = Printf.sprintf "%08x" (Random.bits ()) in
+  let auth = R.Token "unused" in
+  let case ?timeout ?retry ?(base_url = base_url) name path =
+    let op = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
+    let retries = ref [] in
+    let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
+    let t0 = Unix.gettimeofday () in
+    let* r = Monitor.try_with ~extract_exn:true (fun () -> Cloudflare_async.run ~base_url ?timeout ?retry ~on_retry ~auth op) in
+    let outcome =
+      match r with
+      | Ok h -> Printf.sprintf "ok, server saw %d request(s)" h
+      | Error (R.Error e) -> Format.asprintf "error: %a" R.pp_error e
+      | Error e -> raise e
+    in
+    Printf.printf "%-34s %-45s %.1fs\n%!" name outcome (Unix.gettimeofday () -. t0);
+    List.iter (fun r -> Printf.printf "    retry %s\n" r) (List.rev !retries);
+    Deferred.unit
+  in
+  let* () = case "503, 503, then 200" "/flaky" in
+  let* () = case "429 with Retry-After: 1" "/ratelimit" in
+  let* () = case "always 503 (2 retries)" "/always503" in
+  let* () = case "400 (not retried)" "/bad" in
+  let* () = case "slow (3s), timeout 1s, no retry" ~timeout:1. ~retry:Cloudflare_async.no_retry "/slow" in
+  let* () = case "slow (3s), timeout 5s" ~timeout:5. "/slow" in
+  case "closed port (transport error)" ~base_url:"http://127.0.0.1:1" ~retry:{ Cloudflare_async.default_retry with initial_delay = 0.2 } "/x"
+
+let () = Async_unix.Thread_safe.block_on_async_exn main

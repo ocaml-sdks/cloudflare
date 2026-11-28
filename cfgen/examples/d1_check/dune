@@ -4,12 +4,25 @@
  (name d1_check)
  (modules check)
  (wrapped false)
- (libraries cloudflare_d1 cloudflare_lwt cloudflare_runtime lwt jsont))
+ (libraries cloudflare_d1 cloudflare_runtime jsont))
 
 (executable
  (name native)
  (modules native)
  (libraries d1_check d1_rest cloudflare_lwt_unix lwt.unix))
+
+; The same through Cloudflare_services_eio and Cloudflare_services_async.
+(executable
+ (name native_eio)
+ (modules native_eio)
+ (optional)
+ (libraries d1_check cloudflare_services_eio cloudflare_eio cloudflare_runtime eio_main))
+
+(executable
+ (name native_async)
+ (modules native_async)
+ (optional)
+ (libraries d1_check cloudflare_services_async cloudflare_runtime async_unix))
 
 (executable
  (name worker)

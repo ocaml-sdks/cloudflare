@@ -1,0 +1,24 @@
+; Cloudflare_eio and Cloudflare_async against the live API: DNS listing,
+; TLS rejections, R2 streaming (see live_eio.ml).
+(library
+ (name live_common)
+ (modules live_common)
+ (wrapped false)
+ (libraries cloudflare_runtime cloudflare_api_dns))
+
+(executable
+ (name live_eio)
+ (modules live_eio)
+ (optional)
+ (libraries unix live_common cloudflare_services_eio cloudflare_eio cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2 eio eio_main cstruct))
+
+(executable
+ (name live_async)
+ (modules live_async)
+ (optional)
+ (libraries unix live_common cloudflare_services_async cloudflare_async cloudflare_runtime cloudflare_api_dns cloudflare_api_zones cloudflare_api_r2 async_kernel async_unix))
+
+(executable
+ (name upload_timeout_lwt)
+ (modules upload_timeout_lwt)
+ (libraries unix live_common cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime cloudflare_api_r2 lwt lwt.unix))

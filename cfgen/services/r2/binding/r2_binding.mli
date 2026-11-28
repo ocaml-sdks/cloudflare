@@ -1,6 +1,6 @@
 (** R2 through an R2 bucket binding, inside a Worker. *)
 
-include Cloudflare_r2.S
+include Cloudflare_r2.S with module Io = Cloudflare_lwt.Io
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 

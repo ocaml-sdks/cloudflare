@@ -4,12 +4,25 @@
  (name kv_check)
  (modules check)
  (wrapped false)
- (libraries cloudflare_kv cloudflare_lwt cloudflare_runtime lwt jsont))
+ (libraries cloudflare_kv cloudflare_runtime jsont))
 
 (executable
  (name native)
  (modules native)
  (libraries kv_check kv_rest cloudflare_lwt_unix lwt.unix))
+
+; The same through Cloudflare_services_eio and Cloudflare_services_async.
+(executable
+ (name native_eio)
+ (modules native_eio)
+ (optional)
+ (libraries kv_check cloudflare_services_eio cloudflare_eio cloudflare_runtime eio_main))
+
+(executable
+ (name native_async)
+ (modules native_async)
+ (optional)
+ (libraries kv_check cloudflare_services_async cloudflare_runtime async_unix))
 
 (executable
  (name worker)

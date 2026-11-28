@@ -36,10 +36,34 @@
  (depends (ocaml (>= 5.1)) dune (cloudflare-api-lwt (= :version)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0))))
 
 (package
+ (name cloudflare-api-eio)
+ (synopsis "Run Cloudflare API operations with Eio (natively)")
+ (description "cohttp-eio, with TLS from tls-eio and the system's CA certificates.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (eio (>= 1.0)) (cohttp-eio (>= 6.0)) (tls-eio (>= 2.0)) (ca-certs (>= 1.0)) (mirage-crypto-rng (>= 2.0)) x509 domain-name uri http))
+
+(package
+ (name cloudflare-api-async)
+ (synopsis "Run Cloudflare API operations with Async")
+ (description "libcurl, run in Async's thread pool.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (async (>= v0.16)) (core (>= v0.16)) (curl (>= 0.9))))
+
+(package
  (name cloudflare-services)
  (synopsis "Workers KV, R2, D1, Queues and Workers AI, with one interface for Worker bindings and the REST API")
  (description "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API (usable anywhere). The implementations over Worker bindings are in cloudflare-worker.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-api-lwt (= :version)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
+
+(package
+ (name cloudflare-services-eio)
+ (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Eio")
+ (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-eio.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-eio (= :version))))
+
+(package
+ (name cloudflare-services-async)
+ (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Async")
+ (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-async.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-async (= :version))))
 
 (package
  (name cloudflare-worker)

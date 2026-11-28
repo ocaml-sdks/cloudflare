@@ -282,3 +282,79 @@ let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> s
     match Jsont_bytesrw.decode_string failure_jsont body with
     | Ok (errors, messages) -> Error (Api { status; errors; messages })
     | Error reason -> Error (Unexpected { status; reason; body })
+
+exception Error of error
+
+let () =
+  Printexc.register_printer (function
+    | Error e -> Some (Format.asprintf "Cloudflare error: %a" pp_error e)
+    | _ -> None)
+
+module Retry = struct
+  type t = { max_retries : int; initial_delay : float; max_delay : float }
+
+  let default = { max_retries = 2; initial_delay = 0.5; max_delay = 8. }
+  let none = { default with max_retries = 0 }
+  let retryable_status s = s = 408 || s = 409 || s = 429 || s >= 500
+
+  (* Retry-After: delay in seconds (HTTP dates are not handled: back off). *)
+  let retry_after headers =
+    match List.find_opt (fun (k, _) -> String.lowercase_ascii k = "retry-after") headers with
+    | Some (_, v) -> Option.bind (float_of_string_opt (String.trim v)) (fun d -> if d >= 0. then Some d else None)
+    | None -> None
+
+  (* Seeded on first use, in each domain: Workers forbid generating random
+     values at global scope (module initialisation), and the first retry
+     happens inside a handler. *)
+  let rng = Domain.DLS.new_key (fun () -> Random.State.make_self_init ())
+
+  (* Exponential backoff with jitter (between 75% and 100% of the delay). *)
+  let backoff t attempt =
+    let d = Float.min t.max_delay (t.initial_delay *. (2. ** float (attempt - 1))) in
+    d *. (1. -. Random.State.float (Domain.DLS.get rng) 0.25)
+
+  let delay t ~attempt ~retry_after =
+    if attempt > t.max_retries then None
+    else Some (match retry_after with Some d -> Float.min d t.max_delay | None -> backoff t attempt)
+
+  let decode ~headers op ~status body =
+    match of_http ~headers op ~status body with
+    | Ok v -> `Ok v
+    | Error e when retryable_status status -> `Retry (e, retry_after headers)
+    | Error e -> `Fail e
+
+  let raw_op = make ~meth:`GET ~path:"" ~response:Raw ()
+
+  let failure ~headers ~status body =
+    match of_http ~headers raw_op ~status body with
+    | Error e -> e
+    | Ok _ -> Unexpected { status; reason = "unexpected status"; body }
+
+  let timed_out timeout = Transport (Printf.sprintf "timed out after %gs" timeout)
+end
+
+module type IO = sig
+  type 'a t
+
+  val return : 'a -> 'a t
+  val bind : 'a t -> ('a -> 'b t) -> 'b t
+  val map : ('a -> 'b) -> 'a t -> 'b t
+
+  val fail : exn -> 'a t
+  (** A failure with this exception. *)
+
+  val catch : (unit -> 'a t) -> (exn -> 'a t) -> 'a t
+  (** [catch f h] is [f ()], or [h e] if it fails with [e]. *)
+end
+
+module type RUNNER = sig
+  module Io : IO
+
+  type client
+  (** What requests need besides the operation: [unit] for
+      [Cloudflare_lwt] and [Cloudflare_async], a [Cloudflare_eio.t] for
+      [Cloudflare_eio]. *)
+
+  val run : ?base_url:string -> auth:auth -> client -> 'a op -> ('a, error) result Io.t
+  (** Run an operation, with the runner's default retries and timeout. *)
+end
