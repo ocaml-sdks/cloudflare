@@ -41,8 +41,11 @@ jobs:
       - run: opam exec -- ./gen-workers.sh && git diff --stat --exit-code -- worker/generated
 
   js:
-    # cloudflare-api-lwt-js and cloudflare-worker, against released
-    # js_of_ocaml (>= 6.4.0) and wasm_of_ocaml.
+    # cloudflare-api-lwt-js and cloudflare-worker, with js_of_ocaml and
+    # wasm_of_ocaml from master: the Worker examples build wasm with
+    # --effects=double-translation, which no wasm_of_ocaml release accepts
+    # yet (6.5.0 rejects it; it came in 4fd1fbb61b). Drop the pins once a
+    # release has it.
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -53,6 +56,10 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: |
+          for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
+            opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"
+          done
       # All the packages' dependencies (dune build @install builds them
       # all).
       - run: opam install --deps-only ./*.opam

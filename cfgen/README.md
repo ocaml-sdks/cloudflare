@@ -26,7 +26,9 @@ This repository provides:
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
 the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
-`Js_of_ocaml_lwt.Promise`.
+`Js_of_ocaml_lwt.Promise`. Building wasm Workers as the examples do
+(`--effects=double-translation`) needs wasm_of_ocaml from master for now:
+6.5.0 does not accept that mode for wasm. CI pins master for this.
 
 ## Using the REST API
 
@@ -139,6 +141,12 @@ let () =
 - **Effects mode:** use `--effects=double-translation` for wasm_of_ocaml
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
+  - Released wasm_of_ocaml (6.5.0) only accepts `disabled`, `cps`, `jspi`
+    and `native` for wasm. Double-translation is on master
+    (js_of_ocaml commit 4fd1fbb61b).
+  - The libraries themselves use no effect handlers. A program that
+    doesn't either can build with `--effects=disabled` and released
+    wasm_of_ocaml: the KV Worker passes its checks that way.
 
 ## WebSockets
 
