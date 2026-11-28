@@ -1,0 +1,75 @@
+# Services: one interface, two ways in
+
+KV, R2, D1, Queues and Workers AI, over Worker bindings or the REST API.
+
+
+Each signature has an implementation over Worker bindings
+(`cloudflare-worker`) and one over the REST API (`cloudflare-services`,
+which works anywhere `Cloudflare_lwt` does; with Eio and Async, see
+`cloudflare-services-eio` and `cloudflare-services-async` in
+[Eio and Async](#eio-and-async)). Code written against the signature, and
+its `Io` submodule (the implementation's I/O library), runs with any of
+them; code that uses Lwt directly constrains it
+(`S with type 'a Io.t = 'a Lwt.t`). Each signature covers what both ways
+support.
+
+- **KV** (`Cloudflare_kv.S`): `get`, `get_with_metadata`, `put`, `delete`
+  and `list`, plus `get_json`, `put_json` and `fold_keys` from `Make`.
+  - `list` limits must be between 10 and 1000, because the REST API rejects
+    smaller ones.
+  - KV is eventually consistent. A read just after a delete can still see
+    the old value, and on the edge so can the binding's `list`.
+- **R2** (`Cloudflare_r2.S`): `head`, `get`, `put ?content_type`, `delete`,
+  `list ?prefix ?delimiter`.
+  - Custom metadata exists only on the binding (`put_with_metadata`).
+    Streaming is outside the signature, in each implementation's own
+    terms: `R2_binding` (JS streams), `R2_rest` (`Lwt_stream`),
+    `Cloudflare_services_eio.R2` (flows), `Cloudflare_services_async.R2`
+    (pipes).
+  - Sizes are floats, since they can exceed wasm_of_ocaml's 31-bit ints.
+- **D1** (`Cloudflare_d1.S`): `all` and `first` decode rows with a jsont
+  codec, plus `run` and `batch` (one transaction).
+  - REST accepts typed parameters, although the spec only declares
+    strings.
+
+- **Queues** (`Cloudflare_queues.Producer`): `send` and `send_batch` of
+  text or JSON payloads, over the binding (`Queue_binding`, plus
+  `send_bytes`) or REST (`Queue_rest`).
+  - Consumers are a Worker `queue` handler (`Cloudflare_worker.run ~queue`,
+    with `Queue_batch` for per-message `ack`/`retry`), or an HTTP pull
+    consumer (`Queue_rest.pull`/`ack`).
+  - Both give the same message type, whose `attempts` starts at 1. The REST
+    API counts previous attempts from 0; `Queue_rest` adds 1.
+  - `examples/queue_check` checks the Worker producer and consumer locally
+    (text, JSON, bytes, a batch, a retry), and REST push and pull live
+    (queue `cfgen-queue-check`).
+
+- **Workers AI** (`Cloudflare_ai.S`): `run` with a `Model.t` (a name and
+  jsont codecs for its input and output), `run_json` for any model, and
+  `run_bytes` for binary outputs (images, audio).
+  - It works over the binding (`Ai_binding`) or REST (`Ai_rest`,
+    `POST /accounts/{id}/ai/run/{model}`).
+  - `Text_generation` (chat messages, `max_tokens`, `seed`) and
+    `Embeddings` cover common tasks. Text generation decodes both output
+    formats: `{"response": …}` (older models) and OpenAI's chat completions
+    (`choices[0].message.content`, newer ones).
+  - `Ai_binding.stream_text` and `Ai_rest.stream_text` stream generated
+    text, chunk by chunk (`string Lwt_stream.t`), from the model's
+    server-sent events (`Cloudflare_ai.Text_stream`). They're Lwt-only,
+    outside `Cloudflare_ai.S`.
+  - Calls are billed, also from `wrangler dev`, where the binding is
+    always remote.
+  - `examples/ai_check` ran live on 2026-11-28: text generation (granite
+    4.0 micro), embeddings, a sentiment model through `run_json`, and an
+    unknown model. It ran natively over REST, and through the binding and
+    over REST from a Worker (js and wasm), with identical results.
+    Streamed text (7 chunks) and `run_bytes` (speech from
+    `@cf/deepgram/aura-1`, an MP3) were also checked live, the same three
+    ways, under both compilers. `test/test_ai_rest` checks the requests,
+    the decoding of both output formats, and the event parser.
+  - Model names can work over REST but not through the binding:
+    `@cf/meta/llama-3.1-8b-instruct` still answers over REST, but the
+    binding maps it to a deprecated variant (error 5028).
+
+`examples/{kv,r2,d1,ai}_check/check.ml` is one scenario per service, run
+through each implementation and in each environment (see [Checks](checks.md)).

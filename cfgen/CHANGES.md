@@ -1,0 +1,51 @@
+## Unreleased
+
+First release.
+
+### The REST API
+
+- `cloudflare-api`: the whole Cloudflare REST API (144 areas, 3,653
+  operations), generated from Cloudflare's OpenAPI specification. The
+  documentation is converted from it; decoding is lenient, like the
+  official Go SDK's; `overrides.json` corrects the spec where the live API
+  differs.
+- Runners: `cloudflare-api-lwt`, with curl or cohttp backends natively and
+  a `fetch` one in Workers; `cloudflare-api-eio`; `cloudflare-api-async`.
+  Retries with backoff, timeouts, pagination, and streamed request and
+  response bodies.
+
+### Services
+
+- `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one
+  interface, implemented over the REST API (Lwt, Eio, Async) and, in
+  `cloudflare-worker`, over Worker bindings.
+- Workers AI: typed models (text generation, embeddings), any model as
+  JSON, binary outputs, and streamed text.
+
+### Workers
+
+- `cloudflare-worker`: Workers in OCaml, compiled with js_of_ocaml or
+  wasm_of_ocaml:
+  - handlers (fetch, scheduled, queue, email, tail), requests, responses,
+    streams, the Cache API, WebSockets;
+  - Durable Objects implemented in OCaml (storage, SQL, alarms,
+    hibernatable WebSockets), Workflows, Containers;
+  - RPC: typed methods shared by callers and implementations, service
+    bindings, and typed calls to TypeScript Workers (generated from their
+    sources);
+  - HTMLRewriter, email (receiving and sending), tail Workers, Analytics
+    Engine, rate limiting.
+- Bindings generated from the Workers runtime's TypeScript declarations
+  (`cfgen-workers`): Vectorize, Hyperdrive, Workflows, Secrets Store,
+  Images, Browser Rendering, Workers for Platforms, AI Search, Media,
+  Stream, Artifacts, Agent Memory, Analytics Engine SQL, Pipelines,
+  Containers, and more.
+- `cloudflare-worker.eio`: Workers and Durable Objects in direct style,
+  with Eio.
+- `worker-bundle` turns compiled OCaml into a Worker; `cfgen-env`
+  generates the Worker's typed environment from its wrangler
+  configuration.
+
+### Tools
+
+- `cfgen`: the generators (`gen-api.sh`, `gen-workers.sh`) and `cfgen-env`.

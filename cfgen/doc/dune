@@ -1,0 +1,6 @@
+; md2mld PACKAGE FILE.md: the odoc page for a guide (the Markdown files
+; here, readable on GitHub, are the source of the odoc pages of api/,
+; services/ and worker/).
+(executable
+ (name md2mld)
+ (libraries cfgen))

@@ -4,7 +4,11 @@ synopsis:
   "Run Cloudflare API operations with Lwt, natively and in Cloudflare Workers"
 description:
   "A dune virtual library: link one of cloudflare-api-lwt-curl, cloudflare-api-lwt-cohttp (native) or cloudflare-api-lwt-js (js_of_ocaml / wasm_of_ocaml)."
+maintainer: ["Jérôme Vouillon"]
+authors: ["Jérôme Vouillon"]
 license: "ISC"
+homepage: "https://github.com/vouillon/cloudflare"
+bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
@@ -26,4 +30,5 @@ build: [
     "@doc" {with-doc}
   ]
 ]
+dev-repo: "git+https://github.com/vouillon/cloudflare.git"
 x-maintenance-intent: ["(latest)"]

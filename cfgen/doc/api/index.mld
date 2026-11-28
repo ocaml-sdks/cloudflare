@@ -1,0 +1,28 @@
+{0 cloudflare-api}
+
+The whole Cloudflare REST API, generated from Cloudflare's OpenAPI
+specification, with its documentation: one library per area of the API
+(144 of them), such as [cloudflare-api.dns] ({!Cloudflare_api_dns}) or
+[cloudflare-api.zones] ({!Cloudflare_api_zones}). Operations describe
+requests and how to decode their responses, without any I/O: run them
+with [cloudflare-api-lwt] ([Cloudflare_lwt]), [cloudflare-api-eio] or
+[cloudflare-api-async].
+
+{1 Guides}
+
+{ul
+{- {!page-rest_api}: running operations, retries, streaming, Eio and Async.}
+{- {!page-services}: KV, R2, D1, Queues and Workers AI, over Worker
+   bindings or the REST API.}
+{- {!page-workers}: Cloudflare Workers in OCaml (package
+   [cloudflare-worker]).}
+{- {!page-durable_objects}: RPC, service bindings, Durable Objects,
+   Workflows and Containers.}
+{- {!page-generated_bindings}: Worker bindings generated from the
+   runtime's TypeScript declarations.}
+{- {!page-generator}: how these bindings are generated.}
+{- {!page-checks}: what has been tested.}}
+
+{1 Modules}
+
+{!modules: Cloudflare_runtime Cloudflare_api_dns Cloudflare_api_zones Cloudflare_api_workers}

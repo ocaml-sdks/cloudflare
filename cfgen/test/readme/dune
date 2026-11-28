@@ -1,0 +1,11 @@
+; The README's quick start examples, kept compiling.
+(executable
+ (name quick_rest)
+ (modules quick_rest)
+ (libraries cloudflare_api_zones cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime lwt lwt.unix))
+
+(executable
+ (name quick_worker)
+ (modules quick_worker)
+ (modes byte)
+ (libraries kv_binding cloudflare_worker cloudflare_lwt_js lwt))

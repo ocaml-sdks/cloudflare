@@ -3,7 +3,11 @@ opam-version: "2.0"
 synopsis: "Run Cloudflare API operations with Eio (natively)"
 description:
   "cohttp-eio, with TLS from tls-eio and the system's CA certificates."
+maintainer: ["Jérôme Vouillon"]
+authors: ["Jérôme Vouillon"]
 license: "ISC"
+homepage: "https://github.com/vouillon/cloudflare"
+bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
@@ -33,4 +37,5 @@ build: [
     "@doc" {with-doc}
   ]
 ]
+dev-repo: "git+https://github.com/vouillon/cloudflare.git"
 x-maintenance-intent: ["(latest)"]

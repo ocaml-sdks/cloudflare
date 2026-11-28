@@ -1,8 +1,8 @@
 (** Workers KV, with one interface for both ways of reaching it:
 
-    - {!module-type:S} implemented by [Kv_binding] (cfgen.kv.binding),
+    - {!module-type:S} implemented by [Kv_binding] (cloudflare-worker.kv),
       over a KV binding, inside a Worker;
-    - {!module-type:S} implemented by [Kv_rest] (cfgen.kv.rest), over the
+    - {!module-type:S} implemented by [Kv_rest] (cloudflare-services.kv.rest), over the
       Cloudflare REST API, anywhere (natively or in a Worker).
 
     Code written against {!module-type:S} (or with {!Make}) runs with

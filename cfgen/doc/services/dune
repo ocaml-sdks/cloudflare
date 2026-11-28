@@ -1,0 +1,4 @@
+; The odoc index page of cloudflare-services (the guides are in cloudflare-api).
+(documentation
+ (package cloudflare-services)
+ (mld_files index))

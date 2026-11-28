@@ -3,6 +3,9 @@
 (name cloudflare-ocaml)
 (generate_opam_files true)
 (license ISC)
+(authors "Jérôme Vouillon")
+(maintainers "Jérôme Vouillon")
+(source (github vouillon/cloudflare))
 (maintenance_intent "(latest)")
 
 (package

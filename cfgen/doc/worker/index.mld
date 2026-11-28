@@ -1,0 +1,25 @@
+{0 cloudflare-worker}
+
+Cloudflare Workers in OCaml, compiled with js_of_ocaml or wasm_of_ocaml.
+
+{1 Guides}
+
+The guides are in the documentation of [cloudflare-api]: "Writing
+Workers", "RPC, Durable Objects, Workflows and Containers", "Generated
+Worker bindings", and "Services".
+
+{1 Writing Workers}
+
+{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Service_binding Cloudflare_durable_object Cloudflare_workflow Html_rewriter Cloudflare_email Email_message Cloudflare_tail}
+
+{1 Service bindings}
+
+{!modules: Kv_binding R2_binding D1_binding Queue_binding Ai_binding Analytics_engine_binding Rate_limit_binding}
+
+{1 Generated bindings}
+
+{!modules: Vectorize_binding Hyperdrive_binding Workflow_binding Secrets_store_binding Send_email_binding Images_binding Browser_run_binding Dispatch_namespace_binding Ai_search_binding Media_binding Stream_binding Artifacts_binding Agent_memory_binding Analytics_sql_binding Pipeline_binding Hello_world_binding Container_binding Incoming_email Trace_item}
+
+{1 For writing bindings}
+
+{!modules: Cloudflare_js}

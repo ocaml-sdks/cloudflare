@@ -1,0 +1,56 @@
+; The odoc pages of cloudflare-api: index.mld, and the guides from ../*.md
+; (all the guides: references across packages do not resolve). The guides'
+; .mld files are generated in dev builds and promoted (committed), so that
+; release builds (dune build -p) need neither md2mld nor cmarkit.
+(documentation
+ (package cloudflare-api)
+ (mld_files index rest_api services workers durable_objects generated_bindings generator checks))
+
+(rule
+ (target rest_api.mld)
+ (deps ../rest-api.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../rest-api.md))))
+
+(rule
+ (target services.mld)
+ (deps ../services.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../services.md))))
+
+(rule
+ (target workers.mld)
+ (deps ../workers.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../workers.md))))
+
+(rule
+ (target durable_objects.mld)
+ (deps ../durable-objects.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../durable-objects.md))))
+
+(rule
+ (target generated_bindings.mld)
+ (deps ../generated-bindings.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../generated-bindings.md))))
+
+(rule
+ (target generator.mld)
+ (deps ../generator.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../generator.md))))
+
+(rule
+ (target checks.mld)
+ (deps ../checks.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../checks.md))))

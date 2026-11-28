@@ -4,7 +4,11 @@ synopsis:
   "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Async"
 description:
   "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-async."
+maintainer: ["Jérôme Vouillon"]
+authors: ["Jérôme Vouillon"]
 license: "ISC"
+homepage: "https://github.com/vouillon/cloudflare"
+bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
@@ -26,4 +30,5 @@ build: [
     "@doc" {with-doc}
   ]
 ]
+dev-repo: "git+https://github.com/vouillon/cloudflare.git"
 x-maintenance-intent: ["(latest)"]

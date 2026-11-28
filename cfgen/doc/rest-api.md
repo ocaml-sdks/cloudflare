@@ -1,0 +1,123 @@
+# The REST API
+
+Running the generated operations of the Cloudflare REST API, with Lwt, Eio or Async.
+
+## Using the REST API
+
+Operations describe a request and how to decode the response, with no I/O.
+`Cloudflare_lwt` runs them:
+
+```ocaml
+let auth = Cloudflare_runtime.Token token
+
+let print_records ~zone_name =
+  let open Lwt.Syntax in
+  let* zones = Cloudflare_lwt.all ~auth (Cloudflare_api_zones.list ~name:zone_name ()) in
+  let zone = List.hd zones in
+  let* records = Cloudflare_lwt.all ~auth (Cloudflare_api_dns.Records.list ~zone_id:zone.id ()) in
+  List.iter (fun (r : Cloudflare_api_dns.Records.Dns_record_response.t) -> print_endline r.name) records;
+  Lwt.return ()
+```
+
+- **Module paths** follow the API's groups: `dns.records` becomes
+  `Cloudflare_api_dns.Records`, `dns.analytics.reports.bytimes` becomes
+  `Cloudflare_api_dns.Analytics.Reports.Bytimes`, and an area's own
+  operations sit at the top (`Cloudflare_api_zones.list`).
+- **Results:** operations return the `result` of Cloudflare's response
+  envelope, or a `'a Cloudflare_runtime.page` for paginated lists.
+- **Failures** are Lwt failures with `Cloudflare_lwt.Error` (`Api` for API
+  errors with their codes, `Unexpected`, `Transport`, `Runtime`).
+- **Retries and timeouts:** as in Cloudflare's official SDKs, requests are
+  retried on transport errors and on HTTP 408, 409, 429 and 5xx.
+  - By default there are 2 retries, with exponential backoff and jitter,
+    from 0.5 s up to 8 s.
+  - A `Retry-After` header is honoured.
+  - Each attempt times out after 60 s by default.
+  - `run`, `fold_pages` and `all` take `?timeout`, `?retry` (e.g.
+    `Cloudflare_lwt.no_retry`) and `?on_retry` (for logging).
+  - `examples/robust_check` checks all this against a fault-injection
+    server, natively (curl, cohttp) and in Workers (fetch, js and wasm).
+- **Streaming large bodies:** `Cloudflare_lwt.download` streams a raw
+  response body as a `string Lwt_stream.t`, and `Cloudflare_lwt.upload`
+  streams a request body from one (with or without a length). Neither holds
+  the body in memory.
+  - Each backend streams: the curl one drives libcurl directly, with a
+    bounded stream for backpressure; cohttp uses its body streams; `fetch`
+    uses JS streams.
+  - `R2_rest.get_stream` and `put_stream` build on them.
+  - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
+    connect REST streams to requests and responses.
+  - `examples/stream_rest` streams 64 MiB through R2's REST API and back
+    natively (byte-identical, peak memory 23–24 MiB with curl and cohttp),
+    and 8 MiB from a Worker (js and wasm).
+- **Same code natively and in a Worker:** `examples/lwt_demo/demo.ml` is
+  linked with the curl backend in `native.ml` and with the fetch backend in
+  `worker.ml`.
+
+## Eio and Async
+
+`Cloudflare_eio` and `Cloudflare_async` run the same operations natively,
+with the same retries, timeouts and streaming as `Cloudflare_lwt`. All
+three raise `Cloudflare_runtime.Error` (`Cloudflare_lwt.Error` is the same
+exception), and share `Cloudflare_runtime.Retry`.
+
+```ocaml
+(* Eio: direct style; a client holds the network, the clock and TLS. *)
+Eio_main.run @@ fun env ->
+let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+let zones = Cloudflare_eio.all ~auth client (Cloudflare_api_zones.list ()) in
+...
+
+(* Async *)
+let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
+...
+```
+
+- **Eio** (`cloudflare-api-eio`): cohttp-eio, with TLS from tls-eio,
+  checking certificates against the system's CA certificates
+  (`?authenticator` to change that). `make` seeds mirage-crypto's random
+  number generator if needed.
+  - Each request has its own connection, on a switch that is finished
+    when the request is over.
+  - `download ~auth client op f` calls `f` with the response; its body (an
+    `Eio.Flow.source`) can only be read within `f`. `upload` reads its
+    body from any `Eio.Flow.source`.
+  - Uploads write the request themselves (through cohttp's IO functors
+    and `Cohttp_eio.Private.IO`): cohttp-eio's client only sends a
+    `Content-Length` with string bodies.
+- **Async** (`cloudflare-api-async`): libcurl in Async's thread pool, as
+  in `cloudflare-api-lwt-curl`. cohttp-async is not used: its only TLS
+  path is async_ssl, which does not build against OpenSSL 4.
+  - Catch errors with `Monitor.try_with ~extract_exn:true`.
+  - A timed-out transfer is aborted (curl's progress callback), instead of
+    running on in its thread.
+  - Bodies are `string Pipe.Reader.t`s, with pushback. A download's
+    `transfer` tells whether the body was complete.
+- **Services:** `Cloudflare_services_eio` and `Cloudflare_services_async`
+  (packages `cloudflare-services-eio`, `cloudflare-services-async`) give
+  KV, R2, D1, Queues and Workers AI over the REST API:
+  `Cloudflare_services_eio.Kv.v ~auth ~account_id ~namespace_id client`.
+  R2 also streams: `get_stream`/`put_stream`, with flows (Eio) or pipes
+  (Async).
+  - The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`,
+    `Cloudflare_d1.S`, `Cloudflare_queues.Producer`, `Cloudflare_ai.S`)
+    have an `Io` submodule, the I/O library of the implementation:
+    `Cloudflare_lwt.Io` for `Kv_rest` and `Kv_binding`,
+    `Cloudflare_eio.Io` (direct style), `Cloudflare_async.Io`. Code
+    written against `S` and `S.Io` runs with every implementation
+    (`examples/{kv,r2,d1,queue}_check/check.ml`).
+  - Code that uses Lwt with a service must say so:
+    `module F (K : Cloudflare_kv.S with type 'a Io.t = 'a Lwt.t)`.
+  - The REST implementations are functors over a runner
+    (`Cloudflare_runtime.RUNNER`), in `cloudflare-services.rest`, which
+    does not depend on any I/O library. `Kv_rest` and the others are its
+    Lwt instances, with the same interfaces as before.
+- **Checks** (2026-11-28): `examples/robust_check` (`native_eio`,
+  `native_async`, against `fault_server.py`); `examples/live_check`
+  (DNS pagination, TLS rejections on badssl.com, 64 MiB through R2's
+  REST API and back with and without a length, peak memory 23 MiB with
+  Eio and about 70 MiB with Async, mostly Async itself); the KV, R2, D1
+  and Queues scenarios live with Lwt, Eio and Async (`native`,
+  `native_eio`, `native_async` in `examples/{kv,r2,d1,queue}_check`),
+  and through the bindings in local workerd; the Workers AI scenario
+  once each with Eio and Async (`examples/ai_check`).

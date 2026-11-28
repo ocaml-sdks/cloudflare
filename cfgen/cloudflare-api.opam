@@ -4,7 +4,11 @@ synopsis:
   "Bindings for the whole Cloudflare REST API, generated from its OpenAPI specification"
 description:
   "One library per area of the API (cloudflare-api.dns, cloudflare-api.zones, ...). Operations describe requests and decode responses with jsont codecs, without performing any I/O: run them with cloudflare-api-lwt."
+maintainer: ["Jérôme Vouillon"]
+authors: ["Jérôme Vouillon"]
 license: "ISC"
+homepage: "https://github.com/vouillon/cloudflare"
+bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
@@ -26,4 +30,5 @@ build: [
     "@doc" {with-doc}
   ]
 ]
+dev-repo: "git+https://github.com/vouillon/cloudflare.git"
 x-maintenance-intent: ["(latest)"]
