@@ -39,7 +39,7 @@ val get :
   ?options:Dynamic_dispatch_options.t ->
   t ->
   string ->
-  Service_binding.t
+  Cloudflare_worker.Service.t
 (** @param name Name of the Worker script.
     @param args Arguments to Worker script.
     @param options Options for Dynamic Dispatch invocation.

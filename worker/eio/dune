@@ -4,6 +4,6 @@
  (name cloudflare_worker_eio)
  (public_name cloudflare-worker.eio)
  (optional)
- (libraries cloudflare_worker cloudflare_lwt cloudflare_runtime cloudflare_services_rest cloudflare_stream cloudflare_rpc service_binding cloudflare_socket
+ (libraries cloudflare_worker cloudflare_lwt cloudflare_runtime cloudflare_services_rest cloudflare_stream cloudflare_rpc cloudflare_socket
   cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_queues cloudflare_ai
   js_of_ocaml js_of_ocaml-lwt js_of_ocaml-eio eio_js_backend eio lwt jsont))

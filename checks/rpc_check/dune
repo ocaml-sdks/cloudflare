@@ -4,7 +4,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries service_binding cloudflare_js cloudflare_runtime cloudflare_worker cloudflare_lwt js_of_ocaml lwt jsont)
+ (libraries cloudflare_js cloudflare_runtime cloudflare_worker cloudflare_lwt js_of_ocaml lwt jsont)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 

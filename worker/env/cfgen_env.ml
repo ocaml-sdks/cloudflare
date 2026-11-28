@@ -10,12 +10,12 @@ let known =
     ("R2Bucket", ("Cloudflare_worker.R2.t", "Cloudflare_worker.R2.of_env", "R2 bucket"));
     ("D1Database", ("Cloudflare_worker.D1.t", "Cloudflare_worker.D1.of_env", "D1 database"));
     ("Queue", ("Cloudflare_worker.Queues.t", "Cloudflare_worker.Queues.of_env", "Queue (producer)"));
-    ("Fetcher", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
+    ("Fetcher", ("Cloudflare_worker.Service.t", "Cloudflare_worker.Service.of_env", "Service binding"));
     (* when wrangler types can see the target Worker's entry point *)
-    ("Service", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
+    ("Service", ("Cloudflare_worker.Service.t", "Cloudflare_worker.Service.of_env", "Service binding"));
     ("Ai", ("Cloudflare_worker.Ai.t", "Cloudflare_worker.Ai.of_env", "Workers AI"));
-    ("AnalyticsEngineDataset", ("Analytics_engine_binding.t", "Analytics_engine_binding.of_env", "Analytics Engine dataset"));
-    ("RateLimit", ("Rate_limit_binding.t", "Rate_limit_binding.of_env", "Rate limiter"));
+    ("AnalyticsEngineDataset", ("Cloudflare_worker.Analytics_engine.t", "Cloudflare_worker.Analytics_engine.of_env", "Analytics Engine dataset"));
+    ("RateLimit", ("Cloudflare_worker.Rate_limit.t", "Cloudflare_worker.Rate_limit.of_env", "Rate limiter"));
     (* The generated bindings (worker/generated) come from bindings.json,
        see [generated] below. wrangler types names every Vectorize binding VectorizeIndex (the beta
        API), not knowing the index's version; indexes created today are v2
@@ -134,9 +134,9 @@ let () =
                   let cls, rmli, rml = Option.get (Option.bind (typed_service ty) (rpc_module ~externals ~targets ~binding:name)) in
                   let m = String.capitalize_ascii fn in
                   Printf.bprintf mli
-                    "module %s : sig\n%s\n  val service : t -> Service_binding.t\n  (** The binding, e.g. for [Service_binding.fetch]. *)\nend\n\nval %s : t -> %s.t\n(** Service binding [%s], to a Worker whose entrypoint is [%s]. *)\n\n"
+                    "module %s : sig\n%s\n  val service : t -> Cloudflare_worker.Service.t\n  (** The binding, e.g. for [Cloudflare_worker.Service.fetch]. *)\nend\n\nval %s : t -> %s.t\n(** Service binding [%s], to a Worker whose entrypoint is [%s]. *)\n\n"
                     m rmli fn m name cls;
-                  Printf.bprintf ml "module %s = struct\n%s\n  let service x = Service_binding.of_any (to_any x)\nend\n\nlet %s env = %s.of_env env %S\n\n" m rml fn m name
+                  Printf.bprintf ml "module %s = struct\n%s\n  let service x = Cloudflare_worker.Service.of_any (to_any x)\nend\n\nlet %s env = %s.of_env env %S\n\n" m rml fn m name
               | `Ref r when List.mem_assoc r known ->
                   let oty, accessor, what = List.assoc r known in
                   Printf.bprintf mli "val %s : t -> %s\n(** %s [%s]. *)\n\n" fn oty what name;

@@ -1,6 +1,6 @@
 {
   "externals": {
-    "Fetcher": "Service_binding",
+    "Fetcher": "Cloudflare_worker.Service",
     "Response": "Cloudflare_worker.Response",
     "Request": "Cloudflare_worker.Request",
     "ReadableStream": "Cloudflare_stream",

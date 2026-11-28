@@ -29,7 +29,7 @@ let check env =
   line buf "hex (a type imported from another module): %s" h;
   let* e = error (fun () -> Env.Calc.fail calc "raised in TypeScript") in
   line buf "fail: %s" e;
-  let* r = Service_binding.fetch (Env.Calc.service calc) (W.Request.make "https://calc/") in
+  let* r = Cloudflare_worker.Service.fetch (Env.Calc.service calc) (W.Request.make "https://calc/") in
   let+ body = W.Response.body r in
   line buf "fetch through the same binding: %s" (String.trim body);
   Buffer.contents buf

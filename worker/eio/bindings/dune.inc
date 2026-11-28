@@ -127,11 +127,11 @@
    (run %{exe:../wrap/eio_wrap.exe} Html_rewriter %{deps}))))
 
 (rule
- (target rate_limit_binding_eio.ml)
- (deps ../../rate_limit/rate_limit_binding.mli)
+ (target rate_limit_eio.ml)
+ (deps ../../rate_limit.mli)
  (action
   (with-stdout-to %{target}
-   (run %{exe:../wrap/eio_wrap.exe} Rate_limit_binding %{deps}))))
+   (run %{exe:../wrap/eio_wrap.exe} Cloudflare_worker.Rate_limit %{deps}))))
 
 (rule
  (target cloudflare_tail_eio.ml)

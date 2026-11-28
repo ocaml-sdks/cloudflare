@@ -221,7 +221,7 @@ val run :
   unit
 (** Register the handlers; call once, at the end of initialisation.
     [methods] are RPC methods of the Worker, for Workers bound to it as a
-    service ([Service_binding.call]). An
+    service ([Cloudflare_worker.Service.call]). An
     exception escaping [fetch] is logged and answered with a 500; one
     escaping [scheduled] or [queue] is logged and makes the invocation fail
     (for [queue], the batch is retried).
@@ -241,3 +241,9 @@ module R2 = R2
 module D1 = D1
 module Queues = Queues
 module Ai = Ai
+
+(** {1 Other bindings} *)
+
+module Service = Service
+module Rate_limit = Rate_limit
+module Analytics_engine = Analytics_engine

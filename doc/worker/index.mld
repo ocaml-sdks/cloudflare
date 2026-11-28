@@ -10,11 +10,11 @@ Worker bindings", and "Services".
 
 {1 Writing Workers}
 
-{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Service_binding Cloudflare_durable_object Cloudflare_workflow Html_rewriter Cloudflare_email Email_message Cloudflare_tail Cloudflare_socket}
+{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Cloudflare_worker.Service Cloudflare_durable_object Cloudflare_workflow Html_rewriter Cloudflare_email Email_message Cloudflare_tail Cloudflare_socket}
 
 {1 Service bindings}
 
-{!modules: Cloudflare_worker.Kv Cloudflare_worker.R2 Cloudflare_worker.D1 Cloudflare_worker.Queues Cloudflare_worker.Ai Analytics_engine_binding Rate_limit_binding}
+{!modules: Cloudflare_worker.Kv Cloudflare_worker.R2 Cloudflare_worker.D1 Cloudflare_worker.Queues Cloudflare_worker.Ai Cloudflare_worker.Analytics_engine Cloudflare_worker.Rate_limit}
 
 {1 Generated bindings}
 

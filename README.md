@@ -56,7 +56,7 @@ let () =
 | `cloudflare-services-eio` | `Cloudflare_services_eio`: KV, R2, D1, Queues and Workers AI over the REST API, with Eio |
 | `cloudflare-services-async` | `Cloudflare_services_async`: the same with Async |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`), and their REST implementations as functors over a runner (`Cloudflare_services_rest`) |
-| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
+| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Cloudflare_worker.Service` (`.service`), `Cloudflare_worker.Analytics_engine` (`.analytics-engine`), `Cloudflare_worker.Rate_limit` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cfgen` | The generators (`gen/gen-api.sh`; `gen/gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
@@ -98,10 +98,10 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `lwt/`, `eio/`, `async/`: the instances (`Cloudflare_services_lwt`, ...).
 - `worker/`: Workers in OCaml.
   - `Cloudflare_worker` (handlers, requests, responses, the Cache API,
-    WebSockets, and the KV, R2, D1, Queues and Workers AI bindings);
-  - `stream/`, `rpc/`, `service/`, `durable_object/`, `workflow/`,
-    `html_rewriter/`, `email/`, `email_message/`, `tail/`, `socket/`,
-    `analytics_engine/`, `rate_limit/`;
+    WebSockets, and the KV, R2, D1, Queues, Workers AI, service, rate
+    limiting and Analytics Engine bindings);
+  - `stream/`, `rpc/`, `durable_object/`, `workflow/`, `html_rewriter/`,
+    `email/`, `email_message/`, `tail/`, `socket/`;
   - `generated/`: the bindings generated from the runtime's declarations;
   - `eio/`: `Cloudflare_worker_eio`, Workers in direct style;
   - `js/`: `Cloudflare_js`, helpers for bindings;

@@ -145,12 +145,12 @@ module Rpc = struct
 end
 
 module Service = struct
-  type t = Service_binding.t
+  type t = Cloudflare_worker.Service.t
 
-  let of_env = Service_binding.of_env
-  let fetch t req = await_lwt (Service_binding.fetch t req)
-  let call t m x = await_lwt (Service_binding.call t m x)
-  let call_js t name args = await_lwt (Service_binding.call_js t name args)
+  let of_env = Cloudflare_worker.Service.of_env
+  let fetch t req = await_lwt (Cloudflare_worker.Service.fetch t req)
+  let call t m x = await_lwt (Cloudflare_worker.Service.call t m x)
+  let call_js t name args = await_lwt (Cloudflare_worker.Service.call_js t name args)
 end
 
 (* A pull function over an Lwt stream. *)

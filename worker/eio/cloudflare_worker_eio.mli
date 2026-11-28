@@ -188,9 +188,9 @@ module Rpc : sig
   val call_js : Js_of_ocaml.Js.Unsafe.any -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any
 end
 
-(** Service bindings ([Service_binding]) in direct style. *)
+(** Service bindings ([Cloudflare_worker.Service]) in direct style. *)
 module Service : sig
-  type t = Service_binding.t
+  type t = Cloudflare_worker.Service.t
 
   val of_env : env -> string -> t
   val fetch : t -> request -> response

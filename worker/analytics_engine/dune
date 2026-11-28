@@ -1,4 +1,0 @@
-(library
- (name analytics_engine_binding)
- (public_name cloudflare-worker.analytics-engine)
- (libraries cloudflare_js js_of_ocaml))

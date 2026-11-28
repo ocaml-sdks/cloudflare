@@ -3,10 +3,10 @@
 
 type t = Cloudflare_worker.env
 
-val events : t -> Analytics_engine_binding.t
+val events : t -> Cloudflare_worker.Analytics_engine.t
 (** Analytics Engine dataset [EVENTS]. *)
 
-val limiter : t -> Rate_limit_binding.t
+val limiter : t -> Cloudflare_worker.Rate_limit.t
 (** Rate limiter [LIMITER]. *)
 
 val ai : t -> Cloudflare_worker.Ai.t

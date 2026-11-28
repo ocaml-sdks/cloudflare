@@ -94,8 +94,8 @@ val fail : t -> string -> Jsont.json Lwt.t
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 (** [of_env env name]: the binding [name] of the Worker's environment. *)
 
-  val service : t -> Service_binding.t
-  (** The binding, e.g. for [Service_binding.fetch]. *)
+  val service : t -> Cloudflare_worker.Service.t
+  (** The binding, e.g. for [Cloudflare_worker.Service.fetch]. *)
 end
 
 val calc : t -> Calc.t

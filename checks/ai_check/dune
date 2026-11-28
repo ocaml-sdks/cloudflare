@@ -32,7 +32,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries ai_check cloudflare_services_lwt analytics_engine_binding rate_limit_binding cloudflare_worker cloudflare_lwt
+ (libraries ai_check cloudflare_services_lwt cloudflare_worker cloudflare_lwt
   cloudflare_lwt_js js_of_ocaml lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))

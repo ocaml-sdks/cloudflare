@@ -7,5 +7,5 @@ let greeting env =
   | Some v -> v
   | None -> failwith "binding GREETING is not set"
 
-let self env = Service_binding.of_env env "SELF"
+let self env = Cloudflare_worker.Service.of_env env "SELF"
 

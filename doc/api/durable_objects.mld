@@ -7,7 +7,7 @@ Stateful and long-running Workers, and calls between Workers.
 [Cloudflare_rpc] ([cloudflare-worker.rpc]) describes a method once, [Method.v name arg_codec result_codec], for its callers ([call]) and its implementation ([implement]). Arguments and results travel as JS values (their JSON encoding), so JS code can call OCaml methods ([stub.name(arg)]) and the other way round. [call_js]/[implement_js] take raw JS values.
 
 {ul
-{- {b Service bindings} ([Service_binding], [cloudflare-worker.service]):
+{- {b Service bindings} ([Cloudflare_worker.Service], [cloudflare-worker]):
 
 {ul
 {- [fetch] goes to the other Worker's [fetch] handler;}
@@ -27,8 +27,8 @@ Stateful and long-running Workers, and calls between Workers.
 {ul
 {- Every function returns [Lwt.t]: RPC calls always return promises.}
 {- [fetch], [queue] and the other handlers are not methods.}
-{- [Env.Calc.service] gives the plain [Service_binding.t].}}}
-{- Types imported from the target's other local modules are followed; types from libraries become JSON values. Bindings to OCaml Workers stay untyped [Service_binding.t]s: share [Cloudflare_rpc.Method]s between the two instead.}
+{- [Env.Calc.service] gives the plain [Cloudflare_worker.Service.t].}}}
+{- Types imported from the target's other local modules are followed; types from libraries become JSON values. Bindings to OCaml Workers stay untyped [Cloudflare_worker.Service.t]s: share [Cloudflare_rpc.Method]s between the two instead.}
 {- [checks/rpc_check] (an OCaml Worker and a TypeScript Worker in one [wrangler dev] session) checks, under both compilers:
 
 {ul
@@ -106,7 +106,7 @@ A Durable Object class declared with [[[containers]]] has a container: [Cloudfla
 
 {ul
 {- start it, or stop it with [destroy];}
-{- reach its ports ([get_tcp_port], a [Service_binding.t]);}
+{- reach its ports ([get_tcp_port], a [Cloudflare_worker.Service.t]);}
 {- run commands ([exec]: stdout and stderr as bytes, exit code);}
 {- [inspect] it.}}
 

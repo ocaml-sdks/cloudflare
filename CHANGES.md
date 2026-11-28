@@ -35,7 +35,8 @@ First release.
   names everywhere: `Cloudflare_services_lwt.Kv` (`cloudflare-services-lwt`),
   `Cloudflare_services_eio.Kv`, `Cloudflare_services_async.Kv`, and over
   Worker bindings `Cloudflare_worker.Kv` (likewise `R2`, `D1`, `Queues`,
-  `Ai`).
+  `Ai`). Service bindings, rate limiting and Analytics Engine are
+  `Cloudflare_worker.Service`, `Rate_limit` and `Analytics_engine`.
 - The REST implementations expose their client, identifiers and the
   operations they run (`Kv.get_op`, `D1.query_op`, `Queues.send_op`, ...),
   to drop down to the generated API; one signature per service

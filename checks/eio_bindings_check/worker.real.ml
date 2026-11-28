@@ -138,8 +138,8 @@ let fetch req env _ctx =
         (Printf.sprintf "hyperdrive: %s@%s/%s; hello world: get after set: %S\n" (Hyperdrive_binding.user h)
            (Hyperdrive_binding.host h) (Hyperdrive_binding.database h) r.value)
   | "/ratelimit" ->
-      let rl = Rate_limit_binding.of_env env "LIMITER" in
-      let results = List.map (fun _ -> Rate_limit_binding_eio.limit rl (q "key")) [ 1; 2; 3; 4; 5 ] in
+      let rl = Cloudflare_worker.Rate_limit.of_env env "LIMITER" in
+      let results = List.map (fun _ -> Rate_limit_eio.limit rl (q "key")) [ 1; 2; 3; 4; 5 ] in
       W.Response.text (Printf.sprintf "rate limit: %s\n" (String.concat " " (List.map string_of_bool results)))
   | _ -> W.Response.text ~status:404 "not found\n"
 

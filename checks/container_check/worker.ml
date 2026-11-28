@@ -11,7 +11,7 @@ module C = Container_binding
 
 let rec fetch_port port req n =
   Lwt.catch
-    (fun () -> Service_binding.fetch port (req ()))
+    (fun () -> Cloudflare_worker.Service.fetch port (req ()))
     (fun e ->
       (* the server may not be listening yet *)
       if n = 0 then Lwt.fail e

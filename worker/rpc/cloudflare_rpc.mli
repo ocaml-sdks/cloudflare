@@ -1,6 +1,6 @@
 (** Workers RPC: typed methods, for Durable Objects
     ([Cloudflare_durable_object]) and service bindings
-    ([Service_binding], and [Cloudflare_worker.run ~methods]).
+    ([Cloudflare_worker.Service], and [Cloudflare_worker.run ~methods]).
 
     A method is described once ({!Method.v}) and shared by its callers
     ({!call}) and its implementation ({!implement}). Arguments and results

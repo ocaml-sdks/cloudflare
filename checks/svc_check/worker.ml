@@ -62,18 +62,18 @@ let cache_check buf =
 let scenario env =
   let self = Env.self env in
   let buf = Buffer.create 1024 in
-  let* r = Service_binding.fetch self (W.Request.make ~meth:"PUT" ~headers:[ ("X-Test", "1") ] ~body:"payload" "https://self/echo") in
+  let* r = Cloudflare_worker.Service.fetch self (W.Request.make ~meth:"PUT" ~headers:[ ("X-Test", "1") ] ~body:"payload" "https://self/echo") in
   let* body = W.Response.body r in
   line buf "fetch through the binding: [%d] %s" (W.Response.status r) body;
-  let* g = Service_binding.call self greet "OCaml" in
+  let* g = Cloudflare_worker.Service.call self greet "OCaml" in
   line buf "greet: %s" g;
-  let* s = Service_binding.call self add { a = 2. ** 40.; b = 1. } in
+  let* s = Cloudflare_worker.Service.call self add { a = 2. ** 40.; b = 1. } in
   line buf "add 2^40 1: %.0f" s;
-  let* e = error_message (fun () -> Service_binding.call self fail "raised by the method") in
+  let* e = error_message (fun () -> Cloudflare_worker.Service.call self fail "raised by the method") in
   line buf "fail: %s" e;
-  let* j = Service_binding.call_js self "greet" [| Cloudflare_js.js_str "JS" |] in
+  let* j = Cloudflare_worker.Service.call_js self "greet" [| Cloudflare_js.js_str "JS" |] in
   line buf "call_js greet: %s" (Cloudflare_js.str j);
-  let* e = error_message (fun () -> Service_binding.call_js self "nope" [||]) in
+  let* e = error_message (fun () -> Cloudflare_worker.Service.call_js self "nope" [||]) in
   line buf "unknown method: %s" e;
   let* () = cache_check buf in
   Lwt.return (Buffer.contents buf)

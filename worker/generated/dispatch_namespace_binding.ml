@@ -42,7 +42,7 @@ let to_any x = x
 let of_any x = x
 
 let get ?args ?options t name =
-  Service_binding.of_any
+  Cloudflare_worker.Service.of_any
     (Cloudflare_js.sync ~what:"DispatchNamespace.get" (fun () ->
          Cloudflare_js.meth_call t "get"
            (Cloudflare_js.args

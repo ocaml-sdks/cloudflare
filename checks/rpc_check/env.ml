@@ -135,7 +135,7 @@ let fail t message =
 
 let of_env env name = Js_of_ocaml.Js.Unsafe.get env (Js_of_ocaml.Js.string name)
 
-  let service x = Service_binding.of_any (to_any x)
+  let service x = Cloudflare_worker.Service.of_any (to_any x)
 end
 
 let calc env = Calc.of_env env "CALC"

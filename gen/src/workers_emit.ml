@@ -475,7 +475,7 @@ let apply_overrides decls overrides =
 (* Configuration (BINDINGS.json): a list of bindings, or {"externals": {TS
    type: OCaml module}, "bindings": [...]}, where an external module (with
    [t], [to_any], [of_any]) stands for a TS type bound elsewhere (e.g.
-   Fetcher: Service_binding). *)
+   Fetcher: Cloudflare_worker.Service). *)
 let config j =
   match j with
   | `List l -> ([], l)

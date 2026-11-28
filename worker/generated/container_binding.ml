@@ -504,7 +504,7 @@ let signal t signo =
               [ Some (Cloudflare_js.encode Jsont.number signo) ])))
 
 let get_tcp_port t port =
-  Service_binding.of_any
+  Cloudflare_worker.Service.of_any
     (Cloudflare_js.sync ~what:"Container.getTcpPort" (fun () ->
          Cloudflare_js.meth_call t "getTcpPort"
            (Cloudflare_js.args
@@ -526,7 +526,7 @@ let intercept_outbound_http t addr binding =
        (Cloudflare_js.args
           [
             Some (Cloudflare_js.encode Jsont.string addr);
-            Some (Service_binding.to_any binding);
+            Some (Cloudflare_worker.Service.to_any binding);
           ]))
 
 let intercept_all_outbound_http t binding =
@@ -534,7 +534,7 @@ let intercept_all_outbound_http t binding =
     (fun r -> ignore r)
     (Cloudflare_js.call ~what:"Container.interceptAllOutboundHttp" t
        "interceptAllOutboundHttp"
-       (Cloudflare_js.args [ Some (Service_binding.to_any binding) ]))
+       (Cloudflare_js.args [ Some (Cloudflare_worker.Service.to_any binding) ]))
 
 let snapshot_container ?options t =
   Lwt.map
@@ -558,7 +558,7 @@ let intercept_outbound_https t addr binding =
        (Cloudflare_js.args
           [
             Some (Cloudflare_js.encode Jsont.string addr);
-            Some (Service_binding.to_any binding);
+            Some (Cloudflare_worker.Service.to_any binding);
           ]))
 
 let exec ?options t cmd =

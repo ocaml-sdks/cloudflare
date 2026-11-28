@@ -200,12 +200,18 @@ val start : ?options:Startup_options.t -> t -> unit
 val monitor : t -> unit Lwt.t
 val destroy : ?error:Jsont.json -> t -> unit Lwt.t
 val signal : t -> float -> unit
-val get_tcp_port : t -> float -> Service_binding.t
+val get_tcp_port : t -> float -> Cloudflare_worker.Service.t
 val set_inactivity_timeout : t -> float -> unit Lwt.t
-val intercept_outbound_http : t -> string -> Service_binding.t -> unit Lwt.t
-val intercept_all_outbound_http : t -> Service_binding.t -> unit Lwt.t
+
+val intercept_outbound_http :
+  t -> string -> Cloudflare_worker.Service.t -> unit Lwt.t
+
+val intercept_all_outbound_http : t -> Cloudflare_worker.Service.t -> unit Lwt.t
 val snapshot_container : ?options:Snapshot_options.t -> t -> Snapshot.t Lwt.t
-val intercept_outbound_https : t -> string -> Service_binding.t -> unit Lwt.t
+
+val intercept_outbound_https :
+  t -> string -> Cloudflare_worker.Service.t -> unit Lwt.t
+
 val exec : ?options:Exec_options.t -> t -> string list -> Exec_process.t Lwt.t
 val inspect : t -> Info.t option Lwt.t
 

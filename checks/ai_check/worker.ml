@@ -25,10 +25,10 @@ let fetch req env _ctx =
       | _ -> Lwt.return (W.Response.text ~status:400 "Authorization: Bearer TOKEN and ?account=ID required\n"))
   | "/analytics" ->
       let ds = Env.events env in
-      Analytics_engine_binding.write_data_point ds ~indexes:[ "ocaml" ] ~blobs:[ "/analytics"; "GET" ] ~doubles:[ 1.; 2.5 ];
-      Analytics_engine_binding.write_data_point ds;
+      Cloudflare_worker.Analytics_engine.write_data_point ds ~indexes:[ "ocaml" ] ~blobs:[ "/analytics"; "GET" ] ~doubles:[ 1.; 2.5 ];
+      Cloudflare_worker.Analytics_engine.write_data_point ds;
       let invalid =
-        match Analytics_engine_binding.write_data_point ds ~indexes:[ "a"; "b" ] with
+        match Cloudflare_worker.Analytics_engine.write_data_point ds ~indexes:[ "a"; "b" ] with
         | () -> "accepted"
         | exception Cloudflare_lwt.Error (Runtime msg) -> "rejected: " ^ msg
       in
@@ -36,7 +36,7 @@ let fetch req env _ctx =
   | "/ratelimit" ->
       let rl = Env.limiter env in
       let key = Option.value (W.Request.query req "key") ~default:"k" in
-      let+ results = Lwt_list.map_s (fun _ -> Rate_limit_binding.limit rl key) [ 1; 2; 3; 4; 5 ] in
+      let+ results = Lwt_list.map_s (fun _ -> Cloudflare_worker.Rate_limit.limit rl key) [ 1; 2; 3; 4; 5 ] in
       W.Response.text
         (Printf.sprintf "limit 3: [%s]\n" (String.concat "; " (List.map string_of_bool results)))
   | _ -> Lwt.return (W.Response.text ~status:404 "not found\n")

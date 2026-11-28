@@ -2,9 +2,9 @@
 
 type t = Cloudflare_worker.env
 
-let events env = Analytics_engine_binding.of_env env "EVENTS"
+let events env = Cloudflare_worker.Analytics_engine.of_env env "EVENTS"
 
-let limiter env = Rate_limit_binding.of_env env "LIMITER"
+let limiter env = Cloudflare_worker.Rate_limit.of_env env "LIMITER"
 
 let ai env = Cloudflare_worker.Ai.of_env env "AI"
 

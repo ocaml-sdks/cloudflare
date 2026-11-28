@@ -8,9 +8,12 @@
 
 type t
 
-val of_env : Cloudflare_worker.env -> string -> t
+val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
+(** [of_env env "NAME"]: the binding [NAME] of the Worker's environment. *)
 
-val fetch : t -> Cloudflare_worker.request -> Cloudflare_worker.response Lwt.t
+val fetch : t -> Js_of_ocaml.Fetch.request Js_of_ocaml.Js.t -> Js_of_ocaml.Fetch.response Js_of_ocaml.Js.t Lwt.t
+(** Send a request to the other Worker's [fetch] handler (a
+    {!Cloudflare_worker.request}, giving a {!Cloudflare_worker.response}). *)
 
 val call : t -> ('a, 'b) Cloudflare_rpc.Method.t -> 'a -> 'b Lwt.t
 (** A failure of the method is [Cloudflare_lwt.Error (Runtime _)], with its

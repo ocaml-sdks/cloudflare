@@ -6,6 +6,6 @@ type t = Cloudflare_worker.env
 val greeting : t -> string
 (** Variable [GREETING] (currently ["Hello"]). Raises [Failure] if it is not set. *)
 
-val self : t -> Service_binding.t
+val self : t -> Cloudflare_worker.Service.t
 (** Service binding [SELF]. *)
 

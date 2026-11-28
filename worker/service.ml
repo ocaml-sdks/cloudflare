@@ -4,7 +4,7 @@ type t = Js.Unsafe.any
 
 let of_env env name = Js.Unsafe.get env (Js.string name)
 
-let fetch s (r : Cloudflare_worker.request) : Cloudflare_worker.response Lwt.t =
+let fetch s (r : Fetch.request Js.t) : Fetch.response Js.t Lwt.t =
   Lwt.map Js.Unsafe.coerce (Cloudflare_js.call ~what:"service binding fetch" s "fetch" [| Js.Unsafe.inject r |])
 
 let call = Cloudflare_rpc.call

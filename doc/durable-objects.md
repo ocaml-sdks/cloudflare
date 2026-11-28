@@ -11,7 +11,7 @@ implementation (`implement`). Arguments and results travel as JS values
 (`stub.name(arg)`) and the other way round. `call_js`/`implement_js` take
 raw JS values.
 
-- **Service bindings** (`Service_binding`, `cloudflare-worker.service`):
+- **Service bindings** (`Cloudflare_worker.Service`, `cloudflare-worker`):
   - `fetch` goes to the other Worker's `fetch` handler;
   - `call` calls its RPC methods. For an OCaml Worker, these are
     `Cloudflare_worker.run ~methods`, implemented with the Worker's `env`
@@ -41,10 +41,10 @@ configurations of the Workers that service bindings point to. With them,
   come from the same generator as the runtime bindings.
   - Every function returns `Lwt.t`: RPC calls always return promises.
   - `fetch`, `queue` and the other handlers are not methods.
-  - `Env.Calc.service` gives the plain `Service_binding.t`.
+  - `Env.Calc.service` gives the plain `Cloudflare_worker.Service.t`.
 - Types imported from the target's other local modules are followed;
   types from libraries become JSON values. Bindings to OCaml Workers stay
-  untyped `Service_binding.t`s: share `Cloudflare_rpc.Method`s between
+  untyped `Cloudflare_worker.Service.t`s: share `Cloudflare_rpc.Method`s between
   the two instead.
 - `checks/rpc_check` (an OCaml Worker and a TypeScript Worker in one
   `wrangler dev` session) checks, under both compilers:
@@ -130,7 +130,7 @@ A Durable Object class declared with `[[containers]]` has a container:
 `Cloudflare_durable_object.State.container` gives a `Container_binding.t`
 (generated), with which to:
 - start it, or stop it with `destroy`;
-- reach its ports (`get_tcp_port`, a `Service_binding.t`);
+- reach its ports (`get_tcp_port`, a `Cloudflare_worker.Service.t`);
 - run commands (`exec`: stdout and stderr as bytes, exit code);
 - `inspect` it.
 

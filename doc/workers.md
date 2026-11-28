@@ -139,7 +139,7 @@ let () =
   generated bindings (`Vectorize_binding_eio`, `Workflow_binding_eio`,
   `Hyperdrive_binding_eio`, …) and of `Html_rewriter`,
   `Cloudflare_workflow` (Workflows written in OCaml), `Cloudflare_email`,
-  `Cloudflare_tail` and `Rate_limit_binding`. `Foo_eio` is `Foo` with its
+  `Cloudflare_tail` and `Cloudflare_worker.Rate_limit`. `Foo_eio` is `Foo` with its
   types, where each function returning `'a Lwt.t` returns `'a`, and each
   callback (handlers, Workflow steps) is a direct-style function, run in a
   new group of fibers for each call. They are generated at build time by
@@ -356,9 +356,9 @@ Cloudflare_socket.close s
 
 ## Other bindings
 
-- **Analytics Engine** (`Analytics_engine_binding.write_data_point
+- **Analytics Engine** (`Cloudflare_worker.Analytics_engine.write_data_point
   ?indexes ?blobs ?doubles`).
-- **Rate limiting** (`Rate_limit_binding.limit ?delta rl key`, `true` if
+- **Rate limiting** (`Cloudflare_worker.Rate_limit.limit ?delta rl key`, `true` if
   within the limit).
 - `checks/ai_check` checks both locally, under both compilers, with
   `wrangler-local.toml` (the configuration without the AI binding). The

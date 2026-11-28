@@ -342,3 +342,6 @@ module R2 = R2
 module D1 = D1
 module Queues = Queues
 module Ai = Ai
+module Rate_limit = Rate_limit
+module Analytics_engine = Analytics_engine
+module Service = Service

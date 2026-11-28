@@ -5,7 +5,7 @@
  (name worker)
  (modes js wasm)
  (libraries cloudflare_worker cloudflare_runtime cloudflare_js cloudflare_worker_generated email_message
-  html_rewriter cloudflare_workflow cloudflare_email rate_limit_binding cloudflare_stream js_of_ocaml jsont jsont.bytesrw
+  html_rewriter cloudflare_workflow cloudflare_email cloudflare_stream js_of_ocaml jsont jsont.bytesrw
   (select worker.ml from
    (cloudflare_worker_eio_bindings cloudflare_worker_eio js_of_ocaml-eio -> worker.real.ml)
    (-> worker.missing.ml)))

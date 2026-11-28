@@ -52,7 +52,7 @@ the modules; they are committed in `worker/generated/`
   - Submodules come in dependency order. A cyclic reference, or one from
     a submodule to the main class, is a raw JS value.
 - **Externals:** types that already have OCaml bindings are used as is:
-  `Fetcher` (`Service_binding`), `Response`, `Request`
+  `Fetcher` (`Cloudflare_worker.Service`), `Response`, `Request`
   (`Cloudflare_worker`), `ReadableStream` (`Cloudflare_stream`),
   `EmailMessage` (`Email_message`), and `Socket` (`Cloudflare_socket`,
   e.g. for `Hyperdrive_binding.connect`).
