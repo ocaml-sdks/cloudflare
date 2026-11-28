@@ -79,7 +79,33 @@ let var (env : env) name =
 
 type scheduled_event = { cron : string; scheduled_time : float }
 
-let run ?fetch ?scheduled () =
+module Queue_batch = struct
+  type t = Js.Unsafe.any
+  type message = Js.Unsafe.any
+
+  let queue b = Js.to_string (Js.Unsafe.get b "queue")
+  let messages b = Array.to_list (Js.to_array (Js.Unsafe.coerce (Js.Unsafe.get b "messages") : message Js.js_array Js.t))
+
+  let message m =
+    {
+      Cloudflare_queues.id = Js.to_string (Js.Unsafe.get m "id");
+      timestamp_ms = Js.float_of_number (Js.Unsafe.meth_call (Js.Unsafe.get m "timestamp") "getTime" [||]);
+      attempts = Js.Unsafe.get m "attempts";
+      body = Queue_binding.body_of_js (Js.Unsafe.get m "body");
+    }
+
+  let delay_options delay_seconds =
+    match delay_seconds with
+    | None -> [||]
+    | Some d -> [| Js.Unsafe.inject (Js.Unsafe.obj [| ("delaySeconds", Js.Unsafe.inject d) |]) |]
+
+  let ack m = ignore (Js.Unsafe.meth_call m "ack" [||])
+  let retry ?delay_seconds m = ignore (Js.Unsafe.meth_call m "retry" (delay_options delay_seconds))
+  let ack_all b = ignore (Js.Unsafe.meth_call b "ackAll" [||])
+  let retry_all ?delay_seconds b = ignore (Js.Unsafe.meth_call b "retryAll" (delay_options delay_seconds))
+end
+
+let run ?fetch ?scheduled ?queue () =
   let handlers = ref [] in
   Option.iter
     (fun f ->
@@ -106,6 +132,11 @@ let run ?fetch ?scheduled () =
       in
       handlers := ("scheduled", Js.Unsafe.inject (Js.wrap_callback handle)) :: !handlers)
     scheduled;
+  Option.iter
+    (fun f ->
+      let handle batch env ctx = to_promise (logged "queue handler" (f batch env ctx)) in
+      handlers := ("queue", Js.Unsafe.inject (Js.wrap_callback handle)) :: !handlers)
+    queue;
   ignore
     (Js.Unsafe.fun_call
        (Js.Unsafe.get Js.Unsafe.global "__ocaml_register")

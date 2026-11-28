@@ -57,10 +57,31 @@ val var : env -> string -> string option
 
 type scheduled_event = { cron : string; scheduled_time : float  (** ms since the epoch *) }
 
+(** A batch of messages delivered to a queue consumer. Messages neither
+    acknowledged nor retried are acknowledged if the handler succeeds, and
+    retried if it fails. *)
+module Queue_batch : sig
+  type t
+  type message
+
+  val queue : t -> string
+  (** The queue's name. *)
+
+  val messages : t -> message list
+  val message : message -> Cloudflare_queues.message
+  val ack : message -> unit
+  val retry : ?delay_seconds:int -> message -> unit
+  val ack_all : t -> unit
+  val retry_all : ?delay_seconds:int -> t -> unit
+end
+
 val run :
   ?fetch:(request -> env -> ctx -> response Lwt.t) ->
   ?scheduled:(scheduled_event -> env -> ctx -> unit Lwt.t) ->
+  ?queue:(Queue_batch.t -> env -> ctx -> unit Lwt.t) ->
   unit ->
   unit
 (** Register the handlers; call once, at the end of initialisation. An
-    exception escaping [fetch] is logged and answered with a 500. *)
+    exception escaping [fetch] is logged and answered with a 500; one
+    escaping [scheduled] or [queue] is logged and makes the invocation fail
+    (for [queue], the batch is retried). *)

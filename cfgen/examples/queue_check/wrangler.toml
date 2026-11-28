@@ -1,0 +1,17 @@
+name = "cfgen-queue-check"
+main = "../../_build/default/examples/queue_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "local-queue-check"
+
+[[queues.producers]]
+binding = "QUEUE"
+queue = "cfgen-queue-check"
+
+[[queues.consumers]]
+queue = "cfgen-queue-check"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3

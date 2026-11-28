@@ -2,5 +2,5 @@
 (library
  (name cloudflare_worker)
  (public_name cloudflare-worker)
- (libraries cloudflare_stream js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
+ (libraries cloudflare_stream cloudflare_queues queue_binding cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
  (preprocess (pps js_of_ocaml-ppx)))

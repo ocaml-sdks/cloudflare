@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_queues)
+ (public_name cloudflare-services.queues)
+ (libraries lwt jsont))

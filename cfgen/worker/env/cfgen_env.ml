@@ -8,7 +8,8 @@ let str k j = match member k j with Some (`String s) -> Some s | _ -> None
 let known =
   [ ("KVNamespace", ("Kv_binding.t", "Kv_binding.of_env", "KV namespace"));
     ("R2Bucket", ("R2_binding.t", "R2_binding.of_env", "R2 bucket"));
-    ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database")) ]
+    ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database"));
+    ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)")) ]
 
 let () =
   match Sys.argv with

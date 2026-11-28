@@ -1,0 +1,23 @@
+; A Worker producing to and consuming from a queue (local workerd).
+(executable
+ (name worker)
+ (modules worker env)
+ (modes js wasm)
+ (libraries cloudflare_worker queue_binding kv_binding cloudflare_queues cloudflare_kv lwt jsont jsont.bytesrw)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.js dist-js)))
+
+(executable
+ (name native)
+ (modules native)
+ (libraries queue_rest cloudflare_queues cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime lwt.unix jsont jsont.bytesrw))

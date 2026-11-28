@@ -26,6 +26,11 @@ export default {
     if (!handlers.fetch) throw new Error("no fetch handler registered by the OCaml program");
     return handlers.fetch(request, env, ctx);
   },
+  async queue(batch, env, ctx) {
+    const handlers = await initialised();
+    if (!handlers.queue) throw new Error("no queue handler registered by the OCaml program");
+    return handlers.queue(batch, env, ctx);
+  },
   async scheduled(controller, env, ctx) {
     const handlers = await initialised();
     if (!handlers.scheduled) throw new Error("no scheduled handler registered by the OCaml program");
