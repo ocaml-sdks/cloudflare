@@ -1,4 +1,4 @@
-# Build and test the OCaml packages of cfgen/.
+# Build and test the OCaml packages.
 name: CI
 
 on:
@@ -9,9 +9,6 @@ jobs:
   native:
     # Packages with released dependencies only.
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: cfgen
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
@@ -23,24 +20,25 @@ jobs:
           ./cloudflare-api-lwt.opam ./cloudflare-api-lwt-curl.opam
           ./cloudflare-api-lwt-cohttp.opam ./cloudflare-api-eio.opam
           ./cloudflare-api-async.opam ./cloudflare-services.opam
-          ./cloudflare-services-eio.opam ./cloudflare-services-async.opam ./cfgen.opam
+          ./cloudflare-services-lwt.opam ./cloudflare-services-eio.opam
+          ./cloudflare-services-async.opam ./cfgen.opam
       # Not dependencies of any package (--deps-only above would only
-      # install their dependencies): gen-api.sh and gen-workers.sh format
-      # their output; eio_main runs the Eio examples.
+      # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
+      # format their output; eio_main runs the Eio checks.
       - run: opam install ocamlformat.0.30.0 eio_main
       - run: >
           opam exec -- dune build
-          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-eio,cloudflare-services-async,cfgen
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cfgen
           @install
       - run: opam exec -- dune test test
       # Retries, Retry-After and timeouts against a fault-injection server.
       - run: |
-          opam exec -- dune build ./examples/robust_check/native.exe ./examples/robust_check/native_eio.exe ./examples/robust_check/native_async.exe
-          python3 examples/robust_check/fault_server.py 8787 &
+          opam exec -- dune build ./checks/robust_check/native.exe ./checks/robust_check/native_eio.exe ./checks/robust_check/native_async.exe
+          python3 checks/robust_check/fault_server.py 8787 &
           sleep 1
           for v in native native_eio native_async; do
             echo "== $v"
-            ./_build/default/examples/robust_check/$v.exe http://127.0.0.1:8787 | tee $v.txt
+            ./_build/default/checks/robust_check/$v.exe http://127.0.0.1:8787 | tee $v.txt
             grep -q "timed out after 1s" $v.txt
             # Each case's outcome (ok or error), without timings.
             grep -v '^ ' $v.txt | sed -E 's/^(.{34}) (ok|error)[^ ]*.*/\1 \2/' > $v.outcomes
@@ -49,26 +47,25 @@ jobs:
           # The Eio and Async runners behave as the Lwt one, case by case.
           diff native.outcomes native_eio.outcomes
           diff native.outcomes native_async.outcomes
-      # api/ must be what gen-api.sh produces from spec/ and overrides.json.
-      - run: opam exec -- ./gen-api.sh && git diff --stat --exit-code -- api
-      # worker/generated/ must be what gen-workers.sh produces from
-      # workers/types/runtime.d.ts (extracted with the TypeScript compiler).
+      # api/ must be what gen/gen-api.sh produces from gen/spec/ and
+      # gen/overrides.json.
+      - run: opam exec -- ./gen/gen-api.sh && git diff --stat --exit-code -- api
+      # worker/generated/ must be what gen/gen-workers.sh produces from
+      # gen/workers/types/runtime.d.ts (extracted with the TypeScript
+      # compiler).
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm ci --prefix workers/extract
-      - run: opam exec -- ./gen-workers.sh && git diff --stat --exit-code -- worker/generated
+      - run: npm ci --prefix gen/workers/extract
+      - run: opam exec -- ./gen/gen-workers.sh && git diff --stat --exit-code -- worker/generated
 
   js:
     # cloudflare-api-lwt-js and cloudflare-worker, with js_of_ocaml and
-    # wasm_of_ocaml from master: the Worker examples build wasm with
+    # wasm_of_ocaml from master: the Worker checks build wasm with
     # --effects=double-translation, which no wasm_of_ocaml release accepts
     # yet (6.5.0 rejects it; it came in 4fd1fbb61b). Drop the pins once a
     # release has it.
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: cfgen
     steps:
       - uses: actions/checkout@v4
       - uses: ocaml/setup-ocaml@v3
@@ -86,7 +83,7 @@ jobs:
       # with --deps-only above, which would only install its dependencies.
       - run: opam install wasm_of_ocaml-compiler
       - run: opam exec -- dune build @install
-      - run: opam exec -- dune build --profile release ./examples/kv_check/dist ./examples/kv_check/dist-js
+      - run: opam exec -- dune build --profile release ./checks/kv_check/dist ./checks/kv_check/dist-js
       # No doc warnings, apart from a known one: cloudflare-worker depends on
       # cloudflare_lwt_js, the js implementation of cloudflare-api-lwt, whose
       # Cloudflare_http has no interface of its own.
@@ -94,7 +91,7 @@ jobs:
       - run: |
           opam exec -- dune build @doc 2>&1 | grep -v 'cloudflare_lwt__Cloudflare_http.cmt' | tee doc-warnings.log
           test ! -s doc-warnings.log
-      # The Eio Worker code (worker/eio, examples/*eio*), which needs eio_js
+      # The Eio Worker code (worker/eio, checks/*eio*), which needs eio_js
       # (js_of_ocaml-eio): not released yet, so pinned from its branch. Drop
       # the pins once it is released.
       - run: |
@@ -106,11 +103,11 @@ jobs:
       # libraries with them), with both compilers.
       - run: >
           opam exec -- dune build @worker/eio/bindings/runtest
-          ./examples/eio_worker_check/dist ./examples/eio_worker_check/dist-js
-          ./examples/do_eio_check/dist ./examples/do_eio_check/dist-js
-          ./examples/eio_bindings_check/dist ./examples/eio_bindings_check/dist-js
-          ./examples/eio_tail_check/dist ./examples/eio_tail_check/dist-js
-          ./examples/eio_flow_check/dist-js
+          ./checks/eio_worker_check/dist ./checks/eio_worker_check/dist-js
+          ./checks/do_eio_check/dist ./checks/do_eio_check/dist-js
+          ./checks/eio_bindings_check/dist ./checks/eio_bindings_check/dist-js
+          ./checks/eio_tail_check/dist ./checks/eio_tail_check/dist-js
+          ./checks/eio_flow_check/dist-js
       # Eio flows link cstruct, whose primitives wasm_of_ocaml lacks: a
       # release build (one module) only.
-      - run: opam exec -- dune build --profile release ./examples/eio_flow_check/dist
+      - run: opam exec -- dune build --profile release ./checks/eio_flow_check/dist

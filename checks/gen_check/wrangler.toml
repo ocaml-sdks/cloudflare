@@ -1,0 +1,39 @@
+name = "cfgen-gen-check"
+main = "../../_build/default/checks/gen_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+# Local only: wrangler dev gives the binding these details, without
+# connecting to any database.
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "00000000000000000000000000000000"
+localConnectionString = "postgres://alice:s3cret@db.example.com:5432/shop"
+
+# Local secret, created with
+#   wrangler secrets-store secret create local-store --name api-key --scopes workers --value local-test-value -c checks/gen_check/wrangler.toml
+[[secrets_store_secrets]]
+binding = "API_KEY"
+store_id = "local-store"
+secret_name = "api-key"
+
+# Bindings simulated locally by wrangler dev (route /more).
+[[unsafe_hello_world]]
+binding = "HELLO"
+enable_timer = false
+
+[[send_email]]
+name = "EMAIL"
+
+[images]
+binding = "IMAGES"
+
+[[pipelines]]
+stream = "cfgen-pipeline"
+binding = "PIPELINE"
+
+[[artifacts]]
+binding = "ARTIFACTS"
+namespace = "cfgen"
+
+[stream]
+binding = "STREAM"

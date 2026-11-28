@@ -1,3 +1,0 @@
-name = "cfgen-stream-rest"
-main = "../../_build/default/examples/stream_rest/dist/index.js"
-compatibility_date = "2026-11-01"

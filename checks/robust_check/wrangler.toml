@@ -1,0 +1,3 @@
+name = "cfgen-robust-check"
+main = "../../_build/default/checks/robust_check/dist/index.js"
+compatibility_date = "2026-11-01"

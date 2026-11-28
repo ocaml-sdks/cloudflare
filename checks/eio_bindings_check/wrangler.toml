@@ -1,0 +1,29 @@
+name = "cfgen-eio-bindings-check"
+main = "../../_build/default/checks/eio_bindings_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[workflows]]
+name = "cfgen-eio-order"
+binding = "ORDER"
+class_name = "Order"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "local-eio-bindings-check"
+
+[[send_email]]
+name = "SEND"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "00000000000000000000000000000000"
+localConnectionString = "postgres://alice:s3cret@db.example.com:5432/shop"
+
+[[unsafe_hello_world]]
+binding = "HELLO"
+enable_timer = false
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+simple = { limit = 3, period = 60 }
