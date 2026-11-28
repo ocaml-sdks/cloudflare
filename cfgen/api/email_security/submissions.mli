@@ -240,8 +240,8 @@ module Create_body : sig
     | Reclassification of Create_body_Reclassification.t
     | Missed_detection of Create_body_Missed_detection.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 

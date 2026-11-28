@@ -74,6 +74,7 @@ module Edit_body = struct
   type t = { status : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"status" in
     let known = [ "pause"; "resume"; "terminate"; "restart" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -82,20 +83,26 @@ module Edit_body = struct
       Jsont.Object.Case.map "pause"
         (Jsont.Object.map ~kind:"pause" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Pause)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Pause)
     in
     let case_Resume =
       Jsont.Object.Case.map "resume"
         (Jsont.Object.map ~kind:"resume" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Resume)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Resume)
     in
     let case_Terminate =
       Jsont.Object.Case.map "terminate" Edit_body_Terminate.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Terminate x)
     in
     let case_Restart =
       Jsont.Object.Case.map "restart" Edit_body_Restart.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Restart x)
     in
     let case_other =
@@ -103,17 +110,21 @@ module Edit_body = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Edit_body" (fun status -> { status })
-    |> Jsont.Object.case_mem "status" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "status"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.status)
          ~enc_case:(function
            | Pause -> Jsont.Object.Case.value case_Pause ()
            | Resume -> Jsont.Object.Case.value case_Resume ()
            | Terminate x -> Jsont.Object.Case.value case_Terminate x
            | Restart x -> Jsont.Object.Case.value case_Restart x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Pause;

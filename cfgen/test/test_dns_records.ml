@@ -91,3 +91,12 @@ let () =
   | Ok r -> Printf.printf "  name=%S proxied=%b comment=%s\n" r.name r.proxied
       (match r.comment with None -> "None" | Some c -> c)
   | Error e -> print_endline ("  ERROR: " ^ e)
+
+let () =
+  print_endline "== unknown record type: decode, then encode back";
+  let s =
+    {|{"id":"i","name":"new.example.com","type":"NEWTYPE","content":"something","proxiable":false,"proxied":false,"ttl":1,"settings":{},"meta":{},"comment":null,"tags":[],"created_on":"t","modified_on":"t"}|}
+  in
+  match Jsont_bytesrw.decode_string Dns_record_response.jsont s with
+  | Ok r -> print_endline ("  " ^ Result.get_ok (Jsont_bytesrw.encode_string Dns_record_response.jsont r))
+  | Error e -> print_endline ("  ERROR: " ^ e)

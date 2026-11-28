@@ -75,6 +75,7 @@ module End_user_destinations_item = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "public";
@@ -89,35 +90,44 @@ module End_user_destinations_item = struct
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Public =
       Jsont.Object.Case.map "public" End_user_public_destination.jsont
-        ~dec:(fun x -> Public x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Public x)
     in
     let case_Worker =
       Jsont.Object.Case.map "worker" End_user_worker_destination.jsont
-        ~dec:(fun x -> Worker x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Worker x)
     in
     let case_Preview_worker =
       Jsont.Object.Case.map "preview_worker"
         End_user_preview_worker_destination.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Preview_worker x)
     in
     let case_All_workers =
       Jsont.Object.Case.map "all_workers"
         (Jsont.Object.map ~kind:"all_workers" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> All_workers)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          All_workers)
     in
     let case_All_preview_workers =
       Jsont.Object.Case.map "all_preview_workers"
         (Jsont.Object.map ~kind:"all_preview_workers" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> All_preview_workers)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          All_preview_workers)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"End_user_destinations_item" (fun overrides type_ ->
         { overrides; type_ })
@@ -125,7 +135,9 @@ module End_user_destinations_item = struct
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Public x -> Jsont.Object.Case.value case_Public x
@@ -134,7 +146,9 @@ module End_user_destinations_item = struct
            | All_workers -> Jsont.Object.Case.value case_All_workers ()
            | All_preview_workers ->
                Jsont.Object.Case.value case_All_preview_workers ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Public;
@@ -569,6 +583,7 @@ module Destinations_item = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "public";
@@ -585,32 +600,44 @@ module Destinations_item = struct
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Public =
       Jsont.Object.Case.map "public" Destinations_item_Public.jsont
-        ~dec:(fun x -> Public x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Public x)
     in
     let case_Private =
       Jsont.Object.Case.map "private" Destinations_item_Private.jsont
-        ~dec:(fun x -> Private x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Private x)
     in
     let case_Via_mcp_server_portal =
       Jsont.Object.Case.map "via_mcp_server_portal"
         Destinations_item_Via_mcp_server_portal.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Via_mcp_server_portal x)
     in
     let case_Worker =
       Jsont.Object.Case.map "worker" Destinations_item_Worker.jsont
-        ~dec:(fun x -> Worker x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Worker x)
     in
     let case_Preview_worker =
       Jsont.Object.Case.map "preview_worker"
-        Destinations_item_Preview_worker.jsont ~dec:(fun x -> Preview_worker x)
+        Destinations_item_Preview_worker.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Preview_worker x)
     in
     let case_All_workers =
       Jsont.Object.Case.map "all_workers" Destinations_item_All_workers.jsont
-        ~dec:(fun x -> All_workers x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          All_workers x)
     in
     let case_All_preview_workers =
       Jsont.Object.Case.map "all_preview_workers"
         Destinations_item_All_preview_workers.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           All_preview_workers x)
     in
     let case_other =
@@ -618,10 +645,12 @@ module Destinations_item = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Destinations_item" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Public x -> Jsont.Object.Case.value case_Public x
@@ -633,7 +662,9 @@ module Destinations_item = struct
            | All_workers x -> Jsont.Object.Case.value case_All_workers x
            | All_preview_workers x ->
                Jsont.Object.Case.value case_All_preview_workers x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Public;
@@ -885,6 +916,7 @@ module Scim_config_single_authentication = struct
   type t = { scheme : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"scheme" in
     let known =
       [ "httpbasic"; "oauthbearertoken"; "oauth2"; "access_service_token" ]
     in
@@ -894,20 +926,25 @@ module Scim_config_single_authentication = struct
     let case_Httpbasic =
       Jsont.Object.Case.map "httpbasic"
         Scim_config_authentication_http_basic_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Httpbasic x)
     in
     let case_Oauthbearertoken =
       Jsont.Object.Case.map "oauthbearertoken"
         Scim_config_authentication_oauth_bearer_token_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Oauthbearertoken x)
     in
     let case_Oauth2 =
       Jsont.Object.Case.map "oauth2" Scim_config_authentication_oauth2_2.jsont
-        ~dec:(fun x -> Oauth2 x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Oauth2 x)
     in
     let case_Access_service_token =
       Jsont.Object.Case.map "access_service_token"
         Scim_config_authentication_access_service_token_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Access_service_token x)
     in
     let case_other =
@@ -915,11 +952,13 @@ module Scim_config_single_authentication = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Scim_config_single_authentication" (fun scheme ->
         { scheme })
-    |> Jsont.Object.case_mem "scheme" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "scheme"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.scheme)
          ~enc_case:(function
            | Httpbasic x -> Jsont.Object.Case.value case_Httpbasic x
@@ -928,7 +967,9 @@ module Scim_config_single_authentication = struct
            | Oauth2 x -> Jsont.Object.Case.value case_Oauth2 x
            | Access_service_token x ->
                Jsont.Object.Case.value case_Access_service_token x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Httpbasic;

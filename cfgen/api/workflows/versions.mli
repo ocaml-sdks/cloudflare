@@ -247,8 +247,8 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload : sig
         Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object
         .t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 
@@ -549,8 +549,8 @@ module Graph_result_graph_workflow_nodes_item : sig
     | Function_def of Graph_result_graph_workflow_nodes_item_Function_def.t
     | Break of Graph_result_graph_workflow_nodes_item_Break.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 

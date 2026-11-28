@@ -352,6 +352,7 @@ module Status_info = struct
   type t = { state : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"state" in
     let known = [ "Pending"; "Down"; "Unhealthy"; "Healthy" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -360,37 +361,49 @@ module Status_info = struct
       Jsont.Object.Case.map "Pending"
         (Jsont.Object.map ~kind:"Pending" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Pending)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Pending)
     in
     let case_Down =
-      Jsont.Object.Case.map "Down" Status_info_Down.jsont ~dec:(fun x -> Down x)
+      Jsont.Object.Case.map "Down" Status_info_Down.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Down x)
     in
     let case_Unhealthy =
       Jsont.Object.Case.map "Unhealthy" Status_info_Unhealthy.jsont
-        ~dec:(fun x -> Unhealthy x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Unhealthy x)
     in
     let case_Healthy =
       Jsont.Object.Case.map "Healthy"
         (Jsont.Object.map ~kind:"Healthy" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Healthy)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Healthy)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Status_info" (fun state -> { state })
-    |> Jsont.Object.case_mem "state" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "state"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.state)
          ~enc_case:(function
            | Pending -> Jsont.Object.Case.value case_Pending ()
            | Down x -> Jsont.Object.Case.value case_Down x
            | Unhealthy x -> Jsont.Object.Case.value case_Unhealthy x
            | Healthy -> Jsont.Object.Case.value case_Healthy ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Pending;

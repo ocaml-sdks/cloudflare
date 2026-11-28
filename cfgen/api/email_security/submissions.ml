@@ -381,34 +381,43 @@ module Create_body = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "reclassification"; "missed_detection" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Reclassification =
       Jsont.Object.Case.map "reclassification"
-        Create_body_Reclassification.jsont ~dec:(fun x -> Reclassification x)
+        Create_body_Reclassification.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Reclassification x)
     in
     let case_Missed_detection =
       Jsont.Object.Case.map "missed_detection"
-        Create_body_Missed_detection.jsont ~dec:(fun x -> Missed_detection x)
+        Create_body_Missed_detection.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Missed_detection x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Create_body" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Reclassification x ->
                Jsont.Object.Case.value case_Reclassification x
            | Missed_detection x ->
                Jsont.Object.Case.value case_Missed_detection x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Reclassification;

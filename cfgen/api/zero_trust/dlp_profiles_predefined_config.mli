@@ -111,8 +111,8 @@ module Predefined_entry_variant : sig
     | Prompt_topic of Predefined_entry_variant_Prompt_topic.t
     | General of Predefined_entry_variant_General.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 
@@ -204,8 +204,8 @@ module Entry : sig
     | Document_fingerprint of Entry_Document_fingerprint.t
     | Word_list of Entry_Word_list.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     id : string;

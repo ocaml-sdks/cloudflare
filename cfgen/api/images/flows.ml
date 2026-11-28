@@ -106,30 +106,39 @@ module Get_result_flows_item_Custom_trigger = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "and"; "or"; "path"; "extension"; "query-param" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_And =
       Jsont.Object.Case.map "and" Get_result_flows_item_Custom_trigger_And.jsont
-        ~dec:(fun x -> And x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          And x)
     in
     let case_Or =
       Jsont.Object.Case.map "or" Get_result_flows_item_Custom_trigger_Or.jsont
-        ~dec:(fun x -> Or x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Or x)
     in
     let case_Path =
       Jsont.Object.Case.map "path"
-        Get_result_flows_item_Custom_trigger_Path.jsont ~dec:(fun x -> Path x)
+        Get_result_flows_item_Custom_trigger_Path.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Path x)
     in
     let case_Extension =
       Jsont.Object.Case.map "extension"
         Get_result_flows_item_Custom_trigger_Extension.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Extension x)
     in
     let case_Query_param =
       Jsont.Object.Case.map "query-param"
         Get_result_flows_item_Custom_trigger_Query_param.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Query_param x)
     in
     let case_other =
@@ -137,11 +146,13 @@ module Get_result_flows_item_Custom_trigger = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Get_result_flows_item_Custom_trigger" (fun type_ ->
         { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | And x -> Jsont.Object.Case.value case_And x
@@ -149,7 +160,9 @@ module Get_result_flows_item_Custom_trigger = struct
            | Path x -> Jsont.Object.Case.value case_Path x
            | Extension x -> Jsont.Object.Case.value case_Extension x
            | Query_param x -> Jsont.Object.Case.value case_Query_param x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_And;
@@ -193,35 +206,44 @@ module Get_result_flows_item = struct
   type t = { enabled : bool; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "provider"; "custom" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Provider =
       Jsont.Object.Case.map "provider" Get_result_flows_item_Provider.jsont
-        ~dec:(fun x -> Provider x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Provider x)
     in
     let case_Custom =
       Jsont.Object.Case.map "custom" Get_result_flows_item_Custom.jsont
-        ~dec:(fun x -> Custom x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Custom x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Get_result_flows_item" (fun enabled type_ ->
         { enabled; type_ })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Provider x -> Jsont.Object.Case.value case_Provider x
            | Custom x -> Jsont.Object.Case.value case_Custom x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Provider; make case_Custom; make case_other ]
     |> Jsont.Object.finish

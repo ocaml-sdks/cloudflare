@@ -39,6 +39,7 @@ module Create_body_dataset_scope = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "default"; "datasets" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -47,26 +48,34 @@ module Create_body_dataset_scope = struct
       Jsont.Object.Case.map "default"
         (Jsont.Object.map ~kind:"default" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Default)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Default)
     in
     let case_Datasets =
       Jsont.Object.Case.map "datasets" Create_body_dataset_scope_Datasets.jsont
-        ~dec:(fun x -> Datasets x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Datasets x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Create_body_dataset_scope" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Default -> Jsont.Object.Case.value case_Default ()
            | Datasets x -> Jsont.Object.Case.value case_Datasets x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Default; make case_Datasets; make case_other ]
     |> Jsont.Object.finish
@@ -143,6 +152,7 @@ module Pir_selections_actor_types = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -151,26 +161,34 @@ module Pir_selections_actor_types = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_actor_types_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_actor_types" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -215,6 +233,7 @@ module Pir_selections_countries = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -223,26 +242,34 @@ module Pir_selections_countries = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_countries_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_countries" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -286,6 +313,7 @@ module Pir_selections_key_suppliers = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -294,26 +322,34 @@ module Pir_selections_key_suppliers = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_key_suppliers_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_key_suppliers" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -378,6 +414,7 @@ module Pir_selections_motivations = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -386,26 +423,34 @@ module Pir_selections_motivations = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_motivations_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_motivations" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -539,6 +584,7 @@ module Pir_selections_sectors = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -547,26 +593,34 @@ module Pir_selections_sectors = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_sectors_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_sectors" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -631,6 +685,7 @@ module Pir_selections_targets = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -639,26 +694,34 @@ module Pir_selections_targets = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_targets_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_targets" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -686,6 +749,7 @@ module Pir_selections_technologies = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -694,26 +758,34 @@ module Pir_selections_technologies = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_selections_technologies_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_selections_technologies" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -905,6 +977,7 @@ module Pir_definition_Managed_question = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -913,27 +986,35 @@ module Pir_definition_Managed_question = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace"
-        Pir_definition_Managed_question_Replace.jsont ~dec:(fun x -> Replace x)
+        Pir_definition_Managed_question_Replace.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_definition_Managed_question" (fun mode ->
         { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -959,6 +1040,7 @@ module Pir_definition_Managed_title = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "inherit"; "replace" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -967,26 +1049,34 @@ module Pir_definition_Managed_title = struct
       Jsont.Object.Case.map "inherit"
         (Jsont.Object.map ~kind:"inherit" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Inherit)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Inherit)
     in
     let case_Replace =
       Jsont.Object.Case.map "replace" Pir_definition_Managed_title_Replace.jsont
-        ~dec:(fun x -> Replace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_definition_Managed_title" (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Inherit -> Jsont.Object.Case.value case_Inherit ()
            | Replace x -> Jsont.Object.Case.value case_Replace x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
@@ -1062,16 +1152,20 @@ module Pir_definition = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "managed"; "custom" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Managed =
       Jsont.Object.Case.map "managed" Pir_definition_Managed.jsont
-        ~dec:(fun x -> Managed x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Managed x)
     in
     let case_Custom =
       Jsont.Object.Case.map "custom" Pir_definition_Custom.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Custom x)
     in
     let case_other =
@@ -1079,7 +1173,7 @@ module Pir_definition = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_definition"
       (fun schema_version selections mode ->
@@ -1090,12 +1184,16 @@ module Pir_definition = struct
     |> Jsont.Object.mem "selections" (Jsont.option Pir_selections.jsont)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.selections)
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Managed x -> Jsont.Object.Case.value case_Managed x
            | Custom x -> Jsont.Object.Case.value case_Custom x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Managed; make case_Custom; make case_other ]
     |> Jsont.Object.finish

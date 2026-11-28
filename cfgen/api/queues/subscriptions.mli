@@ -13,8 +13,8 @@ module Event_destination : sig
   type case =
     | Queues_queue
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     queue_id : string;  (** ID of the target queue *)
@@ -74,8 +74,8 @@ module Event_source : sig
     | Workers_script of Event_source_workers_script.t
     | Workflows_workflow of Event_source_workflows_workflow.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 

@@ -267,6 +267,7 @@ module Create_result_elements_item = struct
   type t = { id : string; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [ "start"; "conditional"; "percentage"; "rate"; "model"; "end" ]
     in
@@ -275,42 +276,54 @@ module Create_result_elements_item = struct
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Start =
       Jsont.Object.Case.map "start" Create_result_elements_item_Start.jsont
-        ~dec:(fun x -> Start x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Start x)
     in
     let case_Conditional =
       Jsont.Object.Case.map "conditional"
         Create_result_elements_item_Conditional.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Conditional x)
     in
     let case_Percentage =
       Jsont.Object.Case.map "percentage"
         Create_result_elements_item_Percentage.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Percentage x)
     in
     let case_Rate =
       Jsont.Object.Case.map "rate" Create_result_elements_item_Rate.jsont
-        ~dec:(fun x -> Rate x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Rate x)
     in
     let case_Model =
       Jsont.Object.Case.map "model" Create_result_elements_item_Model.jsont
-        ~dec:(fun x -> Model x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Model x)
     in
     let case_End =
       Jsont.Object.Case.map "end" Create_result_elements_item_End.jsont
-        ~dec:(fun x -> End x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          End x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Create_result_elements_item" (fun id type_ ->
         { id; type_ })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Start x -> Jsont.Object.Case.value case_Start x
@@ -319,7 +332,9 @@ module Create_result_elements_item = struct
            | Rate x -> Jsont.Object.Case.value case_Rate x
            | Model x -> Jsont.Object.Case.value case_Model x
            | End x -> Jsont.Object.Case.value case_End x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Start;

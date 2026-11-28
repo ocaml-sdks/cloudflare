@@ -146,8 +146,8 @@ module Validator : sig
     | Proximity_words of Validator_Proximity_words.t
     | Worker of Validator_Worker.t
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated. Holds
-            the object's other members; the [kind] value itself is not kept. *)
+        (** A [kind] that was not known when these bindings were generated: the
+            object's members other than the common ones, [kind] included. *)
 
   type t = {
     created_at : string;

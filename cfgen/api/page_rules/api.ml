@@ -886,6 +886,7 @@ module Actions_item = struct
   type t = { id : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"id" in
     let known =
       [
         "always_use_https";
@@ -931,157 +932,216 @@ module Actions_item = struct
       Jsont.Object.Case.map "always_use_https"
         (Jsont.Object.map ~kind:"always_use_https" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Always_use_https)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Always_use_https)
     in
     let case_Automatic_https_rewrites =
       Jsont.Object.Case.map "automatic_https_rewrites"
         Automatic_https_rewrites.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Browser_cache_ttl =
       Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl.jsont
-        ~dec:(fun x -> Browser_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Browser_cache_ttl x)
     in
     let case_Browser_check =
       Jsont.Object.Case.map "browser_check" Browser_check.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Browser_check x)
     in
     let case_Bypass_cache_on_cookie =
       Jsont.Object.Case.map "bypass_cache_on_cookie"
-        Bypass_cache_on_cookie.jsont ~dec:(fun x -> Bypass_cache_on_cookie x)
+        Bypass_cache_on_cookie.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Bypass_cache_on_cookie x)
     in
     let case_Cache_by_device_type =
       Jsont.Object.Case.map "cache_by_device_type" Cache_by_device_type.jsont
-        ~dec:(fun x -> Cache_by_device_type x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cache_by_device_type x)
     in
     let case_Cache_deception_armor =
       Jsont.Object.Case.map "cache_deception_armor" Cache_deception_armor.jsont
-        ~dec:(fun x -> Cache_deception_armor x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cache_deception_armor x)
     in
     let case_Cache_key_fields =
       Jsont.Object.Case.map "cache_key_fields" Cache_key_fields.jsont
-        ~dec:(fun x -> Cache_key_fields x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cache_key_fields x)
     in
     let case_Cache_level =
       Jsont.Object.Case.map "cache_level" Cache_level.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Cache_level x)
     in
     let case_Cache_on_cookie =
       Jsont.Object.Case.map "cache_on_cookie" Cache_on_cookie.jsont
-        ~dec:(fun x -> Cache_on_cookie x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cache_on_cookie x)
     in
     let case_Cache_ttl_by_status =
       Jsont.Object.Case.map "cache_ttl_by_status" Cache_ttl_by_status.jsont
-        ~dec:(fun x -> Cache_ttl_by_status x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cache_ttl_by_status x)
     in
     let case_Disable_apps =
       Jsont.Object.Case.map "disable_apps"
         (Jsont.Object.map ~kind:"disable_apps" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disable_apps)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Disable_apps)
     in
     let case_Disable_performance =
       Jsont.Object.Case.map "disable_performance"
         (Jsont.Object.map ~kind:"disable_performance" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disable_performance)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Disable_performance)
     in
     let case_Disable_security =
       Jsont.Object.Case.map "disable_security"
         (Jsont.Object.map ~kind:"disable_security" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disable_security)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Disable_security)
     in
     let case_Disable_zaraz =
       Jsont.Object.Case.map "disable_zaraz"
         (Jsont.Object.map ~kind:"disable_zaraz" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Disable_zaraz)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Disable_zaraz)
     in
     let case_Edge_cache_ttl =
       Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
       Jsont.Object.Case.map "email_obfuscation" Email_obfuscation.jsont
-        ~dec:(fun x -> Email_obfuscation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Email_obfuscation x)
     in
     let case_Explicit_cache_control =
       Jsont.Object.Case.map "explicit_cache_control"
-        Explicit_cache_control.jsont ~dec:(fun x -> Explicit_cache_control x)
+        Explicit_cache_control.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Explicit_cache_control x)
     in
     let case_Forwarding_url =
       Jsont.Object.Case.map "forwarding_url" Forwarding_url.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Forwarding_url x)
     in
     let case_Host_header_override =
       Jsont.Object.Case.map "host_header_override" Host_header_override.jsont
-        ~dec:(fun x -> Host_header_override x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Host_header_override x)
     in
     let case_Ip_geolocation =
       Jsont.Object.Case.map "ip_geolocation" Ip_geolocation.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Ip_geolocation x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage.jsont ~dec:(fun x -> Mirage x)
+      Jsont.Object.Case.map "mirage" Mirage.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Mirage x)
     in
     let case_Opportunistic_encryption =
       Jsont.Object.Case.map "opportunistic_encryption"
         Opportunistic_encryption.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Origin_error_page_pass_thru =
       Jsont.Object.Case.map "origin_error_page_pass_thru"
         Origin_error_page_pass_thru.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish.jsont ~dec:(fun x -> Polish x)
+      Jsont.Object.Case.map "polish" Polish.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Polish x)
     in
     let case_Resolve_override =
       Jsont.Object.Case.map "resolve_override" Resolve_override.jsont
-        ~dec:(fun x -> Resolve_override x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Resolve_override x)
     in
     let case_Respect_strong_etag =
       Jsont.Object.Case.map "respect_strong_etag" Respect_strong_etag.jsont
-        ~dec:(fun x -> Respect_strong_etag x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Respect_strong_etag x)
     in
     let case_Response_buffering =
       Jsont.Object.Case.map "response_buffering" Response_buffering.jsont
-        ~dec:(fun x -> Response_buffering x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Response_buffering x)
     in
     let case_Rocket_loader =
       Jsont.Object.Case.map "rocket_loader" Rocket_loader.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Rocket_loader x)
     in
     let case_Security_level =
       Jsont.Object.Case.map "security_level" Security_level.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Security_level x)
     in
     let case_Sort_query_string_for_cache =
       Jsont.Object.Case.map "sort_query_string_for_cache"
         Sort_query_string_for_cache.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl.jsont ~dec:(fun x -> Ssl x)
+      Jsont.Object.Case.map "ssl" Ssl.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl x)
     in
     let case_True_client_ip_header =
       Jsont.Object.Case.map "true_client_ip_header" True_client_ip_header.jsont
-        ~dec:(fun x -> True_client_ip_header x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf.jsont ~dec:(fun x -> Waf x)
+      Jsont.Object.Case.map "waf" Waf.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Waf x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Actions_item" (fun id -> { id })
-    |> Jsont.Object.case_mem "id" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "id"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
            | Always_use_https ->
@@ -1138,7 +1198,9 @@ module Actions_item = struct
            | True_client_ip_header x ->
                Jsont.Object.Case.value case_True_client_ip_header x
            | Waf x -> Jsont.Object.Case.value case_Waf x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Always_use_https;
@@ -1245,6 +1307,7 @@ module Target = struct
   type t = { constraint_ : Target_constraint.t; target : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"target" in
     let known = [ "url" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -1253,24 +1316,30 @@ module Target = struct
       Jsont.Object.Case.map "url"
         (Jsont.Object.map ~kind:"url" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Url)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Url)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Target" (fun constraint_ target ->
         { constraint_; target })
     |> Jsont.Object.mem "constraint" Target_constraint.jsont
          ~enc:(fun (r : t) -> r.constraint_)
-    |> Jsont.Object.case_mem "target" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "target"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.target)
          ~enc_case:(function
            | Url -> Jsont.Object.Case.value case_Url ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Url; make case_other ]
     |> Jsont.Object.finish
 end

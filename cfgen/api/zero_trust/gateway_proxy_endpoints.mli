@@ -25,8 +25,8 @@ module Proxy_endpoints : sig
     | Ip of Proxy_endpoint_ip.t
     | Identity
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated. Holds
-            the object's other members; the [kind] value itself is not kept. *)
+        (** A [kind] that was not known when these bindings were generated: the
+            object's members other than the common ones, [kind] included. *)
 
   type t = {
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -88,8 +88,8 @@ module Create_body : sig
     | Ip
     | Identity
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated. Holds
-            the object's other members; the [kind] value itself is not kept. *)
+        (** A [kind] that was not known when these bindings were generated: the
+            object's members other than the common ones, [kind] included. *)
 
   type t = {
     name : string;

@@ -136,49 +136,62 @@ module Ppu_publisher_price_action_request = struct
   type t = { action : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
     let known = [ "propose"; "withdraw"; "accept_default"; "resume" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Propose =
       Jsont.Object.Case.map "propose" Ppu_publisher_price_propose_request.jsont
-        ~dec:(fun x -> Propose x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Propose x)
     in
     let case_Withdraw =
       Jsont.Object.Case.map "withdraw"
         (Jsont.Object.map ~kind:"withdraw" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Withdraw)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Withdraw)
     in
     let case_Accept_default =
       Jsont.Object.Case.map "accept_default"
         (Jsont.Object.map ~kind:"accept_default" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Accept_default)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Accept_default)
     in
     let case_Resume =
       Jsont.Object.Case.map "resume"
         (Jsont.Object.map ~kind:"resume" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Resume)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Resume)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Ppu_publisher_price_action_request" (fun action ->
         { action })
-    |> Jsont.Object.case_mem "action" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "action"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.action)
          ~enc_case:(function
            | Propose x -> Jsont.Object.Case.value case_Propose x
            | Withdraw -> Jsont.Object.Case.value case_Withdraw ()
            | Accept_default -> Jsont.Object.Case.value case_Accept_default ()
            | Resume -> Jsont.Object.Case.value case_Resume ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Propose;

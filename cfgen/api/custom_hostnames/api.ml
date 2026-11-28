@@ -328,6 +328,7 @@ module Ssl = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "dv" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -336,14 +337,16 @@ module Ssl = struct
       Jsont.Object.Case.map "dv"
         (Jsont.Object.map ~kind:"dv" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Dv)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Dv)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Ssl"
       (fun
@@ -441,11 +444,15 @@ module Ssl = struct
          ~enc:(fun (r : t) -> r.validation_records)
     |> Jsont.Object.mem "wildcard" (Jsont.option Jsont.bool) ~dec_absent:None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.wildcard)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Dv -> Jsont.Object.Case.value case_Dv ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Dv; make case_other ]
     |> Jsont.Object.finish
 end
@@ -455,6 +462,7 @@ module Ownership_verification = struct
   type t = { name : string option; value : string option; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "txt" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -463,14 +471,16 @@ module Ownership_verification = struct
       Jsont.Object.Case.map "txt"
         (Jsont.Object.map ~kind:"txt" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Txt)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Txt)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Ownership_verification" (fun name value type_ ->
         { name; value; type_ })
@@ -480,11 +490,15 @@ module Ownership_verification = struct
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.value)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Txt -> Jsont.Object.Case.value case_Txt ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Txt; make case_other ]
     |> Jsont.Object.finish
 end
@@ -910,6 +924,7 @@ module Sslpost = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "dv" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -918,14 +933,16 @@ module Sslpost = struct
       Jsont.Object.Case.map "dv"
         (Jsont.Object.map ~kind:"dv" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Dv)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Dv)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Sslpost"
       (fun
@@ -985,11 +1002,15 @@ module Sslpost = struct
            r.settings)
     |> Jsont.Object.mem "wildcard" (Jsont.option Jsont.bool) ~dec_absent:None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.wildcard)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Dv -> Jsont.Object.Case.value case_Dv ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Dv; make case_other ]
     |> Jsont.Object.finish
 end

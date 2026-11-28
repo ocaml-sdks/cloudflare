@@ -84,8 +84,8 @@ module Get_result_flows_item_Custom_trigger : sig
     | Extension of Get_result_flows_item_Custom_trigger_Extension.t
     | Query_param of Get_result_flows_item_Custom_trigger_Query_param.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 
@@ -112,8 +112,8 @@ module Get_result_flows_item : sig
     | Provider of Get_result_flows_item_Provider.t
     | Custom of Get_result_flows_item_Custom.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     enabled : bool;

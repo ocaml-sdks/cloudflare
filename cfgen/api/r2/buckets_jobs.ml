@@ -206,17 +206,21 @@ module R2_bucket_job = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"jobType" in
     let known = [ "prefixDelete"; "storageClassMigration" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Prefix_delete =
       Jsont.Object.Case.map "prefixDelete" Prefix_delete_job.jsont
-        ~dec:(fun x -> Prefix_delete x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Prefix_delete x)
     in
     let case_Storage_class_migration =
       Jsont.Object.Case.map "storageClassMigration"
         Storage_class_migration_job.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Storage_class_migration x)
     in
     let case_other =
@@ -224,7 +228,7 @@ module R2_bucket_job = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"R2_bucket_job"
       (fun end_time id start_time status job_type ->
@@ -238,13 +242,17 @@ module R2_bucket_job = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "status" R2_bucket_job_status.jsont ~enc:(fun (r : t) ->
         r.status)
-    |> Jsont.Object.case_mem "jobType" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "jobType"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.job_type)
          ~enc_case:(function
            | Prefix_delete x -> Jsont.Object.Case.value case_Prefix_delete x
            | Storage_class_migration x ->
                Jsont.Object.Case.value case_Storage_class_migration x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Prefix_delete;
@@ -382,17 +390,21 @@ module Create_body = struct
   type t = { job_type : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"jobType" in
     let known = [ "prefixDelete"; "storageClassMigration" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Prefix_delete =
       Jsont.Object.Case.map "prefixDelete"
-        Create_prefix_delete_job_request.jsont ~dec:(fun x -> Prefix_delete x)
+        Create_prefix_delete_job_request.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Prefix_delete x)
     in
     let case_Storage_class_migration =
       Jsont.Object.Case.map "storageClassMigration"
         Create_storage_class_migration_job_request.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Storage_class_migration x)
     in
     let case_other =
@@ -400,16 +412,20 @@ module Create_body = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Create_body" (fun job_type -> { job_type })
-    |> Jsont.Object.case_mem "jobType" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "jobType"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.job_type)
          ~enc_case:(function
            | Prefix_delete x -> Jsont.Object.Case.value case_Prefix_delete x
            | Storage_class_migration x ->
                Jsont.Object.Case.value case_Storage_class_migration x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Prefix_delete;

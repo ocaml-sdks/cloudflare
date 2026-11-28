@@ -50,8 +50,8 @@ module Job_response_source : sig
     | Gcs
     | R2 of Job_response_source_R2.t
     | Other of Jsont.json
-        (** A [vendor] that was not known when these bindings were generated. Holds
-            the object's other members; the [vendor] value itself is not kept. *)
+        (** A [vendor] that was not known when these bindings were generated: the
+            object's members other than the common ones, [vendor] included. *)
 
   type t = {
     bucket : string option;
@@ -167,8 +167,8 @@ module Source_job_schema : sig
     | Gcs of Gcs_source_schema.t
     | R2 of R2_source_schema.t
     | Other of Jsont.json
-        (** A [vendor] that was not known when these bindings were generated. Holds
-            the object's other members; the [vendor] value itself is not kept. *)
+        (** A [vendor] that was not known when these bindings were generated: the
+            object's members other than the common ones, [vendor] included. *)
 
   type t = {
     bucket : string;

@@ -131,6 +131,33 @@ module Untagged : sig
   val encode : 'b Jsont.t -> 'b -> Jsont.json
 end
 
+(** {1 Tagged unions}
+
+    Used by generated code so that an object whose tag is unknown keeps its
+    tag: [Other j] holds the whole object, tag member included, and encodes
+    back to it. jsont does not pass the tag to the case decoders, so the tag
+    codec records it on a stack (nested unions push and pop in LIFO order). *)
+
+module Tagged : sig
+  type t
+
+  val create : name:string -> t
+  (** For a union whose tag member is [name]. *)
+
+  val tag_jsont : t -> string Jsont.t
+  (** The codec of the tag member. *)
+
+  val known : t -> unit
+  (** In the decoder of a known case. *)
+
+  val other : t -> Jsont.json -> Jsont.json
+  (** In the decoder of the [Other] case: the members with the tag added back. *)
+
+  val encode_other : t -> Jsont.json -> Jsont.json
+  (** In the encoder of [Other j]: [j] without its tag member, which is
+      encoded by {!tag_jsont}. *)
+end
+
 (** {1 Lenient decoding} *)
 
 val lenient : 'a -> 'a Jsont.t -> 'a Jsont.t

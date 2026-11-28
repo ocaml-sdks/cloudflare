@@ -1111,35 +1111,44 @@ module Issue_occurrence_trail_item = struct
   type t = { timestamp : float; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "log"; "span" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Log =
       Jsont.Object.Case.map "log" Issue_occurrence_trail_item_Log.jsont
-        ~dec:(fun x -> Log x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Log x)
     in
     let case_Span =
       Jsont.Object.Case.map "span" Issue_occurrence_trail_item_Span.jsont
-        ~dec:(fun x -> Span x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Span x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Issue_occurrence_trail_item" (fun timestamp type_ ->
         { timestamp; type_ })
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Log x -> Jsont.Object.Case.value case_Log x
            | Span x -> Jsont.Object.Case.value case_Span x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Log; make case_Span; make case_other ]
     |> Jsont.Object.finish
 end

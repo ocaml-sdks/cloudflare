@@ -269,6 +269,7 @@ module Upload_result_warnings_item = struct
   type t = { field : string; code : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"code" in
     let known =
       [
         "custom_metadata_value_not_indexed";
@@ -281,26 +282,32 @@ module Upload_result_warnings_item = struct
     let case_Custom_metadata_value_not_indexed =
       Jsont.Object.Case.map "custom_metadata_value_not_indexed"
         Upload_result_warnings_item_Custom_metadata_value_not_indexed.jsont
-        ~dec:(fun x -> Custom_metadata_value_not_indexed x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Custom_metadata_value_not_indexed x)
     in
     let case_Custom_metadata_field_not_filterable =
       Jsont.Object.Case.map "custom_metadata_field_not_filterable"
         (Jsont.Object.map ~kind:"custom_metadata_field_not_filterable" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Custom_metadata_field_not_filterable)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Custom_metadata_field_not_filterable)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Upload_result_warnings_item" (fun field code ->
         { field; code })
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.case_mem "code" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "code"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.code)
          ~enc_case:(function
            | Custom_metadata_value_not_indexed x ->
@@ -308,7 +315,9 @@ module Upload_result_warnings_item = struct
            | Custom_metadata_field_not_filterable ->
                Jsont.Object.Case.value case_Custom_metadata_field_not_filterable
                  ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Custom_metadata_value_not_indexed;

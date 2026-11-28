@@ -442,6 +442,7 @@ struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "unknown"; "object" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -450,29 +451,37 @@ struct
       Jsont.Object.Case.map "unknown"
         (Jsont.Object.map ~kind:"unknown" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Unknown)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Unknown)
     in
     let case_Object =
       Jsont.Object.Case.map "object"
         Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object
-        .jsont ~dec:(fun x -> Object x)
+        .jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Object x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map
       ~kind:"Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload"
       (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Unknown -> Jsont.Object.Case.value case_Unknown ()
            | Object x -> Jsont.Object.Case.value case_Object x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Unknown; make case_Object; make case_other ]
     |> Jsont.Object.finish
@@ -924,6 +933,7 @@ module Graph_result_graph_workflow_nodes_item = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "step_sleep";
@@ -950,78 +960,100 @@ module Graph_result_graph_workflow_nodes_item = struct
     let case_Step_sleep =
       Jsont.Object.Case.map "step_sleep"
         Graph_result_graph_workflow_nodes_item_Step_sleep.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Step_sleep x)
     in
     let case_Step_do =
       Jsont.Object.Case.map "step_do"
         Graph_result_graph_workflow_nodes_item_Step_do.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Step_do x)
     in
     let case_Step_wait_for_event =
       Jsont.Object.Case.map "step_wait_for_event"
         Graph_result_graph_workflow_nodes_item_Step_wait_for_event.jsont
-        ~dec:(fun x -> Step_wait_for_event x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Step_wait_for_event x)
     in
     let case_Step_sleep_until =
       Jsont.Object.Case.map "step_sleep_until"
         Graph_result_graph_workflow_nodes_item_Step_sleep_until.jsont
-        ~dec:(fun x -> Step_sleep_until x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Step_sleep_until x)
     in
     let case_Step_runner =
       Jsont.Object.Case.map "step_runner"
         Graph_result_graph_workflow_nodes_item_Step_runner.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Step_runner x)
     in
     let case_Step_dynamic =
       Jsont.Object.Case.map "step_dynamic"
         Graph_result_graph_workflow_nodes_item_Step_dynamic.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Step_dynamic x)
     in
     let case_Loop =
       Jsont.Object.Case.map "loop"
-        Graph_result_graph_workflow_nodes_item_Loop.jsont ~dec:(fun x -> Loop x)
+        Graph_result_graph_workflow_nodes_item_Loop.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Loop x)
     in
     let case_Parallel =
       Jsont.Object.Case.map "parallel"
         Graph_result_graph_workflow_nodes_item_Parallel.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Parallel x)
     in
     let case_Try =
       Jsont.Object.Case.map "try"
-        Graph_result_graph_workflow_nodes_item_Try.jsont ~dec:(fun x -> Try x)
+        Graph_result_graph_workflow_nodes_item_Try.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Try x)
     in
     let case_Block =
       Jsont.Object.Case.map "block"
         Graph_result_graph_workflow_nodes_item_Block.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Block x)
     in
     let case_If =
       Jsont.Object.Case.map "if" Graph_result_graph_workflow_nodes_item_If.jsont
-        ~dec:(fun x -> If x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          If x)
     in
     let case_Switch =
       Jsont.Object.Case.map "switch"
         Graph_result_graph_workflow_nodes_item_Switch.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Switch x)
     in
     let case_Start =
       Jsont.Object.Case.map "start"
         Graph_result_graph_workflow_nodes_item_Start.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Start x)
     in
     let case_Function_call =
       Jsont.Object.Case.map "function_call"
         Graph_result_graph_workflow_nodes_item_Function_call.jsont
-        ~dec:(fun x -> Function_call x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Function_call x)
     in
     let case_Function_def =
       Jsont.Object.Case.map "function_def"
         Graph_result_graph_workflow_nodes_item_Function_def.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Function_def x)
     in
     let case_Break =
       Jsont.Object.Case.map "break"
         Graph_result_graph_workflow_nodes_item_Break.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Break x)
     in
     let case_other =
@@ -1029,11 +1061,13 @@ module Graph_result_graph_workflow_nodes_item = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Graph_result_graph_workflow_nodes_item"
       (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Step_sleep x -> Jsont.Object.Case.value case_Step_sleep x
@@ -1054,7 +1088,9 @@ module Graph_result_graph_workflow_nodes_item = struct
            | Function_call x -> Jsont.Object.Case.value case_Function_call x
            | Function_def x -> Jsont.Object.Case.value case_Function_def x
            | Break x -> Jsont.Object.Case.value case_Break x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Step_sleep;

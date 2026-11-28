@@ -98,8 +98,8 @@ module Secret : sig
     | Secret_text of Binding_kind_secret_text.t
     | Secret_key of Binding_kind_secret_key.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     name : string;

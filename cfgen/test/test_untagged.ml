@@ -66,3 +66,69 @@ let () =
   List.iter
     (fun s -> Printf.printf "  %-26s -> %-6s round trip %s\n" s (decode ab_jsont ab_name s) (show ab_jsont s))
     [ {|{"a": 1}|}; {|{"a": 1, "b": 2}|}; {|{"a": 1, "c": 3}|}; {|{"c": 3, "a": 1, "b": 2}|}; {|{"x": 1}|}; {|"str"|} ]
+
+(* Nested tagged unions, written the way the generator writes them: the tag
+   stack must give each Other its own tag. Outer: tag "kind", case "box"
+   holds an inner union (tag "type", case "leaf"). *)
+type inner_case = Leaf of int | Inner_other of Jsont.json
+type inner = { itype : inner_case }
+type outer_case = Box of inner | Outer_other of Jsont.json
+type outer = { kind : outer_case }
+
+let inner_jsont =
+  let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+  let norm s = if s = "leaf" then s else "" in
+  let leaf =
+    Jsont.Object.Case.map "leaf"
+      (Jsont.Object.map Fun.id |> Jsont.Object.mem "v" Jsont.int ~enc:Fun.id |> Jsont.Object.finish)
+      ~dec:(fun v -> Cloudflare_runtime.Tagged.known tagged; Leaf v)
+  in
+  let other =
+    Jsont.Object.Case.map ""
+      (Jsont.Object.map Fun.id |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Fun.id |> Jsont.Object.finish)
+      ~dec:(fun j -> Inner_other (Cloudflare_runtime.Tagged.other tagged j))
+  in
+  Jsont.Object.map (fun itype -> { itype })
+  |> Jsont.Object.case_mem "type" (Cloudflare_runtime.Tagged.tag_jsont tagged)
+       ~tag_compare:(fun a b -> compare (norm a) (norm b)) ~enc:(fun r -> r.itype)
+       ~enc_case:(function
+         | Leaf v -> Jsont.Object.Case.value leaf v
+         | Inner_other j -> Jsont.Object.Case.value other (Cloudflare_runtime.Tagged.encode_other tagged j))
+       Jsont.Object.Case.[ make leaf; make other ]
+  |> Jsont.Object.finish
+
+let outer_jsont =
+  let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
+  let norm s = if s = "box" then s else "" in
+  let box =
+    Jsont.Object.Case.map "box"
+      (Jsont.Object.map Fun.id |> Jsont.Object.mem "inner" inner_jsont ~enc:Fun.id |> Jsont.Object.finish)
+      ~dec:(fun i -> Cloudflare_runtime.Tagged.known tagged; Box i)
+  in
+  let other =
+    Jsont.Object.Case.map ""
+      (Jsont.Object.map Fun.id |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Fun.id |> Jsont.Object.finish)
+      ~dec:(fun j -> Outer_other (Cloudflare_runtime.Tagged.other tagged j))
+  in
+  Jsont.Object.map (fun kind -> { kind })
+  |> Jsont.Object.case_mem "kind" (Cloudflare_runtime.Tagged.tag_jsont tagged)
+       ~tag_compare:(fun a b -> compare (norm a) (norm b)) ~enc:(fun r -> r.kind)
+       ~enc_case:(function
+         | Box i -> Jsont.Object.Case.value box i
+         | Outer_other j -> Jsont.Object.Case.value other (Cloudflare_runtime.Tagged.encode_other tagged j))
+       Jsont.Object.Case.[ make box; make other ]
+  |> Jsont.Object.finish
+
+let () =
+  print_endline "== nested tagged unions: decode, encode back";
+  List.iter
+    (fun s -> Printf.printf "  %-58s -> %s\n" s (show outer_jsont s))
+    [ {|{"kind":"box","inner":{"type":"leaf","v":1}}|};
+      {|{"kind":"box","inner":{"type":"twig","w":2}}|};
+      {|{"inner":{"w":2,"type":"twig"},"kind":"box"}|};
+      {|{"kind":"crate","inner":{"type":"twig","w":2}}|} ]
+
+let () =
+  print_endline "== list of nested unions";
+  let l = Jsont.list outer_jsont in
+  print_endline ("  " ^ show l {|[{"kind":"crate","x":1},{"kind":"box","inner":{"type":"twig"}},{"kind":"bag"}]|})

@@ -612,24 +612,28 @@ module Containers_application_response = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"scheduling_policy" in
     let known = [ "default"; "durable_object" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Default =
       Jsont.Object.Case.map "default" Scheduled_application.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Default x)
     in
     let case_Durable_object =
       Jsont.Object.Case.map "durable_object" Durable_object_application.jsont
-        ~dec:(fun x -> Durable_object x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Durable_object x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Containers_application_response"
       (fun account_id created_at id name updated_at scheduling_policy ->
@@ -647,12 +651,16 @@ module Containers_application_response = struct
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.case_mem "scheduling_policy" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "scheduling_policy"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.scheduling_policy)
          ~enc_case:(function
            | Default x -> Jsont.Object.Case.value case_Default x
            | Durable_object x -> Jsont.Object.Case.value case_Durable_object x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Default; make case_Durable_object; make case_other ]
     |> Jsont.Object.finish
@@ -804,6 +812,7 @@ module Containers_create_application_request = struct
   type t = { name : string; scheduling_policy : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"scheduling_policy" in
     let known = [ "default"; "durable_object" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -811,30 +820,37 @@ module Containers_create_application_request = struct
     let case_Default =
       Jsont.Object.Case.map "default"
         Containers_create_scheduled_application_request.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Default x)
     in
     let case_Durable_object =
       Jsont.Object.Case.map "durable_object"
         Containers_create_durable_object_application_request.jsont
-        ~dec:(fun x -> Durable_object x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Durable_object x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Containers_create_application_request"
       (fun name scheduling_policy -> { name; scheduling_policy })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.case_mem "scheduling_policy" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "scheduling_policy"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.scheduling_policy)
          ~enc_case:(function
            | Default x -> Jsont.Object.Case.value case_Default x
            | Durable_object x -> Jsont.Object.Case.value case_Durable_object x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Default; make case_Durable_object; make case_other ]
     |> Jsont.Object.finish

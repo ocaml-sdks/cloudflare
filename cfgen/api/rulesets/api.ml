@@ -3108,6 +3108,7 @@ module Request_rule = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
     let known =
       [
         "block";
@@ -3137,84 +3138,118 @@ module Request_rule = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Block =
-      Jsont.Object.Case.map "block" Block_rule.jsont ~dec:(fun x -> Block x)
+      Jsont.Object.Case.map "block" Block_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Block x)
     in
     let case_Challenge =
       Jsont.Object.Case.map "challenge" Challenge_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Challenge x)
     in
     let case_Compress_response =
       Jsont.Object.Case.map "compress_response" Compress_response_rule.jsont
-        ~dec:(fun x -> Compress_response x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Compress_response x)
     in
     let case_Ddos_dynamic =
       Jsont.Object.Case.map "ddos_dynamic" D_do_s_dynamic_rule.jsont
-        ~dec:(fun x -> Ddos_dynamic x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ddos_dynamic x)
     in
     let case_Execute =
       Jsont.Object.Case.map "execute" Execute_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Execute x)
     in
     let case_Force_connection_close =
       Jsont.Object.Case.map "force_connection_close"
         Force_connection_close_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Force_connection_close x)
     in
     let case_Js_challenge =
       Jsont.Object.Case.map "js_challenge" Js_challenge_rule.jsont
-        ~dec:(fun x -> Js_challenge x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Js_challenge x)
     in
     let case_Log =
-      Jsont.Object.Case.map "log" Log_rule.jsont ~dec:(fun x -> Log x)
+      Jsont.Object.Case.map "log" Log_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Log x)
     in
     let case_Log_custom_field =
       Jsont.Object.Case.map "log_custom_field" Log_custom_field_rule.jsont
-        ~dec:(fun x -> Log_custom_field x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Log_custom_field x)
     in
     let case_Managed_challenge =
       Jsont.Object.Case.map "managed_challenge" Managed_challenge_rule.jsont
-        ~dec:(fun x -> Managed_challenge x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Managed_challenge x)
     in
     let case_Redirect =
       Jsont.Object.Case.map "redirect" Redirect_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Redirect x)
     in
     let case_Rewrite =
       Jsont.Object.Case.map "rewrite" Rewrite_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Rewrite x)
     in
     let case_Route =
-      Jsont.Object.Case.map "route" Route_rule.jsont ~dec:(fun x -> Route x)
+      Jsont.Object.Case.map "route" Route_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Route x)
     in
     let case_Score =
-      Jsont.Object.Case.map "score" Score_rule.jsont ~dec:(fun x -> Score x)
+      Jsont.Object.Case.map "score" Score_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Score x)
     in
     let case_Serve_error =
       Jsont.Object.Case.map "serve_error" Serve_error_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Serve_error x)
     in
     let case_Set_cache_control =
       Jsont.Object.Case.map "set_cache_control" Set_cache_control_rule.jsont
-        ~dec:(fun x -> Set_cache_control x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Set_cache_control x)
     in
     let case_Set_cache_settings =
       Jsont.Object.Case.map "set_cache_settings" Set_cache_settings_rule.jsont
-        ~dec:(fun x -> Set_cache_settings x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Set_cache_settings x)
     in
     let case_Set_cache_tags =
       Jsont.Object.Case.map "set_cache_tags" Set_cache_tags_rule.jsont
-        ~dec:(fun x -> Set_cache_tags x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Set_cache_tags x)
     in
     let case_Set_config =
       Jsont.Object.Case.map "set_config" Set_config_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Set_config x)
     in
     let case_Skip =
-      Jsont.Object.Case.map "skip" Skip_rule.jsont ~dec:(fun x -> Skip x)
+      Jsont.Object.Case.map "skip" Skip_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Skip x)
     in
     let case_Transform_response_html =
       Jsont.Object.Case.map "transform_response_html"
         Transform_response_html_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Transform_response_html x)
     in
     let case_other =
@@ -3222,7 +3257,7 @@ module Request_rule = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Request_rule"
       (fun
@@ -3282,7 +3317,9 @@ module Request_rule = struct
            r.ref)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.case_mem "action" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "action"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.action)
          ~enc_case:(function
            | Block x -> Jsont.Object.Case.value case_Block x
@@ -3313,7 +3350,9 @@ module Request_rule = struct
            | Skip x -> Jsont.Object.Case.value case_Skip x
            | Transform_response_html x ->
                Jsont.Object.Case.value case_Transform_response_html x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Block;
@@ -3419,6 +3458,7 @@ module Response_rule = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
     let known =
       [
         "block";
@@ -3448,84 +3488,118 @@ module Response_rule = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Block =
-      Jsont.Object.Case.map "block" Block_rule.jsont ~dec:(fun x -> Block x)
+      Jsont.Object.Case.map "block" Block_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Block x)
     in
     let case_Challenge =
       Jsont.Object.Case.map "challenge" Challenge_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Challenge x)
     in
     let case_Compress_response =
       Jsont.Object.Case.map "compress_response" Compress_response_rule.jsont
-        ~dec:(fun x -> Compress_response x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Compress_response x)
     in
     let case_Ddos_dynamic =
       Jsont.Object.Case.map "ddos_dynamic" D_do_s_dynamic_rule.jsont
-        ~dec:(fun x -> Ddos_dynamic x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ddos_dynamic x)
     in
     let case_Execute =
       Jsont.Object.Case.map "execute" Execute_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Execute x)
     in
     let case_Force_connection_close =
       Jsont.Object.Case.map "force_connection_close"
         Force_connection_close_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Force_connection_close x)
     in
     let case_Js_challenge =
       Jsont.Object.Case.map "js_challenge" Js_challenge_rule.jsont
-        ~dec:(fun x -> Js_challenge x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Js_challenge x)
     in
     let case_Log =
-      Jsont.Object.Case.map "log" Log_rule.jsont ~dec:(fun x -> Log x)
+      Jsont.Object.Case.map "log" Log_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Log x)
     in
     let case_Log_custom_field =
       Jsont.Object.Case.map "log_custom_field" Log_custom_field_rule.jsont
-        ~dec:(fun x -> Log_custom_field x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Log_custom_field x)
     in
     let case_Managed_challenge =
       Jsont.Object.Case.map "managed_challenge" Managed_challenge_rule.jsont
-        ~dec:(fun x -> Managed_challenge x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Managed_challenge x)
     in
     let case_Redirect =
       Jsont.Object.Case.map "redirect" Redirect_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Redirect x)
     in
     let case_Rewrite =
       Jsont.Object.Case.map "rewrite" Rewrite_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Rewrite x)
     in
     let case_Route =
-      Jsont.Object.Case.map "route" Route_rule.jsont ~dec:(fun x -> Route x)
+      Jsont.Object.Case.map "route" Route_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Route x)
     in
     let case_Score =
-      Jsont.Object.Case.map "score" Score_rule.jsont ~dec:(fun x -> Score x)
+      Jsont.Object.Case.map "score" Score_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Score x)
     in
     let case_Serve_error =
       Jsont.Object.Case.map "serve_error" Serve_error_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Serve_error x)
     in
     let case_Set_cache_control =
       Jsont.Object.Case.map "set_cache_control" Set_cache_control_rule.jsont
-        ~dec:(fun x -> Set_cache_control x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Set_cache_control x)
     in
     let case_Set_cache_settings =
       Jsont.Object.Case.map "set_cache_settings" Set_cache_settings_rule.jsont
-        ~dec:(fun x -> Set_cache_settings x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Set_cache_settings x)
     in
     let case_Set_cache_tags =
       Jsont.Object.Case.map "set_cache_tags" Set_cache_tags_rule.jsont
-        ~dec:(fun x -> Set_cache_tags x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Set_cache_tags x)
     in
     let case_Set_config =
       Jsont.Object.Case.map "set_config" Set_config_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Set_config x)
     in
     let case_Skip =
-      Jsont.Object.Case.map "skip" Skip_rule.jsont ~dec:(fun x -> Skip x)
+      Jsont.Object.Case.map "skip" Skip_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Skip x)
     in
     let case_Transform_response_html =
       Jsont.Object.Case.map "transform_response_html"
         Transform_response_html_rule.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Transform_response_html x)
     in
     let case_other =
@@ -3533,7 +3607,7 @@ module Response_rule = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Response_rule"
       (fun
@@ -3590,7 +3664,9 @@ module Response_rule = struct
            r.ratelimit)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.case_mem "action" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "action"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.action)
          ~enc_case:(function
            | Block x -> Jsont.Object.Case.value case_Block x
@@ -3621,7 +3697,9 @@ module Response_rule = struct
            | Skip x -> Jsont.Object.Case.value case_Skip x
            | Transform_response_html x ->
                Jsont.Object.Case.value case_Transform_response_html x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Block;

@@ -2202,8 +2202,8 @@ module Create_body : sig
     | Skip of Skip_rule.t
     | Transform_response_html of Transform_response_html_rule.t
     | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated. Holds
-            the object's other members; the [action] value itself is not kept. *)
+        (** A [action] that was not known when these bindings were generated: the
+            object's members other than the common ones, [action] included. *)
 
   type t = {
     position : Create_body_position.t option;
@@ -2343,8 +2343,8 @@ module Response_rule : sig
     | Skip of Skip_rule.t
     | Transform_response_html of Transform_response_html_rule.t
     | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated. Holds
-            the object's other members; the [action] value itself is not kept. *)
+        (** A [action] that was not known when these bindings were generated: the
+            object's members other than the common ones, [action] included. *)
 
   type t = {
     enabled : bool;

@@ -569,35 +569,45 @@ module Import_body = struct
   type t = { action : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
     let known = [ "init"; "ingest"; "poll" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Init =
-      Jsont.Object.Case.map "init" Import_body_Init.jsont ~dec:(fun x -> Init x)
+      Jsont.Object.Case.map "init" Import_body_Init.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Init x)
     in
     let case_Ingest =
       Jsont.Object.Case.map "ingest" Import_body_Ingest.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Ingest x)
     in
     let case_Poll =
-      Jsont.Object.Case.map "poll" Import_body_Poll.jsont ~dec:(fun x -> Poll x)
+      Jsont.Object.Case.map "poll" Import_body_Poll.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Poll x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Import_body" (fun action -> { action })
-    |> Jsont.Object.case_mem "action" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "action"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.action)
          ~enc_case:(function
            | Init x -> Jsont.Object.Case.value case_Init x
            | Ingest x -> Jsont.Object.Case.value case_Ingest x
            | Poll x -> Jsont.Object.Case.value case_Poll x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Init; make case_Ingest; make case_Poll; make case_other ]
     |> Jsont.Object.finish

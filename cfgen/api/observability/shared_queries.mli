@@ -325,8 +325,8 @@ module Filter_node : sig
     | Group of Filter_node_Group.t
     | Filter of Filter_leaf.t
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated. Holds
-            the object's other members; the [kind] value itself is not kept. *)
+        (** A [kind] that was not known when these bindings were generated: the
+            object's members other than the common ones, [kind] included. *)
 
   type t = { kind : case  (** The member [kind] selects the case. *) }
 
@@ -354,8 +354,8 @@ module Create_body_parameters_filters_item : sig
     | Group of Create_body_parameters_filters_item_Group.t
     | Filter of Filter_leaf.t
     | Other of Jsont.json
-        (** A [kind] that was not known when these bindings were generated. Holds
-            the object's other members; the [kind] value itself is not kept. *)
+        (** A [kind] that was not known when these bindings were generated: the
+            object's members other than the common ones, [kind] included. *)
 
   type t = { kind : case  (** The member [kind] selects the case. *) }
 

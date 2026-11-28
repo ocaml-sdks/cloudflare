@@ -297,8 +297,8 @@ module Changelog_entry : sig
     | Delete
     | Update of Changelog_entry_Update.t
     | Other of Jsont.json
-        (** A [event] that was not known when these bindings were generated. Holds
-            the object's other members; the [event] value itself is not kept. *)
+        (** A [event] that was not known when these bindings were generated: the
+            object's members other than the common ones, [event] included. *)
 
   type t = {
     after : Flag.t;

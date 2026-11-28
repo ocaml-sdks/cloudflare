@@ -175,8 +175,8 @@ module Status_info : sig
     | Unhealthy of Status_info_Unhealthy.t
     | Healthy
     | Other of Jsont.json
-        (** A [state] that was not known when these bindings were generated. Holds
-            the object's other members; the [state] value itself is not kept. *)
+        (** A [state] that was not known when these bindings were generated: the
+            object's members other than the common ones, [state] included. *)
 
   type t = { state : case  (** The member [state] selects the case. *) }
 

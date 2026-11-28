@@ -475,8 +475,8 @@ module Containers_application_response : sig
     | Default of Scheduled_application.t
     | Durable_object of Durable_object_application.t
     | Other of Jsont.json
-        (** A [scheduling_policy] that was not known when these bindings were generated. Holds
-            the object's other members; the [scheduling_policy] value itself is not kept. *)
+        (** A [scheduling_policy] that was not known when these bindings were generated: the
+            object's members other than the common ones, [scheduling_policy] included. *)
 
   type t = {
     account_id : string;  (** A unique identifier for the user's account. *)
@@ -570,8 +570,8 @@ module Containers_create_application_request : sig
     | Default of Containers_create_scheduled_application_request.t
     | Durable_object of Containers_create_durable_object_application_request.t
     | Other of Jsont.json
-        (** A [scheduling_policy] that was not known when these bindings were generated. Holds
-            the object's other members; the [scheduling_policy] value itself is not kept. *)
+        (** A [scheduling_policy] that was not known when these bindings were generated: the
+            object's members other than the common ones, [scheduling_policy] included. *)
 
   type t = {
     name : string;  (** The name for this application. *)

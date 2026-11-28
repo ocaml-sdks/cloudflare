@@ -942,8 +942,8 @@ module Actions_item : sig
     | True_client_ip_header of True_client_ip_header.t
     | Waf of Waf.t
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated. Holds
-            the object's other members; the [id] value itself is not kept. *)
+        (** A [id] that was not known when these bindings were generated: the
+            object's members other than the common ones, [id] included. *)
 
   type t = { id : case  (** The member [id] selects the case. *) }
 
@@ -1008,8 +1008,8 @@ module Target : sig
   type case =
     | Url
     | Other of Jsont.json
-        (** A [target] that was not known when these bindings were generated. Holds
-            the object's other members; the [target] value itself is not kept. *)
+        (** A [target] that was not known when these bindings were generated: the
+            object's members other than the common ones, [target] included. *)
 
   type t = {
     constraint_ : Target_constraint.t;  (** The constraint of a target. *)

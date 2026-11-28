@@ -105,34 +105,43 @@ module Bulk_job_action_params = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "MOVE"; "RELEASE" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_MOVE =
       Jsont.Object.Case.map "MOVE" Bulk_job_action_params_MOVE.jsont
-        ~dec:(fun x -> MOVE x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MOVE x)
     in
     let case_RELEASE =
       Jsont.Object.Case.map "RELEASE"
         (Jsont.Object.map ~kind:"RELEASE" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> RELEASE)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          RELEASE)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Bulk_job_action_params" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | MOVE x -> Jsont.Object.Case.value case_MOVE x
            | RELEASE -> Jsont.Object.Case.value case_RELEASE ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_MOVE; make case_RELEASE; make case_other ]
     |> Jsont.Object.finish

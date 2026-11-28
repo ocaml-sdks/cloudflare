@@ -191,39 +191,52 @@ module Search_result_items_item = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "article"; "actor"; "tag"; "event"; "indicator" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Article =
       Jsont.Object.Case.map "article" Search_result_items_item_Article.jsont
-        ~dec:(fun x -> Article x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Article x)
     in
     let case_Actor =
       Jsont.Object.Case.map "actor" Search_result_items_item_Actor.jsont
-        ~dec:(fun x -> Actor x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Actor x)
     in
     let case_Tag =
       Jsont.Object.Case.map "tag" Search_result_items_item_Tag.jsont
-        ~dec:(fun x -> Tag x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tag x)
     in
     let case_Event =
       Jsont.Object.Case.map "event" Search_result_items_item_Event.jsont
-        ~dec:(fun x -> Event x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Event x)
     in
     let case_Indicator =
       Jsont.Object.Case.map "indicator" Search_result_items_item_Indicator.jsont
-        ~dec:(fun x -> Indicator x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Indicator x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Search_result_items_item" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Article x -> Jsont.Object.Case.value case_Article x
@@ -231,7 +244,9 @@ module Search_result_items_item = struct
            | Tag x -> Jsont.Object.Case.value case_Tag x
            | Event x -> Jsont.Object.Case.value case_Event x
            | Indicator x -> Jsont.Object.Case.value case_Indicator x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Article;

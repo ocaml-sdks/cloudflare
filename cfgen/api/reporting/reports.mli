@@ -41,8 +41,8 @@ module List_result_item_report_settings : sig
   type case =
     | Application_security_report_v1
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     value : List_result_item_report_settings_value.t;
@@ -290,8 +290,8 @@ module Get_report_response_report : sig
   type case =
     | Application_security_report_v1
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     value : Application_security_report_v1.t;

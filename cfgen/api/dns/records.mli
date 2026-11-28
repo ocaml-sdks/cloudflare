@@ -710,8 +710,8 @@ module Dns_record_response : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     comment_modified_on : string option;
@@ -899,8 +899,8 @@ module Dns_record_post : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     comment : string option;
@@ -966,8 +966,8 @@ module Dns_record_batch_patch : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     id : string;
@@ -1024,8 +1024,8 @@ module Dns_record_batch_post : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     comment : string option;
@@ -1078,8 +1078,8 @@ module Dns_record_batch_put : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     id : string;
@@ -1179,8 +1179,8 @@ module Dns_record_scan_batch_accept : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     comment : string option;
@@ -1268,8 +1268,8 @@ module Dns_record_patch : sig
     | TLSA of Tlsa_record.t
     | URI of Uri_record.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     comment : string option;

@@ -64,6 +64,7 @@ module Issuer = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"issuer" in
     let known = [ "cloudflare" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -72,14 +73,16 @@ module Issuer = struct
       Jsont.Object.Case.map "cloudflare"
         (Jsont.Object.map ~kind:"cloudflare" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Cloudflare)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cloudflare)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Issuer" (fun cloudflare_tokens type_ issuer ->
         { cloudflare_tokens; type_; issuer })
@@ -89,11 +92,15 @@ module Issuer = struct
          ~enc:(fun (r : t) -> r.cloudflare_tokens)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.case_mem "issuer" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "issuer"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.issuer)
          ~enc_case:(function
            | Cloudflare -> Jsont.Object.Case.value case_Cloudflare ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Cloudflare; make case_other ]
     |> Jsont.Object.finish
 end

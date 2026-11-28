@@ -64,8 +64,8 @@ module Edit_body : sig
     | Terminate of Edit_body_Terminate.t
     | Restart of Edit_body_Restart.t
     | Other of Jsont.json
-        (** A [status] that was not known when these bindings were generated. Holds
-            the object's other members; the [status] value itself is not kept. *)
+        (** A [status] that was not known when these bindings were generated: the
+            object's members other than the common ones, [status] included. *)
 
   type t = { status : case  (** The member [status] selects the case. *) }
 

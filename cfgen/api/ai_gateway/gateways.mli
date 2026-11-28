@@ -276,8 +276,8 @@ module List_result_item_spend_limits_rules_item_metadata_value : sig
     | Partition
     | Filter of List_result_item_spend_limits_rules_item_metadata_value_Filter.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 

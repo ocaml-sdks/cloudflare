@@ -229,31 +229,39 @@ module Filter_node = struct
   type t = { kind : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
     let known = [ "group"; "filter" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Group =
       Jsont.Object.Case.map "group" Filter_node_Group.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Group x)
     in
     let case_Filter =
-      Jsont.Object.Case.map "filter" Filter_leaf.jsont ~dec:(fun x -> Filter x)
+      Jsont.Object.Case.map "filter" Filter_leaf.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Filter x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Filter_node" (fun kind -> { kind })
-    |> Jsont.Object.case_mem "kind" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "kind"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.kind)
          ~enc_case:(function
            | Group x -> Jsont.Object.Case.value case_Group x
            | Filter x -> Jsont.Object.Case.value case_Filter x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Group; make case_Filter; make case_other ]
     |> Jsont.Object.finish
@@ -287,31 +295,40 @@ module Keys_body_filters_item = struct
   type t = { kind : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
     let known = [ "group"; "filter" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Group =
       Jsont.Object.Case.map "group" Keys_body_filters_item_Group.jsont
-        ~dec:(fun x -> Group x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Group x)
     in
     let case_Filter =
-      Jsont.Object.Case.map "filter" Filter_leaf.jsont ~dec:(fun x -> Filter x)
+      Jsont.Object.Case.map "filter" Filter_leaf.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Filter x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Keys_body_filters_item" (fun kind -> { kind })
-    |> Jsont.Object.case_mem "kind" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "kind"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.kind)
          ~enc_case:(function
            | Group x -> Jsont.Object.Case.value case_Group x
            | Filter x -> Jsont.Object.Case.value case_Filter x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Group; make case_Filter; make case_other ]
     |> Jsont.Object.finish

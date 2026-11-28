@@ -2163,6 +2163,7 @@ module List_result_item = struct
   type t = { id : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"id" in
     let known =
       [
         "0rtt";
@@ -2238,266 +2239,372 @@ module List_result_item = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_M0rtt =
-      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x -> M0rtt x)
+      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          M0rtt x)
     in
     let case_Advanced_ddos =
       Jsont.Object.Case.map "advanced_ddos" Advanced_ddos.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Advanced_ddos x)
     in
     let case_Aegis =
       Jsont.Object.Case.map "aegis" Cache_rules_aegis.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Aegis x)
     in
     let case_Always_online =
       Jsont.Object.Case.map "always_online" Always_online.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Always_online x)
     in
     let case_Always_use_https =
       Jsont.Object.Case.map "always_use_https" Always_use_https_2.jsont
-        ~dec:(fun x -> Always_use_https x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Always_use_https x)
     in
     let case_Automatic_https_rewrites =
       Jsont.Object.Case.map "automatic_https_rewrites"
         Automatic_https_rewrites_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Brotli =
-      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x -> Brotli x)
+      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Brotli x)
     in
     let case_Browser_cache_ttl =
       Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl_2.jsont
-        ~dec:(fun x -> Browser_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Browser_cache_ttl x)
     in
     let case_Browser_check =
       Jsont.Object.Case.map "browser_check" Browser_check_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Browser_check x)
     in
     let case_Cache_level =
       Jsont.Object.Case.map "cache_level" Cache_level_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Cache_level x)
     in
     let case_Challenge_ttl =
       Jsont.Object.Case.map "challenge_ttl" Challenge_ttl.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Challenge_ttl x)
     in
     let case_Ciphers =
-      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x -> Ciphers x)
+      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ciphers x)
     in
     let case_Content_converter =
       Jsont.Object.Case.map "content_converter" Content_converter.jsont
-        ~dec:(fun x -> Content_converter x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Content_converter x)
     in
     let case_Cname_flattening =
       Jsont.Object.Case.map "cname_flattening" Cname_flattening.jsont
-        ~dec:(fun x -> Cname_flattening x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cname_flattening x)
     in
     let case_Development_mode =
       Jsont.Object.Case.map "development_mode" Development_mode.jsont
-        ~dec:(fun x -> Development_mode x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Development_mode x)
     in
     let case_Early_hints =
       Jsont.Object.Case.map "early_hints" Early_hints.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Early_hints x)
     in
     let case_Edge_cache_ttl =
       Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl_2.jsont
-        ~dec:(fun x -> Edge_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
       Jsont.Object.Case.map "email_obfuscation" Email_obfuscation_2.jsont
-        ~dec:(fun x -> Email_obfuscation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Email_obfuscation x)
     in
     let case_H2_prioritization =
       Jsont.Object.Case.map "h2_prioritization" H2_prioritization.jsont
-        ~dec:(fun x -> H2_prioritization x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          H2_prioritization x)
     in
     let case_Hotlink_protection =
       Jsont.Object.Case.map "hotlink_protection" Hotlink_protection.jsont
-        ~dec:(fun x -> Hotlink_protection x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Hotlink_protection x)
     in
     let case_Http2 =
-      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x -> Http2 x)
+      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http2 x)
     in
     let case_Http3 =
-      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x -> Http3 x)
+      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http3 x)
     in
     let case_Image_resizing =
       Jsont.Object.Case.map "image_resizing" Image_resizing.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Image_resizing x)
     in
     let case_Ip_geolocation =
       Jsont.Object.Case.map "ip_geolocation" Ip_geolocation_2.jsont
-        ~dec:(fun x -> Ip_geolocation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ip_geolocation x)
     in
     let case_Ipv6 =
-      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x -> Ipv6 x)
+      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ipv6 x)
     in
     let case_Max_upload =
       Jsont.Object.Case.map "max_upload" Max_upload.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Max_upload x)
     in
     let case_Min_tls_version =
       Jsont.Object.Case.map "min_tls_version" Min_tls_version.jsont
-        ~dec:(fun x -> Min_tls_version x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Min_tls_version x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x -> Mirage x)
+      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Mirage x)
     in
     let case_Nel =
-      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x -> Nel x)
+      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Nel x)
     in
     let case_Opportunistic_encryption =
       Jsont.Object.Case.map "opportunistic_encryption"
         Opportunistic_encryption_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Opportunistic_onion =
       Jsont.Object.Case.map "opportunistic_onion" Opportunistic_onion.jsont
-        ~dec:(fun x -> Opportunistic_onion x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Opportunistic_onion x)
     in
     let case_Orange_to_orange =
       Jsont.Object.Case.map "orange_to_orange" Orange_to_orange.jsont
-        ~dec:(fun x -> Orange_to_orange x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Orange_to_orange x)
     in
     let case_Origin_error_page_pass_thru =
       Jsont.Object.Case.map "origin_error_page_pass_thru"
         Origin_error_page_pass_thru_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Origin_h2_max_streams =
       Jsont.Object.Case.map "origin_h2_max_streams"
         Cache_rules_origin_h2_max_streams.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_h2_max_streams x)
     in
     let case_Origin_max_http_version =
       Jsont.Object.Case.map "origin_max_http_version"
         Cache_rules_origin_max_http_version.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_max_http_version x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x -> Polish x)
+      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Polish x)
     in
     let case_Prefetch_preload =
       Jsont.Object.Case.map "prefetch_preload" Prefetch_preload.jsont
-        ~dec:(fun x -> Prefetch_preload x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Prefetch_preload x)
     in
     let case_Pre_render =
       Jsont.Object.Case.map "pre_render" Pre_render.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Pre_render x)
     in
     let case_Privacy_pass =
       Jsont.Object.Case.map "privacy_pass" Privacy_pass.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Privacy_pass x)
     in
     let case_Proxy_read_timeout =
       Jsont.Object.Case.map "proxy_read_timeout" Proxy_read_timeout.jsont
-        ~dec:(fun x -> Proxy_read_timeout x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Proxy_read_timeout x)
     in
     let case_Pseudo_ipv4 =
       Jsont.Object.Case.map "pseudo_ipv4" Pseudo_ipv4.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Pseudo_ipv4 x)
     in
     let case_Redirects_for_ai_training =
       Jsont.Object.Case.map "redirects_for_ai_training"
         Redirects_for_ai_training.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Redirects_for_ai_training x)
     in
     let case_Replace_insecure_js =
       Jsont.Object.Case.map "replace_insecure_js" Replace_insecure_js.jsont
-        ~dec:(fun x -> Replace_insecure_js x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace_insecure_js x)
     in
     let case_Response_buffering =
       Jsont.Object.Case.map "response_buffering" Response_buffering_2.jsont
-        ~dec:(fun x -> Response_buffering x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Response_buffering x)
     in
     let case_Rocket_loader =
       Jsont.Object.Case.map "rocket_loader" Rocket_loader_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Rocket_loader x)
     in
     let case_Automatic_platform_optimization =
       Jsont.Object.Case.map "automatic_platform_optimization"
         Schemas_automatic_platform_optimization.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_platform_optimization x)
     in
     let case_Search_for_agents =
       Jsont.Object.Case.map "search_for_agents" Search_for_agents.jsont
-        ~dec:(fun x -> Search_for_agents x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Search_for_agents x)
     in
     let case_Security_header =
       Jsont.Object.Case.map "security_header" Security_header.jsont
-        ~dec:(fun x -> Security_header x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Security_header x)
     in
     let case_Security_level =
       Jsont.Object.Case.map "security_level" Security_level_2.jsont
-        ~dec:(fun x -> Security_level x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Security_level x)
     in
     let case_Server_side_exclude =
       Jsont.Object.Case.map "server_side_exclude" Server_side_exclude.jsont
-        ~dec:(fun x -> Server_side_exclude x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Server_side_exclude x)
     in
     let case_Sha1_support =
       Jsont.Object.Case.map "sha1_support" Sha1_support.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sha1_support x)
     in
     let case_Sort_query_string_for_cache =
       Jsont.Object.Case.map "sort_query_string_for_cache"
         Sort_query_string_for_cache_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x -> Ssl x)
+      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl x)
     in
     let case_Ssl_recommender =
       Jsont.Object.Case.map "ssl_recommender" Ssl_recommender.jsont
-        ~dec:(fun x -> Ssl_recommender x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl_recommender x)
     in
     let case_Tls_1_2_only =
       Jsont.Object.Case.map "tls_1_2_only" Tls_1_2_only.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Tls_1_2_only x)
     in
     let case_Tls_1_3 =
-      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x -> Tls_1_3 x)
+      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tls_1_3 x)
     in
     let case_Tls_client_auth =
       Jsont.Object.Case.map "tls_client_auth" Tls_client_auth.jsont
-        ~dec:(fun x -> Tls_client_auth x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tls_client_auth x)
     in
     let case_Transformations =
       Jsont.Object.Case.map "transformations" Transformations.jsont
-        ~dec:(fun x -> Transformations x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Transformations x)
     in
     let case_Transformations_allowed_origins =
       Jsont.Object.Case.map "transformations_allowed_origins"
         Transformations_allowed_origins.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Transformations_allowed_origins x)
     in
     let case_True_client_ip_header =
       Jsont.Object.Case.map "true_client_ip_header"
-        True_client_ip_header_2.jsont ~dec:(fun x -> True_client_ip_header x)
+        True_client_ip_header_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x -> Waf x)
+      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Waf x)
     in
     let case_Webmcp_enabled =
       Jsont.Object.Case.map "webmcp_enabled" Webmcp_enabled.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_enabled x)
     in
     let case_Webmcp_mcp_url =
       Jsont.Object.Case.map "webmcp_mcp_url" Webmcp_mcp_url.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_mcp_url x)
     in
     let case_Webmcp_packs =
       Jsont.Object.Case.map "webmcp_packs" Webmcp_packs.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_packs x)
     in
     let case_Webp =
-      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x -> Webp x)
+      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Webp x)
     in
     let case_Avif =
-      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x -> Avif x)
+      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Avif x)
     in
     let case_Websockets =
       Jsont.Object.Case.map "websockets" Websockets.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Websockets x)
     in
     let case_other =
@@ -2505,10 +2612,12 @@ module List_result_item = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"List_result_item" (fun id -> { id })
-    |> Jsont.Object.case_mem "id" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "id"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
            | M0rtt x -> Jsont.Object.Case.value case_M0rtt x
@@ -2604,7 +2713,9 @@ module List_result_item = struct
            | Webp x -> Jsont.Object.Case.value case_Webp x
            | Avif x -> Jsont.Object.Case.value case_Avif x
            | Websockets x -> Jsont.Object.Case.value case_Websockets x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_M0rtt;
@@ -2783,6 +2894,7 @@ module Multiple_settings_item = struct
   type t = { id : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"id" in
     let known =
       [
         "0rtt";
@@ -2856,257 +2968,361 @@ module Multiple_settings_item = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_M0rtt =
-      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x -> M0rtt x)
+      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          M0rtt x)
     in
     let case_Advanced_ddos =
       Jsont.Object.Case.map "advanced_ddos" Advanced_ddos.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Advanced_ddos x)
     in
     let case_Aegis =
       Jsont.Object.Case.map "aegis" Cache_rules_aegis.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Aegis x)
     in
     let case_Always_online =
       Jsont.Object.Case.map "always_online" Always_online.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Always_online x)
     in
     let case_Always_use_https =
       Jsont.Object.Case.map "always_use_https" Always_use_https_2.jsont
-        ~dec:(fun x -> Always_use_https x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Always_use_https x)
     in
     let case_Automatic_https_rewrites =
       Jsont.Object.Case.map "automatic_https_rewrites"
         Automatic_https_rewrites_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Brotli =
-      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x -> Brotli x)
+      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Brotli x)
     in
     let case_Browser_cache_ttl =
       Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl_2.jsont
-        ~dec:(fun x -> Browser_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Browser_cache_ttl x)
     in
     let case_Browser_check =
       Jsont.Object.Case.map "browser_check" Browser_check_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Browser_check x)
     in
     let case_Cache_level =
       Jsont.Object.Case.map "cache_level" Cache_level_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Cache_level x)
     in
     let case_Challenge_ttl =
       Jsont.Object.Case.map "challenge_ttl" Challenge_ttl.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Challenge_ttl x)
     in
     let case_China_network_enabled =
       Jsont.Object.Case.map "china_network_enabled" China_network_enabled.jsont
-        ~dec:(fun x -> China_network_enabled x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          China_network_enabled x)
     in
     let case_Content_converter =
       Jsont.Object.Case.map "content_converter" Content_converter.jsont
-        ~dec:(fun x -> Content_converter x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Content_converter x)
     in
     let case_Ciphers =
-      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x -> Ciphers x)
+      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ciphers x)
     in
     let case_Cname_flattening =
       Jsont.Object.Case.map "cname_flattening" Cname_flattening.jsont
-        ~dec:(fun x -> Cname_flattening x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cname_flattening x)
     in
     let case_Development_mode =
       Jsont.Object.Case.map "development_mode" Development_mode.jsont
-        ~dec:(fun x -> Development_mode x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Development_mode x)
     in
     let case_Early_hints =
       Jsont.Object.Case.map "early_hints" Early_hints.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Early_hints x)
     in
     let case_Edge_cache_ttl =
       Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl_2.jsont
-        ~dec:(fun x -> Edge_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
       Jsont.Object.Case.map "email_obfuscation" Email_obfuscation_2.jsont
-        ~dec:(fun x -> Email_obfuscation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Email_obfuscation x)
     in
     let case_H2_prioritization =
       Jsont.Object.Case.map "h2_prioritization" H2_prioritization.jsont
-        ~dec:(fun x -> H2_prioritization x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          H2_prioritization x)
     in
     let case_Hotlink_protection =
       Jsont.Object.Case.map "hotlink_protection" Hotlink_protection.jsont
-        ~dec:(fun x -> Hotlink_protection x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Hotlink_protection x)
     in
     let case_Http2 =
-      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x -> Http2 x)
+      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http2 x)
     in
     let case_Http3 =
-      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x -> Http3 x)
+      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http3 x)
     in
     let case_Ip_geolocation =
       Jsont.Object.Case.map "ip_geolocation" Ip_geolocation_2.jsont
-        ~dec:(fun x -> Ip_geolocation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ip_geolocation x)
     in
     let case_Ipv6 =
-      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x -> Ipv6 x)
+      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ipv6 x)
     in
     let case_Max_upload =
       Jsont.Object.Case.map "max_upload" Max_upload.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Max_upload x)
     in
     let case_Min_tls_version =
       Jsont.Object.Case.map "min_tls_version" Min_tls_version.jsont
-        ~dec:(fun x -> Min_tls_version x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Min_tls_version x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x -> Mirage x)
+      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Mirage x)
     in
     let case_Nel =
-      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x -> Nel x)
+      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Nel x)
     in
     let case_Opportunistic_encryption =
       Jsont.Object.Case.map "opportunistic_encryption"
         Opportunistic_encryption_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Opportunistic_onion =
       Jsont.Object.Case.map "opportunistic_onion" Opportunistic_onion.jsont
-        ~dec:(fun x -> Opportunistic_onion x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Opportunistic_onion x)
     in
     let case_Orange_to_orange =
       Jsont.Object.Case.map "orange_to_orange" Orange_to_orange.jsont
-        ~dec:(fun x -> Orange_to_orange x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Orange_to_orange x)
     in
     let case_Origin_error_page_pass_thru =
       Jsont.Object.Case.map "origin_error_page_pass_thru"
         Origin_error_page_pass_thru_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Origin_h2_max_streams =
       Jsont.Object.Case.map "origin_h2_max_streams"
         Cache_rules_origin_h2_max_streams.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_h2_max_streams x)
     in
     let case_Origin_max_http_version =
       Jsont.Object.Case.map "origin_max_http_version"
         Cache_rules_origin_max_http_version.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_max_http_version x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x -> Polish x)
+      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Polish x)
     in
     let case_Prefetch_preload =
       Jsont.Object.Case.map "prefetch_preload" Prefetch_preload.jsont
-        ~dec:(fun x -> Prefetch_preload x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Prefetch_preload x)
     in
     let case_Pre_render =
       Jsont.Object.Case.map "pre_render" Pre_render.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Pre_render x)
     in
     let case_Privacy_pass =
       Jsont.Object.Case.map "privacy_pass" Privacy_pass.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Privacy_pass x)
     in
     let case_Proxy_read_timeout =
       Jsont.Object.Case.map "proxy_read_timeout" Proxy_read_timeout.jsont
-        ~dec:(fun x -> Proxy_read_timeout x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Proxy_read_timeout x)
     in
     let case_Pseudo_ipv4 =
       Jsont.Object.Case.map "pseudo_ipv4" Pseudo_ipv4.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Pseudo_ipv4 x)
     in
     let case_Redirects_for_ai_training =
       Jsont.Object.Case.map "redirects_for_ai_training"
         Redirects_for_ai_training.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Redirects_for_ai_training x)
     in
     let case_Replace_insecure_js =
       Jsont.Object.Case.map "replace_insecure_js" Replace_insecure_js.jsont
-        ~dec:(fun x -> Replace_insecure_js x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace_insecure_js x)
     in
     let case_Response_buffering =
       Jsont.Object.Case.map "response_buffering" Response_buffering_2.jsont
-        ~dec:(fun x -> Response_buffering x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Response_buffering x)
     in
     let case_Rocket_loader =
       Jsont.Object.Case.map "rocket_loader" Rocket_loader_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Rocket_loader x)
     in
     let case_Automatic_platform_optimization =
       Jsont.Object.Case.map "automatic_platform_optimization"
         Schemas_automatic_platform_optimization.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_platform_optimization x)
     in
     let case_Search_for_agents =
       Jsont.Object.Case.map "search_for_agents" Search_for_agents.jsont
-        ~dec:(fun x -> Search_for_agents x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Search_for_agents x)
     in
     let case_Security_header =
       Jsont.Object.Case.map "security_header" Security_header.jsont
-        ~dec:(fun x -> Security_header x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Security_header x)
     in
     let case_Security_level =
       Jsont.Object.Case.map "security_level" Security_level_2.jsont
-        ~dec:(fun x -> Security_level x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Security_level x)
     in
     let case_Server_side_exclude =
       Jsont.Object.Case.map "server_side_exclude" Server_side_exclude.jsont
-        ~dec:(fun x -> Server_side_exclude x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Server_side_exclude x)
     in
     let case_Sha1_support =
       Jsont.Object.Case.map "sha1_support" Sha1_support.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sha1_support x)
     in
     let case_Sort_query_string_for_cache =
       Jsont.Object.Case.map "sort_query_string_for_cache"
         Sort_query_string_for_cache_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x -> Ssl x)
+      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl x)
     in
     let case_Ssl_recommender =
       Jsont.Object.Case.map "ssl_recommender" Ssl_recommender.jsont
-        ~dec:(fun x -> Ssl_recommender x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl_recommender x)
     in
     let case_Tls_1_2_only =
       Jsont.Object.Case.map "tls_1_2_only" Tls_1_2_only.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Tls_1_2_only x)
     in
     let case_Tls_1_3 =
-      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x -> Tls_1_3 x)
+      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tls_1_3 x)
     in
     let case_Tls_client_auth =
       Jsont.Object.Case.map "tls_client_auth" Tls_client_auth.jsont
-        ~dec:(fun x -> Tls_client_auth x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tls_client_auth x)
     in
     let case_True_client_ip_header =
       Jsont.Object.Case.map "true_client_ip_header"
-        True_client_ip_header_2.jsont ~dec:(fun x -> True_client_ip_header x)
+        True_client_ip_header_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x -> Waf x)
+      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Waf x)
     in
     let case_Webmcp_enabled =
       Jsont.Object.Case.map "webmcp_enabled" Webmcp_enabled.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_enabled x)
     in
     let case_Webmcp_mcp_url =
       Jsont.Object.Case.map "webmcp_mcp_url" Webmcp_mcp_url.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_mcp_url x)
     in
     let case_Webmcp_packs =
       Jsont.Object.Case.map "webmcp_packs" Webmcp_packs.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_packs x)
     in
     let case_Webp =
-      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x -> Webp x)
+      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Webp x)
     in
     let case_Avif =
-      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x -> Avif x)
+      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Avif x)
     in
     let case_Websockets =
       Jsont.Object.Case.map "websockets" Websockets.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Websockets x)
     in
     let case_other =
@@ -3114,10 +3330,12 @@ module Multiple_settings_item = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Multiple_settings_item" (fun id -> { id })
-    |> Jsont.Object.case_mem "id" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "id"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
            | M0rtt x -> Jsont.Object.Case.value case_M0rtt x
@@ -3211,7 +3429,9 @@ module Multiple_settings_item = struct
            | Webp x -> Jsont.Object.Case.value case_Webp x
            | Avif x -> Jsont.Object.Case.value case_Avif x
            | Websockets x -> Jsont.Object.Case.value case_Websockets x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_M0rtt;
@@ -3360,6 +3580,7 @@ module Setting = struct
   type t = { id : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"id" in
     let known =
       [
         "0rtt";
@@ -3436,270 +3657,378 @@ module Setting = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_M0rtt =
-      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x -> M0rtt x)
+      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          M0rtt x)
     in
     let case_Advanced_ddos =
       Jsont.Object.Case.map "advanced_ddos" Advanced_ddos.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Advanced_ddos x)
     in
     let case_Aegis =
       Jsont.Object.Case.map "aegis" Cache_rules_aegis.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Aegis x)
     in
     let case_Always_online =
       Jsont.Object.Case.map "always_online" Always_online.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Always_online x)
     in
     let case_Always_use_https =
       Jsont.Object.Case.map "always_use_https" Always_use_https_2.jsont
-        ~dec:(fun x -> Always_use_https x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Always_use_https x)
     in
     let case_Automatic_https_rewrites =
       Jsont.Object.Case.map "automatic_https_rewrites"
         Automatic_https_rewrites_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Brotli =
-      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x -> Brotli x)
+      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Brotli x)
     in
     let case_Browser_cache_ttl =
       Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl_2.jsont
-        ~dec:(fun x -> Browser_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Browser_cache_ttl x)
     in
     let case_Browser_check =
       Jsont.Object.Case.map "browser_check" Browser_check_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Browser_check x)
     in
     let case_Cache_level =
       Jsont.Object.Case.map "cache_level" Cache_level_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Cache_level x)
     in
     let case_Challenge_ttl =
       Jsont.Object.Case.map "challenge_ttl" Challenge_ttl.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Challenge_ttl x)
     in
     let case_China_network_enabled =
       Jsont.Object.Case.map "china_network_enabled" China_network_enabled.jsont
-        ~dec:(fun x -> China_network_enabled x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          China_network_enabled x)
     in
     let case_Content_converter =
       Jsont.Object.Case.map "content_converter" Content_converter.jsont
-        ~dec:(fun x -> Content_converter x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Content_converter x)
     in
     let case_Ciphers =
-      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x -> Ciphers x)
+      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ciphers x)
     in
     let case_Cname_flattening =
       Jsont.Object.Case.map "cname_flattening" Cname_flattening.jsont
-        ~dec:(fun x -> Cname_flattening x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Cname_flattening x)
     in
     let case_Development_mode =
       Jsont.Object.Case.map "development_mode" Development_mode.jsont
-        ~dec:(fun x -> Development_mode x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Development_mode x)
     in
     let case_Early_hints =
       Jsont.Object.Case.map "early_hints" Early_hints.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Early_hints x)
     in
     let case_Edge_cache_ttl =
       Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl_2.jsont
-        ~dec:(fun x -> Edge_cache_ttl x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
       Jsont.Object.Case.map "email_obfuscation" Email_obfuscation_2.jsont
-        ~dec:(fun x -> Email_obfuscation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Email_obfuscation x)
     in
     let case_H2_prioritization =
       Jsont.Object.Case.map "h2_prioritization" H2_prioritization.jsont
-        ~dec:(fun x -> H2_prioritization x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          H2_prioritization x)
     in
     let case_Hotlink_protection =
       Jsont.Object.Case.map "hotlink_protection" Hotlink_protection.jsont
-        ~dec:(fun x -> Hotlink_protection x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Hotlink_protection x)
     in
     let case_Http2 =
-      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x -> Http2 x)
+      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http2 x)
     in
     let case_Http3 =
-      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x -> Http3 x)
+      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http3 x)
     in
     let case_Image_resizing =
       Jsont.Object.Case.map "image_resizing" Image_resizing.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Image_resizing x)
     in
     let case_Ip_geolocation =
       Jsont.Object.Case.map "ip_geolocation" Ip_geolocation_2.jsont
-        ~dec:(fun x -> Ip_geolocation x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ip_geolocation x)
     in
     let case_Ipv6 =
-      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x -> Ipv6 x)
+      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ipv6 x)
     in
     let case_Max_upload =
       Jsont.Object.Case.map "max_upload" Max_upload.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Max_upload x)
     in
     let case_Min_tls_version =
       Jsont.Object.Case.map "min_tls_version" Min_tls_version.jsont
-        ~dec:(fun x -> Min_tls_version x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Min_tls_version x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x -> Mirage x)
+      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Mirage x)
     in
     let case_Nel =
-      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x -> Nel x)
+      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Nel x)
     in
     let case_Opportunistic_encryption =
       Jsont.Object.Case.map "opportunistic_encryption"
         Opportunistic_encryption_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Opportunistic_onion =
       Jsont.Object.Case.map "opportunistic_onion" Opportunistic_onion.jsont
-        ~dec:(fun x -> Opportunistic_onion x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Opportunistic_onion x)
     in
     let case_Orange_to_orange =
       Jsont.Object.Case.map "orange_to_orange" Orange_to_orange.jsont
-        ~dec:(fun x -> Orange_to_orange x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Orange_to_orange x)
     in
     let case_Origin_error_page_pass_thru =
       Jsont.Object.Case.map "origin_error_page_pass_thru"
         Origin_error_page_pass_thru_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Origin_h2_max_streams =
       Jsont.Object.Case.map "origin_h2_max_streams"
         Cache_rules_origin_h2_max_streams.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_h2_max_streams x)
     in
     let case_Origin_max_http_version =
       Jsont.Object.Case.map "origin_max_http_version"
         Cache_rules_origin_max_http_version.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Origin_max_http_version x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x -> Polish x)
+      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Polish x)
     in
     let case_Prefetch_preload =
       Jsont.Object.Case.map "prefetch_preload" Prefetch_preload.jsont
-        ~dec:(fun x -> Prefetch_preload x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Prefetch_preload x)
     in
     let case_Pre_render =
       Jsont.Object.Case.map "pre_render" Pre_render.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Pre_render x)
     in
     let case_Privacy_pass =
       Jsont.Object.Case.map "privacy_pass" Privacy_pass.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Privacy_pass x)
     in
     let case_Proxy_read_timeout =
       Jsont.Object.Case.map "proxy_read_timeout" Proxy_read_timeout.jsont
-        ~dec:(fun x -> Proxy_read_timeout x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Proxy_read_timeout x)
     in
     let case_Pseudo_ipv4 =
       Jsont.Object.Case.map "pseudo_ipv4" Pseudo_ipv4.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Pseudo_ipv4 x)
     in
     let case_Redirects_for_ai_training =
       Jsont.Object.Case.map "redirects_for_ai_training"
         Redirects_for_ai_training.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Redirects_for_ai_training x)
     in
     let case_Replace_insecure_js =
       Jsont.Object.Case.map "replace_insecure_js" Replace_insecure_js.jsont
-        ~dec:(fun x -> Replace_insecure_js x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Replace_insecure_js x)
     in
     let case_Response_buffering =
       Jsont.Object.Case.map "response_buffering" Response_buffering_2.jsont
-        ~dec:(fun x -> Response_buffering x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Response_buffering x)
     in
     let case_Rocket_loader =
       Jsont.Object.Case.map "rocket_loader" Rocket_loader_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Rocket_loader x)
     in
     let case_Automatic_platform_optimization =
       Jsont.Object.Case.map "automatic_platform_optimization"
         Schemas_automatic_platform_optimization.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Automatic_platform_optimization x)
     in
     let case_Search_for_agents =
       Jsont.Object.Case.map "search_for_agents" Search_for_agents.jsont
-        ~dec:(fun x -> Search_for_agents x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Search_for_agents x)
     in
     let case_Security_header =
       Jsont.Object.Case.map "security_header" Security_header.jsont
-        ~dec:(fun x -> Security_header x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Security_header x)
     in
     let case_Security_level =
       Jsont.Object.Case.map "security_level" Security_level_2.jsont
-        ~dec:(fun x -> Security_level x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Security_level x)
     in
     let case_Server_side_exclude =
       Jsont.Object.Case.map "server_side_exclude" Server_side_exclude.jsont
-        ~dec:(fun x -> Server_side_exclude x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Server_side_exclude x)
     in
     let case_Sha1_support =
       Jsont.Object.Case.map "sha1_support" Sha1_support.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sha1_support x)
     in
     let case_Sort_query_string_for_cache =
       Jsont.Object.Case.map "sort_query_string_for_cache"
         Sort_query_string_for_cache_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x -> Ssl x)
+      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl x)
     in
     let case_Ssl_recommender =
       Jsont.Object.Case.map "ssl_recommender" Ssl_recommender.jsont
-        ~dec:(fun x -> Ssl_recommender x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ssl_recommender x)
     in
     let case_Tls_1_2_only =
       Jsont.Object.Case.map "tls_1_2_only" Tls_1_2_only.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Tls_1_2_only x)
     in
     let case_Tls_1_3 =
-      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x -> Tls_1_3 x)
+      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tls_1_3 x)
     in
     let case_Tls_client_auth =
       Jsont.Object.Case.map "tls_client_auth" Tls_client_auth.jsont
-        ~dec:(fun x -> Tls_client_auth x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Tls_client_auth x)
     in
     let case_Transformations =
       Jsont.Object.Case.map "transformations" Transformations.jsont
-        ~dec:(fun x -> Transformations x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Transformations x)
     in
     let case_Transformations_allowed_origins =
       Jsont.Object.Case.map "transformations_allowed_origins"
         Transformations_allowed_origins.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Transformations_allowed_origins x)
     in
     let case_True_client_ip_header =
       Jsont.Object.Case.map "true_client_ip_header"
-        True_client_ip_header_2.jsont ~dec:(fun x -> True_client_ip_header x)
+        True_client_ip_header_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x -> Waf x)
+      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Waf x)
     in
     let case_Webmcp_enabled =
       Jsont.Object.Case.map "webmcp_enabled" Webmcp_enabled.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_enabled x)
     in
     let case_Webmcp_mcp_url =
       Jsont.Object.Case.map "webmcp_mcp_url" Webmcp_mcp_url.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_mcp_url x)
     in
     let case_Webmcp_packs =
       Jsont.Object.Case.map "webmcp_packs" Webmcp_packs.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Webmcp_packs x)
     in
     let case_Webp =
-      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x -> Webp x)
+      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Webp x)
     in
     let case_Avif =
-      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x -> Avif x)
+      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Avif x)
     in
     let case_Websockets =
       Jsont.Object.Case.map "websockets" Websockets.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Websockets x)
     in
     let case_other =
@@ -3707,10 +4036,12 @@ module Setting = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Setting" (fun id -> { id })
-    |> Jsont.Object.case_mem "id" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "id"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
            | M0rtt x -> Jsont.Object.Case.value case_M0rtt x
@@ -3808,7 +4139,9 @@ module Setting = struct
            | Webp x -> Jsont.Object.Case.value case_Webp x
            | Avif x -> Jsont.Object.Case.value case_Avif x
            | Websockets x -> Jsont.Object.Case.value case_Websockets x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_M0rtt;

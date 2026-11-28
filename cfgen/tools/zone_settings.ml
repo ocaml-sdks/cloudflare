@@ -19,8 +19,16 @@ let () =
         (fun (i : S.List_result_item.t) ->
           match i.id with
           | Other j ->
-              let s = Result.get_ok (Jsont_bytesrw.encode_string Jsont.json j) in
-              Printf.printf "  Other: %s\n" (if String.length s > 100 then String.sub s 0 100 ^ "..." else s)
+              (* Other keeps the unknown object whole, its "id" included. *)
+              let id =
+                match j with
+                | Jsont.Object (mems, _) -> (
+                    match List.find_opt (fun ((n, _), _) -> n = "id") mems with
+                    | Some (_, Jsont.String (s, _)) -> s
+                    | _ -> "?")
+                | _ -> "?"
+              in
+              Printf.printf "  Other: id %s\n" id
           | _ -> ())
         others
   | exception Cloudflare_lwt.Error e -> Format.printf "%a@." Cloudflare_runtime.pp_error e

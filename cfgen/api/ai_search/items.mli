@@ -173,8 +173,8 @@ module Upload_result_warnings_item : sig
         Upload_result_warnings_item_Custom_metadata_value_not_indexed.t
     | Custom_metadata_field_not_filterable
     | Other of Jsont.json
-        (** A [code] that was not known when these bindings were generated. Holds
-            the object's other members; the [code] value itself is not kept. *)
+        (** A [code] that was not known when these bindings were generated: the
+            object's members other than the common ones, [code] included. *)
 
   type t = {
     field : string;

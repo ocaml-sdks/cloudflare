@@ -87,16 +87,19 @@ module Edge_ips = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "dynamic"; "static" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Dynamic =
       Jsont.Object.Case.map "dynamic" Edge_ips_Dynamic.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Dynamic x)
     in
     let case_Static =
       Jsont.Object.Case.map "static" Edge_ips_Static.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Static x)
     in
     let case_other =
@@ -104,15 +107,19 @@ module Edge_ips = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Edge_ips" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Dynamic x -> Jsont.Object.Case.value case_Dynamic x
            | Static x -> Jsont.Object.Case.value case_Static x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Dynamic; make case_Static; make case_other ]
     |> Jsont.Object.finish

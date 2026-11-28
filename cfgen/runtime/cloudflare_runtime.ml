@@ -159,6 +159,40 @@ module Untagged = struct
   let encode codec v = match Jsont.Json.encode codec v with Ok j -> j | Error e -> invalid_arg e
 end
 
+module Tagged = struct
+  type t = { name : string; tags : string Stack.t }
+
+  let create ~name = { name; tags = Stack.create () }
+  let pop t = Option.value ~default:"" (Stack.pop_opt t.tags)
+
+  let tag_jsont t =
+    Jsont.map ~kind:"tag"
+      ~dec:(fun s ->
+        Stack.push s t.tags;
+        s)
+      ~enc:(fun s -> if s = "" then pop t else s)
+      Jsont.string
+
+  let known t = ignore (pop t)
+
+  let other t (j : Jsont.json) =
+    let tag = pop t in
+    match j with
+    | Jsont.Object (mems, meta) ->
+        Jsont.Object (((t.name, Jsont.Meta.none), Jsont.Json.string tag) :: mems, meta)
+    | j -> j
+
+  let encode_other t (j : Jsont.json) =
+    match j with
+    | Jsont.Object (mems, meta) ->
+        let tag, rest = List.partition (fun ((n, _), _) -> n = t.name) mems in
+        (match tag with (_, Jsont.String (s, _)) :: _ -> Stack.push s t.tags | _ -> Stack.push "" t.tags);
+        Jsont.Object (rest, meta)
+    | j ->
+        Stack.push "" t.tags;
+        j
+end
+
 (* Errors *)
 
 type message = { code : int; message : string; documentation_url : string option }

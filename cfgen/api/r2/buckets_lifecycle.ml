@@ -68,16 +68,19 @@ module Lifecycle_rule_delete_objects_transition_condition = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "Age"; "Date" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Age =
       Jsont.Object.Case.map "Age" Lifecycle_age_condition_2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Age x)
     in
     let case_Date =
       Jsont.Object.Case.map "Date" Lifecycle_date_condition.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Date x)
     in
     let case_other =
@@ -85,16 +88,20 @@ module Lifecycle_rule_delete_objects_transition_condition = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Lifecycle_rule_delete_objects_transition_condition"
       (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Age x -> Jsont.Object.Case.value case_Age x
            | Date x -> Jsont.Object.Case.value case_Date x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Age; make case_Date; make case_other ]
     |> Jsont.Object.finish
 end

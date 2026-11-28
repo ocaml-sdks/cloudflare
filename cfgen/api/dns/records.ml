@@ -943,6 +943,7 @@ module Dns_record_response = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -971,76 +972,117 @@ module Dns_record_response = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_response"
       (fun
@@ -1104,7 +1146,9 @@ module Dns_record_response = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -1128,7 +1172,9 @@ module Dns_record_response = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;
@@ -1330,6 +1376,7 @@ module Dns_record_post = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -1358,76 +1405,117 @@ module Dns_record_post = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_post"
       (fun comment name proxied tags ttl type_ ->
@@ -1447,7 +1535,9 @@ module Dns_record_post = struct
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -1471,7 +1561,9 @@ module Dns_record_post = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;
@@ -1547,6 +1639,7 @@ module Dns_record_batch_patch = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -1575,76 +1668,117 @@ module Dns_record_batch_patch = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_batch_patch"
       (fun id comment name proxied tags ttl type_ ->
@@ -1666,7 +1800,9 @@ module Dns_record_batch_patch = struct
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -1690,7 +1826,9 @@ module Dns_record_batch_patch = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;
@@ -1754,6 +1892,7 @@ module Dns_record_batch_post = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -1782,76 +1921,117 @@ module Dns_record_batch_post = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_batch_post"
       (fun comment name proxied tags ttl type_ ->
@@ -1871,7 +2051,9 @@ module Dns_record_batch_post = struct
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -1895,7 +2077,9 @@ module Dns_record_batch_post = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;
@@ -1960,6 +2144,7 @@ module Dns_record_batch_put = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -1988,76 +2173,117 @@ module Dns_record_batch_put = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_batch_put"
       (fun id comment name proxied tags ttl type_ ->
@@ -2079,7 +2305,9 @@ module Dns_record_batch_put = struct
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -2103,7 +2331,9 @@ module Dns_record_batch_put = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;
@@ -2243,6 +2473,7 @@ module Dns_record_scan_batch_accept = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -2271,76 +2502,117 @@ module Dns_record_scan_batch_accept = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_scan_batch_accept"
       (fun comment name proxied tags ttl type_ ->
@@ -2360,7 +2632,9 @@ module Dns_record_scan_batch_accept = struct
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -2384,7 +2658,9 @@ module Dns_record_scan_batch_accept = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;
@@ -2499,6 +2775,7 @@ module Dns_record_patch = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "A";
@@ -2527,76 +2804,117 @@ module Dns_record_patch = struct
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
-    let case_A = Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x -> A x) in
+    let case_A =
+      Jsont.Object.Case.map "A" A_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          A x)
+    in
     let case_AAAA =
-      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x -> AAAA x)
+      Jsont.Object.Case.map "AAAA" Aaaa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          AAAA x)
     in
     let case_CNAME =
-      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x -> CNAME x)
+      Jsont.Object.Case.map "CNAME" Cname_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CNAME x)
     in
     let case_MX =
-      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x -> MX x)
+      Jsont.Object.Case.map "MX" Mx_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          MX x)
     in
     let case_NS =
-      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x -> NS x)
+      Jsont.Object.Case.map "NS" Ns_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NS x)
     in
     let case_OPENPGPKEY =
       Jsont.Object.Case.map "OPENPGPKEY" Openpgpkey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           OPENPGPKEY x)
     in
     let case_PTR =
-      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x -> PTR x)
+      Jsont.Object.Case.map "PTR" Ptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PTR x)
     in
     let case_TXT =
-      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x -> TXT x)
+      Jsont.Object.Case.map "TXT" Txt_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TXT x)
     in
     let case_CAA =
-      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x -> CAA x)
+      Jsont.Object.Case.map "CAA" Caa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CAA x)
     in
     let case_CERT =
-      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x -> CERT x)
+      Jsont.Object.Case.map "CERT" Cert_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          CERT x)
     in
     let case_DNSKEY =
       Jsont.Object.Case.map "DNSKEY" Dnskey_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           DNSKEY x)
     in
     let case_DS =
-      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x -> DS x)
+      Jsont.Object.Case.map "DS" Ds_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          DS x)
     in
     let case_HTTPS =
-      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x -> HTTPS x)
+      Jsont.Object.Case.map "HTTPS" Https_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          HTTPS x)
     in
     let case_LOC =
-      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x -> LOC x)
+      Jsont.Object.Case.map "LOC" Loc_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          LOC x)
     in
     let case_NAPTR =
-      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x -> NAPTR x)
+      Jsont.Object.Case.map "NAPTR" Naptr_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          NAPTR x)
     in
     let case_SMIMEA =
       Jsont.Object.Case.map "SMIMEA" Smimea_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           SMIMEA x)
     in
     let case_SRV =
-      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x -> SRV x)
+      Jsont.Object.Case.map "SRV" Srv_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SRV x)
     in
     let case_SSHFP =
-      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x -> SSHFP x)
+      Jsont.Object.Case.map "SSHFP" Sshfp_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SSHFP x)
     in
     let case_SVCB =
-      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x -> SVCB x)
+      Jsont.Object.Case.map "SVCB" Svcb_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          SVCB x)
     in
     let case_TLSA =
-      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x -> TLSA x)
+      Jsont.Object.Case.map "TLSA" Tlsa_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          TLSA x)
     in
     let case_URI =
-      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x -> URI x)
+      Jsont.Object.Case.map "URI" Uri_record.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          URI x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Dns_record_patch"
       (fun comment name proxied tags ttl type_ ->
@@ -2616,7 +2934,9 @@ module Dns_record_patch = struct
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.ttl)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | A x -> Jsont.Object.Case.value case_A x
@@ -2640,7 +2960,9 @@ module Dns_record_patch = struct
            | SVCB x -> Jsont.Object.Case.value case_SVCB x
            | TLSA x -> Jsont.Object.Case.value case_TLSA x
            | URI x -> Jsont.Object.Case.value case_URI x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_A;

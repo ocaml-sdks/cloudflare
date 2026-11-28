@@ -207,6 +207,7 @@ module Predefined_entry_variant = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "PromptTopic"; "General" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -214,26 +215,33 @@ module Predefined_entry_variant = struct
     let case_Prompt_topic =
       Jsont.Object.Case.map "PromptTopic"
         Predefined_entry_variant_Prompt_topic.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Prompt_topic x)
     in
     let case_General =
       Jsont.Object.Case.map "General" Predefined_entry_variant_General.jsont
-        ~dec:(fun x -> General x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          General x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Predefined_entry_variant" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Prompt_topic x -> Jsont.Object.Case.value case_Prompt_topic x
            | General x -> Jsont.Object.Case.value case_General x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Prompt_topic; make case_General; make case_other ]
     |> Jsont.Object.finish
@@ -397,6 +405,7 @@ module Entry = struct
   type t = { id : string; name : string; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "custom";
@@ -412,30 +421,40 @@ module Entry = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Custom =
-      Jsont.Object.Case.map "custom" Entry_Custom.jsont ~dec:(fun x -> Custom x)
+      Jsont.Object.Case.map "custom" Entry_Custom.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Custom x)
     in
     let case_Custom_prompt_topic =
       Jsont.Object.Case.map "custom_prompt_topic"
-        Entry_Custom_prompt_topic.jsont ~dec:(fun x -> Custom_prompt_topic x)
+        Entry_Custom_prompt_topic.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Custom_prompt_topic x)
     in
     let case_Predefined =
       Jsont.Object.Case.map "predefined" Entry_Predefined.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Predefined x)
     in
     let case_Integration =
       Jsont.Object.Case.map "integration" Entry_Integration.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Integration x)
     in
     let case_Exact_data =
       Jsont.Object.Case.map "exact_data" Entry_Exact_data.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Exact_data x)
     in
     let case_Document_fingerprint =
       Jsont.Object.Case.map "document_fingerprint"
-        Entry_Document_fingerprint.jsont ~dec:(fun x -> Document_fingerprint x)
+        Entry_Document_fingerprint.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Document_fingerprint x)
     in
     let case_Word_list =
       Jsont.Object.Case.map "word_list" Entry_Word_list.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Word_list x)
     in
     let case_other =
@@ -443,14 +462,16 @@ module Entry = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Entry" (fun id name type_ -> { id; name; type_ })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Custom x -> Jsont.Object.Case.value case_Custom x
@@ -462,7 +483,9 @@ module Entry = struct
            | Document_fingerprint x ->
                Jsont.Object.Case.value case_Document_fingerprint x
            | Word_list x -> Jsont.Object.Case.value case_Word_list x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Custom;
@@ -1016,37 +1039,46 @@ module Profile = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "custom"; "predefined"; "integration" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Custom =
       Jsont.Object.Case.map "custom" Profile_Custom.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Custom x)
     in
     let case_Predefined =
       Jsont.Object.Case.map "predefined" Profile_Predefined.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Predefined x)
     in
     let case_Integration =
       Jsont.Object.Case.map "integration" Profile_Integration.jsont
-        ~dec:(fun x -> Integration x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Integration x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Profile" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Custom x -> Jsont.Object.Case.value case_Custom x
            | Predefined x -> Jsont.Object.Case.value case_Predefined x
            | Integration x -> Jsont.Object.Case.value case_Integration x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Custom;

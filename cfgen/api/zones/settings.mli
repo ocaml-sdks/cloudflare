@@ -2194,8 +2194,8 @@ module List_result_item : sig
     | Avif of Avif.t
     | Websockets of Websockets.t
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated. Holds
-            the object's other members; the [id] value itself is not kept. *)
+        (** A [id] that was not known when these bindings were generated: the
+            object's members other than the common ones, [id] included. *)
 
   type t = { id : case  (** The member [id] selects the case. *) }
 
@@ -2306,8 +2306,8 @@ module Multiple_settings_item : sig
     | Avif of Avif.t
     | Websockets of Websockets.t
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated. Holds
-            the object's other members; the [id] value itself is not kept. *)
+        (** A [id] that was not known when these bindings were generated: the
+            object's members other than the common ones, [id] included. *)
 
   type t = { id : case  (** The member [id] selects the case. *) }
 
@@ -2388,8 +2388,8 @@ module Setting : sig
     | Avif of Avif.t
     | Websockets of Websockets.t
     | Other of Jsont.json
-        (** A [id] that was not known when these bindings were generated. Holds
-            the object's other members; the [id] value itself is not kept. *)
+        (** A [id] that was not known when these bindings were generated: the
+            object's members other than the common ones, [id] included. *)
 
   type t = { id : case  (** The member [id] selects the case. *) }
 

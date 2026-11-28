@@ -153,6 +153,12 @@ the packages needs neither. CI checks that regenerating changes nothing.
   - `oneOf`/`anyOf` become variants when a tag can be inferred (a
     property with a one-value enum in every case), with an `Other`
     fallback for tags added later.
+    - `Other` holds the unknown object's members, tag included, and encodes
+      back to them.
+    - jsont does not pass the tag to case decoders, so the generated tag
+      codec records it on a stack (`Cloudflare_runtime.Tagged`), which
+      nested unions use in LIFO order. This costs no measurable decoding
+      time.
   - Unions of scalars collapse to the scalar.
   - **Untagged unions** (457) become variants with one constructor per
     alternative, plus `Other of Jsont.json`. Decoding
@@ -207,8 +213,8 @@ All of these were run on 2026-11-27, with read-only or test resources
 - **Zone settings, live** (`tools/zone_settings`, `tools/decode_items`):
   all 56 settings of a real zone decode, a union of 67 tagged cases. One
   needed an override (`proxy_read_timeout` comes as a string). 8 are not
-  in the spec and decode to `Other`: `ech`, `minify`, `mobile_redirect`,
-  `pq_keyex` and others.
+  in the spec and decode to `Other` with their `id`: `ech`, `minify`,
+  `mobile_redirect`, `pq_keyex` and others.
 
 `bench/` compares jsont with yojson for decoding natively, in js_of_ocaml
 and in wasm_of_ocaml (`bench/RESULTS.md`). jsont is not faster inside
@@ -244,10 +250,6 @@ locations.
 
 ## Not done yet
 
-- **Unknown union tags keep their value only in the raw API response.** An
-  unknown tag decodes to `Other` with the object's other members, but the
-  tag value itself is lost. This is a limitation of jsont case objects; the
-  workaround would be to decode through `Jsont.json` first, at some cost.
 - **Streaming on the REST side**, natively.
 - **Queues**, and the `queue` handler.
 - **Worker-only APIs:** Durable Objects (they need JS class exports),

@@ -254,42 +254,55 @@ module Email_rule_condition = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "scalar"; "array"; "header"; "group" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Scalar =
       Jsont.Object.Case.map "scalar" Email_rule_scalar_condition.jsont
-        ~dec:(fun x -> Scalar x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Scalar x)
     in
     let case_Array =
       Jsont.Object.Case.map "array" Email_rule_array_condition.jsont
-        ~dec:(fun x -> Array x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Array x)
     in
     let case_Header =
       Jsont.Object.Case.map "header" Email_rule_header_condition.jsont
-        ~dec:(fun x -> Header x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Header x)
     in
     let case_Group =
       Jsont.Object.Case.map "group" Email_rule_condition_group_2.jsont
-        ~dec:(fun x -> Group x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Group x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Email_rule_condition" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Scalar x -> Jsont.Object.Case.value case_Scalar x
            | Array x -> Jsont.Object.Case.value case_Array x
            | Header x -> Jsont.Object.Case.value case_Header x
            | Group x -> Jsont.Object.Case.value case_Group x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Scalar;
@@ -665,28 +678,35 @@ module Approval_proposed_changes = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "create"; "update"; "delete" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Create =
       Jsont.Object.Case.map "create" Approval_proposed_changes_Create.jsont
-        ~dec:(fun x -> Create x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Create x)
     in
     let case_Update =
       Jsont.Object.Case.map "update" Approval_proposed_changes_Update.jsont
-        ~dec:(fun x -> Update x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Update x)
     in
     let case_Delete =
       Jsont.Object.Case.map "delete" Approval_proposed_changes_Delete.jsont
-        ~dec:(fun x -> Delete x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Delete x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Approval_proposed_changes"
       (fun name sync_message sync_source type_ ->
@@ -700,13 +720,17 @@ module Approval_proposed_changes = struct
     |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.sync_source)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Create x -> Jsont.Object.Case.value case_Create x
            | Update x -> Jsont.Object.Case.value case_Update x
            | Delete x -> Jsont.Object.Case.value case_Delete x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Create;

@@ -2823,6 +2823,7 @@ module Chat_completions_body_messages_item_content_2_item = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "text"; "image_url"; "file" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -2830,34 +2831,44 @@ module Chat_completions_body_messages_item_content_2_item = struct
     let case_Text =
       Jsont.Object.Case.map "text"
         Chat_completions_body_messages_item_content_2_item_Text.jsont
-        ~dec:(fun x -> Text x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Text x)
     in
     let case_Image_url =
       Jsont.Object.Case.map "image_url"
         Chat_completions_body_messages_item_content_2_item_Image_url.jsont
-        ~dec:(fun x -> Image_url x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Image_url x)
     in
     let case_File =
       Jsont.Object.Case.map "file"
         Chat_completions_body_messages_item_content_2_item_File.jsont
-        ~dec:(fun x -> File x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          File x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Chat_completions_body_messages_item_content_2_item"
       (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Text x -> Jsont.Object.Case.value case_Text x
            | Image_url x -> Jsont.Object.Case.value case_Image_url x
            | File x -> Jsont.Object.Case.value case_File x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Text;

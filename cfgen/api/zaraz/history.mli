@@ -438,8 +438,8 @@ module Zaraz_config_return_variables_value : sig
     | Secret of Secret_variable.t
     | Worker of Worker_variable.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     name : string;
@@ -506,8 +506,8 @@ module Zaraz_config_return_tools_value : sig
     | Component
     | Custom_mc of Custom_managed_component.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     blocking_triggers : string list;  (** List of blocking trigger IDs. *)

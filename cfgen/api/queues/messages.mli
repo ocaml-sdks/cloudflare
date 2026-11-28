@@ -32,8 +32,8 @@ module Queue_message : sig
     | Text of Queue_message_text.t
     | Json of Queue_message_json.t
     | Other of Jsont.json
-        (** A [content_type] that was not known when these bindings were generated. Holds
-            the object's other members; the [content_type] value itself is not kept. *)
+        (** A [content_type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [content_type] included. *)
 
   type t = {
     delay_seconds : float option;

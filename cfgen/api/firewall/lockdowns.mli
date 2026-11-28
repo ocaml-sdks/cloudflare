@@ -40,8 +40,8 @@ module Configurations_item : sig
     | Ip of Schemas_ip_configuration.t
     | Ip_range of Schemas_cidr_configuration.t
     | Other of Jsont.json
-        (** A [target] that was not known when these bindings were generated. Holds
-            the object's other members; the [target] value itself is not kept. *)
+        (** A [target] that was not known when these bindings were generated: the
+            object's members other than the common ones, [target] included. *)
 
   type t = { target : case  (** The member [target] selects the case. *) }
 

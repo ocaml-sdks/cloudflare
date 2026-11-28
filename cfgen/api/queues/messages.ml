@@ -32,16 +32,19 @@ module Queue_message = struct
   type t = { delay_seconds : float option; content_type : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"content_type" in
     let known = [ "text"; "json" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Text =
       Jsont.Object.Case.map "text" Queue_message_text.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Text x)
     in
     let case_Json =
       Jsont.Object.Case.map "json" Queue_message_json.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Json x)
     in
     let case_other =
@@ -49,19 +52,23 @@ module Queue_message = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Queue_message" (fun delay_seconds content_type ->
         { delay_seconds; content_type })
     |> Jsont.Object.mem "delay_seconds" (Jsont.option Jsont.number)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.delay_seconds)
-    |> Jsont.Object.case_mem "content_type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "content_type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.content_type)
          ~enc_case:(function
            | Text x -> Jsont.Object.Case.value case_Text x
            | Json x -> Jsont.Object.Case.value case_Json x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Text; make case_Json; make case_other ]
     |> Jsont.Object.finish
 end

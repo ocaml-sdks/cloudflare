@@ -90,8 +90,8 @@ module Ppu_publisher_price_action_request : sig
     | Accept_default
     | Resume
     | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated. Holds
-            the object's other members; the [action] value itself is not kept. *)
+        (** A [action] that was not known when these bindings were generated: the
+            object's members other than the common ones, [action] included. *)
 
   type t = { action : case  (** The member [action] selects the case. *) }
 

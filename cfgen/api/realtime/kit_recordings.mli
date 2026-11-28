@@ -169,8 +169,8 @@ module Storage_config_4 : sig
     | KEY
     | PASSWORD
     | Other of Jsont.json
-        (** A [auth_method] that was not known when these bindings were generated. Holds
-            the object's other members; the [auth_method] value itself is not kept. *)
+        (** A [auth_method] that was not known when these bindings were generated: the
+            object's members other than the common ones, [auth_method] included. *)
 
   type t = {
     access_key : Jsont.json;

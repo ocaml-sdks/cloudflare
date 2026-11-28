@@ -1109,6 +1109,7 @@ module Submit_report_request = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"act" in
     let known =
       [
         "abuse_dmca";
@@ -1126,34 +1127,45 @@ module Submit_report_request = struct
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Abuse_dmca =
       Jsont.Object.Case.map "abuse_dmca" Dmca_report.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Abuse_dmca x)
     in
     let case_Abuse_trademark =
       Jsont.Object.Case.map "abuse_trademark" Trademark_report.jsont
-        ~dec:(fun x -> Abuse_trademark x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Abuse_trademark x)
     in
     let case_Abuse_general =
       Jsont.Object.Case.map "abuse_general" General_report.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Abuse_general x)
     in
     let case_Abuse_phishing =
       Jsont.Object.Case.map "abuse_phishing" Phishing_report.jsont
-        ~dec:(fun x -> Abuse_phishing x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Abuse_phishing x)
     in
     let case_Abuse_children =
       Jsont.Object.Case.map "abuse_children" Csam_report.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Abuse_children x)
     in
     let case_Abuse_threat =
       Jsont.Object.Case.map "abuse_threat" Threat_report.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Abuse_threat x)
     in
     let case_Abuse_registrar_whois =
       Jsont.Object.Case.map "abuse_registrar_whois" Registrar_whois_report.jsont
-        ~dec:(fun x -> Abuse_registrar_whois x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Abuse_registrar_whois x)
     in
     let case_Abuse_ncsei =
       Jsont.Object.Case.map "abuse_ncsei" Ncsei_report.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Abuse_ncsei x)
     in
     let case_other =
@@ -1161,7 +1173,7 @@ module Submit_report_request = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Submit_report_request"
       (fun
@@ -1216,7 +1228,9 @@ module Submit_report_request = struct
            r.title)
     |> Jsont.Object.mem "urls" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.urls)
-    |> Jsont.Object.case_mem "act" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "act"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.act)
          ~enc_case:(function
            | Abuse_dmca x -> Jsont.Object.Case.value case_Abuse_dmca x
@@ -1228,7 +1242,9 @@ module Submit_report_request = struct
            | Abuse_registrar_whois x ->
                Jsont.Object.Case.value case_Abuse_registrar_whois x
            | Abuse_ncsei x -> Jsont.Object.Case.value case_Abuse_ncsei x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Abuse_dmca;

@@ -589,8 +589,8 @@ module Submit_report_request : sig
     | Abuse_registrar_whois of Registrar_whois_report.t
     | Abuse_ncsei of Ncsei_report.t
     | Other of Jsont.json
-        (** A [act] that was not known when these bindings were generated. Holds
-            the object's other members; the [act] value itself is not kept. *)
+        (** A [act] that was not known when these bindings were generated: the
+            object's members other than the common ones, [act] included. *)
 
   type t = {
     comments : string option;

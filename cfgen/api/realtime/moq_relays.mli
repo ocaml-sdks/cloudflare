@@ -119,8 +119,8 @@ module Issuer : sig
   type case =
     | Cloudflare
     | Other of Jsont.json
-        (** A [issuer] that was not known when these bindings were generated. Holds
-            the object's other members; the [issuer] value itself is not kept. *)
+        (** A [issuer] that was not known when these bindings were generated: the
+            object's members other than the common ones, [issuer] included. *)
 
   type t = {
     cloudflare_tokens : Cloudflare_jwt_token.t list;

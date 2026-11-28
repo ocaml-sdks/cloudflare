@@ -174,28 +174,35 @@ module Approval_proposed_changes = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "create"; "update"; "delete" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Create =
       Jsont.Object.Case.map "create" Approval_proposed_changes_Create.jsont
-        ~dec:(fun x -> Create x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Create x)
     in
     let case_Update =
       Jsont.Object.Case.map "update" Approval_proposed_changes_Update.jsont
-        ~dec:(fun x -> Update x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Update x)
     in
     let case_Delete =
       Jsont.Object.Case.map "delete" Approval_proposed_changes_Delete.jsont
-        ~dec:(fun x -> Delete x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Delete x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Approval_proposed_changes"
       (fun name sync_message sync_source type_ ->
@@ -209,13 +216,17 @@ module Approval_proposed_changes = struct
     |> Jsont.Object.mem "sync_source" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.sync_source)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Create x -> Jsont.Object.Case.value case_Create x
            | Update x -> Jsont.Object.Case.value case_Update x
            | Delete x -> Jsont.Object.Case.value case_Delete x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Create;

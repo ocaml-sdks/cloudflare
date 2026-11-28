@@ -7,6 +7,7 @@ module Event_destination = struct
   type t = { queue_id : string; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "queues.queue" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -15,24 +16,30 @@ module Event_destination = struct
       Jsont.Object.Case.map "queues.queue"
         (Jsont.Object.map ~kind:"queues.queue" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Queues_queue)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Queues_queue)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Event_destination" (fun queue_id type_ ->
         { queue_id; type_ })
     |> Jsont.Object.mem "queue_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.queue_id)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Queues_queue -> Jsont.Object.Case.value case_Queues_queue ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Queues_queue; make case_other ]
     |> Jsont.Object.finish
 end
@@ -101,6 +108,7 @@ module Event_source = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "images";
@@ -121,48 +129,64 @@ module Event_source = struct
       Jsont.Object.Case.map "images"
         (Jsont.Object.map ~kind:"images" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Images)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Images)
     in
     let case_Kv =
       Jsont.Object.Case.map "kv"
         (Jsont.Object.map ~kind:"kv" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Kv)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Kv)
     in
     let case_R2 =
       Jsont.Object.Case.map "r2"
         (Jsont.Object.map ~kind:"r2" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> R2)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          R2)
     in
     let case_Super_slurper =
       Jsont.Object.Case.map "superSlurper"
         (Jsont.Object.map ~kind:"superSlurper" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Super_slurper)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Super_slurper)
     in
     let case_Vectorize =
       Jsont.Object.Case.map "vectorize"
         (Jsont.Object.map ~kind:"vectorize" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Vectorize)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Vectorize)
     in
     let case_Workers_ai_model =
       Jsont.Object.Case.map "workersAi.model"
-        Event_source_workers_ai_model.jsont ~dec:(fun x -> Workers_ai_model x)
+        Event_source_workers_ai_model.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Workers_ai_model x)
     in
     let case_Workers_builds_worker =
       Jsont.Object.Case.map "workersBuilds.worker"
         Event_source_workers_builds_worker.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Workers_builds_worker x)
     in
     let case_Workers_script =
       Jsont.Object.Case.map "workers.script" Event_source_workers_script.jsont
-        ~dec:(fun x -> Workers_script x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Workers_script x)
     in
     let case_Workflows_workflow =
       Jsont.Object.Case.map "workflows.workflow"
         Event_source_workflows_workflow.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Workflows_workflow x)
     in
     let case_other =
@@ -170,10 +194,12 @@ module Event_source = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Event_source" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Images -> Jsont.Object.Case.value case_Images ()
@@ -188,7 +214,9 @@ module Event_source = struct
            | Workers_script x -> Jsont.Object.Case.value case_Workers_script x
            | Workflows_workflow x ->
                Jsont.Object.Case.value case_Workflows_workflow x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Images;

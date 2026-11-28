@@ -141,24 +141,29 @@ module Consumer_response = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "worker"; "http_pull" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Worker =
       Jsont.Object.Case.map "worker" Worker_consumer_response.jsont
-        ~dec:(fun x -> Worker x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Worker x)
     in
     let case_Http_pull =
       Jsont.Object.Case.map "http_pull" Http_consumer_response.jsont
-        ~dec:(fun x -> Http_pull x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Http_pull x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Consumer_response"
       (fun consumer_id created_on dead_letter_queue queue_name type_ ->
@@ -175,12 +180,16 @@ module Consumer_response = struct
     |> Jsont.Object.mem "queue_name" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.queue_name)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Worker x -> Jsont.Object.Case.value case_Worker x
            | Http_pull x -> Jsont.Object.Case.value case_Http_pull x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Worker; make case_Http_pull; make case_other ]
     |> Jsont.Object.finish
@@ -236,16 +245,19 @@ module Producer = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "worker"; "r2_bucket" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Worker =
       Jsont.Object.Case.map "worker" Worker_producer.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Worker x)
     in
     let case_R2_bucket =
       Jsont.Object.Case.map "r2_bucket" R2_producer.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           R2_bucket x)
     in
     let case_other =
@@ -253,15 +265,19 @@ module Producer = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Producer" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Worker x -> Jsont.Object.Case.value case_Worker x
            | R2_bucket x -> Jsont.Object.Case.value case_R2_bucket x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Worker; make case_R2_bucket; make case_other ]
     |> Jsont.Object.finish

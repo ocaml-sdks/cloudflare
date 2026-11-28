@@ -225,8 +225,8 @@ module Sink_format : sig
     | Json of Sink_json_format.t
     | Parquet of Sink_parquet_format.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 
@@ -292,8 +292,8 @@ module Source_field : sig
     | Struct of Source_field_Struct.t
     | List of Source_field_List.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     metadata_key : string option;

@@ -87,6 +87,7 @@ module Predefined_entry_variant = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "PromptTopic"; "General" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -94,26 +95,33 @@ module Predefined_entry_variant = struct
     let case_Prompt_topic =
       Jsont.Object.Case.map "PromptTopic"
         Predefined_entry_variant_Prompt_topic.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Prompt_topic x)
     in
     let case_General =
       Jsont.Object.Case.map "General" Predefined_entry_variant_General.jsont
-        ~dec:(fun x -> General x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          General x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Predefined_entry_variant" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Prompt_topic x -> Jsont.Object.Case.value case_Prompt_topic x
            | General x -> Jsont.Object.Case.value case_General x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Prompt_topic; make case_General; make case_other ]
     |> Jsont.Object.finish

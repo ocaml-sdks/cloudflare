@@ -118,8 +118,8 @@ module Consumer_response : sig
     | Worker of Worker_consumer_response.t
     | Http_pull of Http_consumer_response.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     consumer_id : string option;
@@ -177,8 +177,8 @@ module Producer : sig
     | Worker of Worker_producer.t
     | R2_bucket of R2_producer.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 

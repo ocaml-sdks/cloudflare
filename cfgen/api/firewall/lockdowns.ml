@@ -33,32 +33,40 @@ module Configurations_item = struct
   type t = { target : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"target" in
     let known = [ "ip"; "ip_range" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Ip =
       Jsont.Object.Case.map "ip" Schemas_ip_configuration.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Ip x)
     in
     let case_Ip_range =
       Jsont.Object.Case.map "ip_range" Schemas_cidr_configuration.jsont
-        ~dec:(fun x -> Ip_range x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ip_range x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Configurations_item" (fun target -> { target })
-    |> Jsont.Object.case_mem "target" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "target"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.target)
          ~enc_case:(function
            | Ip x -> Jsont.Object.Case.value case_Ip x
            | Ip_range x -> Jsont.Object.Case.value case_Ip_range x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Ip; make case_Ip_range; make case_other ]
     |> Jsont.Object.finish
 end

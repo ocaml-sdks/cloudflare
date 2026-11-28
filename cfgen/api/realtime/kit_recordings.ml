@@ -181,6 +181,7 @@ module Storage_config_4 = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"auth_method" in
     let known = [ "KEY"; "PASSWORD" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -189,20 +190,24 @@ module Storage_config_4 = struct
       Jsont.Object.Case.map "KEY"
         (Jsont.Object.map ~kind:"KEY" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> KEY)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          KEY)
     in
     let case_PASSWORD =
       Jsont.Object.Case.map "PASSWORD"
         (Jsont.Object.map ~kind:"PASSWORD" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> PASSWORD)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          PASSWORD)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Storage_config_4"
       (fun access_key region type_ auth_method ->
@@ -212,12 +217,16 @@ module Storage_config_4 = struct
     |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.case_mem "auth_method" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "auth_method"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.auth_method)
          ~enc_case:(function
            | KEY -> Jsont.Object.Case.value case_KEY ()
            | PASSWORD -> Jsont.Object.Case.value case_PASSWORD ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_KEY; make case_PASSWORD; make case_other ]
     |> Jsont.Object.finish

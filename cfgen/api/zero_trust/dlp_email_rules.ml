@@ -7,6 +7,7 @@ module Email_rule_action = struct
   type t = { message : string option; action : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
     let known = [ "Block" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -15,25 +16,31 @@ module Email_rule_action = struct
       Jsont.Object.Case.map "Block"
         (Jsont.Object.map ~kind:"Block" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Block)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Block)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Email_rule_action" (fun message action ->
         { message; action })
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.message)
-    |> Jsont.Object.case_mem "action" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "action"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.action)
          ~enc_case:(function
            | Block -> Jsont.Object.Case.value case_Block ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Block; make case_other ]
     |> Jsont.Object.finish
 end

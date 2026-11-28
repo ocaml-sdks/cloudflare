@@ -260,8 +260,8 @@ module Ssl : sig
   type case =
     | Dv
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     bundle_method : Ssl_bundle_method.t option;
@@ -334,8 +334,8 @@ module Ownership_verification : sig
   type case =
     | Txt
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     name : string option;
@@ -612,8 +612,8 @@ module Sslpost : sig
   type case =
     | Dv
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     bundle_method : Ssl_bundle_method.t option;

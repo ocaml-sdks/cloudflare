@@ -31,8 +31,8 @@ module Create_body_dataset_scope : sig
     | Default
     | Datasets of Create_body_dataset_scope_Datasets.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 
@@ -81,8 +81,8 @@ module Pir_selections_actor_types : sig
     | Inherit
     | Replace of Pir_selections_actor_types_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -113,8 +113,8 @@ module Pir_selections_countries : sig
     | Inherit
     | Replace of Pir_selections_countries_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -146,8 +146,8 @@ module Pir_selections_key_suppliers : sig
     | Inherit
     | Replace of Pir_selections_key_suppliers_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -192,8 +192,8 @@ module Pir_selections_motivations : sig
     | Inherit
     | Replace of Pir_selections_motivations_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -261,8 +261,8 @@ module Pir_selections_sectors : sig
     | Inherit
     | Replace of Pir_selections_sectors_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -307,8 +307,8 @@ module Pir_selections_targets : sig
     | Inherit
     | Replace of Pir_selections_targets_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -332,8 +332,8 @@ module Pir_selections_technologies : sig
     | Inherit
     | Replace of Pir_selections_technologies_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -415,8 +415,8 @@ module Pir_definition_Managed_question : sig
     | Inherit
     | Replace of Pir_definition_Managed_question_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -440,8 +440,8 @@ module Pir_definition_Managed_title : sig
     | Inherit
     | Replace of Pir_definition_Managed_title_Replace.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = { mode : case  (** The member [mode] selects the case. *) }
 
@@ -481,8 +481,8 @@ module Pir_definition : sig
     | Managed of Pir_definition_Managed.t
     | Custom of Pir_definition_Custom.t
     | Other of Jsont.json
-        (** A [mode] that was not known when these bindings were generated. Holds
-            the object's other members; the [mode] value itself is not kept. *)
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
 
   type t = {
     schema_version : float;

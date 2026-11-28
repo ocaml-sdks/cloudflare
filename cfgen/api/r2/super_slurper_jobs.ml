@@ -62,22 +62,27 @@ module Job_response_source = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
     let known = [ "s3"; "gcs"; "r2" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_S3 =
       Jsont.Object.Case.map "s3" Job_response_source_S3.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           S3 x)
     in
     let case_Gcs =
       Jsont.Object.Case.map "gcs"
         (Jsont.Object.map ~kind:"gcs" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Gcs)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Gcs)
     in
     let case_R2 =
       Jsont.Object.Case.map "r2" Job_response_source_R2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           R2 x)
     in
     let case_other =
@@ -85,7 +90,7 @@ module Job_response_source = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Job_response_source"
       (fun bucket keys path_prefix vendor ->
@@ -100,13 +105,17 @@ module Job_response_source = struct
     |> Jsont.Object.mem "pathPrefix" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.path_prefix)
-    |> Jsont.Object.case_mem "vendor" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "vendor"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.vendor)
          ~enc_case:(function
            | S3 x -> Jsont.Object.Case.value case_S3 x
            | Gcs -> Jsont.Object.Case.value case_Gcs ()
            | R2 x -> Jsont.Object.Case.value case_R2 x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_S3; make case_Gcs; make case_R2; make case_other ]
     |> Jsont.Object.finish
@@ -287,25 +296,32 @@ module Source_job_schema = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
     let known = [ "s3"; "gcs"; "r2" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_S3 =
-      Jsont.Object.Case.map "s3" S3_source_schema.jsont ~dec:(fun x -> S3 x)
+      Jsont.Object.Case.map "s3" S3_source_schema.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          S3 x)
     in
     let case_Gcs =
-      Jsont.Object.Case.map "gcs" Gcs_source_schema.jsont ~dec:(fun x -> Gcs x)
+      Jsont.Object.Case.map "gcs" Gcs_source_schema.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Gcs x)
     in
     let case_R2 =
-      Jsont.Object.Case.map "r2" R2_source_schema.jsont ~dec:(fun x -> R2 x)
+      Jsont.Object.Case.map "r2" R2_source_schema.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          R2 x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Source_job_schema"
       (fun bucket keys path_prefix vendor ->
@@ -319,13 +335,17 @@ module Source_job_schema = struct
     |> Jsont.Object.mem "pathPrefix" (Jsont.option Jsont.string)
          ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.path_prefix)
-    |> Jsont.Object.case_mem "vendor" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "vendor"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.vendor)
          ~enc_case:(function
            | S3 x -> Jsont.Object.Case.value case_S3 x
            | Gcs x -> Jsont.Object.Case.value case_Gcs x
            | R2 x -> Jsont.Object.Case.value case_R2 x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_S3; make case_Gcs; make case_R2; make case_other ]
     |> Jsont.Object.finish

@@ -412,6 +412,7 @@ module List_result_item_spend_limits_rules_item_metadata_value = struct
   type t = { mode : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
     let known = [ "partition"; "filter" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -420,29 +421,37 @@ module List_result_item_spend_limits_rules_item_metadata_value = struct
       Jsont.Object.Case.map "partition"
         (Jsont.Object.map ~kind:"partition" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Partition)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Partition)
     in
     let case_Filter =
       Jsont.Object.Case.map "filter"
         List_result_item_spend_limits_rules_item_metadata_value_Filter.jsont
-        ~dec:(fun x -> Filter x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Filter x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map
       ~kind:"List_result_item_spend_limits_rules_item_metadata_value"
       (fun mode -> { mode })
-    |> Jsont.Object.case_mem "mode" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.mode)
          ~enc_case:(function
            | Partition -> Jsont.Object.Case.value case_Partition ()
            | Filter x -> Jsont.Object.Case.value case_Filter x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Partition; make case_Filter; make case_other ]
     |> Jsont.Object.finish

@@ -32,6 +32,7 @@ module List_result_item_report_settings = struct
   type t = { value : List_result_item_report_settings_value.t; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "application_security_report_v1" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -40,25 +41,31 @@ module List_result_item_report_settings = struct
       Jsont.Object.Case.map "application_security_report_v1"
         (Jsont.Object.map ~kind:"application_security_report_v1" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Application_security_report_v1)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Application_security_report_v1)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"List_result_item_report_settings"
       (fun value type_ -> { value; type_ })
     |> Jsont.Object.mem "value" List_result_item_report_settings_value.jsont
          ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Application_security_report_v1 ->
                Jsont.Object.Case.value case_Application_security_report_v1 ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Application_security_report_v1; make case_other ]
     |> Jsont.Object.finish
@@ -386,6 +393,7 @@ module Get_report_response_report = struct
   type t = { value : Application_security_report_v1.t; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "application_security_report_v1" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -394,25 +402,31 @@ module Get_report_response_report = struct
       Jsont.Object.Case.map "application_security_report_v1"
         (Jsont.Object.map ~kind:"application_security_report_v1" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Application_security_report_v1)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Application_security_report_v1)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Get_report_response_report" (fun value type_ ->
         { value; type_ })
     |> Jsont.Object.mem "value" Application_security_report_v1.jsont
          ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Application_security_report_v1 ->
                Jsont.Object.Case.value case_Application_security_report_v1 ()
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Application_security_report_v1; make case_other ]
     |> Jsont.Object.finish

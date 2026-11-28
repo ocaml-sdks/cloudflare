@@ -84,8 +84,8 @@ module End_user_destinations_item : sig
     | All_workers
     | All_preview_workers
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     overrides : Destination_overrides_item.t list option;
@@ -375,8 +375,8 @@ module Destinations_item : sig
     | All_workers of Destinations_item_All_workers.t
     | All_preview_workers of Destinations_item_All_preview_workers.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 
@@ -569,8 +569,8 @@ module Scim_config_single_authentication : sig
     | Access_service_token of
         Scim_config_authentication_access_service_token_2.t
     | Other of Jsont.json
-        (** A [scheme] that was not known when these bindings were generated. Holds
-            the object's other members; the [scheme] value itself is not kept. *)
+        (** A [scheme] that was not known when these bindings were generated: the
+            object's members other than the common ones, [scheme] included. *)
 
   type t = { scheme : case  (** The member [scheme] selects the case. *) }
 

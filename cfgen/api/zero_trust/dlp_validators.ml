@@ -173,16 +173,20 @@ module Validator = struct
   }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
     let known = [ "proximity_words"; "worker" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Proximity_words =
       Jsont.Object.Case.map "proximity_words" Validator_Proximity_words.jsont
-        ~dec:(fun x -> Proximity_words x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Proximity_words x)
     in
     let case_Worker =
       Jsont.Object.Case.map "worker" Validator_Worker.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Worker x)
     in
     let case_other =
@@ -190,7 +194,7 @@ module Validator = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Validator"
       (fun created_at id referenced_by updated_at kind ->
@@ -205,12 +209,16 @@ module Validator = struct
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.case_mem "kind" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "kind"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.kind)
          ~enc_case:(function
            | Proximity_words x -> Jsont.Object.Case.value case_Proximity_words x
            | Worker x -> Jsont.Object.Case.value case_Worker x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Proximity_words; make case_Worker; make case_other ]
     |> Jsont.Object.finish

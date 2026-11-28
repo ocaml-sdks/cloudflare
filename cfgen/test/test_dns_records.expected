@@ -3,7 +3,7 @@
   example.com       ttl=3600   MX mx.example.com (priority 10)
   example.com       ttl=1      CAA flags=0 tag=issue value=letsencrypt.org
   sub.example.com   ttl=86400  NS
-  new.example.com   ttl=1      unknown type, other members: {"content":"something","settings":{}}
+  new.example.com   ttl=1      unknown type, other members: {"type":"NEWTYPE","content":"something","settings":{}}
   result_info: page 1, total_count 5
 == decode with "comment": null (made nullable by overrides.json)
   ok
@@ -18,3 +18,5 @@
   {"type":"","name":"x.example.com","content":"z"}
 == lenient decoding: required string null, required bool absent
   name="" proxied=false comment=None
+== unknown record type: decode, then encode back
+  {"type":"NEWTYPE","created_on":"t","id":"i","meta":{},"modified_on":"t","proxiable":false,"comment":null,"name":"new.example.com","proxied":false,"tags":[],"ttl":1,"content":"something","settings":{}}

@@ -566,6 +566,7 @@ module Changelog_entry = struct
   type t = { after : Flag.t; flag_key : string; event : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"event" in
     let known = [ "create"; "delete"; "update" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
@@ -574,16 +575,21 @@ module Changelog_entry = struct
       Jsont.Object.Case.map "create"
         (Jsont.Object.map ~kind:"create" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Create)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Create)
     in
     let case_Delete =
       Jsont.Object.Case.map "delete"
         (Jsont.Object.map ~kind:"delete" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Delete)
+        ~dec:(fun () ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Delete)
     in
     let case_Update =
       Jsont.Object.Case.map "update" Changelog_entry_Update.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Update x)
     in
     let case_other =
@@ -591,20 +597,24 @@ module Changelog_entry = struct
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Changelog_entry" (fun after flag_key event ->
         { after; flag_key; event })
     |> Jsont.Object.mem "after" Flag.jsont ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.mem "flag_key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.flag_key)
-    |> Jsont.Object.case_mem "event" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "event"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.event)
          ~enc_case:(function
            | Create -> Jsont.Object.Case.value case_Create ()
            | Delete -> Jsont.Object.Case.value case_Delete ()
            | Update x -> Jsont.Object.Case.value case_Update x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Create;

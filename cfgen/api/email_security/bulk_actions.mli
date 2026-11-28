@@ -75,8 +75,8 @@ module Bulk_job_action_params : sig
     | MOVE of Bulk_job_action_params_MOVE.t
     | RELEASE
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
 

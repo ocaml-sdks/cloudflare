@@ -431,8 +431,8 @@ module Import_body : sig
     | Ingest of Import_body_Ingest.t
     | Poll of Import_body_Poll.t
     | Other of Jsont.json
-        (** A [action] that was not known when these bindings were generated. Holds
-            the object's other members; the [action] value itself is not kept. *)
+        (** A [action] that was not known when these bindings were generated: the
+            object's members other than the common ones, [action] included. *)
 
   type t = { action : case  (** The member [action] selects the case. *) }
 

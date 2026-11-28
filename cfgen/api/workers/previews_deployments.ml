@@ -1037,6 +1037,7 @@ module Binding_item = struct
   type t = { type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known =
       [
         "ai";
@@ -1084,171 +1085,239 @@ module Binding_item = struct
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Ai =
-      Jsont.Object.Case.map "ai" Binding_kind_ai.jsont ~dec:(fun x -> Ai x)
+      Jsont.Object.Case.map "ai" Binding_kind_ai.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ai x)
     in
     let case_Ai_search =
       Jsont.Object.Case.map "ai_search" Binding_kind_ai_search.jsont
-        ~dec:(fun x -> Ai_search x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ai_search x)
     in
     let case_Ai_search_namespace =
       Jsont.Object.Case.map "ai_search_namespace"
         Binding_kind_ai_search_namespace.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Ai_search_namespace x)
     in
     let case_Messaging =
       Jsont.Object.Case.map "messaging" Binding_kind_messaging.jsont
-        ~dec:(fun x -> Messaging x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Messaging x)
     in
     let case_Analytics_engine =
       Jsont.Object.Case.map "analytics_engine"
-        Binding_kind_analytics_engine.jsont ~dec:(fun x -> Analytics_engine x)
+        Binding_kind_analytics_engine.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Analytics_engine x)
     in
     let case_Artifacts =
       Jsont.Object.Case.map "artifacts" Binding_kind_artifacts.jsont
-        ~dec:(fun x -> Artifacts x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Artifacts x)
     in
     let case_Assets =
       Jsont.Object.Case.map "assets" Binding_kind_assets.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Assets x)
     in
     let case_Browser =
       Jsont.Object.Case.map "browser" Binding_kind_browser.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Browser x)
     in
     let case_D1 =
-      Jsont.Object.Case.map "d1" Binding_kind_d1.jsont ~dec:(fun x -> D1 x)
+      Jsont.Object.Case.map "d1" Binding_kind_d1.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          D1 x)
     in
     let case_Data_blob =
       Jsont.Object.Case.map "data_blob" Binding_kind_data_blob.jsont
-        ~dec:(fun x -> Data_blob x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Data_blob x)
     in
     let case_Dispatch_namespace =
       Jsont.Object.Case.map "dispatch_namespace"
         Binding_kind_dispatch_namespace.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Dispatch_namespace x)
     in
     let case_Durable_object_namespace =
       Jsont.Object.Case.map "durable_object_namespace"
         Binding_kind_durable_object_namespace.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Durable_object_namespace x)
     in
     let case_Hyperdrive =
       Jsont.Object.Case.map "hyperdrive" Binding_kind_hyperdrive.jsont
-        ~dec:(fun x -> Hyperdrive x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Hyperdrive x)
     in
     let case_Inherit =
       Jsont.Object.Case.map "inherit" Binding_kind_inherit.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Inherit x)
     in
     let case_Images =
       Jsont.Object.Case.map "images" Binding_kind_images.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Images x)
     in
     let case_Json =
       Jsont.Object.Case.map "json" Binding_kind_json.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Json x)
     in
     let case_Kv_namespace =
       Jsont.Object.Case.map "kv_namespace" Binding_kind_kv_namespace.jsont
-        ~dec:(fun x -> Kv_namespace x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Kv_namespace x)
     in
     let case_Media =
       Jsont.Object.Case.map "media" Binding_kind_media.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Media x)
     in
     let case_Mtls_certificate =
       Jsont.Object.Case.map "mtls_certificate"
-        Binding_kind_mtls_certificate.jsont ~dec:(fun x -> Mtls_certificate x)
+        Binding_kind_mtls_certificate.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Mtls_certificate x)
     in
     let case_Plain_text =
       Jsont.Object.Case.map "plain_text" Binding_kind_plain_text.jsont
-        ~dec:(fun x -> Plain_text x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Plain_text x)
     in
     let case_Pipelines =
       Jsont.Object.Case.map "pipelines" Binding_kind_pipelines.jsont
-        ~dec:(fun x -> Pipelines x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Pipelines x)
     in
     let case_K2 =
-      Jsont.Object.Case.map "k2" Binding_kind_k2.jsont ~dec:(fun x -> K2 x)
+      Jsont.Object.Case.map "k2" Binding_kind_k2.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          K2 x)
     in
     let case_Queue =
       Jsont.Object.Case.map "queue" Binding_kind_queue.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Queue x)
     in
     let case_Ratelimit =
       Jsont.Object.Case.map "ratelimit" Binding_kind_ratelimit.jsont
-        ~dec:(fun x -> Ratelimit x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Ratelimit x)
     in
     let case_R2_bucket =
       Jsont.Object.Case.map "r2_bucket" Binding_kind_r2_bucket.jsont
-        ~dec:(fun x -> R2_bucket x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          R2_bucket x)
     in
     let case_Secret_text =
       Jsont.Object.Case.map "secret_text" Binding_kind_secret_text.jsont
-        ~dec:(fun x -> Secret_text x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Secret_text x)
     in
     let case_Send_email =
       Jsont.Object.Case.map "send_email" Binding_kind_send_email.jsont
-        ~dec:(fun x -> Send_email x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Send_email x)
     in
     let case_Service =
       Jsont.Object.Case.map "service" Binding_kind_service.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Service x)
     in
     let case_Text_blob =
       Jsont.Object.Case.map "text_blob" Binding_kind_text_blob.jsont
-        ~dec:(fun x -> Text_blob x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Text_blob x)
     in
     let case_Vectorize =
       Jsont.Object.Case.map "vectorize" Binding_kind_vectorize.jsont
-        ~dec:(fun x -> Vectorize x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Vectorize x)
     in
     let case_Version_metadata =
       Jsont.Object.Case.map "version_metadata"
-        Binding_kind_version_metadata.jsont ~dec:(fun x -> Version_metadata x)
+        Binding_kind_version_metadata.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Version_metadata x)
     in
     let case_Secrets_store_secret =
       Jsont.Object.Case.map "secrets_store_secret"
         Binding_kind_secrets_store_secret.jsont ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
           Secrets_store_secret x)
     in
     let case_Flagship =
       Jsont.Object.Case.map "flagship" Binding_kind_flagship.jsont
-        ~dec:(fun x -> Flagship x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Flagship x)
     in
     let case_Secret_key =
       Jsont.Object.Case.map "secret_key" Binding_kind_secret_key.jsont
-        ~dec:(fun x -> Secret_key x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Secret_key x)
     in
     let case_Workflow =
       Jsont.Object.Case.map "workflow" Binding_kind_workflow.jsont
-        ~dec:(fun x -> Workflow x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Workflow x)
     in
     let case_Wasm_module =
       Jsont.Object.Case.map "wasm_module" Binding_kind_wasm_module.jsont
-        ~dec:(fun x -> Wasm_module x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Wasm_module x)
     in
     let case_Vpc_service =
       Jsont.Object.Case.map "vpc_service" Binding_kind_vpc_service.jsont
-        ~dec:(fun x -> Vpc_service x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Vpc_service x)
     in
     let case_Vpc_network =
       Jsont.Object.Case.map "vpc_network" Binding_kind_vpc_network.jsont
-        ~dec:(fun x -> Vpc_network x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Vpc_network x)
     in
     let case_Worker_loader =
       Jsont.Object.Case.map "worker_loader" Binding_kind_worker_loader.jsont
-        ~dec:(fun x -> Worker_loader x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Worker_loader x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Binding_item" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Ai x -> Jsont.Object.Case.value case_Ai x
@@ -1297,7 +1366,9 @@ module Binding_item = struct
            | Vpc_service x -> Jsont.Object.Case.value case_Vpc_service x
            | Vpc_network x -> Jsont.Object.Case.value case_Vpc_network x
            | Worker_loader x -> Jsont.Object.Case.value case_Worker_loader x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [
              make case_Ai;

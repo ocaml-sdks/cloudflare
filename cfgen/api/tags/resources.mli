@@ -244,8 +244,8 @@ module Tagged_resource_object : sig
     | Zone of Tagged_resource_object_zone.t
     | Zone_ruleset of Tagged_resource_object_zone_ruleset.t
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated. Holds
-            the object's other members; the [type] value itself is not kept. *)
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
 
   type t = {
     etag : string;

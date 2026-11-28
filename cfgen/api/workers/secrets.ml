@@ -111,34 +111,43 @@ module Secret = struct
   type t = { name : string; type_ : case }
 
   let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "secret_text"; "secret_key" ] in
     let norm s = if Stdlib.List.mem s known then s else "" in
     (* All unknown tags compare equal, so that [case_other] catches them. *)
     let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
     let case_Secret_text =
       Jsont.Object.Case.map "secret_text" Binding_kind_secret_text.jsont
-        ~dec:(fun x -> Secret_text x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Secret_text x)
     in
     let case_Secret_key =
       Jsont.Object.Case.map "secret_key" Binding_kind_secret_key.jsont
-        ~dec:(fun x -> Secret_key x)
+        ~dec:(fun x ->
+          Cloudflare_runtime.Tagged.known tagged;
+          Secret_key x)
     in
     let case_other =
       Jsont.Object.Case.map ""
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
-        ~dec:(fun j -> Other j)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Secret" (fun name type_ -> { name; type_ })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.case_mem "type" Jsont.string ~tag_compare
+    |> Jsont.Object.case_mem "type"
+         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
            | Secret_text x -> Jsont.Object.Case.value case_Secret_text x
            | Secret_key x -> Jsont.Object.Case.value case_Secret_key x
-           | Other j -> Jsont.Object.Case.value case_other j)
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.
            [ make case_Secret_text; make case_Secret_key; make case_other ]
     |> Jsont.Object.finish

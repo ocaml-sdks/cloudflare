@@ -139,8 +139,8 @@ module R2_bucket_job : sig
     | Prefix_delete of Prefix_delete_job.t
     | Storage_class_migration of Storage_class_migration_job.t
     | Other of Jsont.json
-        (** A [jobType] that was not known when these bindings were generated. Holds
-            the object's other members; the [jobType] value itself is not kept. *)
+        (** A [jobType] that was not known when these bindings were generated: the
+            object's members other than the common ones, [jobType] included. *)
 
   type t = {
     end_time : string option;
@@ -256,8 +256,8 @@ module Create_body : sig
     | Prefix_delete of Create_prefix_delete_job_request.t
     | Storage_class_migration of Create_storage_class_migration_job_request.t
     | Other of Jsont.json
-        (** A [jobType] that was not known when these bindings were generated. Holds
-            the object's other members; the [jobType] value itself is not kept. *)
+        (** A [jobType] that was not known when these bindings were generated: the
+            object's members other than the common ones, [jobType] included. *)
 
   type t = { job_type : case  (** The member [jobType] selects the case. *) }
 
