@@ -52,8 +52,10 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # All the packages' dependencies (dune build @install builds them
-      # all), and wasm_of_ocaml (its conf-binaryen dependency installs
-      # binaryen).
-      - run: opam install --deps-only ./*.opam wasm_of_ocaml-compiler
+      # all).
+      - run: opam install --deps-only ./*.opam
+      # wasm_of_ocaml (its conf-binaryen dependency installs binaryen). Not
+      # with --deps-only above, which would only install its dependencies.
+      - run: opam install wasm_of_ocaml-compiler
       - run: opam exec -- dune build @install
       - run: opam exec -- dune build --profile release ./examples/kv_check/dist ./examples/kv_check/dist-js
