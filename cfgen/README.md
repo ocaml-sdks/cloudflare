@@ -274,6 +274,20 @@ let () =
   - replying;
   - `send_message`.
 
+## Tail Workers
+
+`Cloudflare_tail.handle (fun items env ctx -> …)` registers the `tail`
+handler of a Worker named in another Worker's `tail_consumers`.
+- After each invocation of that Worker, it receives `Trace_item.t`s
+  (generated): the event, logs, uncaught exceptions, outcome, CPU and wall
+  time.
+- `examples/tail_check` (a JS producer and the OCaml tail Worker in one
+  `wrangler dev` session) checks, under both compilers, that the event and
+  the logs arrive, with levels and structured arguments.
+- wrangler dev's simulation reports no exceptions (and an `ok` outcome)
+  even when the producer throws, and no script name. So those fields
+  are only checked on the edge, which hasn't been done.
+
 ## Containers
 
 A Durable Object class declared with `[[containers]]` has a container:
@@ -366,7 +380,7 @@ retry failed steps, and sleep or wait for events.
 runtime's TypeScript declarations (`workers/types/runtime.d.ts`, extracted
 to JSON by `workers/extract/extract.mjs`). `workers/bindings.json` lists
 the modules; they are committed in `worker/generated/`
-(`cloudflare-worker.generated`). There are 18 of them:
+(`cloudflare-worker.generated`). There are 19 of them:
 
 | Module | Binding |
 |---|---|
@@ -388,6 +402,7 @@ the modules; they are committed in `worker/generated/`
 | `Hello_world_binding` | the runtime's example binding |
 | `Container_binding` (`Exec_process`) | Containers (`Cloudflare_durable_object.State.container`) |
 | `Incoming_email` | a received email (`Cloudflare_email.handle`) |
+| `Trace_item` | what a tail Worker receives (`Cloudflare_tail.handle`) |
 
 `cfgen-env` reads `bindings.json` too, so every generated binding
 (including submodules, e.g. `Ai_search_binding.Instance` for an
@@ -776,6 +791,7 @@ locations.
   - `container_check`: Containers (needs Docker);
   - `rpc_check`: typed RPC to a TypeScript Worker;
   - `email_check`: receiving and sending email;
+  - `tail_check`: a tail Worker;
   - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.

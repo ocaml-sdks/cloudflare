@@ -210,6 +210,12 @@
           "reply"
         ]
       }
+    },
+    {
+      "module": "trace_item",
+      "class": "TraceItem",
+      "prefix": "TraceItem",
+      "title": "What a tail Worker receives (Cloudflare_tail.handle): one invocation of a Worker it tails, with its logs and exceptions."
     }
   ]
 }
