@@ -1,5 +1,13 @@
 # Workers runtime bindings: spike (2026-11-27)
 
+> Since 2026-11-28, `cfgen-workers` (`../gen/workers_gen.ml`,
+> `../gen-workers.sh`) generates the long-tail bindings (Vectorize,
+> Hyperdrive, Workflows, Secrets Store) from `types/runtime.json`. See
+> "Generated bindings" in `../README.md`. The open questions below were
+> settled as follows: the bindings use `Js_of_ocaml`, not Brr; the KV,
+> R2, D1 and Durable Object bindings stay hand-written; and the docs come
+> from the JSDoc comments where they exist.
+
 Goal: OCaml bindings for the APIs available inside a Worker (KV, R2, D1,
 Queues, Durable Objects, …), for js_of_ocaml and wasm_of_ocaml.
 

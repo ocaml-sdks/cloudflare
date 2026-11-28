@@ -14,6 +14,11 @@ let known =
     ("Ai", ("Ai_binding.t", "Ai_binding.of_env", "Workers AI"));
     ("AnalyticsEngineDataset", ("Analytics_engine_binding.t", "Analytics_engine_binding.of_env", "Analytics Engine dataset"));
     ("RateLimit", ("Rate_limit_binding.t", "Rate_limit_binding.of_env", "Rate limiter"));
+    (* generated (worker/generated) *)
+    ("Vectorize", ("Vectorize_binding.t", "Vectorize_binding.of_env", "Vectorize index"));
+    ("Hyperdrive", ("Hyperdrive_binding.t", "Hyperdrive_binding.of_env", "Hyperdrive configuration"));
+    ("Workflow", ("Workflow_binding.t", "Workflow_binding.of_env", "Workflow"));
+    ("SecretsStoreSecret", ("Secrets_store_binding.t", "Secrets_store_binding.of_env", "Secrets Store secret"));
     ( "DurableObjectNamespace",
       ("Cloudflare_durable_object.Namespace.t", "Cloudflare_durable_object.Namespace.of_env", "Durable Object namespace") ) ]
 

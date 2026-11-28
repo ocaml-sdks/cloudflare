@@ -36,6 +36,11 @@ let invoke : any -> any -> any Js.js_array Js.t -> any =
 
 let meth_call o m args = Js.Unsafe.fun_call (Js.Unsafe.inject invoke) [| o; js_str m; Js.Unsafe.inject (Js.array args) |]
 
+let args l =
+  let rec trim = function None :: r -> trim r | l -> l in
+  Array.of_list
+    (List.rev_map (function Some v -> v | None -> Js.Unsafe.inject Js.undefined) (trim (List.rev l)))
+
 let call ~what o m args =
   match meth_call o m args with
   | p -> await ~what p
@@ -48,8 +53,14 @@ let json_global = Js.Unsafe.get Js.Unsafe.global "JSON"
 
 let parse s = Js.Unsafe.meth_call json_global "parse" [| js_str s |]
 
+(* Typed arrays (e.g. Float32Array vectors) as arrays, not as objects
+   with numeric keys. *)
+let replacer : any =
+  Js.Unsafe.js_expr
+    "(function (k, v) { return ArrayBuffer.isView(v) && !(v instanceof DataView) ? Array.from(v) : v; })"
+
 let stringify v =
-  let s = Js.Unsafe.meth_call json_global "stringify" [| v |] in
+  let s = Js.Unsafe.meth_call json_global "stringify" [| v; replacer |] in
   (* JSON.stringify(undefined) is undefined *)
   if absent s then "null" else str s
 

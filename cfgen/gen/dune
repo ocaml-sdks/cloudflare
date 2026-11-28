@@ -1,6 +1,6 @@
 (library
  (name cfgen)
- (modules markdown_odoc normalise emit overrides)
+ (modules markdown_odoc normalise emit overrides ts_schema)
  (libraries cmarkit yojson str))
 
 (executable
@@ -9,3 +9,12 @@
  (package cfgen)
  (modules main)
  (libraries cfgen yojson))
+
+; cfgen-workers RUNTIME.json BINDINGS.json OUTDIR: bindings to Workers
+; runtime APIs, from their TypeScript declarations.
+(executable
+ (name workers_gen)
+ (public_name cfgen-workers)
+ (package cfgen)
+ (modules workers_gen)
+ (libraries cfgen yojson str))

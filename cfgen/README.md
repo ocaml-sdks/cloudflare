@@ -21,8 +21,8 @@ This repository provides:
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
 | `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`) and their REST implementations (`.kv.rest`, `.r2.rest`, `.d1.rest`, `.queues.rest`, `.ai.rest`) |
-| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
-| `cfgen` | The generator (`gen-api.sh`) and `cfgen-env` (typed Worker environments) |
+| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_rpc` (`.rpc`), `Service_binding` (`.service`), `Analytics_engine_binding` (`.analytics-engine`), `Rate_limit_binding` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
+| `cfgen` | The generators (`gen-api.sh`; `gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
 the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
@@ -186,6 +186,45 @@ let () =
 - **`cfgen-env` types:** KV, R2, D1, Queue (producer), Durable Object
   namespace, service (`Fetcher`), AI, Analytics Engine and rate limiter
   bindings. Any other binding is a raw JS value.
+
+## Generated bindings: Vectorize, Hyperdrive, Workflows, Secrets Store
+
+`cfgen-workers` (`gen-workers.sh`) generates bindings from the Workers
+runtime's TypeScript declarations (`workers/types/runtime.d.ts`, extracted
+to JSON by `workers/extract/extract.mjs`). `workers/bindings.json` lists
+the modules; they are committed in `worker/generated/`
+(`cloudflare-worker.generated`).
+
+- **Data types:** `Ts_schema` converts TypeScript types to JSON Schema,
+  and the REST API's normaliser and emitter turn them into OCaml types
+  with jsont codecs. This handles interfaces, type literals,
+  intersections, `Partial`/`Pick`/`Omit`, `Exclude`, `Record`, generics
+  (instantiated in place), and unions (tagged, untagged, or enums).
+  - Values cross the JS boundary through their JSON encoding, so typed
+    arrays become `float list`. `Cloudflare_js.decode` turns typed arrays
+    into arrays.
+- **Classes:** each listed class becomes an abstract type `t`, with its
+  properties as getters and its methods as functions. A promise becomes
+  `Lwt.t`, an optional parameter becomes `?label`, and `T | null` becomes
+  `option`.
+  - Other listed classes become submodules (e.g. `Workflow_binding.Instance`).
+  - Other objects with methods (e.g. Hyperdrive's `Socket`) are raw JS
+    values.
+- **Docs** come from the JSDoc comments, including `@param`, `@returns`
+  and `{@link}`.
+- **Not generated:** overloaded methods (Workflow's `createBatch`), and
+  methods with rest or callback parameters. Each module's documentation
+  lists them.
+- `examples/gen_check` checks, under both compilers in local workerd:
+  - Hyperdrive and Secrets Store through local bindings;
+  - Vectorize and Workflows against JS mocks shaped as documented. Real
+    ones need account resources (a Vectorize index; a Workflow class,
+    which can't be written in OCaml yet). The mocks check argument
+    encoding and result decoding, including `Float32Array` vectors.
+- **Hand-written bindings stay:** the KV, R2, D1, Queues, Durable Object
+  and AI bindings are overloaded or generic in TypeScript (KV: 0 of 5
+  methods translate as is). They also share interfaces with their REST
+  implementations.
 
 ## RPC, service bindings and Durable Objects
 
@@ -405,12 +444,14 @@ locations.
 
 ## Layout
 
-- `gen/`: the generator.
+- `gen/`: the generators.
   - `markdown_odoc.ml`: Markdown to odoc.
   - `normalise.ml`: OpenAPI to an intermediate representation.
   - `emit.ml`: `.mli`/`.ml` output.
   - `overrides.ml`: applies `overrides.json`.
   - `main.ml`: `--tree` generates `api/`.
+  - `ts_schema.ml`, `workers_gen.ml`: `cfgen-workers`, Worker bindings
+    from TypeScript declarations (`worker/generated/`).
 - `api/`: the generated API, one directory and library per area.
 - `runtime/`: `Cloudflare_runtime`; `runtime/lwt/`: `Cloudflare_lwt` and
   its backends.
@@ -434,13 +475,15 @@ locations.
   - `ws_check`: WebSockets, with hibernation;
   - `ai_check`: Workers AI, Analytics Engine and rate limiting;
   - `init_check`: initialisation failures;
+  - `gen_check`: the generated bindings;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 
 ## Not done yet
 
-- **Worker-only APIs:** Vectorize, Hyperdrive, Workflows and others
-  (raw JS values for now). Generating their bindings from
+- **Worker-only APIs:** writing Workflows in OCaml (`WorkflowEntrypoint`),
+  and bindings not yet listed in `workers/bindings.json` (Images, Email,
+  Browser Rendering, …: raw JS values for now). Generating their bindings from
   `workers/` is still to do, as are docs for bindings that have none
   (KV, R2, …).
 - **The wasm_of_ocaml loader shim** (`worker/shim/`). A prototype on a

@@ -24,14 +24,19 @@ const webSf = ts.createSourceFile(webLib, fs.readFileSync(webLib, "utf8"), ts.Sc
 const webNames = new Set();
 for (const s of webSf.statements) if (s.name) webNames.add(s.name.text);
 
+// Comment parts: text, and {@link X} (whose target is in .name, not .text).
+const part = (c) =>
+  ts.isJSDocLink(c) || ts.isJSDocLinkCode(c) || ts.isJSDocLinkPlain(c)
+    ? `{@link ${c.name ? c.name.getText() : ""}${c.text ? " " + c.text : ""}}`
+    : c.text ?? "";
 const doc = (node) => {
   const docs = ts.getJSDocCommentsAndTags(node).filter(ts.isJSDoc);
   if (docs.length === 0) return null;
   return docs
     .map((d) => {
-      const comment = typeof d.comment === "string" ? d.comment : (d.comment ?? []).map((c) => c.text ?? "").join("");
+      const comment = typeof d.comment === "string" ? d.comment : (d.comment ?? []).map(part).join("");
       const tags = (d.tags ?? []).map((t) => {
-        const c = typeof t.comment === "string" ? t.comment : (t.comment ?? []).map((x) => x.text ?? "").join("");
+        const c = typeof t.comment === "string" ? t.comment : (t.comment ?? []).map(part).join("");
         const name = t.name ? " " + t.name.getText() : "";
         return `@${t.tagName.text}${name} ${c}`.trim();
       });

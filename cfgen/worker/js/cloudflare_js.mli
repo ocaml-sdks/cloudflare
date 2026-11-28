@@ -54,6 +54,10 @@ val meth_call : any -> string -> any array -> any
     which RPC stubs (service bindings, Durable Objects) would take for a
     remote method. *)
 
+val args : any option list -> any array
+(** Positional arguments: [None] is [undefined]; trailing [None]s are
+    dropped. *)
+
 val call : what:string -> any -> string -> any array -> any Lwt.t
 (** [call ~what o m args]: {!await} [o[m](...args)] (with {!meth_call}). *)
 
@@ -71,5 +75,6 @@ val encode : 'a Jsont.t -> 'a -> any
     [Invalid_argument] if it cannot be encoded. *)
 
 val decode : what:string -> 'a Jsont.t -> any -> 'a
-(** The OCaml value of a JS value, through JSON. Raises
+(** The OCaml value of a JS value, through JSON (typed arrays as arrays).
+    Raises
     [Cloudflare_lwt.Error (Runtime _)] if it cannot be decoded. *)

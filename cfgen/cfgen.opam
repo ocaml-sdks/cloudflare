@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Generator of the Cloudflare API bindings (development tool)"
 description:
-  "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen-api.sh), and typed Worker environments from wrangler configurations (cfgen-env)."
+  "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen-api.sh), Worker bindings from the Workers runtime's TypeScript declarations (cfgen-workers), and typed Worker environments from wrangler configurations (cfgen-env)."
 license: "ISC"
 depends: [
   "ocaml" {>= "5.1"}
