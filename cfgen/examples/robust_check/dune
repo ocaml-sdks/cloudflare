@@ -1,5 +1,6 @@
 ; Retries, Retry-After and timeouts of Cloudflare_lwt against a local
 ; fault-injection server: natively (curl, cohttp) and in a Worker (fetch).
+; Also clients: User-Agent, and services (KV, R2 streams) through a client.
 (library
  (name robust_check)
  (modules check)

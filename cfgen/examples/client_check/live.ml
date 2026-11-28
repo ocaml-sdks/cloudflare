@@ -1,0 +1,98 @@
+(* live [PER_PAGE]: read-only checks of Cloudflare_lwt.Client against the
+   live API. Credentials from the environment (CLOUDFLARE_API_TOKEN, ...);
+   KV calls use CLOUDFLARE_KV_TOKEN if set. CLOUDFLARE_LOG=debug shows
+   the requests. Creates and changes nothing. *)
+
+module R = Cloudflare_runtime
+module C = Cloudflare_lwt.Client
+
+let ( let* ) = Lwt.bind
+let events = ref 0
+let env_log = R.Log.from_env ()
+
+let log e =
+  incr events;
+  Option.iter (fun f -> f e) env_log
+
+let () =
+  let per_page =
+    if Array.length Sys.argv > 1 then float_of_string Sys.argv.(1) else 5.
+  in
+  Lwt_main.run
+  @@
+  let client = C.from_env ~log ~user_agent:"cfgen-client-check/1" () in
+  let* accounts = C.all client (Cloudflare_api_accounts.list ()) in
+  Printf.printf "accounts: %d\n" (List.length accounts);
+  let* zones = C.all client (Cloudflare_api_zones.list ()) in
+  Printf.printf "zones: %d\n" (List.length zones);
+  let* pages, items =
+    C.fold_pages client
+      (fun (pages, items) (p : _ R.page) ->
+        Lwt.return (pages + 1, items + List.length p.items))
+      (0, 0)
+      (Cloudflare_api_zones.list ~per_page ())
+  in
+  Printf.printf "zones, %.0f per page: %d items in %d pages\n" per_page items
+    pages;
+  let* () =
+    match zones with
+    | [] -> Lwt.return ()
+    | (zone : Cloudflare_api_zones.Zone.t) :: _ ->
+        let* pages, items =
+          C.fold_pages client
+            (fun (pages, items) (p : _ R.page) ->
+              Lwt.return (pages + 1, items + List.length p.items))
+            (0, 0)
+            (Cloudflare_api_dns.Records.list ~zone_id:zone.id ~per_page ())
+        in
+        Printf.printf
+          "DNS records of the zone, %.0f per page: %d items in %d pages\n"
+          per_page items pages;
+        Lwt.return ()
+  in
+  let* () =
+    match accounts with
+    | [] -> Lwt.return ()
+    | (account : Cloudflare_api_accounts.Account.t) :: _ ->
+        let getenv = function
+          | "CLOUDFLARE_API_TOKEN" -> (
+              match Sys.getenv_opt "CLOUDFLARE_KV_TOKEN" with
+              | Some t -> Some t
+              | None -> Sys.getenv_opt "CLOUDFLARE_API_TOKEN")
+          | v -> Sys.getenv_opt v
+        in
+        let kv_client =
+          C.from_env ~getenv ~log ~user_agent:"cfgen-client-check/1" ()
+        in
+        Lwt.catch
+          (fun () ->
+            let* namespaces =
+              C.all kv_client
+                (Cloudflare_api_kv.Namespaces.list ~account_id:account.id ())
+            in
+            Printf.printf "KV namespaces: %d\n" (List.length namespaces);
+            match namespaces with
+            | [] -> Lwt.return ()
+            | (ns : Cloudflare_api_kv.Namespaces.Namespace.t) :: _ -> (
+                let kv =
+                  Kv_rest.v ~account_id:account.id ~namespace_id:ns.id kv_client
+                in
+                let* page = Kv_rest.list ~limit:10 kv in
+                Printf.printf
+                  "keys in the first namespace (first page of 10): %d, more: %b\n"
+                  (List.length page.keys) (page.cursor <> None);
+                match page.keys with
+                | [] -> Lwt.return ()
+                | k :: _ ->
+                    let* v = Kv_rest.get kv k.name in
+                    Printf.printf "first key's value: %s\n"
+                      (match v with
+                      | Some v -> Printf.sprintf "%d bytes" (String.length v)
+                      | None -> "none");
+                    Lwt.return ()))
+          (function
+            | R.Error e -> Lwt.return (Format.printf "KV: %a@." R.pp_error e)
+            | e -> Lwt.fail e)
+  in
+  Printf.printf "log events: %d\n" !events;
+  Lwt.return ()

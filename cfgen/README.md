@@ -119,6 +119,8 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `robust_check`: retries and timeouts against `fault_server.py`, with
     every runner;
   - `live_check`: Eio and Async against the live API;
+  - `client_check`: clients against the live API, read-only (credentials
+    and logging from the environment, pagination, KV through a client);
   - `{kv,r2,d1,queue}_check`: the service scenarios;
   - `r2_extra_check`: what the R2 binding has beyond the shared interface
     (multipart uploads, ranges, preconditions, checksums);
