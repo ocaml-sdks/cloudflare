@@ -261,11 +261,17 @@ let () =
   JSPI cannot work, since eio_js resumes fibers from JavaScript callbacks.
 - **Not yet:** RPC methods, Durable Objects, streams (`Cloudflare_stream`)
   and WebSockets are Lwt only.
-- **Checked** (2026-11-28, local workerd, wasm with double-translation and
-  js with cps): the KV, R2 and D1 scenarios through the bindings; the KV
-  scenario over REST (live); 5 overlapping requests with sequential and
-  parallel fetches; a request woken by another one through an
-  `Eio.Promise`, which then fetches; an exception in a handler (500).
+- **Checked** (2026-11-28, local workerd and Cloudflare's edge, wasm with
+  double-translation and js with cps): the KV, R2 and D1 scenarios
+  through the bindings; the KV scenario over REST (live); overlapping
+  requests with sequential and parallel fetches; a request woken by
+  another one through an `Eio.Promise`, which then fetches; an exception
+  in a handler (500).
+  - On the edge, the waiter and the resolver were in the same isolate in
+    2 tries out of 15; it worked both times. In the others they were in
+    different isolates, which share no memory (`/wait` times out after
+    4 s). Edge release builds: wasm 170 KiB gzipped, 24 ms startup; js
+    120 KiB, 16 ms.
 
 ## WebSockets
 
