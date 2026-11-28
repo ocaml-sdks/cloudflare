@@ -1,0 +1,7 @@
+; Durable Objects in direct style, with Eio. Optional: needs js_of_ocaml-eio.
+(library
+ (name cloudflare_durable_object_eio)
+ (public_name cloudflare-worker.eio.durable-object)
+ (optional)
+ (libraries cloudflare_durable_object cloudflare_worker_eio cloudflare_worker cloudflare_rpc cloudflare_d1
+  cloudflare_worker_generated js_of_ocaml lwt jsont))

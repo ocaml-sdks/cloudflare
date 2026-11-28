@@ -44,6 +44,10 @@ val await : 'a Js_of_ocaml.Promise.t -> 'a
 val await_lwt : 'a Lwt.t -> 'a
 (** Wait for an Lwt promise, e.g. to call Lwt code from Eio. *)
 
+val to_lwt : (unit -> 'a) -> 'a Lwt.t
+(** [to_lwt f] runs [f] in a new group of fibers, as an Lwt promise (with
+    [f]'s exception, if it raises), e.g. to give Eio code to Lwt APIs. *)
+
 (** {1 Bindings} *)
 
 module Kv : sig

@@ -257,10 +257,24 @@ let () =
   - Waiting is not enough to stay alive: a request with no I/O of its own
     pending is cancelled as hung, whatever it waits for. Use Durable
     Objects to coordinate requests.
+- **Durable Objects:** `Cloudflare_durable_object_eio`
+  (`cloudflare-worker.eio.durable-object`) calls and implements them in
+  direct style: the API of `Cloudflare_durable_object` with direct-style
+  stubs, storage, alarms, methods (`implement`) and handlers. `create`
+  runs outside any fiber: load state with `State.init`.
+  - Inside an object, requests can coordinate: one waits on an
+    `Eio.Promise` of the object, another resolves it, and the woken one
+    then fetches and writes to storage on its own behalf. It is not
+    cancelled as hung while waiting.
+  - `examples/do_eio_check` runs the scenario of `examples/do_check`
+    (methods, ids, errors, `fetch`, storage, SQL, alarms) and this
+    coordination, in local workerd (wasm and js).
 - **Effects:** build with `--effects=cps` or `--effects=double-translation`.
   JSPI cannot work, since eio_js resumes fibers from JavaScript callbacks.
-- **Not yet:** RPC methods, Durable Objects, streams (`Cloudflare_stream`)
-  and WebSockets are Lwt only.
+- **Not yet:** RPC methods of the Worker itself, streams
+  (`Cloudflare_stream`), WebSockets outside Durable Objects, and Workers
+  AI's `stream_text` are Lwt only. Direct-style functions must be called
+  from fibers (handlers): outside, waiting raises `Effect.Unhandled`.
 - **Checked** (2026-11-28, local workerd and Cloudflare's edge, wasm with
   double-translation and js with cps): the KV, R2 and D1 scenarios
   through the bindings; the KV scenario over REST (live); overlapping

@@ -24,17 +24,17 @@ let await_lwt p =
 
 (* [f ()] in a new group of fibers, as an Lwt promise, with its exception
    kept as is. *)
-let lwt_of f =
+let to_lwt f =
   Lwt.bind
     (Js_of_ocaml_lwt.Promise.to_lwt (P.run (fun () -> match f () with v -> Ok v | exception e -> Error e)))
     (function Ok v -> Lwt.return v | Error e -> Lwt.fail e)
 
 let run ?fetch ?scheduled ?queue () =
-  let h3 f a b c = lwt_of (fun () -> f a b c) in
+  let h3 f a b c = to_lwt (fun () -> f a b c) in
   Cloudflare_worker.run ?fetch:(Option.map h3 fetch) ?scheduled:(Option.map h3 scheduled)
     ?queue:(Option.map h3 queue) ()
 
-let wait_until ctx f = Cloudflare_worker.wait_until ctx (lwt_of f)
+let wait_until ctx f = Cloudflare_worker.wait_until ctx (to_lwt f)
 let fetch req = await_lwt (Cloudflare_worker.fetch req)
 
 module Kv = struct

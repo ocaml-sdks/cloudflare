@@ -1,0 +1,11 @@
+name = "cfgen-do-eio-check"
+main = "../../_build/default/examples/do_eio_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]
