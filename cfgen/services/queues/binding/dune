@@ -1,4 +1,4 @@
 (library
  (name queue_binding)
  (public_name cloudflare-worker.queues)
- (libraries cloudflare_queues cloudflare_lwt cloudflare_runtime js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw))
+ (libraries cloudflare_js cloudflare_queues cloudflare_lwt cloudflare_runtime js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw))

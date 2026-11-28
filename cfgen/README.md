@@ -95,13 +95,20 @@ let () =
   any `examples/*/dune`: `dist/` is the wasm build, `dist-js/` the js
   build). The bundle includes the entry point and the wasm_of_ocaml loader
   shim (`worker/shim/`).
+  - The entry point waits for OCaml initialisation with a top-level
+    `await`. If initialisation fails, or never calls
+    `Cloudflare_worker.run`, the Worker fails to start ("Top-level await in
+    module is unsettled", after the OCaml error in the logs) instead of
+    failing each request.
 - **Typed environment:** `worker/gen-env.sh wrangler.toml DIR` writes
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
   `wrangler types`. KV, R2 and D1 bindings get their OCaml types;
   variables become strings.
 - **`Cloudflare_worker`:** `run ~fetch ~scheduled`, `Request` and
-  `Response` (bytes, text, JSON with jsont, streams), `wait_until`, `var`.
-  An exception escaping a handler is logged and answered with a 500.
+  `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
+  the `Response` accessors for outgoing requests), `fetch`, `wait_until`,
+  `var`. An exception escaping a handler is logged and answered with a
+  500.
 - **`Cloudflare_stream`:** JS `ReadableStream`s with Lwt (`iter`, `fold`,
   `to_string`, `of_chunks`). Streams can be passed through without
   entering OCaml memory, e.g. from R2 to a response.
@@ -123,6 +130,51 @@ let () =
 - **Effects mode:** use `--effects=double-translation` for wasm_of_ocaml
   Workers. With JSPI, effect handlers fail inside request handlers.
   js_of_ocaml builds use `--effects=disabled`.
+
+## Durable Objects
+
+`Cloudflare_durable_object` (`cloudflare-worker.durable-object`) both calls
+Durable Objects and implements them in OCaml.
+
+- **Callers:** `Namespace` (`id_from_name`, `id_from_string`,
+  `new_unique_id`, `get`, `get_by_name`) gives a stub. `Stub.fetch` sends
+  it a request, and `Stub.call` calls a method.
+- **Methods** (`Method.v name arg_codec result_codec`) are shared by
+  callers and implementation. Arguments and results travel as JS values
+  (their JSON encoding), so JS code can call them too (`stub.name(arg)`);
+  `call_js`/`implement_js` take raw JS values.
+- **Implementation:** `define "Counter" (fun state env -> instance ~fetch
+  ~alarm ~methods ())`, before `Cloudflare_worker.run`.
+  - The class must also be exported by the bundle: `worker-bundle
+    --durable-object Counter`, since JS classes are exported statically.
+  - The JS class creates one OCaml instance per object, and puts the
+    methods on its prototype on first use, where workerd's RPC looks for
+    them.
+  - Several objects can share an isolate, and so the OCaml globals: keep
+    per-object state in the closure.
+- **`State` and `Storage`:**
+  - key-value storage (values through jsont);
+  - alarms (times in ms, as floats);
+  - SQL (`Storage.Sql.exec`/`run`, synchronous, with D1's parameter type;
+    `transaction_sync` rolls back if its function raises);
+  - `block_concurrency_while`, `wait_until`.
+- **Errors:** an exception inside the object reaches an OCaml caller as
+  `Cloudflare_lwt.Error (Runtime "Failure(...)")`, and workerd logs it.
+- **RPC stubs and `apply`:** calls on stubs go through
+  `Cloudflare_js.meth_call` (`o[m](...args)`). `Js.Unsafe.meth_call` uses
+  `Function.prototype.apply`, which an RPC stub takes for a remote method
+  named `apply`.
+- `examples/do_check` checks all this in local workerd, under both
+  compilers:
+  - isolation between objects;
+  - persistence across requests;
+  - ids;
+  - a value of 2^40+1, exact under wasm;
+  - an exception raised in the object;
+  - fetch;
+  - storage listing;
+  - SQL, including a rolled-back transaction and an SQL error;
+  - an alarm firing.
 
 ## KV, R2 and D1: one interface, two ways in
 
@@ -260,7 +312,8 @@ locations.
   its backends.
 - `services/{kv,r2,d1}/`: the signatures, with `rest/` and `binding/`
   implementations.
-- `worker/`: `Cloudflare_worker`, `stream/`, `bundle/` (`worker-bundle`),
+- `worker/`: `Cloudflare_worker`, `stream/`, `durable_object/`, `js/`
+  (`Cloudflare_js`, helpers for bindings), `bundle/` (`worker-bundle`),
   `shim/`, `env/` (`cfgen-env`) and `gen-env.sh`.
 - `workers/`: the Workers runtime declarations.
   - `types/runtime.d.ts`, from `wrangler types`.
@@ -271,13 +324,14 @@ locations.
 - `examples/`:
   - `lwt_demo`: one demo, natively and in a Worker;
   - `{kv,r2,d1}_check`: the service scenarios;
+  - `do_check`: Durable Objects;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 
 ## Not done yet
 
-- **Worker-only APIs:** Durable Objects (they need JS class exports),
-  Workers AI, Vectorize and others. Generating their bindings from
+- **Worker-only APIs:** WebSocket hibernation for Durable Objects,
+  Vectorize and others. Generating their bindings from
   `workers/` is still to do, as are docs for bindings that have none
   (KV, R2, …).
 - **The wasm_of_ocaml loader shim** (`worker/shim/`). A prototype on a

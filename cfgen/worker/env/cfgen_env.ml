@@ -9,7 +9,9 @@ let known =
   [ ("KVNamespace", ("Kv_binding.t", "Kv_binding.of_env", "KV namespace"));
     ("R2Bucket", ("R2_binding.t", "R2_binding.of_env", "R2 bucket"));
     ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database"));
-    ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)")) ]
+    ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)"));
+    ( "DurableObjectNamespace",
+      ("Cloudflare_durable_object.Namespace.t", "Cloudflare_durable_object.Namespace.of_env", "Durable Object namespace") ) ]
 
 let () =
   match Sys.argv with

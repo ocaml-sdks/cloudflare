@@ -31,6 +31,13 @@ end
 let url_constr : (Js.js_string Js.t -> url Js.t) Js.constr = Js.Unsafe.global##._URL
 
 module Request = struct
+  let make ?(meth = "GET") ?(headers = []) ?body url =
+    let init = Fetch.empty_request_init () in
+    init##._method := Js.string meth;
+    init##.headers := Fetch.headers_of_list headers;
+    Option.iter (fun b -> init##.body := Cloudflare_js.bytes b) body;
+    new%js Fetch.request_with_init (Js.string url) init
+
   let url (r : request) = Js.to_string r##.url
   let meth (r : request) = Js.to_string r##._method
   let parsed (r : request) = new%js url_constr r##.url
@@ -71,6 +78,32 @@ module Response = struct
     match Jsont_bytesrw.encode_string codec v with
     | Ok s -> make ?status ~headers:(with_type "application/json" headers) s
     | Error e -> invalid_arg ("Cloudflare_worker.Response.json: " ^ e)
+
+  let status (r : response) = r##.status
+  let header (r : response) k = Option.map Js.to_string (Js.Opt.to_option (r##.headers##get (Js.string k)))
+  let body (r : response) = Lwt.map Typed_array.String.of_arrayBuffer (Promise.to_lwt r##arrayBuffer)
+
+  let body_stream (r : response) =
+    let b = Js.Unsafe.get r "body" in
+    if Js.Unsafe.equals b Js.null then None else Some (Cloudflare_stream.of_any b)
+end
+
+let fetch (r : request) : response Lwt.t =
+  Lwt.map Js.Unsafe.coerce
+    (Cloudflare_js.call ~what:"fetch" (Js.Unsafe.inject Js.Unsafe.global) "fetch" [| Js.Unsafe.inject r |])
+
+module Exports = struct
+  let registered = ref false
+  let table : (string * (string * Js.Unsafe.any) list ref) list ref = ref []
+
+  let add kind name v =
+    if !registered then failwith "Cloudflare_worker.Exports.add: called after Cloudflare_worker.run";
+    match List.assoc_opt kind !table with
+    | Some l -> l := (name, v) :: !l
+    | None -> table := (kind, ref [ (name, v) ]) :: !table
+
+  let to_js () =
+    List.map (fun (kind, l) -> (kind, Js.Unsafe.inject (Js.Unsafe.obj (Array.of_list !l)))) !table
 end
 
 let var (env : env) name =
@@ -137,7 +170,8 @@ let run ?fetch ?scheduled ?queue () =
       let handle batch env ctx = to_promise (logged "queue handler" (f batch env ctx)) in
       handlers := ("queue", Js.Unsafe.inject (Js.wrap_callback handle)) :: !handlers)
     queue;
+  Exports.registered := true;
   ignore
     (Js.Unsafe.fun_call
        (Js.Unsafe.get Js.Unsafe.global "__ocaml_register")
-       [| Js.Unsafe.inject (Js.Unsafe.obj (Array.of_list !handlers)) |])
+       [| Js.Unsafe.inject (Js.Unsafe.obj (Array.of_list (Exports.to_js () @ !handlers))) |])

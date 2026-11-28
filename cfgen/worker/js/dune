@@ -1,0 +1,5 @@
+; Helpers shared by the bindings to Workers runtime APIs.
+(library
+ (name cloudflare_js)
+ (public_name cloudflare-worker.js)
+ (libraries cloudflare_lwt cloudflare_runtime js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw))

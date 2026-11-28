@@ -29,6 +29,10 @@ val wait_until : ctx -> unit Lwt.t -> unit
     has been sent. Failures are logged. *)
 
 module Request : sig
+  val make : ?meth:string -> ?headers:(string * string) list -> ?body:string -> string -> request
+  (** [make url]: a request, e.g. for {!fetch} or a Durable Object.
+      [meth] defaults to [GET]. *)
+
   val url : request -> string
   val meth : request -> string
   val path : request -> string
@@ -50,7 +54,18 @@ module Response : sig
 
   val stream : ?status:int -> ?headers:(string * string) list -> Cloudflare_stream.t -> response
   (** A streamed body: sent as it is read, not held in memory. *)
+
+  (** {2 Reading responses} (e.g. from {!fetch}) *)
+
+  val status : response -> int
+  val header : response -> string -> string option
+  val body : response -> string Lwt.t  (** The body, as bytes. *)
+  val body_stream : response -> Cloudflare_stream.t option
 end
+
+val fetch : request -> response Lwt.t
+(** An outgoing request, with the global [fetch]. A network failure is
+    [Cloudflare_lwt.Error (Runtime _)]; HTTP error statuses are responses. *)
 
 val var : env -> string -> string option
 (** A plain-text variable or secret of the environment. *)
@@ -75,6 +90,15 @@ module Queue_batch : sig
   val retry_all : ?delay_seconds:int -> t -> unit
 end
 
+(** For libraries that add entry points (e.g. Durable Object classes, in
+    [Cloudflare_durable_object]). *)
+module Exports : sig
+  val add : string -> string -> Js_of_ocaml.Js.Unsafe.any -> unit
+  (** [add kind name v]: handed to the JS entry point as
+      [handlers[kind][name]] when {!run} is called. Raises [Failure] after
+      {!run}. *)
+end
+
 val run :
   ?fetch:(request -> env -> ctx -> response Lwt.t) ->
   ?scheduled:(scheduled_event -> env -> ctx -> unit Lwt.t) ->
@@ -84,4 +108,7 @@ val run :
 (** Register the handlers; call once, at the end of initialisation. An
     exception escaping [fetch] is logged and answered with a 500; one
     escaping [scheduled] or [queue] is logged and makes the invocation fail
-    (for [queue], the batch is retried). *)
+    (for [queue], the batch is retried).
+
+    The Worker fails to start if [run] is not called during
+    initialisation. *)

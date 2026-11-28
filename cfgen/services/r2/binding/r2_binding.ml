@@ -1,24 +1,13 @@
 open Js_of_ocaml
-open Js_of_ocaml_lwt
 
 type t = Js.Unsafe.any
 
 let of_env env name = Js.Unsafe.get env (Js.string name)
-let absent v = Js.Unsafe.equals v Js.null
-let opt f (v : Js.Unsafe.any) = if absent v then None else Some (f v)
-let str v = Js.to_string (Js.Unsafe.coerce v)
-let obj l = Js.Unsafe.obj (Array.of_list (List.filter_map (fun (k, v) -> Option.map (fun v -> (k, v)) v) l))
-
-let call bucket meth args f =
-  Lwt.catch
-    (fun () -> Lwt.bind (Promise.to_lwt (Promise.of_any (Js.Unsafe.meth_call bucket meth args))) f)
-    (function
-      | Promise.Rejected e ->
-          let m = Js.Unsafe.get (Promise.error_to_any e) "message" in
-          Lwt.fail
-            (Cloudflare_lwt.Error
-               (Cloudflare_runtime.Runtime (if absent m then "R2 binding call failed" else Js.to_string m)))
-      | e -> Lwt.fail e)
+let absent = Cloudflare_js.absent
+let opt = Cloudflare_js.opt
+let str = Cloudflare_js.str
+let obj = Cloudflare_js.obj
+let call bucket meth args f = Lwt.bind (Cloudflare_js.call ~what:"R2 binding call" bucket meth args) f
 
 let info (o : Js.Unsafe.any) =
   {
@@ -37,7 +26,7 @@ let get b k =
       else
         Lwt.map
           (fun buf -> Some (info o, Typed_array.String.of_arrayBuffer buf))
-          (Promise.to_lwt (Promise.of_any (Js.Unsafe.meth_call o "arrayBuffer" [||]))))
+          (Cloudflare_js.call ~what:"R2 read" o "arrayBuffer" [||] |> Lwt.map Js.Unsafe.coerce))
 
 let put_options ?content_type ?custom_metadata () =
   obj
