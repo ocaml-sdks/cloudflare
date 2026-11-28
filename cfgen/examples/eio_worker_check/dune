@@ -1,0 +1,29 @@
+; A Worker in direct style with Eio (see worker.ml). Needs js_of_ocaml-eio
+; (eio_js): without it, worker.ml is a stub and dist/ is not built.
+
+(rule (copy ../kv_check/check.ml kv_scenario.ml))
+(rule (copy ../r2_check/check.ml r2_scenario.ml))
+(rule (copy ../d1_check/check.ml d1_scenario.ml))
+
+(executable
+ (name worker)
+ (modes js wasm)
+ (libraries cloudflare_worker cloudflare_runtime cloudflare_kv cloudflare_r2 cloudflare_d1 js_of_ocaml jsont
+  (select worker.ml from
+   (cloudflare_worker_eio js_of_ocaml-eio eio -> worker.real.ml)
+   (-> worker.missing.ml)))
+ (preprocess (pps js_of_ocaml-ppx))
+ (js_of_ocaml (flags (:standard --effects=cps)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} worker.bc.js dist-js)))

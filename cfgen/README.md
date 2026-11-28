@@ -220,6 +220,53 @@ let () =
     doesn't either can build with `--effects=disabled` and released
     wasm_of_ocaml: the KV Worker passes its checks that way.
 
+## Workers with Eio
+
+`Cloudflare_worker_eio` (`cloudflare-worker.eio`) writes Workers in direct
+style, with Eio fibers scheduled by eio_js (`js_of_ocaml-eio`, not yet
+released: the library and `examples/eio_worker_check` are skipped without
+it).
+
+```ocaml
+module W = Cloudflare_worker_eio
+
+let () =
+  W.run
+    ~fetch:(fun req env _ctx ->
+      match W.Kv.get (W.Kv.of_env env "KV") (Cloudflare_worker.Request.path req) with
+      | Some v -> Cloudflare_worker.Response.text v
+      | None -> Cloudflare_worker.Response.text ~status:404 "not found")
+    ()
+```
+
+- **Handlers** (`run ~fetch ~scheduled ~queue`), `wait_until`, `fetch`,
+  `await` (JS promises) and `await_lwt` (Lwt code) are in direct style.
+  Each handler call runs in its own group of fibers.
+- **Services:** `Kv`, `R2`, `D1`, `Queue` and `Ai` over the bindings (the
+  same `t`s as `Kv_binding` and the others, so `cfgen-env`'s typed
+  environments work as they are), and `Rest.Kv`, `Rest.R2`, … over the
+  REST API (`fetch`). Their `Io` is direct style, so code written against
+  the service signatures runs with them: `examples/eio_worker_check` runs
+  the KV, R2 and D1 scenarios of `examples/{kv,r2,d1}_check`.
+- **Requests and I/O contexts.** Workers tie I/O to the request that does
+  it. eio_js resumes the fibers of a request in that request's own
+  context, even when another request wakes them, e.g. through an
+  `Eio.Promise`: their I/O is still done on behalf of their own request.
+  With Lwt, such a request's `fetch` runs on behalf of the request that
+  woke it, and is cancelled when that request ends.
+  - Waiting is not enough to stay alive: a request with no I/O of its own
+    pending is cancelled as hung, whatever it waits for. Use Durable
+    Objects to coordinate requests.
+- **Effects:** build with `--effects=cps` or `--effects=double-translation`.
+  JSPI cannot work, since eio_js resumes fibers from JavaScript callbacks.
+- **Not yet:** RPC methods, Durable Objects, streams (`Cloudflare_stream`)
+  and WebSockets are Lwt only.
+- **Checked** (2026-11-28, local workerd, wasm with double-translation and
+  js with cps): the KV, R2 and D1 scenarios through the bindings; the KV
+  scenario over REST (live); 5 overlapping requests with sequential and
+  parallel fetches; a request woken by another one through an
+  `Eio.Promise`, which then fetches; an exception in a handler (500).
+
 ## WebSockets
 
 `Cloudflare_worker.Websocket`:

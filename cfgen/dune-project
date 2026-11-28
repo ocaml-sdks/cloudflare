@@ -69,7 +69,8 @@
  (name cloudflare-worker)
  (synopsis "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)")
  (description "Handlers (fetch, scheduled, queue), requests and responses, streams, the Cache API, WebSockets, Durable Objects (calling them and implementing them in OCaml), Workflows (written in OCaml), HTMLRewriter, RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine, rate limiting, Vectorize, Hyperdrive, Workflows and Secrets Store, and worker-bundle, which turns compiled OCaml into a Worker.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt-js (= :version)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
+ (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt-js (= :version)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0)) (jsont (>= 0.4.0)) (lwt (>= 5.7)))
+ (depopts js_of_ocaml-eio))
 
 (package
  (name cfgen)

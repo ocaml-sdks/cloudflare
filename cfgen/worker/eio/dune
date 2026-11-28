@@ -1,0 +1,10 @@
+; Workers in direct style, with Eio (eio_js): handlers, and the bindings
+; and REST implementations of the services. Optional: needs js_of_ocaml-eio.
+(library
+ (name cloudflare_worker_eio)
+ (public_name cloudflare-worker.eio)
+ (optional)
+ (libraries cloudflare_worker cloudflare_lwt cloudflare_runtime cloudflare_services_rest
+  kv_binding r2_binding d1_binding queue_binding ai_binding
+  cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_queues cloudflare_ai
+  js_of_ocaml js_of_ocaml-lwt js_of_ocaml-eio eio_js_backend eio lwt jsont))
