@@ -1,4 +1,4 @@
-(* What R2_binding has beyond Cloudflare_r2.S, one line per check, against
+(* What Cloudflare_worker.R2 has beyond Cloudflare_r2.S, one line per check, against
    the bucket Env.bucket (local in wrangler dev). Objects live under
    r2-extra/ and are deleted at the end. Lines are the same from one run
    to the next (no ids or times), to compare js and wasm.
@@ -6,8 +6,8 @@
    Lines starting with "probe" report what R2 (or its local simulation)
    did, where it is not specified by the binding. *)
 open Cloudflare_worker
-module R = R2_binding
-module M = R2_binding.Multipart
+module R = Cloudflare_worker.R2
+module M = Cloudflare_worker.R2.Multipart
 
 let ( let* ) = Lwt.bind
 let now () = Js_of_ocaml.(Js.float_of_number (Js.Unsafe.meth_call (Js.Unsafe.get Js.Unsafe.global "Date") "now" [||]))

@@ -228,3 +228,16 @@ val run :
 
     The Worker fails to start if [run] is not called during
     initialisation. *)
+
+(** {1 Storage and service bindings}
+
+    KV, R2, D1, Queues (producers) and Workers AI through the Worker's
+    bindings, implementing the interfaces of [cloudflare-services]
+    ([Cloudflare_kv.S], ...): e.g. [Cloudflare_worker.Kv.of_env env "MY_KV"].
+    The same interfaces over the REST API: [Cloudflare_services_lwt]. *)
+
+module Kv = Kv
+module R2 = R2
+module D1 = D1
+module Queues = Queues
+module Ai = Ai

@@ -3,7 +3,7 @@
           the same scenario through the REST API *)
 open Cloudflare_worker
 
-module Binding_check = Check.Make (R2_binding)
+module Binding_check = Check.Make (Cloudflare_worker.R2)
 module Rest_check = Check.Make (Cloudflare_services_lwt.R2)
 
 let fetch req env _ctx =
@@ -18,9 +18,9 @@ let fetch req env _ctx =
       let b = Env.bucket env in
       let ( let* ) = Lwt.bind in
       let* report = Binding_check.run b in
-      let* () = R2_binding.put_with_metadata ~custom_metadata:[ ("owner", "ocaml") ] b "cfgen-test/meta" "x" in
-      let* m = R2_binding.custom_metadata b "cfgen-test/meta" in
-      let* () = R2_binding.delete b "cfgen-test/meta" in
+      let* () = Cloudflare_worker.R2.put_with_metadata ~custom_metadata:[ ("owner", "ocaml") ] b "cfgen-test/meta" "x" in
+      let* m = Cloudflare_worker.R2.custom_metadata b "cfgen-test/meta" in
+      let* () = Cloudflare_worker.R2.delete b "cfgen-test/meta" in
       Lwt.return
         (Response.text
            (report ^ Printf.sprintf "binding only, custom metadata: %s\n"

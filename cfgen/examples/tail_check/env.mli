@@ -3,6 +3,6 @@
 
 type t = Cloudflare_worker.env
 
-val kv : t -> Kv_binding.t
+val kv : t -> Cloudflare_worker.Kv.t
 (** KV namespace [KV]. *)
 

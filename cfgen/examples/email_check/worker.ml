@@ -29,7 +29,7 @@ let () =
             "replied (message id " ^ (if r.message_id = "" then "empty" else "present") ^ ")"
         | _ -> Lwt.return "kept"
       in
-      Kv_binding.put (Env.kv env) "last"
+      Cloudflare_worker.Kv.put (Env.kv env) "last"
         (Printf.sprintf "from %s to %s, subject %S, %d headers, raw size %.0f (%d bytes read), can be forwarded %b: %s"
            (Incoming_email.from msg) (Incoming_email.to_ msg) subject
            (List.length (Cloudflare_email.headers msg))
@@ -37,7 +37,7 @@ let () =
 
 let fetch req env _ctx =
   match W.Request.path req with
-  | "/last" -> Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Kv_binding.get (Env.kv env) "last")
+  | "/last" -> Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Cloudflare_worker.Kv.get (Env.kv env) "last")
   | "/send" ->
       let raw =
         String.concat "\r\n"

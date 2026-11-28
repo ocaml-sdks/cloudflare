@@ -9,6 +9,6 @@ val events : t -> Analytics_engine_binding.t
 val limiter : t -> Rate_limit_binding.t
 (** Rate limiter [LIMITER]. *)
 
-val ai : t -> Ai_binding.t
+val ai : t -> Cloudflare_worker.Ai.t
 (** Workers AI [AI]. *)
 

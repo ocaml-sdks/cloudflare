@@ -17,10 +17,10 @@ let describe (item : T.t) =
 
 let () =
   Cloudflare_tail.handle (fun items env _ctx ->
-      Kv_binding.put (Env.kv env) "last"
+      Cloudflare_worker.Kv.put (Env.kv env) "last"
         (Printf.sprintf "%d item(s): %s" (List.length items) (String.concat " | " (List.map describe items))))
 
 let fetch _req env _ctx =
-  Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Kv_binding.get (Env.kv env) "last")
+  Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Cloudflare_worker.Kv.get (Env.kv env) "last")
 
 let () = W.run ~fetch ()

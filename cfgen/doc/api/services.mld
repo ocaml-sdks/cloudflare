@@ -13,7 +13,7 @@ Each signature has an implementation over Worker bindings ([cloudflare-worker]) 
 {- {b R2} ([Cloudflare_r2.S]): [head], [get], [put ?content_type], [delete], [list ?prefix ?delimiter].
 
 {ul
-{- Custom metadata exists only on the binding ([put_with_metadata]). Streaming is outside the signature, in each implementation's own terms: [R2_binding] (JS streams), [Cloudflare_services_lwt.R2] ([Lwt_stream]), [Cloudflare_services_eio.R2] (flows), [Cloudflare_services_async.R2] (pipes).}
+{- Custom metadata exists only on the binding ([put_with_metadata]). Streaming is outside the signature, in each implementation's own terms: [Cloudflare_worker.R2] (JS streams), [Cloudflare_services_lwt.R2] ([Lwt_stream]), [Cloudflare_services_eio.R2] (flows), [Cloudflare_services_async.R2] (pipes).}
 {- The binding also has:
 
 {ul
@@ -27,7 +27,7 @@ Each signature has an implementation over Worker bindings ([cloudflare-worker]) 
 
 {ul
 {- REST accepts typed parameters, although the spec only declares strings.}}}
-{- {b Queues} ([Cloudflare_queues.Producer]): [send] and [send_batch] of text or JSON payloads, over the binding ([Queue_binding], plus [send_bytes]) or REST ([Cloudflare_services_lwt.Queues]).
+{- {b Queues} ([Cloudflare_queues.Producer]): [send] and [send_batch] of text or JSON payloads, over the binding ([Cloudflare_worker.Queues], plus [send_bytes]) or REST ([Cloudflare_services_lwt.Queues]).
 
 {ul
 {- Consumers are a Worker [queue] handler ([Cloudflare_worker.run ~queue], with [Queue_batch] for per-message [ack]/[retry]), or an HTTP pull consumer ([Cloudflare_services_lwt.Queues.pull]/[ack]).}
@@ -36,9 +36,9 @@ Each signature has an implementation over Worker bindings ([cloudflare-worker]) 
 {- {b Workers AI} ([Cloudflare_ai.S]): [run] with a [Model.t] (a name and jsont codecs for its input and output), [run_json] for any model, and [run_bytes] for binary outputs (images, audio).
 
 {ul
-{- It works over the binding ([Ai_binding]) or REST ([Cloudflare_services_lwt.Ai], [POST /accounts/{id}/ai/run/{model}]).}
+{- It works over the binding ([Cloudflare_worker.Ai]) or REST ([Cloudflare_services_lwt.Ai], [POST /accounts/{id}/ai/run/{model}]).}
 {- [Text_generation] (chat messages, [max_tokens], [seed]) and [Embeddings] cover common tasks. Text generation decodes both output formats: [{"response": …}] (older models) and OpenAI's chat completions ([choices[0].message.content], newer ones).}
-{- [Ai_binding.stream_text] and [Cloudflare_services_lwt.Ai.stream_text] stream generated text, chunk by chunk ([string Lwt_stream.t]), from the model's server-sent events ([Cloudflare_ai.Text_stream]). They're outside [Cloudflare_ai.S], so each implementation has its own: [Cloudflare_services_eio.Ai.stream_text] (a callback), [Cloudflare_services_async.Ai.stream_text] (a pipe), and in Workers with Eio, [Cloudflare_worker_eio.Ai.stream_text] and [Rest.Ai.stream_text] (pull functions).}
+{- [Cloudflare_worker.Ai.stream_text] and [Cloudflare_services_lwt.Ai.stream_text] stream generated text, chunk by chunk ([string Lwt_stream.t]), from the model's server-sent events ([Cloudflare_ai.Text_stream]). They're outside [Cloudflare_ai.S], so each implementation has its own: [Cloudflare_services_eio.Ai.stream_text] (a callback), [Cloudflare_services_async.Ai.stream_text] (a pipe), and in Workers with Eio, [Cloudflare_worker_eio.Ai.stream_text] and [Rest.Ai.stream_text] (pull functions).}
 {- Calls are billed, also from [wrangler dev], where the binding is always remote.}
 {- [examples/ai_check] ran live on 2026-11-28: text generation (granite 4.0 micro), embeddings, a sentiment model through [run_json], and an unknown model. It ran natively over REST, and through the binding and over REST from a Worker (js and wasm), with identical results. Streamed text (7 chunks) and [run_bytes] (speech from [@cf/deepgram/aura-1], an MP3) were also checked live, the same three ways, under both compilers. [test/test_ai_rest] checks the requests, the decoding of both output formats, and the event parser.}
 {- Model names can work over REST but not through the binding: [@cf/meta/llama-3.1-8b-instruct] still answers over REST, but the binding maps it to a deprecated variant (error 5028).}}}}

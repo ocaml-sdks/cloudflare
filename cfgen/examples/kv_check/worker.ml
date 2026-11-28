@@ -10,7 +10,7 @@
 
 open Cloudflare_worker
 
-module Binding_check = Check.Make (Kv_binding)
+module Binding_check = Check.Make (Cloudflare_worker.Kv)
 module Rest_check = Check.Make (Cloudflare_services_lwt.Kv)
 
 type info = { greeting : string; path : string }
@@ -34,14 +34,14 @@ let fetch req env ctx =
   | "/json" -> Lwt.return (Response.json info_jsont { greeting = Env.greeting env; path = Request.path req })
   | "/boom" -> failwith "boom"
   | "/later" ->
-      wait_until ctx (Kv_binding.put kv "cfgen-test/later" "written after the response");
+      wait_until ctx (Cloudflare_worker.Kv.put kv "cfgen-test/later" "written after the response");
       Lwt.return (Response.text "response sent; the write continues in waitUntil\n")
   | "/later-result" | "/scheduled-result" ->
       let key = if Request.path req = "/later-result" then "cfgen-test/later" else "cfgen-test/scheduled" in
-      Lwt.map (fun v -> Response.text (Option.value ~default:"(nothing)" v ^ "\n")) (Kv_binding.get kv key)
+      Lwt.map (fun v -> Response.text (Option.value ~default:"(nothing)" v ^ "\n")) (Cloudflare_worker.Kv.get kv key)
   | _ -> Lwt.map Response.text (Binding_check.run kv)
 
 let scheduled (ev : scheduled_event) env _ctx =
-  Kv_binding.put (Env.kv env) "cfgen-test/scheduled" (Printf.sprintf "cron %S at %.0f" ev.cron ev.scheduled_time)
+  Cloudflare_worker.Kv.put (Env.kv env) "cfgen-test/scheduled" (Printf.sprintf "cron %S at %.0f" ev.cron ev.scheduled_time)
 
 let () = run ~fetch ~scheduled ()

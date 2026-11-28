@@ -8,4 +8,4 @@
  (name quick_worker)
  (modules quick_worker)
  (modes byte)
- (libraries kv_binding cloudflare_worker cloudflare_lwt_js lwt))
+ (libraries cloudflare_worker cloudflare_lwt_js lwt))

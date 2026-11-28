@@ -1,12 +1,12 @@
 (** R2 object storage, with one interface for both ways of reaching it:
-    [R2_binding] (cloudflare-worker.r2), over an R2 bucket binding inside a
+    [Cloudflare_worker.R2] (cloudflare-worker), over an R2 bucket binding inside a
     Worker, and [Cloudflare_services_lwt.R2] (cloudflare-services-lwt), over the Cloudflare
     REST API, anywhere. {!module-type:Cloudflare_r2.S} is what both
     support: for instance, setting custom metadata is only possible through
-    the binding ([R2_binding.put_with_metadata]).
+    the binding ([Cloudflare_worker.R2.put_with_metadata]).
 
     Bodies are byte strings here; both implementations also stream
-    ([R2_binding.get_stream], [Cloudflare_services_lwt.R2.get_stream], …). Failures are failures of
+    ([Cloudflare_worker.R2.get_stream], [Cloudflare_services_lwt.R2.get_stream], …). Failures are failures of
     [Io] with exception {!Cloudflare_runtime.Error}. *)
 
 type info = {

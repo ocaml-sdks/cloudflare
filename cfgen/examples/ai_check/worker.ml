@@ -5,14 +5,14 @@
    /ratelimit?key=K       rate limiting: 5 calls against a limit of 3 *)
 open Lwt.Syntax
 module W = Cloudflare_worker
-module Binding_check = Check.Make (Ai_binding)
+module Binding_check = Check.Make (Cloudflare_worker.Ai)
 module Rest_check = Check.Make (Cloudflare_services_lwt.Ai)
 
 let fetch req env _ctx =
   match W.Request.path req with
   | "/ai" ->
       let* a = Binding_check.run (Env.ai env) in
-      let+ b = Extras.run ~stream_text:Ai_binding.stream_text ~run_bytes:Ai_binding.run_bytes (Env.ai env) in
+      let+ b = Extras.run ~stream_text:Cloudflare_worker.Ai.stream_text ~run_bytes:Cloudflare_worker.Ai.run_bytes (Env.ai env) in
       W.Response.text (a ^ b)
   | "/ai-rest" -> (
       match (W.Request.header req "Authorization", W.Request.query req "account") with

@@ -2,7 +2,7 @@
 
 type t = Cloudflare_worker.env
 
-let kv env = Kv_binding.of_env env "KV"
+let kv env = Cloudflare_worker.Kv.of_env env "KV"
 
 let send env = Send_email_binding.of_env env "SEND"
 

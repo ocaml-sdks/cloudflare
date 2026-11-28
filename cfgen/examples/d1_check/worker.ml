@@ -3,7 +3,7 @@
          the same scenario through the REST API *)
 open Cloudflare_worker
 
-module Binding_check = Check.Make (D1_binding)
+module Binding_check = Check.Make (Cloudflare_worker.D1)
 module Rest_check = Check.Make (Cloudflare_services_lwt.D1)
 
 let fetch req env _ctx =

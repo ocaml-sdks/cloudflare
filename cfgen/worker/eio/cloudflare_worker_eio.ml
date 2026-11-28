@@ -158,7 +158,7 @@ let pull_of_lwt_stream s () = await_lwt (Lwt_stream.get s)
 
 module Kv = struct
   module Io = Io
-  module B = Kv_binding
+  module B = Cloudflare_worker.Kv
 
   type t = B.t
 
@@ -172,7 +172,7 @@ end
 
 module R2 = struct
   module Io = Io
-  module B = R2_binding
+  module B = Cloudflare_worker.R2
 
   type t = B.t
 
@@ -266,7 +266,7 @@ end
 
 module D1 = struct
   module Io = Io
-  module B = D1_binding
+  module B = Cloudflare_worker.D1
 
   type t = B.t
 
@@ -277,9 +277,9 @@ module D1 = struct
   let batch t stmts = await_lwt (B.batch t stmts)
 end
 
-module Queue = struct
+module Queues = struct
   module Io = Io
-  module B = Queue_binding
+  module B = Cloudflare_worker.Queues
 
   type t = B.t
 
@@ -291,7 +291,7 @@ end
 
 module Ai = struct
   module Io = Io
-  module B = Ai_binding
+  module B = Cloudflare_worker.Ai
 
   type t = B.t
 
@@ -316,7 +316,7 @@ module Rest = struct
   module Kv = Cloudflare_services_rest.Kv.Make (Runner)
   module R2 = Cloudflare_services_rest.R2.Make (Runner)
   module D1 = Cloudflare_services_rest.D1.Make (Runner)
-  module Queue = Cloudflare_services_rest.Queues.Make (Runner)
+  module Queues = Cloudflare_services_rest.Queues.Make (Runner)
   module Ai = struct
     include Cloudflare_services_rest.Ai.Make (Runner)
 

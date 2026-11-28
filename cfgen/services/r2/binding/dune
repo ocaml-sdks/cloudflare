@@ -1,4 +1,0 @@
-(library
- (name r2_binding)
- (public_name cloudflare-worker.r2)
- (libraries cloudflare_js cloudflare_r2 cloudflare_stream cloudflare_lwt cloudflare_runtime js_of_ocaml js_of_ocaml-lwt lwt))

@@ -3,7 +3,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries cloudflare_email cloudflare_worker_generated email_message kv_binding cloudflare_worker cloudflare_lwt
+ (libraries cloudflare_email cloudflare_worker_generated email_message cloudflare_worker cloudflare_lwt
   js_of_ocaml lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))

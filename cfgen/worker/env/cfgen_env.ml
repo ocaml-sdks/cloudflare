@@ -6,14 +6,14 @@ let str k j = match member k j with Some (`String s) -> Some s | _ -> None
 (* Binding types with an OCaml implementation: TS type name ->
    (OCaml type, accessor, description). *)
 let known =
-  [ ("KVNamespace", ("Kv_binding.t", "Kv_binding.of_env", "KV namespace"));
-    ("R2Bucket", ("R2_binding.t", "R2_binding.of_env", "R2 bucket"));
-    ("D1Database", ("D1_binding.t", "D1_binding.of_env", "D1 database"));
-    ("Queue", ("Queue_binding.t", "Queue_binding.of_env", "Queue (producer)"));
+  [ ("KVNamespace", ("Cloudflare_worker.Kv.t", "Cloudflare_worker.Kv.of_env", "KV namespace"));
+    ("R2Bucket", ("Cloudflare_worker.R2.t", "Cloudflare_worker.R2.of_env", "R2 bucket"));
+    ("D1Database", ("Cloudflare_worker.D1.t", "Cloudflare_worker.D1.of_env", "D1 database"));
+    ("Queue", ("Cloudflare_worker.Queues.t", "Cloudflare_worker.Queues.of_env", "Queue (producer)"));
     ("Fetcher", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
     (* when wrangler types can see the target Worker's entry point *)
     ("Service", ("Service_binding.t", "Service_binding.of_env", "Service binding"));
-    ("Ai", ("Ai_binding.t", "Ai_binding.of_env", "Workers AI"));
+    ("Ai", ("Cloudflare_worker.Ai.t", "Cloudflare_worker.Ai.of_env", "Workers AI"));
     ("AnalyticsEngineDataset", ("Analytics_engine_binding.t", "Analytics_engine_binding.of_env", "Analytics Engine dataset"));
     ("RateLimit", ("Rate_limit_binding.t", "Rate_limit_binding.of_env", "Rate limiter"));
     (* The generated bindings (worker/generated) come from bindings.json,

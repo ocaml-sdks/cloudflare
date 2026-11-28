@@ -2,5 +2,5 @@
 
 type t = Cloudflare_worker.env
 
-let bucket env = R2_binding.of_env env "BUCKET"
+let bucket env = Cloudflare_worker.R2.of_env env "BUCKET"
 

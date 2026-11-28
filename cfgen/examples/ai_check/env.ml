@@ -6,5 +6,5 @@ let events env = Analytics_engine_binding.of_env env "EVENTS"
 
 let limiter env = Rate_limit_binding.of_env env "LIMITER"
 
-let ai env = Ai_binding.of_env env "AI"
+let ai env = Cloudflare_worker.Ai.of_env env "AI"
 

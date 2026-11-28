@@ -25,17 +25,20 @@ First release.
   a `User-Agent`; `Retry-After` as an HTTP date and `retry-after-ms`;
   custom retry predicates.
 - The REST services and `Cloudflare_runtime.RUNNER` take a runner's
-  client (`Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client`), whose settings
-  apply to every request, streams included.
+  client (`Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id
+  client`), whose settings apply to every request, streams included.
 
 ### Services
 
 - `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one
-  interface, implemented over the REST API (Lwt, Eio, Async) and, in
-  `cloudflare-worker`, over Worker bindings.
+  interface, implemented over the REST API for any runner, with the same
+  names everywhere: `Cloudflare_services_lwt.Kv` (`cloudflare-services-lwt`),
+  `Cloudflare_services_eio.Kv`, `Cloudflare_services_async.Kv`, and over
+  Worker bindings `Cloudflare_worker.Kv` (likewise `R2`, `D1`, `Queues`,
+  `Ai`).
 - R2 through the binding: multipart uploads, ranged and conditional reads,
   writes with checksums and preconditions, and full object details
-  (`R2_binding.head_object`, `get_object`, `put_object`, `Multipart`).
+  (`Cloudflare_worker.R2.head_object`, `get_object`, `put_object`, `Multipart`).
 - Workers AI: typed models (text generation, embeddings), any model as
   JSON, binary outputs, and streamed text.
 

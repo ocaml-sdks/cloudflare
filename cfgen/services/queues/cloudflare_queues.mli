@@ -1,7 +1,7 @@
 (** Cloudflare Queues.
 
-    Producing: {!module-type:Producer}, implemented by [Queue_binding]
-    (cloudflare-worker.queues), over a queue producer binding inside a
+    Producing: {!module-type:Producer}, implemented by [Cloudflare_worker.Queues]
+    (cloudflare-worker), over a queue producer binding inside a
     Worker, and by [Cloudflare_services_lwt.Queues] (cloudflare-services-lwt), over the
     REST API, anywhere.
 
@@ -14,7 +14,7 @@
 
 type payload = [ `Text of string | `Json of Jsont.json ]
 (** What both ways of producing support. Raw bytes can only be sent through
-    the binding ([Queue_binding.send_bytes]). *)
+    the binding ([Cloudflare_worker.Queues.send_bytes]). *)
 
 type body = [ payload | `Bytes of string ]
 

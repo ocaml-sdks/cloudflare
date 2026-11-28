@@ -4,7 +4,7 @@
  (deps list_response.json list_response_null_comment.json)
  (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_runtime jsont jsont.bytesrw))
 
-; Ai_rest needs a Cloudflare_lwt backend to link, though it makes no request.
+; Cloudflare_services_lwt.Ai needs a Cloudflare_lwt backend to link, though it makes no request.
 (test
  (name test_ai_rest)
  (modules test_ai_rest)

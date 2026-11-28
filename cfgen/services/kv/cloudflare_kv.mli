@@ -1,6 +1,6 @@
 (** Workers KV, with one interface for both ways of reaching it:
 
-    - {!module-type:S} implemented by [Kv_binding] (cloudflare-worker.kv),
+    - {!module-type:S} implemented by [Cloudflare_worker.Kv] (cloudflare-worker),
       over a KV binding, inside a Worker;
     - {!module-type:S} implemented by [Cloudflare_services_lwt.Kv] (cloudflare-services-lwt), over the
       Cloudflare REST API, anywhere (natively or in a Worker).

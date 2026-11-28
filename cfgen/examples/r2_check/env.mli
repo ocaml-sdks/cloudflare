@@ -3,6 +3,6 @@
 
 type t = Cloudflare_worker.env
 
-val bucket : t -> R2_binding.t
+val bucket : t -> Cloudflare_worker.R2.t
 (** R2 bucket [BUCKET]. *)
 

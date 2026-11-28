@@ -9,7 +9,7 @@ let () =
   Cloudflare_worker.run
     ~fetch:(fun req env _ctx ->
       let open Lwt.Syntax in
-      let* v = Kv_binding.get (Env.kv env) (Cloudflare_worker.Request.path req) in
+      let* v = Cloudflare_worker.Kv.get (Env.kv env) (Cloudflare_worker.Request.path req) in
       Lwt.return (Cloudflare_worker.Response.text (Option.value ~default:"not found" v)))
     ()
 ```
@@ -95,8 +95,8 @@ let () =
 - **Handlers** (`run ~fetch ~scheduled ~queue`), `wait_until`, `fetch`,
   `await` (JS promises) and `await_lwt` (Lwt code) are in direct style.
   Each handler call runs in its own group of fibers.
-- **Services:** `Kv`, `R2`, `D1`, `Queue` and `Ai` over the bindings (the
-  same `t`s as `Kv_binding` and the others, so `cfgen-env`'s typed
+- **Services:** `Kv`, `R2`, `D1`, `Queues` and `Ai` over the bindings (the
+  same `t`s as `Cloudflare_worker.Kv` and the others, so `cfgen-env`'s typed
   environments work as they are), and `Rest.Kv`, `Rest.R2`, … over the
   REST API (`fetch`). Their `Io` is direct style, so code written against
   the service signatures runs with them: `examples/eio_worker_check` runs

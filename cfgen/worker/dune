@@ -1,6 +1,8 @@
-; Runtime support for Workers written in OCaml (js_of_ocaml / wasm_of_ocaml).
+; Runtime support for Workers written in OCaml (js_of_ocaml / wasm_of_ocaml),
+; and the KV, R2, D1, Queues and Workers AI bindings (Kv, R2, ...).
 (library
  (name cloudflare_worker)
  (public_name cloudflare-worker)
- (libraries cloudflare_js cloudflare_rpc cloudflare_stream cloudflare_queues queue_binding cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
+ (libraries cloudflare_js cloudflare_rpc cloudflare_stream cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_queues cloudflare_ai
+  cloudflare_runtime cloudflare_lwt cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
  (preprocess (pps js_of_ocaml-ppx)))

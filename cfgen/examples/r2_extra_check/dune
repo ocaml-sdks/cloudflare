@@ -1,11 +1,11 @@
-; What R2_binding has beyond Cloudflare_r2.S: object details, ranged and
+; What Cloudflare_worker.R2 has beyond Cloudflare_r2.S: object details, ranged and
 ; conditional reads, writes with checksums and preconditions, multipart
 ; uploads. A Worker, against a local R2 binding (wrangler dev).
 (executable
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries r2_binding cloudflare_stream cloudflare_worker cloudflare_lwt cloudflare_runtime js_of_ocaml lwt)
+ (libraries cloudflare_stream cloudflare_worker cloudflare_lwt cloudflare_runtime js_of_ocaml lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 

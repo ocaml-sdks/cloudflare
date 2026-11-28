@@ -3,6 +3,6 @@
 
 type t = Cloudflare_worker.env
 
-val db : t -> D1_binding.t
+val db : t -> Cloudflare_worker.D1.t
 (** D1 database [DB]. *)
 

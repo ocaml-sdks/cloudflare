@@ -2,5 +2,5 @@
 
 type t = Cloudflare_worker.env
 
-let db env = D1_binding.of_env env "DB"
+let db env = Cloudflare_worker.D1.of_env env "DB"
 

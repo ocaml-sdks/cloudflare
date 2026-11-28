@@ -12,7 +12,7 @@
     The service implementations here have [Io] = {!Io} (direct style), so
     code written against the service signatures ([Cloudflare_kv.S], ...)
     runs with them unchanged. Their [t]s are those of the Lwt bindings
-    ([Kv.t = Kv_binding.t], ...), so the typed environments of
+    ([Kv.t = Cloudflare_worker.Kv.t], ...), so the typed environments of
     [cfgen-env] work as they are. Failures raise
     {!Cloudflare_runtime.Error}. *)
 
@@ -201,13 +201,13 @@ end
 (** {1 Bindings} *)
 
 module Kv : sig
-  include Cloudflare_kv.S with module Io = Io and type t = Kv_binding.t
+  include Cloudflare_kv.S with module Io = Io and type t = Cloudflare_worker.Kv.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
 
 module R2 : sig
-  include Cloudflare_r2.S with module Io = Io and type t = R2_binding.t
+  include Cloudflare_r2.S with module Io = Io and type t = Cloudflare_worker.R2.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   val put_with_metadata : ?content_type:string -> custom_metadata:(string * string) list -> t -> string -> string -> unit
@@ -220,11 +220,11 @@ module R2 : sig
 
   (** {2 Beyond [Cloudflare_r2.S]}
 
-      [R2_binding]'s object details, ranged and conditional reads, writes
+      [Cloudflare_worker.R2]'s object details, ranged and conditional reads, writes
       with options, and multipart uploads, in direct style; see there for
       the details. *)
 
-  type checksums = R2_binding.checksums = {
+  type checksums = Cloudflare_worker.R2.checksums = {
     md5 : string option;
     sha1 : string option;
     sha256 : string option;
@@ -232,7 +232,7 @@ module R2 : sig
     sha512 : string option;
   }
 
-  type http_metadata = R2_binding.http_metadata = {
+  type http_metadata = Cloudflare_worker.R2.http_metadata = {
     content_type : string option;
     content_language : string option;
     content_disposition : string option;
@@ -251,9 +251,9 @@ module R2 : sig
     unit ->
     http_metadata
 
-  type range = R2_binding.range = Bytes of { offset : float; length : float option } | Suffix of float
+  type range = Cloudflare_worker.R2.range = Bytes of { offset : float; length : float option } | Suffix of float
 
-  type object_info = R2_binding.object_info = {
+  type object_info = Cloudflare_worker.R2.object_info = {
     key : string;
     version : string;
     size : float;
@@ -270,7 +270,7 @@ module R2 : sig
   val to_info : object_info -> Cloudflare_r2.info
   val head_object : t -> string -> object_info option
 
-  type conditional = R2_binding.conditional
+  type conditional = Cloudflare_worker.R2.conditional
 
   val conditional :
     ?etag_matches:string ->
@@ -281,12 +281,12 @@ module R2 : sig
     unit ->
     conditional
 
-  type 'body read = 'body R2_binding.read = Body of object_info * 'body | Precondition_failed of object_info | Missing
+  type 'body read = 'body Cloudflare_worker.R2.read = Body of object_info * 'body | Precondition_failed of object_info | Missing
 
   val get_object : ?range:range -> ?only_if:conditional -> t -> string -> string read
   val get_object_stream : ?range:range -> ?only_if:conditional -> t -> string -> Stream.t read
 
-  type checksum = R2_binding.checksum =
+  type checksum = Cloudflare_worker.R2.checksum =
     | Md5 of string
     | Sha1 of string
     | Sha256 of string
@@ -317,8 +317,8 @@ module R2 : sig
     object_info option
 
   module Multipart : sig
-    type upload = R2_binding.Multipart.upload
-    type part = R2_binding.Multipart.part = { part_number : int; etag : string }
+    type upload = Cloudflare_worker.R2.Multipart.upload
+    type part = Cloudflare_worker.R2.Multipart.part = { part_number : int; etag : string }
 
     val create :
       ?http_metadata:http_metadata -> ?custom_metadata:(string * string) list -> ?storage_class:string -> t -> string -> upload
@@ -334,20 +334,20 @@ module R2 : sig
 end
 
 module D1 : sig
-  include Cloudflare_d1.S with module Io = Io and type t = D1_binding.t
+  include Cloudflare_d1.S with module Io = Io and type t = Cloudflare_worker.D1.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
 
-module Queue : sig
-  include Cloudflare_queues.Producer with module Io = Io and type t = Queue_binding.t
+module Queues : sig
+  include Cloudflare_queues.Producer with module Io = Io and type t = Cloudflare_worker.Queues.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   val send_bytes : ?delay_seconds:int -> t -> string -> unit
 end
 
 module Ai : sig
-  include Cloudflare_ai.S with module Io = Io and type t = Ai_binding.t
+  include Cloudflare_ai.S with module Io = Io and type t = Cloudflare_worker.Ai.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 
@@ -387,7 +387,7 @@ module Rest : sig
     val v : account_id:string -> database_id:string -> Cloudflare_lwt.Client.t -> t
   end
 
-  module Queue : sig
+  module Queues : sig
     include Cloudflare_queues.Producer with module Io = Io
 
     val v : account_id:string -> queue_id:string -> Cloudflare_lwt.Client.t -> t

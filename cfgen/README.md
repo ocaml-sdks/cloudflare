@@ -36,7 +36,7 @@ let () =
   Cloudflare_worker.run
     ~fetch:(fun req env _ctx ->
       let open Lwt.Syntax in
-      let+ v = Kv_binding.get (Env.kv env) (Cloudflare_worker.Request.path req) in
+      let+ v = Cloudflare_worker.Kv.get (Env.kv env) (Cloudflare_worker.Request.path req) in
       Cloudflare_worker.Response.text (Option.value v ~default:"not found"))
     ()
 ```

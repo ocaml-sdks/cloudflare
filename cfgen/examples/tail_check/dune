@@ -3,7 +3,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries cloudflare_tail cloudflare_worker_generated kv_binding cloudflare_worker cloudflare_lwt js_of_ocaml lwt jsont
+ (libraries cloudflare_tail cloudflare_worker_generated cloudflare_worker cloudflare_lwt js_of_ocaml lwt jsont
   jsont.bytesrw)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))

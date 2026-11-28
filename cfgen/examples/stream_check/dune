@@ -3,7 +3,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries r2_binding cloudflare_stream cloudflare_worker cloudflare_lwt_js lwt)
+ (libraries cloudflare_stream cloudflare_worker cloudflare_lwt_js lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 

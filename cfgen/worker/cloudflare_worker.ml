@@ -273,7 +273,7 @@ module Queue_batch = struct
       Cloudflare_queues.id = Js.to_string (Js.Unsafe.get m "id");
       timestamp_ms = Js.float_of_number (Js.Unsafe.meth_call (Js.Unsafe.get m "timestamp") "getTime" [||]);
       attempts = Js.Unsafe.get m "attempts";
-      body = Queue_binding.body_of_js (Js.Unsafe.get m "body");
+      body = Queues.body_of_js (Js.Unsafe.get m "body");
     }
 
   let delay_options delay_seconds =
@@ -336,3 +336,9 @@ let run ?fetch ?(methods = []) ?scheduled ?queue () =
     (Js.Unsafe.fun_call
        (Js.Unsafe.get Js.Unsafe.global "__ocaml_register")
        [| Js.Unsafe.inject (Js.Unsafe.obj (Array.of_list (Exports.to_js () @ !handlers))) |])
+
+module Kv = Kv
+module R2 = R2
+module D1 = D1
+module Queues = Queues
+module Ai = Ai

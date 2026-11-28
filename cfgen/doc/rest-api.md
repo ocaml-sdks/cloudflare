@@ -173,7 +173,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
   - The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`,
     `Cloudflare_d1.S`, `Cloudflare_queues.Producer`, `Cloudflare_ai.S`)
     have an `Io` submodule, the I/O library of the implementation:
-    `Cloudflare_lwt.Io` for `Cloudflare_services_lwt.Kv` and `Kv_binding`,
+    `Cloudflare_lwt.Io` for `Cloudflare_services_lwt.Kv` and `Cloudflare_worker.Kv`,
     `Cloudflare_eio.Io` (direct style), `Cloudflare_async.Io`. Code
     written against `S` and `S.Io` runs with every implementation
     (`examples/{kv,r2,d1,queue}_check/check.ml`).
