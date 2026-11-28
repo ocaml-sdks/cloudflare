@@ -23,6 +23,16 @@ module Message_builder_from : sig
   (** JSON codec. *)
 end
 
+module Attachment_content : sig
+  type t =
+    | Bytes of string
+    | String of string
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module Attachment_Attachment : sig
   type t = { content_id : Jsont.json option }
 
@@ -49,7 +59,7 @@ module Attachment : sig
   type t = {
     filename : string;
     type_ : string;
-    content : Jsont.json;
+    content : Attachment_content.t;
     disposition : case;  (** The member [disposition] selects the case. *)
   }
 

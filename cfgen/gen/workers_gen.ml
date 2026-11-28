@@ -150,6 +150,7 @@ type property = {
   pkind : pre;
   pdoc : string option;
   pnullable : bool;
+  pasync : bool;  (** a promise: an Lwt getter *)
 }
 
 (* The members of one class: translated methods and properties, and the
@@ -257,6 +258,9 @@ let members ?(overloads = []) ctx classes d =
       (fun m ->
         match (str "member" m, str "name" m, member "type" m) with
         | Some "property", Some pts, Some ty when not (T.bool "static" m) ->
+            let pasync, ty =
+              match (str "ref" ty, list "args" ty) with Some "Promise", [ a ] -> (true, a) | _ -> (false, ty)
+            in
             let _, pnullable = strip_null ty in
             Some
               {
@@ -265,6 +269,7 @@ let members ?(overloads = []) ctx classes d =
                 pkind = classify ctx classes ty;
                 pdoc = doc_of (str "doc" m);
                 pnullable = pnullable || T.bool "optional" m;
+                pasync;
               }
         | _ -> None)
       ms
@@ -330,13 +335,16 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
     (fun p ->
       let k = resolve st ~hint:(N.module_name (cls ^ "_" ^ p.pts)) p.pkind in
       Buffer.add_string mli (comment ~indent:ind p.pdoc);
-      Printf.bprintf mli "%sval %s : t -> %s\n\n" ind p.pfn
-        (ty_s ~nullable:p.pnullable k);
-      Printf.bprintf ml "%slet %s t = %s\n\n" ind p.pfn
-        (decode
-           ~what:(cls ^ "." ^ p.pts)
-           ~nullable:p.pnullable k
-           (Printf.sprintf "(Js_of_ocaml.Js.Unsafe.get t %S)" p.pts)))
+      Printf.bprintf mli "%sval %s : t -> %s%s\n\n" ind p.pfn
+        (ty_s ~nullable:p.pnullable k) (if p.pasync then " Lwt.t" else "");
+      let what = cls ^ "." ^ p.pts in
+      if p.pasync then
+        Printf.bprintf ml
+          "%slet %s t =\n%s  Lwt.map (fun r -> %s)\n%s    (Cloudflare_js.await ~what:%S (Js_of_ocaml.Js.Unsafe.get t %S))\n\n"
+          ind p.pfn ind (decode ~what ~nullable:p.pnullable k "r") ind what p.pts
+      else
+        Printf.bprintf ml "%slet %s t = %s\n\n" ind p.pfn
+          (decode ~what ~nullable:p.pnullable k (Printf.sprintf "(Js_of_ocaml.Js.Unsafe.get t %S)" p.pts)))
     properties;
   List.iter
     (fun m ->

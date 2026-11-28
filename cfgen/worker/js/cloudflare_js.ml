@@ -53,11 +53,30 @@ let json_global = Js.Unsafe.get Js.Unsafe.global "JSON"
 
 let parse s = Js.Unsafe.meth_call json_global "parse" [| js_str s |]
 
-(* Typed arrays (e.g. Float32Array vectors) as arrays, not as objects
-   with numeric keys. *)
+(* For JSON.stringify:
+   - ArrayBuffers and typed arrays (e.g. Float32Array vectors) as arrays of
+     numbers, not as objects with numeric keys;
+   - objects of runtime classes, whose properties are often getters on the
+     prototype (e.g. a container exec's exitCode), which JSON.stringify
+     skips: as plain objects with those values. *)
 let replacer : any =
   Js.Unsafe.js_expr
-    "(function (k, v) { return ArrayBuffer.isView(v) && !(v instanceof DataView) ? Array.from(v) : v; })"
+    {|(function (k, v) {
+  if (v instanceof ArrayBuffer) return Array.from(new Uint8Array(v));
+  if (ArrayBuffer.isView(v)) return v instanceof DataView ? v : Array.from(v);
+  if (v !== null && typeof v === "object" && !Array.isArray(v) && typeof v.toJSON !== "function") {
+    let p = Object.getPrototypeOf(v);
+    if (p !== null && p !== Object.prototype) {
+      const o = {};
+      for (const key in v) o[key] = v[key];
+      for (; p !== null && p !== Object.prototype; p = Object.getPrototypeOf(p))
+        for (const [name, d] of Object.entries(Object.getOwnPropertyDescriptors(p)))
+          if (d.get && !(name in o)) { try { o[name] = v[name]; } catch (e) {} }
+      return o;
+    }
+  }
+  return v;
+})|}
 
 let stringify v =
   let s = Js.Unsafe.meth_call json_global "stringify" [| v; replacer |] in
@@ -71,6 +90,12 @@ let decode ~what codec v =
   match Jsont_bytesrw.decode_string codec (stringify v) with
   | Ok x -> x
   | Error e -> raise (error (what ^ ": " ^ e))
+
+let bytes_jsont =
+  Jsont.map ~kind:"bytes"
+    ~dec:(fun l -> String.init (List.length l) (fun i -> Char.chr (List.nth l i land 255)))
+    ~enc:(fun s -> List.init (String.length s) (fun i -> Char.code s.[i]))
+    (Jsont.list Jsont.int)
 
 let of_json j = encode Jsont.json j
 let to_json v = decode ~what:"JSON value" Jsont.json v

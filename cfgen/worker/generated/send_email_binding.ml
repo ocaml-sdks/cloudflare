@@ -39,6 +39,29 @@ module Message_builder_from = struct
     Jsont.map ~kind:"Message_builder_from" ~dec ~enc Jsont.json
 end
 
+module Attachment_content = struct
+  type t = Bytes of string | String of string | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            Cloudflare_js.bytes_jsont (fun x -> Bytes x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+        ]
+    in
+    let enc = function
+      | Bytes x ->
+          Cloudflare_runtime.Untagged.encode Cloudflare_js.bytes_jsont x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Attachment_content" ~dec ~enc Jsont.json
+end
+
 module Attachment_Attachment = struct
   type t = { content_id : Jsont.json option }
 
@@ -70,7 +93,7 @@ module Attachment = struct
   type t = {
     filename : string;
     type_ : string;
-    content : Jsont.json;
+    content : Attachment_content.t;
     disposition : case;
   }
 
@@ -105,7 +128,8 @@ module Attachment = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "content" Jsont.json ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "content" Attachment_content.jsont ~enc:(fun (r : t) ->
+        r.content)
     |> Jsont.Object.case_mem "disposition"
          (Cloudflare_runtime.Tagged.tag_jsont tagged)
          ~tag_compare

@@ -149,6 +149,7 @@ module State = struct
 
   let id st = Js.Unsafe.get st "id"
   let storage st = Js.Unsafe.get st "storage"
+  let container st = J.opt Container_binding.of_any (Js.Unsafe.get st "container")
 
   let wait_until st t =
     ignore (meth st "waitUntil" [| Cloudflare_stream.promise_of_lwt (logged "waitUntil" (fun () -> t)) |])

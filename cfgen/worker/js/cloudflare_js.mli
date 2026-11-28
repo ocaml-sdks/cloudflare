@@ -67,6 +67,11 @@ val sync : what:string -> (unit -> 'a) -> 'a
 
 (** {1 JSON values} *)
 
+val bytes_jsont : string Jsont.t
+(** Bytes, as JSON arrays of numbers: {!decode} turns [ArrayBuffer]s and
+    typed arrays into such arrays. ({!encode} gives a JS array, not an
+    [ArrayBuffer].) *)
+
 val of_json : Jsont.json -> any
 val to_json : any -> Jsont.json
 

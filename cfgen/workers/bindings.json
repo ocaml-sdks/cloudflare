@@ -188,6 +188,15 @@
       "class": "HelloWorldBinding",
       "prefix": "HelloWorld",
       "title": "Hello World: the example binding of the Workers runtime, through a [hello_world] binding (handy to test the generator)."
+    },
+    {
+      "module": "container_binding",
+      "class": "Container",
+      "prefix": "Container",
+      "handles": {
+        "ExecProcess": "Exec_process"
+      },
+      "title": "Containers: the container of a Durable Object ([Cloudflare_durable_object.State.container]), declared with [[containers]]."
     }
   ]
 }

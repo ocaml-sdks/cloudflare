@@ -253,6 +253,23 @@ let () =
   - hibernation itself: after 15 s idle, workerd answers with a new
     instance, and the attachment survived.
 
+## Containers
+
+A Durable Object class declared with `[[containers]]` has a container:
+`Cloudflare_durable_object.State.container` gives a `Container_binding.t`
+(generated), with which to:
+- start it, or stop it with `destroy`;
+- reach its ports (`get_tcp_port`, a `Service_binding.t`);
+- run commands (`exec`: stdout and stderr as bytes, exit code);
+- `inspect` it.
+
+`examples/container_check` checks this in `wrangler dev`, which builds the
+image (a BusyBox HTTP server) with Docker, under both compilers:
+- the first request starts the container;
+- a GET reaches its port 8080;
+- `exec` returns stdout, stderr and an exit code of 3;
+- `inspect` and `destroy` work.
+
 ## HTMLRewriter
 
 `Html_rewriter` (`cloudflare-worker.html-rewriter`) rewrites HTML as it
@@ -328,7 +345,7 @@ retry failed steps, and sleep or wait for events.
 runtime's TypeScript declarations (`workers/types/runtime.d.ts`, extracted
 to JSON by `workers/extract/extract.mjs`). `workers/bindings.json` lists
 the modules; they are committed in `worker/generated/`
-(`cloudflare-worker.generated`). There are 16 of them:
+(`cloudflare-worker.generated`). There are 17 of them:
 
 | Module | Binding |
 |---|---|
@@ -348,6 +365,7 @@ the modules; they are committed in `worker/generated/`
 | `Analytics_sql_binding` | Analytics Engine SQL |
 | `Pipeline_binding` | Pipelines |
 | `Hello_world_binding` | the runtime's example binding |
+| `Container_binding` (`Exec_process`) | Containers (`Cloudflare_durable_object.State.container`) |
 
 `cfgen-env` reads `bindings.json` too, so every generated binding
 (including submodules, e.g. `Ai_search_binding.Instance` for an
@@ -380,6 +398,16 @@ the modules; they are committed in `worker/generated/`
     constant, not exposed.
   - `SendEmail.send` exposes only the builder form: the other takes an
     `EmailMessage` instance, a JS class that OCaml can't construct.
+- **Bytes:** `ArrayBuffer`, `ArrayBufferView` and `Uint8Array` values are
+  OCaml strings (`Cloudflare_js.bytes_jsont`), right in results. In
+  arguments, the JS side receives an array of numbers.
+- **Promise-typed properties** (e.g. `ExecProcess.exitCode`) are Lwt
+  getters.
+- **Getters:** objects of runtime classes often keep their properties as
+  getters on the prototype, which `JSON.stringify` skips: a container
+  exec's `exitCode` decoded as 0 through lenient decoding. So
+  `Cloudflare_js.decode` copies prototype getters into plain objects
+  first.
 - **Unions of object types** (e.g. Email's "at least one of `to`, `cc`,
   `bcc`") have all their properties, required where every alternative
   requires them.
@@ -691,6 +719,7 @@ locations.
   - `gen_check`: the generated bindings;
   - `wf_check`: Workflows;
   - `html_check`: HTMLRewriter;
+  - `container_check`: Containers (needs Docker);
   - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.

@@ -324,6 +324,9 @@ and reference ctx n targs t =
   match (n, targs) with
   | ("Array" | "ReadonlyArray"), [ a ] ->
       `Assoc [ ("type", `String "array"); ("items", schema ctx a) ]
+  | ("ArrayBuffer" | "ArrayBufferView" | "Uint8Array"), _ ->
+      (* bytes, as arrays of numbers through JSON (see Cloudflare_js) *)
+      `Assoc [ ("type", `String "array"); ("items", typed "number"); ("x-bytes", `Bool true) ]
   | _ when List.mem n typed_arrays ->
       `Assoc [ ("type", `String "array"); ("items", typed "number") ]
   | "Record", [ _; v ] ->

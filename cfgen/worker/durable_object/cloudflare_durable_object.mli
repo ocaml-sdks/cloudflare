@@ -176,6 +176,12 @@ module State : sig
 
   val wait_until : t -> unit Lwt.t -> unit
 
+  val container : t -> Container_binding.t option
+  (** The object's container, for classes declared with [[[containers]]]
+      in the wrangler configuration: start it, reach its ports
+      ([Container_binding.get_tcp_port]), run commands
+      ([Container_binding.exec]). *)
+
   val block_concurrency_while : t -> (unit -> 'a Lwt.t) -> 'a Lwt.t
   (** Deliver no other event to the object until [f ()] terminates (e.g.
       to load state when the object is created). *)

@@ -1,4 +1,4 @@
 (library
  (name cloudflare_durable_object)
  (public_name cloudflare-worker.durable-object)
- (libraries cloudflare_rpc cloudflare_worker cloudflare_js cloudflare_stream cloudflare_d1 cloudflare_lwt js_of_ocaml lwt jsont))
+ (libraries cloudflare_worker_generated cloudflare_rpc cloudflare_worker cloudflare_js cloudflare_stream cloudflare_d1 cloudflare_lwt js_of_ocaml lwt jsont))
