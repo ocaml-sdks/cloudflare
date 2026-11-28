@@ -148,7 +148,10 @@ let () =
   @worker/eio/bindings/runtest` fails and `dune promote` updates the
   rules. `examples/eio_bindings_check` runs HTMLRewriter, a Workflow, an
   email handler, sending email, Hyperdrive, Hello World and rate limiting
-  in direct style.
+  in direct style, and `examples/eio_tail_check` a tail Worker (fed by
+  `examples/tail_check/producer`).
+- **CI** builds the Eio libraries and the Eio Workers (both compilers),
+  with eio_js pinned from its `js-promise` branch until it is released.
 - **Eio flows:** `Cloudflare_worker_eio_flow`
   (`cloudflare-worker.eio.flow`) turns streams and sockets into Eio flows
   and back (`of_stream`, `to_stream`, `of_socket`). It is a library of its

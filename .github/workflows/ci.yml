@@ -89,3 +89,23 @@ jobs:
       - run: |
           opam exec -- dune build @doc 2>&1 | grep -v 'cloudflare_lwt__Cloudflare_http.cmt' | tee doc-warnings.log
           test ! -s doc-warnings.log
+      # The Eio Worker code (worker/eio, examples/*eio*), which needs eio_js
+      # (js_of_ocaml-eio): not released yet, so pinned from its branch. Drop
+      # the pins once it is released.
+      - run: |
+          for p in eio_js_backend js_of_ocaml-eio; do
+            opam pin add -n "$p" "git+https://github.com/vouillon/eio_js.git#js-promise"
+          done
+          opam install js_of_ocaml-eio
+      # The wrappers' rules match the interfaces; the Eio Workers build (the
+      # libraries with them), with both compilers.
+      - run: >
+          opam exec -- dune build @worker/eio/bindings/runtest
+          ./examples/eio_worker_check/dist ./examples/eio_worker_check/dist-js
+          ./examples/do_eio_check/dist ./examples/do_eio_check/dist-js
+          ./examples/eio_bindings_check/dist ./examples/eio_bindings_check/dist-js
+          ./examples/eio_tail_check/dist ./examples/eio_tail_check/dist-js
+          ./examples/eio_flow_check/dist-js
+      # Eio flows link cstruct, whose primitives wasm_of_ocaml lacks: a
+      # release build (one module) only.
+      - run: opam exec -- dune build --profile release ./examples/eio_flow_check/dist

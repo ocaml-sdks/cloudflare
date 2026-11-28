@@ -1,0 +1,9 @@
+# Named like examples/tail_check, so that its producer (in
+# ../tail_check/producer) feeds this tail Worker.
+name = "cfgen-tail-check"
+main = "../../_build/default/examples/eio_tail_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "local-eio-tail-check"
