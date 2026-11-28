@@ -1,0 +1,28 @@
+; Initialisation failures: a program that raises before Cloudflare_worker.run,
+; and one that never calls it. Both Workers must fail to start.
+(executables
+ (names raises no_run)
+ (modes js wasm)
+ (libraries cloudflare_worker lwt)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir raises-wasm))
+ (deps raises.bc.wasm.js raises.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} raises.bc.wasm.js raises-wasm)))
+
+(rule
+ (targets (dir raises-js))
+ (deps raises.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} raises.bc.js raises-js)))
+
+(rule
+ (targets (dir no_run-wasm))
+ (deps no_run.bc.wasm.js no_run.bc.wasm.assets)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} no_run.bc.wasm.js no_run-wasm)))
+
+(rule
+ (targets (dir no_run-js))
+ (deps no_run.bc.js)
+ (action (run %{exe:../../worker/bundle/worker_bundle.exe} no_run.bc.js no_run-js)))

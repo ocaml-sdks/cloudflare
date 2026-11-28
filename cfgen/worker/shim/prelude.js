@@ -24,6 +24,7 @@ const originalInstantiateStreaming = WebAssembly.instantiateStreaming;
 const PRECOMPILED = Symbol("precompiled wasm module");
 
 function restore() {
+  delete globalThis.__ocaml_init_error;
   globalThis.fetch = originalFetch;
   WebAssembly.instantiateStreaming = originalInstantiateStreaming;
 }
@@ -58,6 +59,29 @@ globalThis.__ocaml_register = (handlers) => {
   restore();
   delete globalThis.__ocaml_register;
   resolveReady(handlers);
+};
+
+// js_of_ocaml programs are wrapped by worker-bundle so that an exception
+// escaping initialisation goes through this function. A raw OCaml exception
+// (an array) would read "[object Array]"; describe it as an Error instead,
+// e.g. Failure("message"), close to Printexc.to_string.
+function describe(v, depth = 0) {
+  if (typeof v === "string") return JSON.stringify(v);
+  if (typeof v === "number") return String(v);
+  if (Array.isArray(v) && depth < 3) {
+    if (v[0] === 248 && typeof v[1] === "string") return v[1];
+    if (v[0] === 0 && Array.isArray(v[1]) && v[1][0] === 248) {
+      const args = v.slice(2).map((a) => describe(a, depth + 1));
+      return describe(v[1]) + (args.length ? `(${args.join(", ")})` : "");
+    }
+  }
+  return "_";
+}
+globalThis.__ocaml_init_error = (e) => {
+  if (e instanceof Error) return e;
+  const err = new Error(`OCaml exception during initialisation: ${describe(e)}`);
+  err.name = "OCamlException";
+  return err;
 };
 
 // The loader's own promise is not exposed, so surface init failures here.

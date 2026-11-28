@@ -38,7 +38,12 @@ let () =
         ^ String.concat "" (List.map (fun c -> Printf.sprintf "export class %s extends durableObject(%S) {}\n" c c) classes));
       write outdir "prelude.js" Shim_files.prelude_js;
       write outdir "postlude.js" Shim_files.postlude_js;
-      write outdir "ocaml.js" (read input);
+      let wasm_loader = Filename.check_suffix input ".wasm.js" in
+      (* js_of_ocaml: an OCaml exception escaping initialisation would be a
+         raw array; see __ocaml_init_error in prelude.js. *)
+      write outdir "ocaml.js"
+        (if wasm_loader then read input
+         else "try {\n" ^ read input ^ "\n} catch (e) {\n  throw globalThis.__ocaml_init_error(e);\n}\n");
       let assets = Filename.remove_extension input ^ ".assets" in
       let wasm =
         if Filename.check_suffix input ".wasm.js" && Sys.file_exists assets then

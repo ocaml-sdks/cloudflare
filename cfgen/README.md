@@ -97,9 +97,15 @@ let () =
   shim (`worker/shim/`).
   - The entry point waits for OCaml initialisation with a top-level
     `await`. If initialisation fails, or never calls
-    `Cloudflare_worker.run`, the Worker fails to start ("Top-level await in
-    module is unsettled", after the OCaml error in the logs) instead of
-    failing each request.
+    `Cloudflare_worker.run`, the Worker fails to start instead of failing
+    each request. `examples/init_check` shows each case:
+    - wasm, an exception: `Fatal error: exception Failure("…")`, then "Top-level
+      await in module is unsettled".
+    - js, an exception: `OCamlException: OCaml exception during
+      initialisation: Failure("…")`. `worker-bundle` wraps js_of_ocaml output
+      so that the raw exception (an array, shown as "[object Array]") becomes
+      a JS `Error`.
+    - `run` never called: "Top-level await in module is unsettled".
 - **Typed environment:** `worker/gen-env.sh wrangler.toml DIR` writes
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
   `wrangler types`. KV, R2 and D1 bindings get their OCaml types;
@@ -252,7 +258,8 @@ signature runs with either. Each signature covers what both ways support.
     `Embeddings` cover common tasks.
   - Calls are billed, also from `wrangler dev`, where the binding is
     always remote. `examples/ai_check` builds, but has not been run
-    against the API yet.
+    against the API yet; `test/test_ai_rest` checks the REST requests and
+    the decoding of a documented response.
 
 `examples/{kv,r2,d1}_check/check.ml` is one scenario per service, run
 through each implementation and in each environment (see "Checks" below).
@@ -325,7 +332,9 @@ All of these were run on 2026-11-27, with read-only or test resources
 - **REST, from inside Workers:** the KV, R2 and D1 scenarios, under both
   compilers.
 - **On Cloudflare's edge**, as wasm (117 KiB gzipped, 21 ms startup) and
-  as js (75 KiB, 14 ms):
+  as js (75 KiB, 14 ms). This was before the entry point's current form
+  (top-level `await`, `WorkerEntrypoint` default export, the
+  `cloudflare:workers` import), which has only been checked locally:
   - the KV Worker's routes, `waitUntil`, and a cron trigger;
   - the KV scenario through the binding and through REST;
   - streaming with real R2 (10 MB).
@@ -371,6 +380,7 @@ locations.
   - `do_check`: Durable Objects;
   - `svc_check`: service bindings and the Cache API;
   - `ai_check`: Workers AI, Analytics Engine and rate limiting;
+  - `init_check`: initialisation failures;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 

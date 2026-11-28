@@ -1,0 +1,4 @@
+# Run with: wrangler dev _build/default/examples/init_check/{raises,no_run}-{wasm,js}/index.js -c examples/init_check/wrangler.toml
+name = "cfgen-init-check"
+main = "../../_build/default/examples/init_check/raises-wasm/index.js"
+compatibility_date = "2026-11-01"
