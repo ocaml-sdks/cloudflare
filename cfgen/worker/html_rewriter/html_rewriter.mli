@@ -17,7 +17,9 @@
     terminated thread ([Lwt.return_unit]) cost no promise. The objects
     handed to handlers are only valid during the call (and until its
     thread terminates). An exception in a handler makes the response body
-    fail. *)
+    fail: as the status and headers are already sent, the body is cut
+    short where the handler failed (locally, [wrangler dev] answers 500
+    instead). *)
 
 type t
 

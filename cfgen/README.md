@@ -338,8 +338,9 @@ handler of a Worker named in another Worker's `tail_consumers`.
   `wrangler dev` session) checks, under both compilers, that the event and
   the logs arrive, with levels and structured arguments.
 - wrangler dev's simulation reports no exceptions (and an `ok` outcome)
-  even when the producer throws, and no script name. So those fields
-  are only checked on the edge, which hasn't been done.
+  even when the producer throws, and no script name. Those fields are
+  unchecked: tail Workers need the Workers Paid plan, which the test
+  account doesn't have.
 
 ## Containers
 
@@ -352,7 +353,8 @@ A Durable Object class declared with `[[containers]]` has a container:
 - `inspect` it.
 
 `examples/container_check` checks this in `wrangler dev`, which builds the
-image (a BusyBox HTTP server) with Docker, under both compilers:
+image (a BusyBox HTTP server) with Docker, under both compilers. Containers
+need the Workers Paid plan on the edge, so they're checked locally only:
 - the first request starts the container;
 - a GET reaches its port 8080;
 - `exec` returns stdout, stderr and an exit code of 3;
@@ -380,7 +382,9 @@ callback-based, which `cfgen-workers` does not translate.
 - end tags, `:not()` selectors and comments;
 - the doctype and the document end;
 - a handler that waits, and streamed content;
-- a handler that raises (the body fails, with a readable log);
+- a handler that raises: the body fails, with a readable log. On the edge
+  the status (200) is already sent, so the body is cut short where the
+  handler failed;
 - an invalid selector.
 
 ## Workflows
@@ -793,6 +797,20 @@ All of these were run on 2026-11-27, with read-only or test resources
   - the KV scenario through the binding and through REST;
   - streaming with real R2 (10 MB), last checked on 2026-11-27, with the
     earlier entry point.
+- **Worker features on the edge** (2026-11-28, wasm builds, temporary
+  Workers deleted after):
+  - Durable Objects (`do_check`): the same results as locally. The only
+    exception is `fetch` to `localhost:1`, which gets a response there.
+  - WebSockets, with real hibernation (`ws_check`).
+  - Workflows (`wf_check`): a retried step, sleep, an event, a
+    non-retryable failure, termination.
+  - HTMLRewriter (`html_check`).
+  - Service bindings and the Cache API (`svc_check`); the cache works on
+    `workers.dev`.
+  - Typed RPC to a TypeScript Worker (`rpc_check`).
+  - Not on the edge:
+    - tail Workers and Containers need the Workers Paid plan;
+    - email needs Email Routing on a zone.
 - **`dune test`:** fixture tests of decoding, encoding and request
   building.
 - **Zone settings, live** (`tools/zone_settings`, `tools/decode_items`):
