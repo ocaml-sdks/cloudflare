@@ -1,0 +1,11 @@
+name = "cfgen-vec-check"
+main = "../../_build/default/examples/vec_check/dist/index.js"
+compatibility_date = "2026-11-01"
+
+# A real index (Vectorize has no local simulation):
+#   wrangler vectorize create cfgen-vectorize-check --dimensions=32 --metric=cosine
+#   wrangler vectorize create-metadata-index cfgen-vectorize-check --propertyName=lang --type=string
+[[vectorize]]
+binding = "VEC"
+index_name = "cfgen-vectorize-check"
+remote = true

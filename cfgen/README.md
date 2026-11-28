@@ -251,6 +251,24 @@ the modules; they are committed in `worker/generated/`
     ones need account resources (a Vectorize index), or a Workflow
     class, which `examples/wf_check` provides. The mocks check argument
     encoding and result decoding, including `Float32Array` vectors.
+- **Corrections:** `"overrides"` in `workers/bindings.json` map
+  `Decl.member` to a corrected type, as `overrides.json` does for the
+  OpenAPI spec. The first one came from the live Vectorize check:
+  `VectorizeIndexInfo.processedUpToDatetime` and `processedUpToMutation`
+  are declared as `number`, but they are an ISO 8601 date and a UUID.
+  TypeScript never checks declarations at run time, so errors like this
+  go unnoticed there.
+- **Vectorize, live** (`examples/vec_check`, 2026-11-28): a 32-dimension
+  index (Vectorize's minimum), created for the check and deleted after.
+  Under both compilers, through `wrangler dev`'s remote binding:
+  - upsert, then describe;
+  - query (with values and metadata, and filtered on an indexed metadata
+    field);
+  - `query_by_id`, `get_by_ids` (with a missing id), and delete.
+  - Mutations apply asynchronously, and `describe` can show them before
+    queries do.
+  - `wrangler types` calls every Vectorize binding `VectorizeIndex` (the
+    beta API), so `cfgen-env` maps that to the v2 binding too.
 - **CI** checks that `worker/generated/` is what `gen-workers.sh`
   produces. It extracts `runtime.json` again with the TypeScript compiler
   (`npm ci --prefix workers/extract`).
@@ -510,6 +528,7 @@ locations.
   - `init_check`: initialisation failures;
   - `gen_check`: the generated bindings;
   - `wf_check`: Workflows;
+  - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
 

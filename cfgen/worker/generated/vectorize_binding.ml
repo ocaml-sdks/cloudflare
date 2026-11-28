@@ -6,8 +6,8 @@ module Index_info = struct
   type t = {
     vector_count : float;
     dimensions : float;
-    processed_up_to_datetime : float;
-    processed_up_to_mutation : float;
+    processed_up_to_datetime : string;
+    processed_up_to_mutation : string;
   }
 
   let jsont =
@@ -31,10 +31,10 @@ module Index_info = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.dimensions)
     |> Jsont.Object.mem "processedUpToDatetime"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.processed_up_to_datetime)
     |> Jsont.Object.mem "processedUpToMutation"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.processed_up_to_mutation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

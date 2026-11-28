@@ -360,6 +360,56 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
                 what call)))
     methods
 
+(* Corrections to the declarations, found against the live APIs:
+   "overrides": {"Decl.member": TYPE} in BINDINGS.json, TYPE in the
+   extractor's format (e.g. {"kw": "string"}). *)
+let apply_overrides decls overrides =
+  List.fold_left
+    (fun decls (key, ty) ->
+      match String.index_opt key '.' with
+      | None -> failwith ("override " ^ key ^ ": expected Decl.member")
+      | Some i ->
+          let dname = String.sub key 0 i and mname = String.sub key (i + 1) (String.length key - i - 1) in
+          let found = ref false in
+          let patch_member m =
+            if str "name" m = Some mname && member "type" m <> None then (
+              found := true;
+              match m with `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "type" then (k, ty) else (k, v)) l) | m -> m)
+            else m
+          in
+          let rec patch_type t =
+            match t with
+            | `Assoc l ->
+                `Assoc
+                  (List.map
+                     (fun (k, v) ->
+                       if k = "object" then (k, `List (List.map patch_member (match v with `List l -> l | _ -> [])))
+                       else (k, patch_type v))
+                     l)
+            | t -> t
+          in
+          let decls =
+            List.map
+              (fun d ->
+                if str "name" d <> Some dname then d
+                else
+                  match d with
+                  | `Assoc l ->
+                      `Assoc
+                        (List.map
+                           (fun (k, v) ->
+                             match (k, v) with
+                             | "members", `List ms -> (k, `List (List.map patch_member ms))
+                             | "type", t -> (k, patch_type t)
+                             | _ -> (k, v))
+                           l)
+                  | d -> d)
+              decls
+          in
+          if not !found then failwith ("override " ^ key ^ ": no such member");
+          decls)
+    decls overrides
+
 let () =
   match Sys.argv with
   | [| _; runtime; bindings; outdir |] ->
@@ -379,6 +429,7 @@ let () =
             { tsname = main; path = "" }
             :: List.map (fun (k, v) -> { tsname = k; path = v }) handles
           in
+          let decls = apply_overrides decls (match member "overrides" b with Some (`Assoc l) -> l | _ -> []) in
           let ctx =
             T.make ~decls ~handles:(List.map (fun c -> c.tsname) classes)
           in

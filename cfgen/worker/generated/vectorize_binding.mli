@@ -12,9 +12,9 @@ module Index_info : sig
         (** The number of records containing vectors within the index. *)
     dimensions : float;
         (** Number of dimensions the index has been configured for. *)
-    processed_up_to_datetime : float;
+    processed_up_to_datetime : string;
         (** ISO 8601 datetime of the last processed mutation on in the index. All changes before this mutation will be reflected in the index state. *)
-    processed_up_to_mutation : float;
+    processed_up_to_mutation : string;
         (** UUIDv4 of the last mutation processed by the index. All changes before this mutation will be reflected in the index state. *)
   }
 

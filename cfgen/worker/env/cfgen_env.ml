@@ -16,6 +16,10 @@ let known =
     ("RateLimit", ("Rate_limit_binding.t", "Rate_limit_binding.of_env", "Rate limiter"));
     (* generated (worker/generated) *)
     ("Vectorize", ("Vectorize_binding.t", "Vectorize_binding.of_env", "Vectorize index"));
+    (* wrangler types names every Vectorize binding VectorizeIndex (the beta
+       API), not knowing the index's version; indexes created today are v2
+       (Vectorize). *)
+    ("VectorizeIndex", ("Vectorize_binding.t", "Vectorize_binding.of_env", "Vectorize index (v2)"));
     ("Hyperdrive", ("Hyperdrive_binding.t", "Hyperdrive_binding.of_env", "Hyperdrive configuration"));
     ("Workflow", ("Workflow_binding.t", "Workflow_binding.of_env", "Workflow"));
     ("SecretsStoreSecret", ("Secrets_store_binding.t", "Secrets_store_binding.of_env", "Secrets Store secret"));
