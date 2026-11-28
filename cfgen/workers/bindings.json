@@ -3,7 +3,8 @@
     "Fetcher": "Service_binding",
     "Response": "Cloudflare_worker.Response",
     "Request": "Cloudflare_worker.Request",
-    "ReadableStream": "Cloudflare_stream"
+    "ReadableStream": "Cloudflare_stream",
+    "EmailMessage": "Email_message"
   },
   "bindings": [
     {
@@ -54,7 +55,7 @@
       "title": "Email: sending email from a Worker, through a [send_email] binding.",
       "overloads": {
         "SendEmail.send": [
-          null,
+          "send_message",
           "send"
         ]
       }
@@ -197,6 +198,18 @@
         "ExecProcess": "Exec_process"
       },
       "title": "Containers: the container of a Durable Object ([Cloudflare_durable_object.State.container]), declared with [[containers]]."
+    },
+    {
+      "module": "incoming_email",
+      "class": "ForwardableEmailMessage",
+      "prefix": "Email",
+      "title": "An email received by a Worker (Cloudflare_email.handle): read it, forward it, reply to it, or reject it.",
+      "overloads": {
+        "ForwardableEmailMessage.reply": [
+          "reply_message",
+          "reply"
+        ]
+      }
     }
   ]
 }

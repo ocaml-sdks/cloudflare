@@ -5,6 +5,10 @@ import "./ocaml.js";
 import "./postlude.js";
 import { DurableObject, WorkerEntrypoint, WorkflowEntrypoint } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
+import { EmailMessage } from "cloudflare:email";
+
+// For Email_message.make (OCaml cannot import modules).
+globalThis.__cloudflare_EmailMessage = EmailMessage;
 
 // Initialisation runs at global scope, where no I/O is possible; wait for
 // it here, before any request. If the OCaml program fails to initialise
@@ -14,7 +18,8 @@ const handlers = await ready;
 
 function handler(name) {
   return (...args) => {
-    const h = handlers[name];
+    // run's handlers, or those added by libraries (Cloudflare_email, …)
+    const h = handlers[name] ?? handlers.extraHandlers?.[name];
     if (!h) throw new Error(`no ${name} handler registered by the OCaml program`);
     return h(...args);
   };
@@ -27,6 +32,8 @@ class Entrypoint extends WorkerEntrypoint {
   fetch(request) { return handler("fetch")(request, this.env, this.ctx); }
   queue(batch) { return handler("queue")(batch, this.env, this.ctx); }
   scheduled(controller) { return handler("scheduled")(controller, this.env, this.ctx); }
+  email(message) { return handler("email")(message, this.env, this.ctx); }
+  tail(events) { return handler("tail")(events, this.env, this.ctx); }
 }
 for (const m of Object.keys(handlers.methods ?? {}))
   Entrypoint.prototype[m] = function (...args) { return handlers.methods[m](this.env, this.ctx, ...args); };

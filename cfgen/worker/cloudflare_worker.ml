@@ -249,6 +249,8 @@ module Exports = struct
     | Some l -> l := (name, v) :: !l
     | None -> table := (kind, ref [ (name, v) ]) :: !table
 
+  let ctx_of_any (c : Js.Unsafe.any) : ctx = c
+
   let to_js () =
     List.map (fun (kind, l) -> (kind, Js.Unsafe.inject (Js.Unsafe.obj (Array.of_list !l)))) !table
 end

@@ -5,6 +5,14 @@
 
 (** {1 Types} *)
 
+(** The returned data after sending an email *)
+module Send_result : sig
+  type t = { message_id : string  (** The Email Message ID *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** An Email Address *)
 module Address : sig
   type t = { name : string; email : string }
@@ -97,20 +105,13 @@ module Message_builder : sig
   (** JSON codec. *)
 end
 
-(** The returned data after sending an email *)
-module Send_result : sig
-  type t = { message_id : string  (** The Email Message ID *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 [SendEmail]} *)
 
 type t
 
 val to_any : t -> Js_of_ocaml.Js.Unsafe.any
 val of_any : Js_of_ocaml.Js.Unsafe.any -> t
+val send_message : t -> Email_message.t -> Send_result.t Lwt.t
 val send : t -> Message_builder.t -> Send_result.t Lwt.t
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t

@@ -205,7 +205,11 @@ module Exports : sig
   val add : string -> string -> Js_of_ocaml.Js.Unsafe.any -> unit
   (** [add kind name v]: handed to the JS entry point as
       [handlers[kind][name]] when {!run} is called. Raises [Failure] after
-      {!run}. *)
+      {!run}. Kind ["extraHandlers"] adds a handler of the default
+      entrypoint (e.g. [email], [tail]), called with the event, [env] and
+      [ctx]. *)
+
+  val ctx_of_any : Js_of_ocaml.Js.Unsafe.any -> ctx
 end
 
 val run :

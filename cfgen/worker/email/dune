@@ -1,0 +1,4 @@
+(library
+ (name cloudflare_email)
+ (public_name cloudflare-worker.email)
+ (libraries cloudflare_worker_generated email_message cloudflare_worker cloudflare_js cloudflare_stream js_of_ocaml lwt))

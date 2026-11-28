@@ -157,8 +157,22 @@ type property = {
 
 (* The members of one class: translated methods and properties, and the
    names of those left out, with why. *)
+(* A class's members, and those it inherits (extends), own ones first. *)
+let rec all_members ctx d =
+  let own = list "members" d in
+  let names = List.filter_map (str "name") own in
+  let inherited =
+    List.concat_map
+      (fun e ->
+        match Option.bind (str "ref" e) (Hashtbl.find_opt ctx.T.decls) with
+        | Some p -> List.filter (fun m -> match str "name" m with Some n -> not (List.mem n names) | None -> false) (all_members ctx p)
+        | None -> [])
+      (list "extends" d)
+  in
+  own @ inherited
+
 let members ?(overloads = []) ctx classes d =
-  let ms = list "members" d in
+  let ms = all_members ctx d in
   let names =
     List.filter_map
       (fun m -> if str "member" m = Some "method" then str "name" m else None)

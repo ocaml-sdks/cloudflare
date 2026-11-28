@@ -1,0 +1,54 @@
+(* Email: an email handler (messages delivered locally with POST
+   /cdn-cgi/local/email?from=…&to=…, the raw message as the body), and
+   sending.
+   The handler records each message in KV, then, by subject: "reject me"
+   rejects it, "forward me" forwards it, "reply me" replies.
+   /last   what the handler recorded last
+   /send   send a message built with Email_message.make *)
+open Lwt.Syntax
+module W = Cloudflare_worker
+
+let () =
+  Cloudflare_email.handle (fun msg env _ctx ->
+      let subject = Option.value (Cloudflare_email.header msg "subject") ~default:"" in
+      let* raw = Cloudflare_email.raw_string msg in
+      let* action =
+        match subject with
+        | "reject me" ->
+            Incoming_email.set_reject msg "rejected by OCaml";
+            Lwt.return "rejected"
+        | "forward me" ->
+            let+ r = Cloudflare_email.forward ~headers:[ ("X-Forwarded-By", "OCaml") ] msg "archive@example.com" in
+            "forwarded (message id " ^ (if r.message_id = "" then "empty" else "present") ^ ")"
+        | "reply me" ->
+            let+ r =
+              Incoming_email.reply msg
+                { from = String (Incoming_email.to_ msg); subject = "Re: " ^ subject; reply_to = None; headers = None;
+                  text = Some "Thanks, from OCaml."; html = None; attachments = None }
+            in
+            "replied (message id " ^ (if r.message_id = "" then "empty" else "present") ^ ")"
+        | _ -> Lwt.return "kept"
+      in
+      Kv_binding.put (Env.kv env) "last"
+        (Printf.sprintf "from %s to %s, subject %S, %d headers, raw size %.0f (%d bytes read), can be forwarded %b: %s"
+           (Incoming_email.from msg) (Incoming_email.to_ msg) subject
+           (List.length (Cloudflare_email.headers msg))
+           (Incoming_email.raw_size msg) (String.length raw) (Incoming_email.can_be_forwarded msg) action))
+
+let fetch req env _ctx =
+  match W.Request.path req with
+  | "/last" -> Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Kv_binding.get (Env.kv env) "last")
+  | "/send" ->
+      let raw =
+        String.concat "\r\n"
+          [ "From: sender@example.com"; "To: someone@example.com"; "Subject: built in OCaml";
+            "Message-ID: <cfgen-email-check@example.com>"; "Content-Type: text/plain"; ""; "Hello from Email_message.make." ]
+      in
+      let+ r =
+        Send_email_binding.send_message (Env.send env)
+          (Email_message.make ~from:"sender@example.com" ~to_:"someone@example.com" raw)
+      in
+      W.Response.text (Printf.sprintf "send_message: message id %s\n" (if r.message_id = "" then "empty" else "present"))
+  | _ -> Lwt.return (W.Response.text ~status:404 "not found\n")
+
+let () = W.run ~fetch ()

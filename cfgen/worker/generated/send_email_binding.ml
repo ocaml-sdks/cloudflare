@@ -2,6 +2,16 @@
 
 [@@@warning "-30-32"]
 
+module Send_result = struct
+  type t = { message_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Send_result" (fun message_id -> { message_id })
+    |> Jsont.Object.mem "messageId" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
 module Address = struct
   type t = { name : string; email : string }
 
@@ -242,20 +252,16 @@ module Message_builder = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Send_result = struct
-  type t = { message_id : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Send_result" (fun message_id -> { message_id })
-    |> Jsont.Object.mem "messageId" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
 type t = Js_of_ocaml.Js.Unsafe.any
 
 let to_any x = x
 let of_any x = x
+
+let send_message t message =
+  Lwt.map
+    (fun r -> (Cloudflare_js.decode ~what:"SendEmail.send" Send_result.jsont) r)
+    (Cloudflare_js.call ~what:"SendEmail.send" t "send"
+       (Cloudflare_js.args [ Some (Email_message.to_any message) ]))
 
 let send t builder =
   Lwt.map

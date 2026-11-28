@@ -253,6 +253,27 @@ let () =
   - hibernation itself: after 15 s idle, workerd answers with a new
     instance, and the attachment survived.
 
+## Email
+
+- **Receiving:** `Cloudflare_email.handle (fun msg env ctx -> …)`
+  registers the Worker's `email` handler.
+  - Messages are `Incoming_email.t` (generated): `from`, `to_`, `raw`,
+    `set_reject`, `forward`, `reply` (with a builder) and `reply_message`.
+  - `Cloudflare_email` adds `header`, `headers`, `raw_string`, and
+    `forward ?headers`.
+- **Sending:** `Send_email_binding.send` (a builder) or `send_message` (an
+  `Email_message.t`, a raw message). `Email_message.make` constructs the
+  runtime's `EmailMessage` class: the entry point imports it from
+  `cloudflare:email`, since OCaml can't import modules.
+- `examples/email_check` checks, under both compilers, with messages
+  delivered through wrangler dev's local trigger (`POST
+  /cdn-cgi/local/email`):
+  - reading the headers and the raw message;
+  - rejecting (a 400 with the reason);
+  - forwarding with an extra header;
+  - replying;
+  - `send_message`.
+
 ## Containers
 
 A Durable Object class declared with `[[containers]]` has a container:
@@ -345,7 +366,7 @@ retry failed steps, and sleep or wait for events.
 runtime's TypeScript declarations (`workers/types/runtime.d.ts`, extracted
 to JSON by `workers/extract/extract.mjs`). `workers/bindings.json` lists
 the modules; they are committed in `worker/generated/`
-(`cloudflare-worker.generated`). There are 17 of them:
+(`cloudflare-worker.generated`). There are 18 of them:
 
 | Module | Binding |
 |---|---|
@@ -366,6 +387,7 @@ the modules; they are committed in `worker/generated/`
 | `Pipeline_binding` | Pipelines |
 | `Hello_world_binding` | the runtime's example binding |
 | `Container_binding` (`Exec_process`) | Containers (`Cloudflare_durable_object.State.container`) |
+| `Incoming_email` | a received email (`Cloudflare_email.handle`) |
 
 `cfgen-env` reads `bindings.json` too, so every generated binding
 (including submodules, e.g. `Ai_search_binding.Instance` for an
@@ -408,6 +430,7 @@ the modules; they are committed in `worker/generated/`
   exec's `exitCode` decoded as 0 through lenient decoding. So
   `Cloudflare_js.decode` copies prototype getters into plain objects
   first.
+- **Inherited members** (`extends`) are included.
 - **Unions of object types** (e.g. Email's "at least one of `to`, `cc`,
   `bcc`") have all their properties, required where every alternative
   requires them.
@@ -752,6 +775,7 @@ locations.
   - `html_check`: HTMLRewriter;
   - `container_check`: Containers (needs Docker);
   - `rpc_check`: typed RPC to a TypeScript Worker;
+  - `email_check`: receiving and sending email;
   - `vec_check`: Vectorize, against a real index;
   - `stream_check`.
 - `test/`, `tools/decode_live`, `bench/`, `doccheck/`.
