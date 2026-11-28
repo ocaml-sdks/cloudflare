@@ -23,7 +23,7 @@ support.
   `list ?prefix ?delimiter`.
   - Custom metadata exists only on the binding (`put_with_metadata`).
     Streaming is outside the signature, in each implementation's own
-    terms: `R2_binding` (JS streams), `R2_rest` (`Lwt_stream`),
+    terms: `R2_binding` (JS streams), `Cloudflare_services_lwt.R2` (`Lwt_stream`),
     `Cloudflare_services_eio.R2` (flows), `Cloudflare_services_async.R2`
     (pipes).
   - The binding also has:
@@ -55,12 +55,12 @@ support.
 
 - **Queues** (`Cloudflare_queues.Producer`): `send` and `send_batch` of
   text or JSON payloads, over the binding (`Queue_binding`, plus
-  `send_bytes`) or REST (`Queue_rest`).
+  `send_bytes`) or REST (`Cloudflare_services_lwt.Queues`).
   - Consumers are a Worker `queue` handler (`Cloudflare_worker.run ~queue`,
     with `Queue_batch` for per-message `ack`/`retry`), or an HTTP pull
-    consumer (`Queue_rest.pull`/`ack`).
+    consumer (`Cloudflare_services_lwt.Queues.pull`/`ack`).
   - Both give the same message type, whose `attempts` starts at 1. The REST
-    API counts previous attempts from 0; `Queue_rest` adds 1.
+    API counts previous attempts from 0; `Cloudflare_services_lwt.Queues` adds 1.
   - `examples/queue_check` checks the Worker producer and consumer locally
     (text, JSON, bytes, a batch, a retry), and REST push and pull live
     (queue `cfgen-queue-check`).
@@ -68,13 +68,13 @@ support.
 - **Workers AI** (`Cloudflare_ai.S`): `run` with a `Model.t` (a name and
   jsont codecs for its input and output), `run_json` for any model, and
   `run_bytes` for binary outputs (images, audio).
-  - It works over the binding (`Ai_binding`) or REST (`Ai_rest`,
+  - It works over the binding (`Ai_binding`) or REST (`Cloudflare_services_lwt.Ai`,
     `POST /accounts/{id}/ai/run/{model}`).
   - `Text_generation` (chat messages, `max_tokens`, `seed`) and
     `Embeddings` cover common tasks. Text generation decodes both output
     formats: `{"response": …}` (older models) and OpenAI's chat completions
     (`choices[0].message.content`, newer ones).
-  - `Ai_binding.stream_text` and `Ai_rest.stream_text` stream generated
+  - `Ai_binding.stream_text` and `Cloudflare_services_lwt.Ai.stream_text` stream generated
     text, chunk by chunk (`string Lwt_stream.t`), from the model's
     server-sent events (`Cloudflare_ai.Text_stream`). They're outside
     `Cloudflare_ai.S`, so each implementation has its own:

@@ -1,4 +1,0 @@
-(library
- (name d1_rest)
- (public_name cloudflare-services.d1.rest)
- (libraries cloudflare_d1 cloudflare_services_rest cloudflare_lwt cloudflare_runtime cloudflare_api_d1 lwt jsont))

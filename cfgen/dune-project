@@ -53,8 +53,14 @@
 (package
  (name cloudflare-services)
  (synopsis "Workers KV, R2, D1, Queues and Workers AI, with one interface for Worker bindings and the REST API")
- (description "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API (usable anywhere). The implementations over Worker bindings are in cloudflare-worker.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-api-lwt (= :version)) (jsont (>= 0.4.0)) (lwt (>= 5.7))))
+ (description "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API for any I/O library (functors over a runner). Instances: cloudflare-services-lwt, cloudflare-services-eio, cloudflare-services-async; over Worker bindings: cloudflare-worker.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (jsont (>= 0.4.0))))
+
+(package
+ (name cloudflare-services-lwt)
+ (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Lwt")
+ (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-lwt: natively, or in Workers.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-services (= :version)) (cloudflare-api-lwt (= :version)) (lwt (>= 5.7))))
 
 (package
  (name cloudflare-services-eio)

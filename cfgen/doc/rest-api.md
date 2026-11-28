@@ -65,7 +65,7 @@ let print_records ~zone_name =
   - Each backend streams: the curl one drives libcurl directly, with a
     bounded stream for backpressure; cohttp uses its body streams; `fetch`
     uses JS streams.
-  - `R2_rest.get_stream` and `put_stream` build on them.
+  - `Cloudflare_services_lwt.R2.get_stream` and `put_stream` build on them.
   - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
     connect REST streams to requests and responses.
   - `examples/stream_rest` streams 64 MiB through R2's REST API and back
@@ -117,7 +117,7 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
   name if given (`~user_agent:"my-tool/1.0"`). An operation's own
   `User-Agent` header wins.
 - **Services** (KV, R2, D1, Queues, Workers AI over REST) take a client:
-  `Kv_rest.v ~account_id ~namespace_id client`, and likewise with
+  `Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client`, and likewise with
   `Cloudflare_services_eio` and `Cloudflare_services_async`. Their
   requests, streams included, use the client's settings.
 - **Per-request headers and query parameters** need no option:
@@ -173,7 +173,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
   - The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`,
     `Cloudflare_d1.S`, `Cloudflare_queues.Producer`, `Cloudflare_ai.S`)
     have an `Io` submodule, the I/O library of the implementation:
-    `Cloudflare_lwt.Io` for `Kv_rest` and `Kv_binding`,
+    `Cloudflare_lwt.Io` for `Cloudflare_services_lwt.Kv` and `Kv_binding`,
     `Cloudflare_eio.Io` (direct style), `Cloudflare_async.Io`. Code
     written against `S` and `S.Io` runs with every implementation
     (`examples/{kv,r2,d1,queue}_check/check.ml`).
@@ -181,7 +181,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
     `module F (K : Cloudflare_kv.S with type 'a Io.t = 'a Lwt.t)`.
   - The REST implementations are functors over a runner
     (`Cloudflare_runtime.RUNNER`), in `cloudflare-services.rest`, which
-    does not depend on any I/O library. `Kv_rest` and the others are its
+    does not depend on any I/O library. `Cloudflare_services_lwt.Kv` and the others are its
     Lwt instances, with the same interfaces as before.
 - **Checks** (2026-11-28): `examples/robust_check` (`native_eio`,
   `native_async`, against `fault_server.py`); `examples/live_check`

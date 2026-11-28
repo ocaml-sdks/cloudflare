@@ -5,4 +5,4 @@
  (name live)
  (modules live)
  (libraries cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime cloudflare_api_accounts cloudflare_api_zones cloudflare_api_dns
-  cloudflare_api_kv kv_rest lwt lwt.unix))
+  cloudflare_api_kv cloudflare_services_lwt lwt lwt.unix))

@@ -6,7 +6,7 @@
 open Lwt.Syntax
 module W = Cloudflare_worker
 module Binding_check = Check.Make (Ai_binding)
-module Rest_check = Check.Make (Ai_rest)
+module Rest_check = Check.Make (Cloudflare_services_lwt.Ai)
 
 let fetch req env _ctx =
   match W.Request.path req with
@@ -18,9 +18,9 @@ let fetch req env _ctx =
       match (W.Request.header req "Authorization", W.Request.query req "account") with
       | Some h, Some account_id when String.starts_with ~prefix:"Bearer " h ->
           let token = String.sub h 7 (String.length h - 7) in
-          let ai = Ai_rest.v ~account_id (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token token)) in
+          let ai = Cloudflare_services_lwt.Ai.v ~account_id (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token token)) in
           let* a = Rest_check.run ai in
-          let+ b = Extras.run ~stream_text:Ai_rest.stream_text ~run_bytes:Ai_rest.run_bytes ai in
+          let+ b = Extras.run ~stream_text:Cloudflare_services_lwt.Ai.stream_text ~run_bytes:Cloudflare_services_lwt.Ai.run_bytes ai in
           W.Response.text (a ^ b)
       | _ -> Lwt.return (W.Response.text ~status:400 "Authorization: Bearer TOKEN and ?account=ID required\n"))
   | "/analytics" ->

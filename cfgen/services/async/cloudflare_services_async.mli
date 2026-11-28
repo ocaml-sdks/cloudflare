@@ -40,10 +40,10 @@ module Queues : sig
   type lease
 
   val pull : ?batch_size:int -> ?visibility_timeout_ms:int -> t -> (Cloudflare_queues.message * lease) list Deferred.t
-  (** See [Queue_rest.pull]. *)
+  (** See [Cloudflare_services_lwt.Queues.pull]. *)
 
   val ack : ?retry:(lease * int option) list -> t -> lease list -> unit Deferred.t
-  (** See [Queue_rest.ack]. *)
+  (** See [Cloudflare_services_lwt.Queues.ack]. *)
 end
 
 module Ai : sig

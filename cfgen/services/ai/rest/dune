@@ -1,4 +1,0 @@
-(library
- (name ai_rest)
- (public_name cloudflare-services.ai.rest)
- (libraries cloudflare_ai cloudflare_services_rest cloudflare_lwt cloudflare_runtime lwt jsont))

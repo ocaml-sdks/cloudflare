@@ -4,7 +4,7 @@
 open Cloudflare_worker
 
 module Binding_check = Check.Make (R2_binding)
-module Rest_check = Check.Make (R2_rest)
+module Rest_check = Check.Make (Cloudflare_services_lwt.R2)
 
 let fetch req env _ctx =
   match Request.path req with
@@ -12,7 +12,7 @@ let fetch req env _ctx =
       match (Request.query req "account", Request.query req "bucket", Request.header req "authorization") with
       | Some account_id, Some bucket, Some a when String.starts_with ~prefix:"Bearer " a ->
           let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
-          Lwt.map Response.text (Rest_check.run (R2_rest.v ~account_id ~bucket (Cloudflare_lwt.Client.make auth)))
+          Lwt.map Response.text (Rest_check.run (Cloudflare_services_lwt.R2.v ~account_id ~bucket (Cloudflare_lwt.Client.make auth)))
       | _ -> Lwt.return (Response.text ~status:400 "need ?account=&bucket= and a Bearer token\n"))
   | _ ->
       let b = Env.bucket env in

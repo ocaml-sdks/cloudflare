@@ -9,7 +9,7 @@
 (executable
  (name native)
  (modules native)
- (libraries ai_check ai_rest cloudflare_lwt_unix lwt.unix))
+ (libraries ai_check cloudflare_services_lwt cloudflare_lwt_unix lwt.unix))
 
 ; The same through Cloudflare_services_eio and Cloudflare_services_async.
 (executable
@@ -32,7 +32,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries ai_check ai_binding ai_rest analytics_engine_binding rate_limit_binding cloudflare_worker cloudflare_lwt
+ (libraries ai_check ai_binding cloudflare_services_lwt analytics_engine_binding rate_limit_binding cloudflare_worker cloudflare_lwt
   cloudflare_lwt_js js_of_ocaml lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))

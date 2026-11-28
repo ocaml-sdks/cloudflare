@@ -1,6 +1,6 @@
 (** Workers AI, with one interface for both ways of reaching it:
     [Ai_binding] (cloudflare-worker.ai), over an AI binding inside a
-    Worker, and [Ai_rest] (cloudflare-services.ai.rest), over the
+    Worker, and [Cloudflare_services_lwt.Ai] (cloudflare-services-lwt), over the
     Cloudflare REST API, anywhere.
 
     Each model has its own input and output schemas (see the
@@ -59,7 +59,7 @@ end
 
 (** Streamed text generation ([stream: true]): the model's output as
     server-sent events, turned into text chunks. Used by
-    [Ai_binding.stream_text] and [Ai_rest.stream_text]. *)
+    [Ai_binding.stream_text] and [Cloudflare_services_lwt.Ai.stream_text]. *)
 module Text_stream : sig
   val input : Text_generation.input -> Jsont.json
   (** The input, with [stream: true]. *)

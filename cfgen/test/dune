@@ -8,7 +8,7 @@
 (test
  (name test_ai_rest)
  (modules test_ai_rest)
- (libraries ai_rest cloudflare_ai cloudflare_runtime cloudflare_lwt_unix jsont jsont.bytesrw))
+ (libraries cloudflare_services_lwt cloudflare_ai cloudflare_runtime cloudflare_lwt_unix jsont jsont.bytesrw))
 
 ; Multipart and urlencoded request bodies. Run with a directory argument to
 ; write each request as a MIME message, e.g. to parse it with Python.

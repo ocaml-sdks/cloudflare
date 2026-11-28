@@ -4,25 +4,25 @@
  (name stream_rest_check)
  (modules check)
  (wrapped false)
- (libraries r2_rest cloudflare_r2 cloudflare_lwt lwt))
+ (libraries cloudflare_services_lwt cloudflare_r2 cloudflare_lwt lwt))
 
 (executable
  (name native)
  (modules native)
- (libraries stream_rest_check r2_rest cloudflare_lwt_unix lwt.unix))
+ (libraries stream_rest_check cloudflare_services_lwt cloudflare_lwt_unix lwt.unix))
 
 (rule (copy native.ml native_cohttp.ml))
 
 (executable
  (name native_cohttp)
  (modules native_cohttp)
- (libraries stream_rest_check r2_rest cloudflare_lwt_cohttp lwt.unix))
+ (libraries stream_rest_check cloudflare_services_lwt cloudflare_lwt_cohttp lwt.unix))
 
 (executable
  (name worker)
  (modules worker)
  (modes js wasm)
- (libraries stream_rest_check r2_rest cloudflare_worker)
+ (libraries stream_rest_check cloudflare_services_lwt cloudflare_worker)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 

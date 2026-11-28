@@ -75,16 +75,16 @@ let () =
             | [] -> Lwt.return ()
             | (ns : Cloudflare_api_kv.Namespaces.Namespace.t) :: _ -> (
                 let kv =
-                  Kv_rest.v ~account_id:account.id ~namespace_id:ns.id kv_client
+                  Cloudflare_services_lwt.Kv.v ~account_id:account.id ~namespace_id:ns.id kv_client
                 in
-                let* page = Kv_rest.list ~limit:10 kv in
+                let* page = Cloudflare_services_lwt.Kv.list ~limit:10 kv in
                 Printf.printf
                   "keys in the first namespace (first page of 10): %d, more: %b\n"
                   (List.length page.keys) (page.cursor <> None);
                 match page.keys with
                 | [] -> Lwt.return ()
                 | k :: _ ->
-                    let* v = Kv_rest.get kv k.name in
+                    let* v = Cloudflare_services_lwt.Kv.get kv k.name in
                     Printf.printf "first key's value: %s\n"
                       (match v with
                       | Some v -> Printf.sprintf "%d bytes" (String.length v)

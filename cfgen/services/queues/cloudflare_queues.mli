@@ -2,12 +2,12 @@
 
     Producing: {!module-type:Producer}, implemented by [Queue_binding]
     (cloudflare-worker.queues), over a queue producer binding inside a
-    Worker, and by [Queue_rest] (cloudflare-services.queues.rest), over the
+    Worker, and by [Cloudflare_services_lwt.Queues] (cloudflare-services-lwt), over the
     REST API, anywhere.
 
     Consuming: in a Worker, with a [queue] handler
     ([Cloudflare_worker.run ~queue]); elsewhere, with an HTTP pull consumer
-    ([Queue_rest.pull] and [Queue_rest.ack]). Both give {!message}s.
+    ([Cloudflare_services_lwt.Queues.pull] and [Cloudflare_services_lwt.Queues.ack]). Both give {!message}s.
 
     Failures are failures of [Io] with exception
     {!Cloudflare_runtime.Error}. *)

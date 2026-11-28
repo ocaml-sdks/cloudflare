@@ -8,7 +8,7 @@ module Make (R : Cloudflare_runtime.RUNNER) : sig
 
   (** {1 For streaming}
 
-      What the runners' streaming functions ([R2_rest.get_stream], ...)
+      What the runners' streaming functions ([Cloudflare_services_lwt.R2.get_stream], ...)
       need. *)
 
   val client : t -> R.client

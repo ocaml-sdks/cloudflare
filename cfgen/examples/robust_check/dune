@@ -5,7 +5,7 @@
  (name robust_check)
  (modules check)
  (wrapped false)
- (libraries cloudflare_lwt cloudflare_runtime kv_rest r2_rest lwt jsont))
+ (libraries cloudflare_lwt cloudflare_runtime cloudflare_services_lwt lwt jsont))
 
 (executable
  (name native)

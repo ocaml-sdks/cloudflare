@@ -2,7 +2,7 @@
 
     - {!module-type:S} implemented by [Kv_binding] (cloudflare-worker.kv),
       over a KV binding, inside a Worker;
-    - {!module-type:S} implemented by [Kv_rest] (cloudflare-services.kv.rest), over the
+    - {!module-type:S} implemented by [Cloudflare_services_lwt.Kv] (cloudflare-services-lwt), over the
       Cloudflare REST API, anywhere (natively or in a Worker).
 
     Code written against {!module-type:S} (or with {!Make}) runs with

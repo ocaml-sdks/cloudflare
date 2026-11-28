@@ -25,7 +25,7 @@ First release.
   a `User-Agent`; `Retry-After` as an HTTP date and `retry-after-ms`;
   custom retry predicates.
 - The REST services and `Cloudflare_runtime.RUNNER` take a runner's
-  client (`Kv_rest.v ~account_id ~namespace_id client`), whose settings
+  client (`Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client`), whose settings
   apply to every request, streams included.
 
 ### Services

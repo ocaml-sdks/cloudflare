@@ -3,7 +3,7 @@ opam-version: "2.0"
 synopsis:
   "Workers KV, R2, D1, Queues and Workers AI, with one interface for Worker bindings and the REST API"
 description:
-  "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API (usable anywhere). The implementations over Worker bindings are in cloudflare-worker."
+  "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API for any I/O library (functors over a runner). Instances: cloudflare-services-lwt, cloudflare-services-eio, cloudflare-services-async; over Worker bindings: cloudflare-worker."
 maintainer: ["Jérôme Vouillon"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -13,9 +13,7 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
-  "cloudflare-api-lwt" {= version}
   "jsont" {>= "0.4.0"}
-  "lwt" {>= "5.7"}
   "odoc" {with-doc}
 ]
 build: [

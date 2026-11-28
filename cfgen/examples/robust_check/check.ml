@@ -62,8 +62,8 @@ let run ~now ~base_url =
   let* () =
     let events = ref [] in
     let client = Cloudflare_lwt.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") in
-    let* _ = Kv_rest.get (Kv_rest.v ~account_id:"acc" ~namespace_id:id client) "key" in
-    let* s = R2_rest.get_stream (R2_rest.v ~account_id:"acc" ~bucket:id client) "key" in
+    let* _ = Cloudflare_services_lwt.Kv.get (Cloudflare_services_lwt.Kv.v ~account_id:"acc" ~namespace_id:id client) "key" in
+    let* s = Cloudflare_services_lwt.R2.get_stream (Cloudflare_services_lwt.R2.v ~account_id:"acc" ~bucket:id client) "key" in
     let* () = match s with Some (_, body) -> Lwt_stream.junk_while (fun _ -> true) body | None -> Lwt.return () in
     line "%s" (services_summary ~base_url (List.rev !events));
     Lwt.return ()
