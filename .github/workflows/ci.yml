@@ -82,3 +82,10 @@ jobs:
       - run: opam install wasm_of_ocaml-compiler
       - run: opam exec -- dune build @install
       - run: opam exec -- dune build --profile release ./examples/kv_check/dist ./examples/kv_check/dist-js
+      # No doc warnings, apart from a known one: cloudflare-worker depends on
+      # cloudflare_lwt_js, the js implementation of cloudflare-api-lwt, whose
+      # Cloudflare_http has no interface of its own.
+      - run: opam install odoc
+      - run: |
+          opam exec -- dune build @doc 2>&1 | grep -v 'cloudflare_lwt__Cloudflare_http.cmt' | tee doc-warnings.log
+          test ! -s doc-warnings.log

@@ -25,6 +25,8 @@ let check env =
   line buf "area: circle of radius 1 %.5f, square of side 3 %g" a1 a2;
   let* w = Env.Calc.words calc "typed  RPC from OCaml" in
   line buf "words: [%s]" (String.concat "; " w);
+  let* h = Env.Calc.hex calc { r = 255.; g = 128.; b = 0. } in
+  line buf "hex (a type imported from another module): %s" h;
   let* e = error (fun () -> Env.Calc.fail calc "raised in TypeScript") in
   line buf "fail: %s" e;
   let* r = Service_binding.fetch (Env.Calc.service calc) (W.Request.make "https://calc/") in

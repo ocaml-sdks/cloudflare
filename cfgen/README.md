@@ -495,9 +495,10 @@ configurations of the Workers that service bindings point to. With them,
   - Every function returns `Lwt.t`: RPC calls always return promises.
   - `fetch`, `queue` and the other handlers are not methods.
   - `Env.Calc.service` gives the plain `Service_binding.t`.
-- Types imported from other modules of the target are not followed (they
-  become JSON values). Bindings to OCaml Workers stay untyped `Service_binding.t`s:
-  share `Cloudflare_rpc.Method`s between the two instead.
+- Types imported from the target's other local modules are followed;
+  types from libraries become JSON values. Bindings to OCaml Workers stay
+  untyped `Service_binding.t`s: share `Cloudflare_rpc.Method`s between
+  the two instead.
 - `examples/rpc_check` (an OCaml Worker and a TypeScript Worker in one
   `wrangler dev` session) checks, under both compilers:
   - an inferred return type;

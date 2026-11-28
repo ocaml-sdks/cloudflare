@@ -52,6 +52,17 @@ module Shape : sig
   (** JSON codec. *)
 end
 
+(** A colour, as red, green and blue components (0 to 255). *)
+module Colour : sig
+  type t = {
+    r : float;
+    g : float;
+    b : float;
+  }
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** {1 [Calc]} *)
 
 type t
@@ -73,6 +84,9 @@ val area : t -> Shape.t -> float Lwt.t
 
 (** Words of a sentence (an inferred array). *)
 val words : t -> string -> string list Lwt.t
+
+(** The CSS hex notation of a colour (a type from another module). *)
+val hex : t -> Colour.t -> string Lwt.t
 
 (** Always fails. *)
 val fail : t -> string -> Jsont.json Lwt.t

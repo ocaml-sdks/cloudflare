@@ -201,4 +201,14 @@ function visit(statements, prefix) {
   }
 }
 visit(sf.statements, null);
+// For an implementation file: the declarations of the other local modules
+// of the program too (types imported from them), but not of libraries.
+if (program)
+  for (const other of program.getSourceFiles())
+    if (other !== sf && !other.isDeclarationFile && !other.fileName.includes("/node_modules/")) {
+      const before = decls.length;
+      visit(other.statements, null);
+      // only the main file's default export is the entrypoint
+      for (const d of decls.slice(before)) if (d.exportDefault) d.exportDefault = false;
+    }
 process.stdout.write(JSON.stringify({ source: path.basename(file), decls }, null, 1));

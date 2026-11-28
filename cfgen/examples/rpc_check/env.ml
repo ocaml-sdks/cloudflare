@@ -83,6 +83,23 @@ module Shape = struct
     |> Jsont.Object.finish
 end
 
+module Colour = struct
+  type t = {
+    r : float;
+    g : float;
+    b : float;
+  }
+  let jsont =
+    Jsont.Object.map ~kind:"Colour" (fun r g b -> { r; g; b })
+    |> Jsont.Object.mem "r" (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         ~enc:(fun (r : t) -> r.r)
+    |> Jsont.Object.mem "g" (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         ~enc:(fun (r : t) -> r.g)
+    |> Jsont.Object.mem "b" (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         ~enc:(fun (r : t) -> r.b)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
 type t = Js_of_ocaml.Js.Unsafe.any
 
 let to_any x = x
@@ -107,6 +124,10 @@ let area t s =
 let words t sentence =
   Lwt.map (fun r -> (Cloudflare_js.decode ~what:"Calc.words" (Jsont.list Jsont.string)) r)
     (Cloudflare_js.call ~what:"Calc.words" t "words" (Cloudflare_js.args [ Some (Cloudflare_js.encode Jsont.string sentence) ]))
+
+let hex t c =
+  Lwt.map (fun r -> (Cloudflare_js.decode ~what:"Calc.hex" Jsont.string) r)
+    (Cloudflare_js.call ~what:"Calc.hex" t "hex" (Cloudflare_js.args [ Some (Cloudflare_js.encode Colour.jsont c) ]))
 
 let fail t message =
   Lwt.map (fun r -> (Cloudflare_js.decode ~what:"Calc.fail" Jsont.json) r)

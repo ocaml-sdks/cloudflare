@@ -1,6 +1,7 @@
 // A Worker written in TypeScript, whose entrypoint's methods are called
 // from OCaml through a service binding with typed RPC (see ../worker.ml).
 import { WorkerEntrypoint } from "cloudflare:workers";
+import type { Colour } from "./types";
 
 /** A point in the plane. */
 export interface Point {
@@ -37,6 +38,12 @@ export default class Calc extends WorkerEntrypoint {
   /** Words of a sentence (an inferred array). */
   words(sentence: string) {
     return sentence.split(" ").filter((w) => w !== "");
+  }
+
+  /** The CSS hex notation of a colour (a type from another module). */
+  hex(c: Colour) {
+    const h = (n: number) => n.toString(16).padStart(2, "0");
+    return "#" + h(c.r) + h(c.g) + h(c.b);
   }
 
   /** Always fails. */
