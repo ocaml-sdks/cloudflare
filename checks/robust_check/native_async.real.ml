@@ -123,6 +123,17 @@ let main () =
           (Cloudflare_async.upload ~base_url ~timeout:1. ~auth (chunks ~every:3. ~n:2) upload_op))
   in
   let* () =
+    scase "upload answered early (401)" (fun () ->
+        let big = Pipe.of_list (List.init 320 (fun _ -> String.make 65536 'u')) in
+        Deferred.map ~f:(Printf.sprintf "ok, server saw %d bytes")
+          (Cloudflare_async.upload ~base_url ~timeout:5. ~auth big
+             (R.make ~meth:`PUT ~path:("/early/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
+  in
+  let* () =
+    scase "request body answered early (401)" (fun () ->
+        Deferred.map ~f:(Printf.sprintf "ok, server saw %d bytes") (Cloudflare_async.run ~base_url ~timeout:5. ~auth (R.make ~meth:`PUT ~path:("/early/" ^ id) ~body:(R.Raw_body { content_type = "application/octet-stream"; data = String.make (320 * 65536) 'u' }) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
+  in
+  let* () =
     scase "6 unread downloads, then a request" (fun () ->
         let* _ds =
           Deferred.List.map ~how:`Parallel [ 1; 2; 3; 4; 5; 6 ] ~f:(fun _ ->

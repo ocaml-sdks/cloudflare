@@ -87,6 +87,13 @@ let print_records ~zone_name =
   - A body that fails is never cut short silently: reading it raises
     `Cloudflare_runtime.Error`. `download`'s `close` gives up on a body at
     once, releasing the connection.
+  - **Early answers:** a server may answer before it has read a request
+    body (an authentication error, a body too large) and close the
+    connection. The curl backend (Lwt, Async) and Eio report that answer
+    (e.g. HTTP 401). The cohttp backend reports a transport error instead
+    (cohttp-lwt fails its requests when a write fails), and so does
+    `fetch` in a Worker for streamed uploads (workerd's "Network
+    connection lost").
   - `Cloudflare_services_lwt.R2.get_stream` and `put_stream` build on them.
   - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
     connect REST streams to requests and responses.

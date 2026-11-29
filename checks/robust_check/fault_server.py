@@ -14,6 +14,7 @@ Paths end with a per-run id, so that runs do not share counters:
   /stallerr/ID   503, then 10 bytes of a 1,000-byte body, then nothing for 30 s
   PUT /upload/ID reads the body (Content-Length or chunked); 200 with
                  {"hits": number of bytes received}
+  PUT /early/ID  401 at once, without reading the body, then closes
 Successful responses are Cloudflare envelopes whose result is {"hits": N},
 N being the number of requests seen on that path."""
 import json, sys, threading, time
@@ -78,6 +79,11 @@ class Handler(BaseHTTPRequestHandler):
         return len(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
 
     def do_PUT(self):
+        if self.path.strip("/").split("/")[0] == "early":
+            self.close_connection = True
+            self.reply(401, {"success": False, "errors": [{"code": 10000, "message": "Authentication error"}], "messages": [], "result": None},
+                       [("Connection", "close")])
+            return
         try:
             n = self.read_body()
         except (BrokenPipeError, ConnectionResetError, ValueError):
