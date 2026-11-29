@@ -33,7 +33,7 @@ module List_item : sig
     created_at : string;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
-    repo_count : int;
+    repo_count : int64;
     updated_at : string;
   }
 
@@ -77,7 +77,7 @@ module Create_result : sig
     created_at : string;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
-    repo_count : int;
+    repo_count : int64;
     updated_at : string;
   }
 

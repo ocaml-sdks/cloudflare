@@ -72,8 +72,9 @@ module Get_result_har_log_entries_item_response_content = struct
   let jsont =
     Jsont.Object.map ~kind:"Get_result_har_log_entries_item_response_content"
       (fun compression mime_type size -> { compression; mime_type; size })
-    |> Jsont.Object.mem "compression" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.compression)
+    |> Jsont.Object.mem "compression" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compression)
     |> Jsont.Object.mem "mimeType" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mime_type)
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)

@@ -45,11 +45,12 @@ module Upstreams = struct
   let jsont =
     Jsont.Object.map ~kind:"Upstreams" (fun enabled upstreams ->
         { enabled; upstreams })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "upstreams"
          (Jsont.option (Jsont.list Upstream.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstreams)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -60,8 +61,8 @@ module Relay_config = struct
   let jsont =
     Jsont.Object.map ~kind:"Relay_config" (fun upstreams -> { upstreams })
     |> Jsont.Object.mem "upstreams" (Jsont.option Upstreams.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.upstreams)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.upstreams)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -104,16 +105,16 @@ module Cloudflare_jwt_token = struct
     |> Jsont.Object.mem "jti" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.jti)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "operations"
          (Cloudflare_runtime.lenient []
             (Jsont.list Cloudflare_jwt_token_operations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operations)
     |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.secret)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -129,19 +130,15 @@ module Issuer = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"issuer" in
     let known = [ "cloudflare" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Cloudflare =
-      Jsont.Object.Case.map "cloudflare"
+      Jsont.Object.Case.map (Stdlib.Option.Some "cloudflare")
         (Jsont.Object.map ~kind:"cloudflare" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cloudflare)
+        ~dec:(fun () -> Cloudflare)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -156,7 +153,7 @@ module Issuer = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.case_mem "issuer"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.issuer)
          ~enc_case:(function
@@ -222,8 +219,8 @@ module Relay = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -235,11 +232,11 @@ module Update_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun config name -> { config; name })
     |> Jsont.Object.mem "config" (Jsont.option Relay_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -259,8 +256,8 @@ let list ~account_id ?created_before ?created_after ?per_page ?asc () =
              created_before;
            Cloudflare_runtime.Query.opt "created_after" Stdlib.Fun.id
              created_after;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt "asc" string_of_bool asc;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "asc" Stdlib.string_of_bool asc;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -323,7 +320,8 @@ let delete ~account_id ~relay_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 (** {1 Subgroups} *)

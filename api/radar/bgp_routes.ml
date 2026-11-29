@@ -623,7 +623,7 @@ let ases ?location ?limit ?sort_by ?sort_order ?format () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "sortBy" Ases_sort_by.to_string sort_by;
            Cloudflare_runtime.Query.opt "sortOrder" Ases_sort_order.to_string
              sort_order;
@@ -640,9 +640,9 @@ let moas ?origin ?prefix ?invalid_only ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "origin" string_of_int origin;
+           Cloudflare_runtime.Query.opt "origin" Stdlib.string_of_int origin;
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
-           Cloudflare_runtime.Query.opt "invalid_only" string_of_bool
+           Cloudflare_runtime.Query.opt "invalid_only" Stdlib.string_of_bool
              invalid_only;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])
@@ -658,11 +658,11 @@ let pfx2as ?prefix ?origin ?rpki_status ?longest_prefix_match ?format () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
-           Cloudflare_runtime.Query.opt "origin" string_of_int origin;
+           Cloudflare_runtime.Query.opt "origin" Stdlib.string_of_int origin;
            Cloudflare_runtime.Query.opt "rpkiStatus"
              Pfx2as_rpki_status.to_string rpki_status;
-           Cloudflare_runtime.Query.opt "longestPrefixMatch" string_of_bool
-             longest_prefix_match;
+           Cloudflare_runtime.Query.opt "longestPrefixMatch"
+             Stdlib.string_of_bool longest_prefix_match;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])
     ~response:
@@ -690,7 +690,7 @@ let stats ?asn ?location ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "asn" string_of_int asn;
+           Cloudflare_runtime.Query.opt "asn" Stdlib.string_of_int asn;
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])

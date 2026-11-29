@@ -52,11 +52,11 @@ module Expression_filter_update = struct
     Jsont.Object.map ~kind:"Expression_filter_update" (fun expression mode ->
         { expression; mode })
     |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expression)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -73,8 +73,9 @@ let list ~account_id ?mode ?page ?per_page ?order ?direction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "mode" Stdlib.Fun.id mode;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.Int64.to_string page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "order" Stdlib.Fun.id order;
            Cloudflare_runtime.Query.opt "direction" Stdlib.Fun.id direction;
          ])

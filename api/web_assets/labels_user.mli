@@ -26,15 +26,6 @@ Example: [login]. *)
   (** JSON codec. *)
 end
 
-(** Type of the [created_at] member of {!Label.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {ul
 {- [user] - label is owned by the user}
 {- [managed] - label is owned by cloudflare}} *)
@@ -57,12 +48,12 @@ end
 (** Response of {!val-bulk_create}. *)
 module Label : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -78,24 +69,15 @@ Example: [login]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Full_label : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -150,7 +132,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val bulk_create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Label_request.t list ->
   unit ->
   Label.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -163,7 +145,7 @@ Creates one or more user-defined labels for classifying web and API operations.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val bulk_delete :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:string list ->
   unit ->
   Label.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -176,7 +158,7 @@ Deletes one or more user-defined labels and removes their associations with web 
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   name:string ->
   ?with_mapped_resource_counts:bool ->
   unit ->
@@ -194,7 +176,7 @@ Returns a user-defined label and the web and API operations associated with it.
 @param with_mapped_resource_counts Include [mapped_resources] for each label *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   name:string ->
   body:Put_label_request.t ->
   unit ->
@@ -210,7 +192,7 @@ Replaces all editable fields on a user-defined label.
 @param name The label name *)
 
 val edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   name:string ->
   body:Patch_label_request.t ->
   unit ->
@@ -226,7 +208,7 @@ Updates only the supplied fields on a user-defined label.
 @param name The label name *)
 
 val delete :
-  zone_id:Identifier_2.t -> name:string -> unit -> Label.t Cloudflare_runtime.op
+  zone_id:string -> name:string -> unit -> Label.t Cloudflare_runtime.op
 (** Delete a user-defined operation label.
 
 Deletes a user-defined label and removes its associations with web and API operations.

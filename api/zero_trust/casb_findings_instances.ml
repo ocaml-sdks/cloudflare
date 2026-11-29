@@ -14,10 +14,10 @@ module Asset_category = struct
     Jsont.Object.map ~kind:"Asset_category" (fun id service type_ vendor ->
         { id; service; type_; vendor })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.service)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -32,8 +32,8 @@ module Asset_field = struct
     Jsont.Object.map ~kind:"Asset_field" (fun link name value ->
         { link; name; value })
     |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.link)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -66,16 +66,16 @@ module Asset = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.link)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -85,8 +85,8 @@ module Dlp_context = struct
     deleted : string option;
     entry_ids : string list;
     id : string option;
-    match_context_max_extent : int option;
-    match_context_min_extent : int option;
+    match_context_max_extent : int64 option;
+    match_context_min_extent : int64 option;
     match_context_payload : Jsont.json option;
     profile_id : string;
     updated : string;
@@ -119,24 +119,24 @@ module Dlp_context = struct
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "deleted" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deleted)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.mem "entry_ids"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.entry_ids)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "match_context_max_extent" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_context_max_extent)
-    |> Jsont.Object.mem "match_context_min_extent" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_context_min_extent)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "match_context_max_extent" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_context_max_extent)
+    |> Jsont.Object.mem "match_context_min_extent" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_context_min_extent)
     |> Jsont.Object.mem "match_context_payload" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_context_payload)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_context_payload)
     |> Jsont.Object.mem "profile_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.profile_id)
@@ -304,10 +304,11 @@ module Finding_instance = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.dlp_contexts)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "is_archived" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.is_archived)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "is_archived" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_archived)
     |> Jsont.Object.mem "remediations"
          (Cloudflare_runtime.lenient []
             (Jsont.list Remediation_job_summary.jsont))
@@ -454,22 +455,23 @@ module Finding_instance_export_filter_request = struct
     Jsont.Object.map ~kind:"Finding_instance_export_filter_request"
       (fun archived max_affliction_date min_affliction_date orders search ->
         { archived; max_affliction_date; min_affliction_date; orders; search })
-    |> Jsont.Object.mem "archived" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.archived)
+    |> Jsont.Object.mem "archived" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.archived)
     |> Jsont.Object.mem "max_affliction_date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_affliction_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_affliction_date)
     |> Jsont.Object.mem "min_affliction_date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_affliction_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_affliction_date)
     |> Jsont.Object.mem "orders"
          (Jsont.option
             (Jsont.list Finding_instance_export_order_filter_request.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.orders)
     |> Jsont.Object.mem "search" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -555,17 +557,17 @@ module Export_job = struct
           user_id;
         })
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.download_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.download_url)
     |> Jsont.Object.mem "errors" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.errors)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "file_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_name)
     |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_path)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "status" Status_enum.jsont ~enc:(fun (r : t) ->
@@ -593,7 +595,8 @@ let list ~account_id ~finding_id ?archived ?cursor ?direction
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "archived" string_of_bool archived;
+           Cloudflare_runtime.Query.opt "archived" Stdlib.string_of_bool
+             archived;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
@@ -602,10 +605,10 @@ let list ~account_id ~finding_id ?archived ?cursor ?direction
            Cloudflare_runtime.Query.opt "min_affliction_date" Stdlib.Fun.id
              min_affliction_date;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt_list "remediation_statuses"
+           Cloudflare_runtime.Query.opt_csv "remediation_statuses"
              List_remediation_statuses_item.to_string remediation_statuses;
            Cloudflare_runtime.Query.opt_list "finding_instance_ids"
              Stdlib.Fun.id finding_instance_ids;

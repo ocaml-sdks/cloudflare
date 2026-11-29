@@ -9,11 +9,11 @@ module Object = struct
     Jsont.Object.map ~kind:"Object" (fun has_stored_data id ->
         { has_stored_data; id })
     |> Jsont.Object.mem "hasStoredData" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.has_stored_data)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.has_stored_data)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

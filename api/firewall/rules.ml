@@ -85,19 +85,20 @@ module Filter = struct
     Jsont.Object.map ~kind:"Filter" (fun description expression id paused ref ->
         { description; expression; id; paused; ref })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expression)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ref)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -162,30 +163,31 @@ module Filter_rule_response = struct
       (fun action description id paused priority products ref filter ->
         { action; description; id; paused; priority; products; ref; filter })
     |> Jsont.Object.mem "action" (Jsont.option Schemas_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.priority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "products"
          (Jsont.option (Jsont.list Products_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.products)
     |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ref)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.mem "filter"
          (Jsont.option Filter_rule_response_filter.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -224,11 +226,11 @@ module Custom_response_1 = struct
     Jsont.Object.map ~kind:"Custom_response_1" (fun body content_type ->
         { body; content_type })
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.body)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.content_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -264,14 +266,15 @@ module Action_1 = struct
   let jsont =
     Jsont.Object.map ~kind:"Action_1" (fun mode response timeout ->
         { mode; response; timeout })
-    |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "response" (Jsont.option Custom_response.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.response)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timeout)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -358,8 +361,8 @@ module Delete_body = struct
     Jsont.Object.map ~kind:"Delete_body" (fun delete_filter_if_unused ->
         { delete_filter_if_unused })
     |> Jsont.Object.mem "delete_filter_if_unused" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.delete_filter_if_unused)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delete_filter_if_unused)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -382,7 +385,7 @@ let list ~zone_id ?description ?action ?page ?per_page ?id ?paused () =
            Cloudflare_runtime.Query.opt "per_page"
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
-           Cloudflare_runtime.Query.opt "paused" string_of_bool paused;
+           Cloudflare_runtime.Query.opt "paused" Stdlib.string_of_bool paused;
          ])
     ~response:
       (Cloudflare_runtime.Json

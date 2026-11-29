@@ -21,11 +21,12 @@ module Audit_logs_action = struct
   let jsont =
     Jsont.Object.map ~kind:"Audit_logs_action" (fun result type_ ->
         { result; type_ })
-    |> Jsont.Object.mem "result" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "result" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -61,17 +62,17 @@ module Audit_logs_actor = struct
     Jsont.Object.map ~kind:"Audit_logs_actor" (fun email id ip type_ ->
         { email; id; ip; type_ })
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.email)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "type" (Jsont.option Audit_logs_actor_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -81,8 +82,8 @@ module Audit_logs_owner = struct
   let jsont =
     Jsont.Object.map ~kind:"Audit_logs_owner" (fun id -> { id })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -92,11 +93,11 @@ module Audit_logs_resource = struct
   let jsont =
     Jsont.Object.map ~kind:"Audit_logs_resource" (fun id type_ -> { id; type_ })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -141,34 +142,35 @@ module Audit_logs = struct
           when_;
         })
     |> Jsont.Object.mem "action" (Jsont.option Audit_logs_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "actor" (Jsont.option Audit_logs_actor.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.actor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.actor)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "interface" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interface)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interface)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "newValue" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.new_value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.new_value)
     |> Jsont.Object.mem "oldValue" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.old_value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.old_value)
     |> Jsont.Object.mem "owner" (Jsont.option Audit_logs_owner.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.owner)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "resource" (Jsont.option Audit_logs_resource.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource)
     |> Jsont.Object.mem "when" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.when_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.when_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -186,18 +188,19 @@ module Audit_logs_response_collection_1 = struct
         { errors; messages; result; success })
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Messages_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Messages_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "result"
          (Jsont.option (Jsont.list Audit_logs.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -283,7 +286,7 @@ let list ~account_id ?id ?export ?action_type ?actor_ip ?actor_email ?since
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
-           Cloudflare_runtime.Query.opt "export" string_of_bool export;
+           Cloudflare_runtime.Query.opt "export" Stdlib.string_of_bool export;
            Cloudflare_runtime.Query.opt "action.type" Stdlib.Fun.id action_type;
            Cloudflare_runtime.Query.opt "actor.ip" Stdlib.Fun.id actor_ip;
            Cloudflare_runtime.Query.opt "actor.email" Stdlib.Fun.id actor_email;
@@ -296,7 +299,7 @@ let list ~account_id ?id ?export ?action_type ?actor_ip ?actor_email ?since
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
-           Cloudflare_runtime.Query.opt "hide_user_logs" string_of_bool
+           Cloudflare_runtime.Query.opt "hide_user_logs" Stdlib.string_of_bool
              hide_user_logs;
          ])
     ~response:(Cloudflare_runtime.Json Audit_logs_response_collection.jsont) ()

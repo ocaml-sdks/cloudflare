@@ -25,18 +25,18 @@ module Bgp_config = struct
     |> Jsont.Object.mem "customer_asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.customer_asn)
     |> Jsont.Object.mem "export_filter_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.export_filter_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.export_filter_id)
     |> Jsont.Object.mem "extra_prefixes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.extra_prefixes)
     |> Jsont.Object.mem "import_filter_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.import_filter_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.import_filter_id)
     |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.md5_key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -95,20 +95,20 @@ module Bgp_status_with_state = struct
           updated_at;
         })
     |> Jsont.Object.mem "bgp_state" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp_state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp_state)
     |> Jsont.Object.mem "cf_speaker_ip" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cf_speaker_ip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cf_speaker_ip)
     |> Jsont.Object.mem "cf_speaker_port" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cf_speaker_port)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cf_speaker_port)
     |> Jsont.Object.mem "customer_speaker_ip" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.customer_speaker_ip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.customer_speaker_ip)
     |> Jsont.Object.mem "customer_speaker_port" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.customer_speaker_port)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.customer_speaker_port)
     |> Jsont.Object.mem "state" Bgp_status_with_state_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "tcp_established"
@@ -147,11 +147,11 @@ module Health_check_target = struct
     Jsont.Object.map ~kind:"Health_check_target" (fun effective saved ->
         { effective; saved })
     |> Jsont.Object.mem "effective" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.effective)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.effective)
     |> Jsont.Object.mem "saved" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.saved)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.saved)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -232,21 +232,22 @@ module Tunnel_health_check = struct
     Jsont.Object.map ~kind:"Tunnel_health_check"
       (fun enabled rate target type_ direction ->
         { enabled; rate; target; type_; direction })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "rate" (Jsont.option Tunnel_health_check_rate.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rate)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rate)
     |> Jsont.Object.mem "target" (Jsont.option Tunnel_health_check_target.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.mem "type" (Jsont.option Tunnel_health_check_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "direction"
          (Jsont.option Tunnel_health_check_direction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.direction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.direction)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -306,46 +307,48 @@ module Gre_tunnel = struct
           ttl;
         })
     |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.automatic_return_routing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_return_routing)
     |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp)
     |> Jsont.Object.mem "bgp_status" (Jsont.option Bgp_status_with_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp_status)
     |> Jsont.Object.mem "cloudflare_gre_endpoint"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.cloudflare_gre_endpoint)
     |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "customer_gre_endpoint"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_gre_endpoint)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "health_check" (Jsont.option Tunnel_health_check.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.health_check)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.health_check)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "interface_address"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.interface_address)
     |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interface_address6)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interface_address6)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
-    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.mtu)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
+    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mtu)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ttl)
+    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -356,7 +359,7 @@ module List_result = struct
     Jsont.Object.map ~kind:"List_result" (fun gre_tunnels -> { gre_tunnels })
     |> Jsont.Object.mem "gre_tunnels"
          (Jsont.option (Jsont.list Gre_tunnel.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gre_tunnels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -405,11 +408,11 @@ module Create_gre_tunnel_request = struct
           ttl;
         })
     |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.automatic_return_routing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_return_routing)
     |> Jsont.Object.mem "bgp" (Jsont.option Bgp_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp)
     |> Jsont.Object.mem "cloudflare_gre_endpoint"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.cloudflare_gre_endpoint)
@@ -417,23 +420,25 @@ module Create_gre_tunnel_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_gre_endpoint)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "health_check" (Jsont.option Tunnel_health_check.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.health_check)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.health_check)
     |> Jsont.Object.mem "interface_address"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.interface_address)
     |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interface_address6)
-    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.mtu)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interface_address6)
+    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mtu)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ttl)
+    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -446,11 +451,12 @@ module Bulk_update_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Bulk_update_result"
       (fun modified modified_gre_tunnels -> { modified; modified_gre_tunnels })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "modified_gre_tunnels"
          (Jsont.option (Jsont.list Gre_tunnel.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_gre_tunnels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -461,8 +467,8 @@ module Get_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun gre_tunnel -> { gre_tunnel })
     |> Jsont.Object.mem "gre_tunnel" (Jsont.option Gre_tunnel.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.gre_tunnel)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.gre_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -507,8 +513,8 @@ module Gre_tunnel_update_request = struct
           ttl;
         })
     |> Jsont.Object.mem "automatic_return_routing" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.automatic_return_routing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_return_routing)
     |> Jsont.Object.mem "cloudflare_gre_endpoint"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.cloudflare_gre_endpoint)
@@ -516,23 +522,25 @@ module Gre_tunnel_update_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_gre_endpoint)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "health_check" (Jsont.option Tunnel_health_check.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.health_check)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.health_check)
     |> Jsont.Object.mem "interface_address"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.interface_address)
     |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interface_address6)
-    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.mtu)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interface_address6)
+    |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mtu)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ttl)
+    |> Jsont.Object.mem "ttl" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -542,11 +550,12 @@ module Update_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_result" (fun modified modified_gre_tunnel ->
         { modified; modified_gre_tunnel })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "modified_gre_tunnel" (Jsont.option Gre_tunnel.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_gre_tunnel)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_gre_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -556,11 +565,12 @@ module Delete_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun deleted deleted_gre_tunnel ->
         { deleted; deleted_gre_tunnel })
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.mem "deleted_gre_tunnel" (Jsont.option Gre_tunnel.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deleted_gre_tunnel)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deleted_gre_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -576,8 +586,8 @@ let list ~account_id ?x_magic_new_hc_target () =
     ~headers:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "x-magic-new-hc-target" string_of_bool
-             x_magic_new_hc_target;
+           Cloudflare_runtime.Query.opt "x-magic-new-hc-target"
+             Stdlib.string_of_bool x_magic_new_hc_target;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -596,8 +606,8 @@ let create ~account_id ?x_magic_new_hc_target ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "x-magic-new-hc-target" string_of_bool
-             x_magic_new_hc_target;
+           Cloudflare_runtime.Query.opt "x-magic-new-hc-target"
+             Stdlib.string_of_bool x_magic_new_hc_target;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_gre_tunnel_request.jsont, body))
     ~response:
@@ -617,8 +627,8 @@ let bulk_update ~account_id ?x_magic_new_hc_target ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "x-magic-new-hc-target" string_of_bool
-             x_magic_new_hc_target;
+           Cloudflare_runtime.Query.opt "x-magic-new-hc-target"
+             Stdlib.string_of_bool x_magic_new_hc_target;
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.json, body))
     ~response:
@@ -639,8 +649,8 @@ let get ~gre_tunnel_id ~account_id ?x_magic_new_hc_target () =
     ~headers:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "x-magic-new-hc-target" string_of_bool
-             x_magic_new_hc_target;
+           Cloudflare_runtime.Query.opt "x-magic-new-hc-target"
+             Stdlib.string_of_bool x_magic_new_hc_target;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -660,8 +670,8 @@ let update ~gre_tunnel_id ~account_id ?x_magic_new_hc_target ~body () =
     ~headers:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "x-magic-new-hc-target" string_of_bool
-             x_magic_new_hc_target;
+           Cloudflare_runtime.Query.opt "x-magic-new-hc-target"
+             Stdlib.string_of_bool x_magic_new_hc_target;
          ])
     ~body:(Cloudflare_runtime.Json_body (Gre_tunnel_update_request.jsont, body))
     ~response:
@@ -682,8 +692,8 @@ let delete ~gre_tunnel_id ~account_id ?x_magic_new_hc_target () =
     ~headers:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "x-magic-new-hc-target" string_of_bool
-             x_magic_new_hc_target;
+           Cloudflare_runtime.Query.opt "x-magic-new-hc-target"
+             Stdlib.string_of_bool x_magic_new_hc_target;
          ])
     ~response:
       (Cloudflare_runtime.Json

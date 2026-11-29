@@ -11,23 +11,23 @@
 (** Rate limiting action counts broken down by action type. *)
 module Rate_limit_analytics_action_counters : sig
   type t = {
-    all : int option;
+    all : int64 option;
         (** Count of rule actions of any type triggered.
 
 Example: [700]. *)
-    allow : int option;
+    allow : int64 option;
         (** Count of allow rule actions triggered.
 
 Example: [500]. *)
-    ban : int option;
+    ban : int64 option;
         (** Count of ban rule actions triggered.
 
 Example: [50]. *)
-    error : int option;
+    error : int64 option;
         (** Count of error rule actions triggered.
 
 Example: [50]. *)
-    simulate : int option;
+    simulate : int64 option;
         (** Count of simulate rule actions triggered.
 
 Example: [100]. *)
@@ -98,7 +98,7 @@ Example: [3600]. *)
         (** Exclusive end of the queried time period formatted as RFC 3339.
 
 Example: [2024-01-02T00:00:00Z]. *)
-    zone_id : int option;  (** Numeric ID of the zone.
+    zone_id : int64 option;  (** Numeric ID of the zone.
 
 Example: [123]. *)
   }

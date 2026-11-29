@@ -52,21 +52,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val edit :
-  account_id:Identifier_2.t ->
+  account_id:string ->
   body:Seat.t list ->
   unit ->
   Seats.t Cloudflare_runtime.page Cloudflare_runtime.op

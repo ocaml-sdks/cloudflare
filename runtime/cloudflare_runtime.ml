@@ -1,6 +1,88 @@
 module String_map = Map.Make (String)
 
 type meth = [ `GET | `POST | `PUT | `PATCH | `DELETE ]
+
+(* Seeded on first use, in each domain: Workers forbid generating random
+   values at global scope (module initialisation). *)
+let rng = Domain.DLS.new_key (fun () -> Random.State.make_self_init ())
+
+let check_header_value ~what v =
+  String.iter
+    (function
+      | '\r' | '\n' | '\000' -> invalid_arg (what ^ ": header value contains CR, LF or NUL")
+      | _ -> ())
+    v
+
+let check_header_name ~what k =
+  if k = "" then invalid_arg (what ^ ": empty header name");
+  String.iter
+    (fun c ->
+      let code = Char.code c in
+      if code <= 32 || code >= 127 || c = ':' then
+        invalid_arg (Printf.sprintf "%s: invalid character in header name %S" what k))
+    k
+
+module Tagged = struct
+  type t = { name : string }
+
+  (* Shared per-domain tag stack: nested tagged unions decode/encode in
+     strict LIFO order, and a single domain-local stack lets [protect]
+     restore depth on any error without knowing which unions ran. *)
+  let tags : string Stack.t Domain.DLS.key = Domain.DLS.new_key Stack.create
+
+  let create ~name = { name }
+  let push s = Stack.push s (Domain.DLS.get tags)
+  let pop () = Option.value ~default:"" (Stack.pop_opt (Domain.DLS.get tags))
+
+  let protect f =
+    let st = Domain.DLS.get tags in
+    let depth = Stack.length st in
+    Fun.protect
+      ~finally:(fun () ->
+        while Stack.length st > depth do
+          ignore (Stack.pop_opt st)
+        done)
+      f
+
+  let tag_jsont _t =
+    Jsont.map ~kind:"tag"
+      ~dec:(fun s ->
+        push s;
+        s)
+      ~enc:(fun s -> if s = "" then pop () else s)
+      Jsont.string
+
+  let opt_tag_jsont _t ~known =
+    Jsont.map ~kind:"tag"
+      ~dec:(fun s ->
+        if List.mem s known then Some s
+        else begin
+          push s;
+          None
+        end)
+      ~enc:(function Some s -> s | None -> pop ())
+      Jsont.string
+
+  let known _t = ignore (pop ())
+
+  let other t (j : Jsont.json) =
+    let tag = pop () in
+    match j with
+    | Jsont.Object (mems, meta) ->
+        Jsont.Object (((t.name, Jsont.Meta.none), Jsont.Json.string tag) :: mems, meta)
+    | j -> j
+
+  let encode_other t (j : Jsont.json) =
+    match j with
+    | Jsont.Object (mems, meta) ->
+        let tag, rest = List.partition (fun ((n, _), _) -> n = t.name) mems in
+        (match tag with (_, Jsont.String (s, _)) :: _ -> push s | _ -> push "");
+        Jsont.Object (rest, meta)
+    | j ->
+        push "";
+        j
+end
+
 module Multipart = struct
   type file = { filename : string option; content_type : string option; data : string }
 
@@ -11,7 +93,7 @@ module Multipart = struct
   let text name data = (name, { filename = None; content_type = None; data })
 
   let json name t v =
-    match Jsont_bytesrw.encode_string t v with
+    match Tagged.protect (fun () -> Jsont_bytesrw.encode_string t v) with
     | Ok data -> (name, { filename = None; content_type = Some "application/json"; data })
     | Error e -> invalid_arg ("Cloudflare_runtime.Multipart.json: " ^ e)
 
@@ -38,7 +120,7 @@ module Multipart = struct
     Buffer.add_char b '"';
     Buffer.contents b
 
-  (* Deterministic: the first candidate that occurs in no part. *)
+  (* Random 128-bit boundary, verified not to occur in any part. *)
   let boundary parts =
     let occurs b =
       let has = contains ~sub:b in
@@ -49,13 +131,19 @@ module Multipart = struct
           || Option.fold ~none:false ~some:has f.content_type)
         parts
     in
-    let rec go i =
-      let b = "cfgen-" ^ Digest.to_hex (Digest.string (string_of_int i)) in
-      if occurs b then go (i + 1) else b
+    let state = Domain.DLS.get rng in
+    let rec go () =
+      let a = Random.State.bits64 state and b = Random.State.bits64 state in
+      let cand = Printf.sprintf "cfgen-%016Lx%016Lx" a b in
+      if occurs cand then go () else cand
     in
-    go 0
+    go ()
 
   let encode parts =
+    List.iter
+      (fun (_, f) ->
+        Option.iter (check_header_value ~what:"Cloudflare_runtime.Multipart.encode") f.content_type)
+      parts;
     let boundary = boundary parts in
     let b = Buffer.create 1024 in
     List.iter
@@ -111,20 +199,17 @@ module Query = struct
   let opt name f = function None -> [] | Some v -> [ (name, f v) ]
   let list name f l = List.map (fun v -> (name, f v)) l
   let opt_list name f = function None -> [] | Some l -> list name f l
+  let csv name f = function [] -> [] | l -> [ (name, String.concat "," (List.map f l)) ]
+  let opt_csv name f = function None -> [] | Some l -> csv name f l
 
   let float f =
     if Float.is_integer f && Float.abs f < 1e15 then Printf.sprintf "%.0f" f
     else Printf.sprintf "%.17g" f
 
-  (* Rare: object-valued query parameters, sent as JSON text. *)
+  (* Rare: object-valued query parameters, sent as compact JSON text. *)
   let json t v =
-    match Jsont.Json.encode t v with
-    | Ok j ->
-        let b = Buffer.create 64 in
-        let ppf = Format.formatter_of_buffer b in
-        Format.pp_set_margin ppf max_int;
-        Format.fprintf ppf "%a@?" Jsont.pp_json j;
-        Buffer.contents b
+    match Tagged.protect (fun () -> Jsont_bytesrw.encode_string t v) with
+    | Ok s -> s
     | Error e -> invalid_arg e
 end
 
@@ -184,8 +269,12 @@ let set_query k v q = List.filter (fun (k', _) -> k' <> k) q @ [ (k, v) ]
 
 let next_page op p =
   match p.info with
-  | Some { cursor = Some c; _ } when c <> "" -> Some { op with query = set_query "cursor" c op.query }
+  | Some { cursor = Some c; _ } when c <> "" && List.assoc_opt "cursor" op.query <> Some c ->
+      Some { op with query = set_query "cursor" c op.query }
   | Some { page = Some n; total_pages = Some t; _ } when n < t ->
+      Some { op with query = set_query "page" (string_of_int (n + 1)) op.query }
+  | Some { page = Some n; total_pages = None; per_page = Some pp; total_count = Some tc; _ }
+    when pp > 0 && p.items <> [] && n * pp < tc ->
       Some { op with query = set_query "page" (string_of_int (n + 1)) op.query }
   | _ -> None
 
@@ -215,7 +304,8 @@ module Untagged = struct
         Some ((if exact then 3000000 else if has_required then 2000000 else 0) + overlap)
     | Jsont.Object _, Any_object -> Some 1000000
     | Jsont.String (s, _), Enum values -> if List.mem s values then Some 1000001 else None
-    | Jsont.String _, String | Jsont.Number _, (Number | Integer) | Jsont.Bool _, Bool | Jsont.Array _, Array -> Some 1000000
+    | Jsont.Number (f, _), Integer -> if Float.is_integer f then Some 1000001 else None
+    | Jsont.String _, String | Jsont.Number _, Number | Jsont.Bool _, Bool | Jsont.Array _, Array -> Some 1000000
     | _, Any -> Some 1
     | _ -> None
 
@@ -227,45 +317,12 @@ module Untagged = struct
     let rec try_ = function
       | [] -> other j
       | (_, Case (_, codec, f)) :: rest -> (
-          match Jsont.Json.decode codec j with Ok v -> f v | Error _ -> try_ rest)
+          match Tagged.protect (fun () -> Jsont.Json.decode codec j) with Ok v -> f v | Error _ -> try_ rest)
     in
     try_ candidates
 
-  let encode codec v = match Jsont.Json.encode codec v with Ok j -> j | Error e -> invalid_arg e
-end
-
-module Tagged = struct
-  type t = { name : string; tags : string Stack.t }
-
-  let create ~name = { name; tags = Stack.create () }
-  let pop t = Option.value ~default:"" (Stack.pop_opt t.tags)
-
-  let tag_jsont t =
-    Jsont.map ~kind:"tag"
-      ~dec:(fun s ->
-        Stack.push s t.tags;
-        s)
-      ~enc:(fun s -> if s = "" then pop t else s)
-      Jsont.string
-
-  let known t = ignore (pop t)
-
-  let other t (j : Jsont.json) =
-    let tag = pop t in
-    match j with
-    | Jsont.Object (mems, meta) ->
-        Jsont.Object (((t.name, Jsont.Meta.none), Jsont.Json.string tag) :: mems, meta)
-    | j -> j
-
-  let encode_other t (j : Jsont.json) =
-    match j with
-    | Jsont.Object (mems, meta) ->
-        let tag, rest = List.partition (fun ((n, _), _) -> n = t.name) mems in
-        (match tag with (_, Jsont.String (s, _)) :: _ -> Stack.push s t.tags | _ -> Stack.push "" t.tags);
-        Jsont.Object (rest, meta)
-    | j ->
-        Stack.push "" t.tags;
-        j
+  let encode codec v =
+    match Tagged.protect (fun () -> Jsont.Json.encode codec v) with Ok j -> j | Error e -> invalid_arg e
 end
 
 (* Errors *)
@@ -283,14 +340,28 @@ let message_jsont =
       { code; message; documentation_url })
   |> Jsont.Object.mem "code" Jsont.int ~enc:(fun m -> m.code)
   |> Jsont.Object.mem "message" Jsont.string ~enc:(fun m -> m.message)
-  |> Jsont.Object.opt_mem "documentation_url" Jsont.string ~enc:(fun m -> m.documentation_url)
+  |> Jsont.Object.mem "documentation_url" (Jsont.option Jsont.string) ~dec_absent:None
+       ~enc_omit:Option.is_none ~enc:(fun m -> m.documentation_url)
   |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
 let failure_jsont =
-  Jsont.Object.map ~kind:"failure" (fun errors messages -> (errors, messages))
-  |> Jsont.Object.mem "errors" (Jsont.list message_jsont) ~dec_absent:[] ~enc:fst
-  |> Jsont.Object.mem "messages" (Jsont.list message_jsont) ~dec_absent:[] ~enc:snd
-  |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let raw =
+    Jsont.Object.map ~kind:"failure" (fun success errors messages -> (success, errors, messages))
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None ~enc_omit:Option.is_none
+         ~enc:(fun (s, _, _) -> s)
+    |> Jsont.Object.mem "errors" (Jsont.option (Jsont.list message_jsont)) ~dec_absent:None
+         ~enc_omit:Option.is_none ~enc:(fun (_, e, _) -> e)
+    |> Jsont.Object.mem "messages" (Jsont.option (Jsont.list message_jsont)) ~dec_absent:None
+         ~enc_omit:Option.is_none ~enc:(fun (_, _, m) -> m)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  in
+  Jsont.map ~kind:"failure"
+    ~dec:(fun (success, errors, messages) ->
+      if success = Some false || errors <> None then
+        (Option.value ~default:[] errors, Option.value ~default:[] messages)
+      else Jsont.Error.msg Jsont.Meta.none "not a Cloudflare error envelope")
+    ~enc:(fun (errors, messages) -> (Some false, Some errors, Some messages))
+    raw
 
 let pp_error ppf = function
   | Api { status; errors; _ } ->
@@ -322,6 +393,10 @@ let version =
 
 let default_user_agent = Printf.sprintf "cloudflare-ocaml/%s (OCaml %s)" version Sys.ocaml_version
 
+let strip_trailing_slash s =
+  let rec go i = if i > 0 && s.[i - 1] = '/' then go (i - 1) else String.sub s 0 i in
+  go (String.length s)
+
 let to_http ?(base_url = base_url) ?user_agent ~auth (op : _ op) =
   let meth = match op.meth with `GET -> "GET" | `POST -> "POST" | `PUT -> "PUT" | `PATCH -> "PATCH" | `DELETE -> "DELETE" in
   let query =
@@ -339,7 +414,7 @@ let to_http ?(base_url = base_url) ?user_agent ~auth (op : _ op) =
     match op.body with
     | None -> (None, [])
     | Some (Json_body (t, v)) -> (
-        match Jsont_bytesrw.encode_string t v with
+        match Tagged.protect (fun () -> Jsont_bytesrw.encode_string t v) with
         | Ok s -> (Some s, [ ("Content-Type", "application/json") ])
         | Error e -> invalid_arg ("Cloudflare_runtime.to_http: " ^ e))
     | Some (Raw_body { content_type; data }) -> (Some data, [ ("Content-Type", content_type) ])
@@ -359,14 +434,21 @@ let to_http ?(base_url = base_url) ?user_agent ~auth (op : _ op) =
     else
       [ ("User-Agent", match user_agent with Some app -> app ^ " " ^ default_user_agent | None -> default_user_agent) ]
   in
-  { meth; url = base_url ^ op.path ^ query; headers = auth_headers @ content_type @ user_agent @ op.headers; body }
+  let headers = auth_headers @ content_type @ user_agent @ op.headers in
+  List.iter
+    (fun (k, v) ->
+      check_header_name ~what:"Cloudflare_runtime.to_http" k;
+      check_header_value ~what:"Cloudflare_runtime.to_http" v)
+    headers;
+  let base_url = strip_trailing_slash base_url in
+  { meth; url = base_url ^ op.path ^ query; headers; body }
 
 let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> string -> (a, error) result =
  fun ?(headers = []) op ~status body ->
   if status >= 200 && status < 300 then
     match op.response with
     | Json t -> (
-        match Jsont_bytesrw.decode_string t body with
+        match Tagged.protect (fun () -> Jsont_bytesrw.decode_string t body) with
         | Ok v -> Ok v
         | Error reason -> Error (Unexpected { status; reason; body }))
     | Text -> Ok body
@@ -396,6 +478,9 @@ module Retry = struct
 
   let make ?(max_retries = default.max_retries) ?(initial_delay = default.initial_delay) ?(max_delay = default.max_delay)
       ?(retryable = retryable_status) () =
+    if max_retries < 0 then invalid_arg "Cloudflare_runtime.Retry.make: max_retries < 0";
+    if not (initial_delay >= 0.) then invalid_arg "Cloudflare_runtime.Retry.make: initial_delay < 0";
+    if not (max_delay >= 0.) then invalid_arg "Cloudflare_runtime.Retry.make: max_delay < 0";
     { max_retries; initial_delay; max_delay; retryable }
 
   (* Days since 1970-01-01 of a date of the proleptic Gregorian calendar
@@ -411,16 +496,25 @@ module Retry = struct
 
   let months = [ "Jan"; "Feb"; "Mar"; "Apr"; "May"; "Jun"; "Jul"; "Aug"; "Sep"; "Oct"; "Nov"; "Dec" ]
 
+  let days_in_month y m =
+    match m with
+    | 1 | 3 | 5 | 7 | 8 | 10 | 12 -> 31
+    | 4 | 6 | 9 | 11 -> 30
+    | 2 -> if (y mod 4 = 0 && y mod 100 <> 0) || y mod 400 = 0 then 29 else 28
+    | _ -> 0
+
   (* An HTTP date (IMF-fixdate, "Sun, 06 Nov 1994 08:49:37 GMT"), as
      seconds since the epoch. Floats: wasm_of_ocaml's ints are 31-bit. *)
   let http_date s =
     try
-      Scanf.sscanf (String.trim s) "%_s %d %s %d %d:%d:%d GMT" (fun d mon y h mi sec ->
+      Scanf.sscanf (String.trim s) "%_s %d %s %d %d:%d:%d GMT%!" (fun d mon y h mi sec ->
           let rec index i = function [] -> None | m :: r -> if m = mon then Some i else index (i + 1) r in
-          Option.map
-            (fun m ->
-              (float (days_from_civil y m d) *. 86400.) +. float ((h * 3600) + (mi * 60) + sec))
-            (index 1 months))
+          match index 1 months with
+          | Some m
+            when y >= 1970 && y <= 9999 && d >= 1 && d <= days_in_month y m && h >= 0 && h <= 23 && mi >= 0 && mi <= 59
+                 && sec >= 0 && sec <= 60 ->
+              Some ((float (days_from_civil y m d) *. 86400.) +. float ((h * 3600) + (mi * 60) + sec))
+          | _ -> None)
     with _ -> None
 
   let header headers name =
@@ -429,9 +523,14 @@ module Retry = struct
   (* retry-after-ms (milliseconds), then Retry-After: seconds, or an HTTP
      date (with [now]). *)
   let retry_after ?now headers =
-    let non_negative d = if d >= 0. then Some d else None in
-    match Option.bind (header headers "retry-after-ms") (fun v -> float_of_string_opt (String.trim v)) with
-    | Some ms -> non_negative (ms /. 1000.)
+    let non_negative d = if Float.is_finite d && d >= 0. then Some d else None in
+    let from_ms =
+      Option.bind
+        (Option.bind (header headers "retry-after-ms") (fun v -> float_of_string_opt (String.trim v)))
+        (fun ms -> non_negative (ms /. 1000.))
+    in
+    match from_ms with
+    | Some _ as d -> d
     | None -> (
         match header headers "retry-after" with
         | None -> None
@@ -443,18 +542,16 @@ module Retry = struct
                 | Some now, Some t -> Some (Float.max 0. (t -. now))
                 | _ -> None)))
 
-  (* Seeded on first use, in each domain: Workers forbid generating random
-     values at global scope (module initialisation), and the first retry
-     happens inside a handler. *)
-  let rng = Domain.DLS.new_key (fun () -> Random.State.make_self_init ())
-
   (* Exponential backoff with jitter (between 75% and 100% of the delay). *)
   let backoff t attempt =
-    let d = Float.min t.max_delay (t.initial_delay *. (2. ** float (attempt - 1))) in
-    d *. (1. -. Random.State.float (Domain.DLS.get rng) 0.25)
+    if t.initial_delay <= 0. || t.max_delay <= 0. then 0.
+    else
+      let exp = max 0 (attempt - 1) in
+      let d = if exp >= 60 then t.max_delay else Float.min t.max_delay (ldexp t.initial_delay exp) in
+      d *. (1. -. Random.State.float (Domain.DLS.get rng) 0.25)
 
   let delay t ~attempt ~retry_after =
-    if attempt > t.max_retries then None
+    if attempt < 1 || attempt > t.max_retries then None
     else Some (match retry_after with Some d -> Float.min d t.max_delay | None -> backoff t attempt)
 
   let decode ?(retryable = retryable_status) ?now ~headers op ~status body =
@@ -499,16 +596,25 @@ module Log = struct
         Format.fprintf ppf "%s %s: failed after %d attempt%s: %a" meth url attempt (if attempt > 1 then "s" else "")
           pp_error error
 
-  let to_stderr e = Format.eprintf "[cloudflare] %a@." pp e
+  let to_stderr e = prerr_endline (Format.asprintf "[cloudflare] %a" pp e)
 
   let from_env ?(getenv = Sys.getenv_opt) () =
-    match Option.map String.lowercase_ascii (getenv "CLOUDFLARE_LOG") with
+    match Option.map (fun s -> String.lowercase_ascii (String.trim s)) (getenv "CLOUDFLARE_LOG") with
     | Some "debug" -> Some to_stderr
     | Some "info" -> Some (function (Retry _ | Failure _) as e -> to_stderr e | Request _ | Response _ -> ())
     | _ -> None
 
-  let default = lazy (from_env ())
-  let resolve = function Some f -> Some f | None -> Lazy.force default
+  let default_cache : (event -> unit) option option Atomic.t = Atomic.make None
+
+  let default () =
+    match Atomic.get default_cache with
+    | Some v -> v
+    | None ->
+        let v = from_env () in
+        ignore (Atomic.compare_and_set default_cache None (Some v));
+        Option.value ~default:v (Atomic.get default_cache)
+
+  let resolve = function Some f -> Some f | None -> default ()
 end
 
 module Config = struct
@@ -524,15 +630,20 @@ module Config = struct
   let make ?base_url ?(timeout = 60.) ?(retry = Retry.default) ?log ?user_agent auth =
     { auth; base_url; timeout; retry; log = Log.resolve log; user_agent }
 
-  let from_env ?(getenv = Sys.getenv_opt) ?timeout ?retry ?log ?user_agent () =
+  let from_env ?(getenv = Sys.getenv_opt) ?(timeout = 60.) ?(retry = Retry.default) ?log ?user_agent () =
     match Auth.from_env ~getenv () with
     | None ->
         failwith
           "Cloudflare_runtime.Config.from_env: set CLOUDFLARE_API_TOKEN (or CLOUDFLARE_API_KEY and CLOUDFLARE_EMAIL, \
            or CLOUDFLARE_API_USER_SERVICE_KEY)"
     | Some auth ->
+        let base_url =
+          match getenv "CLOUDFLARE_BASE_URL" with
+          | Some v when String.trim v <> "" -> Some (String.trim v)
+          | _ -> None
+        in
         let log = match log with Some _ -> log | None -> Log.from_env ~getenv () in
-        make ?base_url:(getenv "CLOUDFLARE_BASE_URL") ?timeout ?retry ?log ?user_agent auth
+        { auth; base_url; timeout; retry; log; user_agent }
 end
 
 module type IO = sig
@@ -555,5 +666,5 @@ module type RUNNER = sig
   type client
 
   val run : client -> 'a op -> ('a, error) result Io.t
-  (** Run an operation, with the runner's default retries and timeout. *)
+  (** Run an operation, with the client's settings. *)
 end

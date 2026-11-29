@@ -12,8 +12,8 @@ module Basic_auth_secret_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -36,8 +36,8 @@ module Create_basic_auth_secret_body = struct
     Jsont.Object.map ~kind:"Create_basic_auth_secret_body"
       (fun expires_at password -> { expires_at; password })
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -68,7 +68,8 @@ let list ~account_id ~credential_id ?cursor ?per_page ?order ?direction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "order" Stdlib.Fun.id order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;

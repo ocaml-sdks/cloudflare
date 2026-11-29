@@ -16,15 +16,6 @@ module List_result : sig
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [feature] parameter of {!val-list}. *)
 module List_feature_item : sig
   type t =
@@ -49,7 +40,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?host:string list ->
   ?feature:List_feature_item.t list ->
   ?include_schema_kind:string list ->

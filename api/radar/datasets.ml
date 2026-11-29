@@ -122,8 +122,8 @@ let list ?limit ?offset ?dataset_type ?date ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "datasetType"
              List_dataset_type.to_string dataset_type;
            Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;

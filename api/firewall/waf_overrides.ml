@@ -27,16 +27,21 @@ module Rewrite_action = struct
     Jsont.Object.map ~kind:"Rewrite_action"
       (fun block challenge default disable simulate ->
         { block; challenge; default; disable; simulate })
-    |> Jsont.Object.mem "block" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.block)
-    |> Jsont.Object.mem "challenge" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.challenge)
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "disable" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.disable)
-    |> Jsont.Object.mem "simulate" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.simulate)
+    |> Jsont.Object.mem "block" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.block)
+    |> Jsont.Object.mem "challenge" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.challenge)
+    |> Jsont.Object.mem "default" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
+    |> Jsont.Object.mem "disable" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disable)
+    |> Jsont.Object.mem "simulate" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.simulate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

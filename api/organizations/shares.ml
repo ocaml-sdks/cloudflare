@@ -235,25 +235,25 @@ module Share_object = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_name)
     |> Jsont.Object.mem "associated_recipient_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.associated_recipient_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.associated_recipient_count)
     |> Jsont.Object.mem "associating_recipient_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.associating_recipient_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.associating_recipient_count)
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "disassociated_recipient_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.disassociated_recipient_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disassociated_recipient_count)
     |> Jsont.Object.mem "disassociating_recipient_count"
-         (Jsont.option Jsont.int) ~dec_absent:None
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.disassociating_recipient_count)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "kind" (Jsont.option Share_kind.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.kind)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -263,13 +263,13 @@ module Share_object = struct
          ~enc:(fun (r : t) -> r.organization_id)
     |> Jsont.Object.mem "resources"
          (Jsont.option (Jsont.list Share_resource_object.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.mem "status" Share_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_type" Share_target_type.jsont
          ~enc:(fun (r : t) -> r.target_type)
@@ -319,8 +319,8 @@ let list ~organization_id ?status ?order ?direction ?page ?per_page () =
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

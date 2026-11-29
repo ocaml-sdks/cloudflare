@@ -20,11 +20,11 @@ module Customer_image_registry = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.kind)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -95,8 +95,9 @@ module Containers_create_image_registry_request_body = struct
          ~enc:(fun (r : t) -> r.auth)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.is_public)
+    |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_public)
     |> Jsont.Object.mem "kind" External_registry_kind.jsont ~enc:(fun (r : t) ->
         r.kind)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

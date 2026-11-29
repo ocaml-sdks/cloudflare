@@ -35,13 +35,14 @@ module Get_result = struct
         { certificate_authority; enabled; validity_period })
     |> Jsont.Object.mem "certificate_authority"
          (Jsont.option Certificate_authority_3.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.certificate_authority)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.certificate_authority)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "validity_period" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validity_period)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validity_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -56,8 +57,8 @@ module Edit_body = struct
         { certificate_authority; enabled })
     |> Jsont.Object.mem "certificate_authority"
          (Jsont.option Certificate_authority_3.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.certificate_authority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.certificate_authority)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

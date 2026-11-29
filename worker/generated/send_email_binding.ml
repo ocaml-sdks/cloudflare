@@ -78,8 +78,9 @@ module Attachment_Attachment = struct
   let jsont =
     Jsont.Object.map ~kind:"Attachment_Attachment" (fun content_id ->
         { content_id })
-    |> Jsont.Object.mem "contentId" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.content_id)
+    |> Jsont.Object.mem "contentId" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -110,22 +111,17 @@ module Attachment = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"disposition" in
     let known = [ "attachment"; "inline" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Attachment =
-      Jsont.Object.Case.map "attachment" Attachment_Attachment.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Attachment x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "attachment")
+        Attachment_Attachment.jsont ~dec:(fun x -> Attachment x)
     in
     let case_Inline =
-      Jsont.Object.Case.map "inline" Attachment_Inline.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Inline x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "inline")
+        Attachment_Inline.jsont ~dec:(fun x -> Inline x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -141,7 +137,7 @@ module Attachment = struct
     |> Jsont.Object.mem "content" Attachment_content.jsont ~enc:(fun (r : t) ->
         r.content)
     |> Jsont.Object.case_mem "disposition"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.disposition)
          ~enc_case:(function
@@ -224,31 +220,31 @@ module Message_builder = struct
     |> Jsont.Object.mem "subject" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
     |> Jsont.Object.mem "replyTo" (Jsont.option Message_builder_from.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reply_to)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reply_to)
     |> Jsont.Object.mem "headers"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.html)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.mem "attachments"
          (Jsont.option (Jsont.list Attachment.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attachments)
     |> Jsont.Object.mem "to" (Jsont.option Message_builder_to.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.to_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.mem "cc" (Jsont.option Message_builder_to.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cc)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cc)
     |> Jsont.Object.mem "bcc" (Jsont.option Message_builder_to.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bcc)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bcc)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

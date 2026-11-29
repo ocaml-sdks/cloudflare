@@ -9,8 +9,8 @@ module Cache_options = struct
     Jsont.Object.map ~kind:"Cache_options" (fun cross_version_cache enabled ->
         { cross_version_cache; enabled })
     |> Jsont.Object.mem "cross_version_cache" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cross_version_cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cross_version_cache)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -38,11 +38,11 @@ module Worker_export = struct
     Jsont.Object.map ~kind:"Worker_export" (fun cache state type_ ->
         { cache; state; type_ })
     |> Jsont.Object.mem "cache" (Jsont.option Entrypoint_cache_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -78,11 +78,11 @@ module Durable_object_export = struct
       (fun container state storage type_ ->
         { container; state; storage; type_ })
     |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.container)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.container)
     |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "storage" Export_storage.jsont ~enc:(fun (r : t) ->
         r.storage)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -149,8 +149,8 @@ module Durable_object_expecting_transfer_export = struct
       (fun container state storage transfer_from type_ ->
         { container; state; storage; transfer_from; type_ })
     |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.container)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.container)
     |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "storage" Export_storage.jsont ~enc:(fun (r : t) ->
@@ -245,11 +245,11 @@ module Script_response_named_handlers_item = struct
       (fun handlers name -> { handlers; name })
     |> Jsont.Object.mem "handlers"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.handlers)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -264,13 +264,15 @@ module Observability_2_agents = struct
     Jsont.Object.map ~kind:"Observability_2_agents"
       (fun enabled head_sampling_rate persist ->
         { enabled; head_sampling_rate; persist })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.head_sampling_rate)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.persist)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.head_sampling_rate)
+    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -279,8 +281,9 @@ module Observability_2_issues = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Observability_2_issues" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -299,18 +302,19 @@ module Observability_2_logs = struct
         { destinations; enabled; head_sampling_rate; invocation_logs; persist })
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.head_sampling_rate)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "invocation_logs"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.invocation_logs)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.persist)
+    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -353,19 +357,21 @@ module Observability_2_traces = struct
         })
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.head_sampling_rate)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.persist)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.head_sampling_rate)
+    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.mem "propagation_policy"
          (Jsont.option Observability_2_traces_propagation_policy.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.propagation_policy)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.propagation_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -401,25 +407,25 @@ module Observability_2 = struct
           traces;
         })
     |> Jsont.Object.mem "agents" (Jsont.option Observability_2_agents.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.agents)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.head_sampling_rate)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues" (Jsont.option Observability_2_issues.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.issues)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "logs" (Jsont.option Observability_2_logs.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logs)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.mem "redact_query_string" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.redact_query_string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.redact_query_string)
     |> Jsont.Object.mem "traces" (Jsont.option Observability_2_traces.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.traces)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -662,15 +668,45 @@ module Placement_info = struct
 end
 
 module Script_response_placement_mode = struct
-  type t = Jsont.json
+  type t = Smart | Targeted | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "smart" -> Smart
+    | "targeted" -> Targeted
+    | s -> Other s
+
+  let to_string = function
+    | Smart -> "smart"
+    | Targeted -> "targeted"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Script_response_placement_mode" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Script_response_placement_status = struct
-  type t = Jsont.json
+  type t =
+    | SUCCESS
+    | UNSUPPORTED_APPLICATION
+    | INSUFFICIENT_INVOCATIONS
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "SUCCESS" -> SUCCESS
+    | "UNSUPPORTED_APPLICATION" -> UNSUPPORTED_APPLICATION
+    | "INSUFFICIENT_INVOCATIONS" -> INSUFFICIENT_INVOCATIONS
+    | s -> Other s
+
+  let to_string = function
+    | SUCCESS -> "SUCCESS"
+    | UNSUPPORTED_APPLICATION -> "UNSUPPORTED_APPLICATION"
+    | INSUFFICIENT_INVOCATIONS -> "INSUFFICIENT_INVOCATIONS"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Script_response_placement_status" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Tail_consumers_script = struct
@@ -684,11 +720,11 @@ module Tail_consumers_script = struct
     Jsont.Object.map ~kind:"Tail_consumers_script"
       (fun environment namespace service -> { environment; namespace; service })
     |> Jsont.Object.mem "environment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.environment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.environment)
     |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.namespace)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -793,79 +829,82 @@ module Script_response = struct
           usage_model;
         })
     |> Jsont.Object.mem "cache_options" (Jsont.option Cache_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_options)
     |> Jsont.Object.mem "compatibility_date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.compatibility_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compatibility_date)
     |> Jsont.Object.mem "compatibility_flags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compatibility_flags)
     |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.etag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "exports"
          (Jsont.option (Jsont.Object.as_string_map Export_config.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exports)
     |> Jsont.Object.mem "handlers"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.handlers)
-    |> Jsont.Object.mem "has_assets" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.has_assets)
-    |> Jsont.Object.mem "has_modules" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.has_modules)
+    |> Jsont.Object.mem "has_assets" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.has_assets)
+    |> Jsont.Object.mem "has_modules" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.has_modules)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_deployed_from" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_deployed_from)
-    |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.logpush)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_deployed_from)
+    |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logpush)
     |> Jsont.Object.mem "migration_tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.migration_tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.migration_tag)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "named_handlers"
          (Jsont.option (Jsont.list Script_response_named_handlers_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.named_handlers)
     |> Jsont.Object.mem "observability" (Jsont.option Observability_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.observability)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.observability)
     |> Jsont.Object.mem "placement" (Jsont.option Placement_info.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.placement)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.placement)
     |> Jsont.Object.mem "placement_mode"
          (Jsont.option Script_response_placement_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.placement_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.placement_mode)
     |> Jsont.Object.mem "placement_status"
          (Jsont.option Script_response_placement_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.placement_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.placement_status)
     |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tail_consumers"
          (Jsont.option (Jsont.list Tail_consumers_script.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "usage_model" (Jsont.option Usage_model.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.usage_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.usage_model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -876,11 +915,11 @@ module Update_body_metadata = struct
     Jsont.Object.map ~kind:"Update_body_metadata" (fun body_part main_module ->
         { body_part; main_module })
     |> Jsont.Object.mem "body_part" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.body_part)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body_part)
     |> Jsont.Object.mem "main_module" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.main_module)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.main_module)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -108,21 +108,92 @@ module Schedule = struct
     Jsont.Object.map ~kind:"Schedule" (fun frequency region url ->
         { frequency; region; url })
     |> Jsont.Object.mem "frequency" (Jsont.option Schedule_frequency.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency)
     |> Jsont.Object.mem "region" (Jsont.option Region.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.region)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Get_region = struct
-  type t = Jsont.json
+  type t =
+    | Asia_east1
+    | Asia_northeast1
+    | Asia_northeast2
+    | Asia_south1
+    | Asia_southeast1
+    | Australia_southeast1
+    | Europe_north1
+    | Europe_southwest1
+    | Europe_west1
+    | Europe_west2
+    | Europe_west3
+    | Europe_west4
+    | Europe_west8
+    | Europe_west9
+    | Me_west1
+    | Southamerica_east1
+    | Us_central1
+    | Us_east1
+    | Us_east4
+    | Us_south1
+    | Us_west1
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "asia-east1" -> Asia_east1
+    | "asia-northeast1" -> Asia_northeast1
+    | "asia-northeast2" -> Asia_northeast2
+    | "asia-south1" -> Asia_south1
+    | "asia-southeast1" -> Asia_southeast1
+    | "australia-southeast1" -> Australia_southeast1
+    | "europe-north1" -> Europe_north1
+    | "europe-southwest1" -> Europe_southwest1
+    | "europe-west1" -> Europe_west1
+    | "europe-west2" -> Europe_west2
+    | "europe-west3" -> Europe_west3
+    | "europe-west4" -> Europe_west4
+    | "europe-west8" -> Europe_west8
+    | "europe-west9" -> Europe_west9
+    | "me-west1" -> Me_west1
+    | "southamerica-east1" -> Southamerica_east1
+    | "us-central1" -> Us_central1
+    | "us-east1" -> Us_east1
+    | "us-east4" -> Us_east4
+    | "us-south1" -> Us_south1
+    | "us-west1" -> Us_west1
+    | s -> Other s
+
+  let to_string = function
+    | Asia_east1 -> "asia-east1"
+    | Asia_northeast1 -> "asia-northeast1"
+    | Asia_northeast2 -> "asia-northeast2"
+    | Asia_south1 -> "asia-south1"
+    | Asia_southeast1 -> "asia-southeast1"
+    | Australia_southeast1 -> "australia-southeast1"
+    | Europe_north1 -> "europe-north1"
+    | Europe_southwest1 -> "europe-southwest1"
+    | Europe_west1 -> "europe-west1"
+    | Europe_west2 -> "europe-west2"
+    | Europe_west3 -> "europe-west3"
+    | Europe_west4 -> "europe-west4"
+    | Europe_west8 -> "europe-west8"
+    | Europe_west9 -> "europe-west9"
+    | Me_west1 -> "me-west1"
+    | Southamerica_east1 -> "southamerica-east1"
+    | Us_central1 -> "us-central1"
+    | Us_east1 -> "us-east1"
+    | Us_east4 -> "us-east4"
+    | Us_south1 -> "us-south1"
+    | Us_west1 -> "us-west1"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Get_region" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Device_type = struct
@@ -184,14 +255,14 @@ module Lighthouse_report_error = struct
       (fun code detail final_displayed_url ->
         { code; detail; final_displayed_url })
     |> Jsont.Object.mem "code" (Jsont.option Lighthouse_error_code.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.code)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "detail" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.detail)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.detail)
     |> Jsont.Object.mem "finalDisplayedUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.final_displayed_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.final_displayed_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -262,41 +333,41 @@ module Lighthouse_report = struct
           tti;
         })
     |> Jsont.Object.mem "cls" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cls)
     |> Jsont.Object.mem "deviceType" (Jsont.option Device_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.device_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_type)
     |> Jsont.Object.mem "error" (Jsont.option Lighthouse_report_error.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "fcp" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fcp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fcp)
     |> Jsont.Object.mem "jsonReportUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.json_report_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.json_report_url)
     |> Jsont.Object.mem "lcp" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lcp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lcp)
     |> Jsont.Object.mem "performanceScore" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.performance_score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.performance_score)
     |> Jsont.Object.mem "si" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.si)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.si)
     |> Jsont.Object.mem "state" (Jsont.option Lighthouse_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "tbt" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tbt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tbt)
     |> Jsont.Object.mem "ttfb" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ttfb)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ttfb)
     |> Jsont.Object.mem "tti" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tti)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tti)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -307,11 +378,11 @@ module Labeled_region = struct
     Jsont.Object.map ~kind:"Labeled_region" (fun label value ->
         { label; value })
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "value" (Jsont.option Region.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -339,27 +410,27 @@ module Page_test = struct
           url;
         })
     |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "desktopReport" (Jsont.option Lighthouse_report.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.desktop_report)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.desktop_report)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "mobileReport" (Jsont.option Lighthouse_report.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mobile_report)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mobile_report)
     |> Jsont.Object.mem "region" (Jsont.option Labeled_region.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.region)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "scheduleFrequency"
          (Jsont.option Schedule_frequency.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.schedule_frequency)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.schedule_frequency)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -370,11 +441,11 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result" (fun schedule test ->
         { schedule; test })
     |> Jsont.Object.mem "schedule" (Jsont.option Schedule.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.schedule)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.schedule)
     |> Jsont.Object.mem "test" (Jsont.option Page_test.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.test)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.test)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -384,8 +455,8 @@ module Delete_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun count -> { count })
     |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -401,11 +472,7 @@ let get ~zone_id ~url ?region () =
          ])
     ~query:
       (Stdlib.List.concat
-         [
-           Cloudflare_runtime.Query.opt "region"
-             (Cloudflare_runtime.Query.json Get_region.jsont)
-             region;
-         ])
+         [ Cloudflare_runtime.Query.opt "region" Get_region.to_string region ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Schedule.jsont))
     ()
@@ -423,9 +490,7 @@ let create ~zone_id ~url ?region ?frequency () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "region"
-             (Cloudflare_runtime.Query.json Get_region.jsont)
-             region;
+           Cloudflare_runtime.Query.opt "region" Get_region.to_string region;
            Cloudflare_runtime.Query.opt "frequency" Schedule_frequency.to_string
              frequency;
          ])
@@ -446,11 +511,7 @@ let delete ~zone_id ~url ?region () =
          ])
     ~query:
       (Stdlib.List.concat
-         [
-           Cloudflare_runtime.Query.opt "region"
-             (Cloudflare_runtime.Query.json Get_region.jsont)
-             region;
-         ])
+         [ Cloudflare_runtime.Query.opt "region" Get_region.to_string region ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))

@@ -43,7 +43,7 @@ module List_result_bots_item = struct
           user_agent_patterns;
         })
     |> Jsont.Object.mem "accessLevel" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.access_level)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.access_level)
     |> Jsont.Object.mem "categories"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -51,7 +51,7 @@ module List_result_bots_item = struct
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "contentUse" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.content_use)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_use)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -351,7 +351,7 @@ module Summary_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -794,7 +794,7 @@ module Get_result_bot = struct
           user_agents;
         })
     |> Jsont.Object.mem "accessLevel" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.access_level)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.access_level)
     |> Jsont.Object.mem "categories"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -802,12 +802,13 @@ module Get_result_bot = struct
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "contentUse" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.content_use)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_use)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "documentationUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.documentation_url)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.documentation_url)
     |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -818,10 +819,11 @@ module Get_result_bot = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operator_url)
     |> Jsont.Object.mem "operatorWebsiteUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.operator_website_url)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.operator_website_url)
     |> Jsont.Object.mem "signatureAgentUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.signature_agent_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.signature_agent_url)
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.mem "userAgentPatterns"
@@ -851,8 +853,8 @@ let list ?limit ?offset ?bot_category ?bot_operator ?kind
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "botCategory"
              List_bot_category.to_string bot_category;
            Cloudflare_runtime.Query.opt "botOperator" Stdlib.Fun.id bot_operator;
@@ -889,7 +891,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt_list "bot" Stdlib.Fun.id bot;
            Cloudflare_runtime.Query.opt_list "botOperator" Stdlib.Fun.id
@@ -967,7 +969,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt_list "bot" Stdlib.Fun.id bot;
            Cloudflare_runtime.Query.opt_list "botOperator" Stdlib.Fun.id

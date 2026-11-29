@@ -58,11 +58,11 @@ end
 (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
 module Sink_rolling_policy : sig
   type t = {
-    file_size_bytes : int option;
+    file_size_bytes : int64 option;
         (** Files will be rolled after reaching this number of bytes *)
-    inactivity_seconds : int option;
+    inactivity_seconds : int64 option;
         (** Number of seconds of inactivity to wait before rolling over to a new file *)
-    interval_seconds : int option;
+    interval_seconds : int64 option;
         (** Number of seconds to wait before rolling over to a new file *)
   }
 
@@ -212,7 +212,7 @@ end
 module Sink_parquet_format : sig
   type t = {
     compression : Parquet_compression.t option;
-    row_group_bytes : int option;
+    row_group_bytes : int64 option;
   }
 
   val jsont : t Jsont.t

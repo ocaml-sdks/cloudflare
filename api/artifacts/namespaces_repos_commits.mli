@@ -20,8 +20,8 @@ end
 module Get_result : sig
   type t = {
     author : Get_result_author.t;
-    authored_at : int;
-    committed_at : int;
+    authored_at : int64;
+    committed_at : int64;
     committer : Get_result_author.t;
     hash : string;
     message : string;

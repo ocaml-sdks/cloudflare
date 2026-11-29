@@ -13,8 +13,8 @@ module New_predefined_entry = struct
     |> Jsont.Object.mem "entry_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.entry_id)
     |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -42,8 +42,8 @@ module Integration_entry = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
@@ -104,5 +104,6 @@ let delete ~account_id ~entry_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()

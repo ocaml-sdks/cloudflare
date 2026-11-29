@@ -213,7 +213,7 @@ module Cache_hit_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1145,7 +1145,8 @@ let cache_hit ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1179,7 +1180,8 @@ let dnssec ?agg_interval ?name ?date_range ?date_start ?date_end ?asn ?location
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1215,7 +1217,8 @@ let dnssec_aware ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1251,7 +1254,8 @@ let dnssec_e2e ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1287,7 +1291,8 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1324,7 +1329,8 @@ let matching_answer ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1356,7 +1362,8 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_query_type_item.to_string query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])
@@ -1390,8 +1397,9 @@ let query_type ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
@@ -1426,8 +1434,9 @@ let response_code ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_query_type_item.to_string query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
@@ -1464,7 +1473,8 @@ let response_ttl ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
              format;
          ])

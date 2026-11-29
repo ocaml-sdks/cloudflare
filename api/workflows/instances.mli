@@ -428,7 +428,7 @@ module Get_result : sig
     schedule : Get_result_schedule.t option;
     start : string option;
     status : List_item_status.t;
-    step_count : int;
+    step_count : int64;
     steps : Get_result_steps_item.t list;
     success : bool option;
     trigger : Get_result_trigger.t;

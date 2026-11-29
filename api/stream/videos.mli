@@ -221,7 +221,7 @@ Example: [creator-id_abcde12345]. *)
 Example: [fc0a8dc887b16759bfd9ad922230a014]. *)
     max_duration_seconds : int option;
         (** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of [-1] means the value is unknown. *)
-    max_size_bytes : int option;
+    max_size_bytes : int64 option;
         (** The maximum size in bytes for the video upload. *)
     meta : Jsont.json option;
         [@ocaml.doc

@@ -213,7 +213,7 @@ val list :
   ?seen_before:string ->
   ?status:List_status.t ->
   ?registration_type:Registration_type.t ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   ?search:string ->
   ?sort_by:List_sort_by.t ->
   ?sort_order:List_sort_order.t ->

@@ -18,23 +18,26 @@ module Origin_analytics = struct
       (fun address changed enabled failure_reason healthy ip name ->
         { address; changed; enabled; failure_reason; healthy; ip; name })
     |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.address)
-    |> Jsont.Object.mem "changed" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.changed)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.address)
+    |> Jsont.Object.mem "changed" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.changed)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.failure_reason)
-    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.healthy)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failure_reason)
+    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.healthy)
     |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -49,17 +52,19 @@ module Analytics = struct
   let jsont =
     Jsont.Object.map ~kind:"Analytics" (fun id origins pool timestamp ->
         { id; origins; pool; timestamp })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "origins"
          (Jsont.option (Jsont.list Origin_analytics.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.mem "pool" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.pool)
+    |> Jsont.Object.mem "pool" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pool)
     |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -72,12 +77,12 @@ let list ?until ?pool_name ?origin_healthy ?pool_id ?since ?origin_name
          [
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
            Cloudflare_runtime.Query.opt "pool_name" Stdlib.Fun.id pool_name;
-           Cloudflare_runtime.Query.opt "origin_healthy" string_of_bool
+           Cloudflare_runtime.Query.opt "origin_healthy" Stdlib.string_of_bool
              origin_healthy;
            Cloudflare_runtime.Query.opt "pool_id" Stdlib.Fun.id pool_id;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "origin_name" Stdlib.Fun.id origin_name;
-           Cloudflare_runtime.Query.opt "pool_healthy" string_of_bool
+           Cloudflare_runtime.Query.opt "pool_healthy" Stdlib.string_of_bool
              pool_healthy;
          ])
     ~response:

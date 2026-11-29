@@ -11,10 +11,10 @@
 (** Type of the [statistics] member of {!Sql_query_response.t}. *)
 module Sql_query_statistics : sig
   type t = {
-    bytes_read : int;
+    bytes_read : int64;
         (** Number of source bytes read while executing the query. *)
-    elapsed_ms : int;  (** Backend execution time in milliseconds. *)
-    rows_read : int;
+    elapsed_ms : int64;  (** Backend execution time in milliseconds. *)
+    rows_read : int64;
         (** Number of source rows read while executing the query. *)
   }
 
@@ -27,7 +27,7 @@ module Sql_query_response : sig
   type t = {
     data : Jsont.json list;
         (** Query result rows keyed by the selected column names. *)
-    rows : int;  (** Number of rows in [data]. *)
+    rows : int64;  (** Number of rows in [data]. *)
     statistics : Sql_query_statistics.t;
   }
 
@@ -48,8 +48,8 @@ module Click_house_json_query_response : sig
   type t = {
     data : Jsont.json list;
     meta : Click_house_json_query_response_meta_item.t list;
-    rows : int;
-    rows_before_limit_at_least : int;
+    rows : int64;
+    rows_before_limit_at_least : int64;
         (** ClickHouse pre-limit count, or rows when unavailable. *)
     statistics : Sql_query_statistics.t;
   }
@@ -63,7 +63,7 @@ module Log_explorer_query_response : sig
   type t = {
     data : Jsont.json list;
         (** Log Explorer query rows keyed by selected column names. *)
-    rows : int;  (** Number of rows in data. *)
+    rows : int64;  (** Number of rows in data. *)
   }
 
   val jsont : t Jsont.t

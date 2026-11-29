@@ -10,7 +10,7 @@ module Index_get_vectors_by_id_request = struct
         { ids })
     |> Jsont.Object.mem "ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -27,16 +27,17 @@ module Index_get_vectors_by_id_response_item = struct
     Jsont.Object.map ~kind:"Index_get_vectors_by_id_response_item"
       (fun id metadata namespace values -> { id; metadata; namespace; values })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.namespace)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "values"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

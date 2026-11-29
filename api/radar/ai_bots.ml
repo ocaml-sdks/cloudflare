@@ -181,7 +181,7 @@ module Summary_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -661,7 +661,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "responseStatusCategory"
              Summary_response_status_category_item.to_string
              response_status_category;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
          ])
@@ -703,7 +703,7 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
            Cloudflare_runtime.Query.opt_list "responseStatusCategory"
              Summary_response_status_category_item.to_string
              response_status_category;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
          ])
@@ -751,7 +751,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
            Cloudflare_runtime.Query.opt_list "responseStatusCategory"
              Summary_response_status_category_item.to_string
              response_status_category;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "normalization"
              Timeseries_groups_normalization.to_string normalization;

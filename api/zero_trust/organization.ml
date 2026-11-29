@@ -2,12 +2,6 @@
 
 [@@@warning "-30"]
 
-module Created_at = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Custom_pages = struct
   type t = { forbidden : string option; identity_denied : string option }
 
@@ -15,11 +9,11 @@ module Custom_pages = struct
     Jsont.Object.map ~kind:"Custom_pages" (fun forbidden identity_denied ->
         { forbidden; identity_denied })
     |> Jsont.Object.mem "forbidden" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.forbidden)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.forbidden)
     |> Jsont.Object.mem "identity_denied" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.identity_denied)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.identity_denied)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -37,20 +31,20 @@ module Login_design = struct
       (fun background_color footer_text header_text logo_path text_color ->
         { background_color; footer_text; header_text; logo_path; text_color })
     |> Jsont.Object.mem "background_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.background_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.background_color)
     |> Jsont.Object.mem "footer_text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.footer_text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.footer_text)
     |> Jsont.Object.mem "header_text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.header_text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.header_text)
     |> Jsont.Object.mem "logo_path" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_path)
     |> Jsont.Object.mem "text_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.text_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text_color)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -110,18 +104,18 @@ module Org_mfa_config = struct
     |> Jsont.Object.mem "allowed_authenticators"
          (Jsont.option
             (Jsont.list Org_mfa_config_allowed_authenticators_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_authenticators)
     |> Jsont.Object.mem "amr_matching_session_duration"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.amr_matching_session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.amr_matching_session_duration)
     |> Jsont.Object.mem "required_aaguids" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.required_aaguids)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_aaguids)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -207,24 +201,24 @@ module Mfa_piv_key_requirements = struct
         })
     |> Jsont.Object.mem "pin_policy"
          (Jsont.option Mfa_piv_key_requirements_pin_policy.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.pin_policy)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pin_policy)
     |> Jsont.Object.mem "require_fips_device" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_fips_device)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_fips_device)
     |> Jsont.Object.mem "ssh_key_size"
          (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssh_key_size)
     |> Jsont.Object.mem "ssh_key_type"
          (Jsont.option
             (Jsont.list Mfa_piv_key_requirements_ssh_key_type_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssh_key_type)
     |> Jsont.Object.mem "touch_policy"
          (Jsont.option Mfa_piv_key_requirements_touch_policy.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.touch_policy)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.touch_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -267,18 +261,12 @@ module Service_token_inactivity = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Updated_at = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Get_result = struct
   type t = {
     allow_authenticate_via_warp : bool option;
     auth_domain : string option;
     auto_redirect_to_identity : bool option;
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
     deny_unmatched_requests_exempted_zone_names : string list option;
@@ -293,7 +281,7 @@ module Get_result = struct
     session_duration : string option;
     strict_service_token_auth : bool option;
     ui_read_only_toggle_reason : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     user_seat_expiration_inactive_time : string option;
     warp_auth_non_browser_401 : bool option;
     warp_auth_session_duration : string option;
@@ -353,79 +341,79 @@ module Get_result = struct
           trusted_accounts;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "auth_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_domain)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_pages" (Jsont.option Custom_pages.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_pages)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "deny_unmatched_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deny_unmatched_requests)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deny_unmatched_requests)
     |> Jsont.Object.mem "deny_unmatched_requests_exempted_zone_names"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deny_unmatched_requests_exempted_zone_names)
     |> Jsont.Object.mem "disable_end_user_app_creation"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.disable_end_user_app_creation)
     |> Jsont.Object.mem "is_ui_read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_ui_read_only)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_ui_read_only)
     |> Jsont.Object.mem "login_design" (Jsont.option Login_design.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.login_design)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.login_design)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Org_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "mfa_piv_key_requirements"
          (Jsont.option Mfa_piv_key_requirements.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_piv_key_requirements)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_piv_key_requirements)
     |> Jsont.Object.mem "mfa_required_for_all_apps" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_required_for_all_apps)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_required_for_all_apps)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "service_token_inactivity"
          (Jsont.option Service_token_inactivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_token_inactivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_token_inactivity)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "strict_service_token_auth" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strict_service_token_auth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strict_service_token_auth)
     |> Jsont.Object.mem "ui_read_only_toggle_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ui_read_only_toggle_reason)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ui_read_only_toggle_reason)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "user_seat_expiration_inactive_time"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_seat_expiration_inactive_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_seat_expiration_inactive_time)
     |> Jsont.Object.mem "warp_auth_non_browser_401" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_non_browser_401)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_non_browser_401)
     |> Jsont.Object.mem "warp_auth_session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.mem "trusted_accounts"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusted_accounts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -516,67 +504,67 @@ module Create_body = struct
           warp_auth_session_duration;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "auth_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_domain)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "deny_unmatched_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deny_unmatched_requests)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deny_unmatched_requests)
     |> Jsont.Object.mem "deny_unmatched_requests_exempted_zone_names"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deny_unmatched_requests_exempted_zone_names)
     |> Jsont.Object.mem "disable_end_user_app_creation"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.disable_end_user_app_creation)
     |> Jsont.Object.mem "is_ui_read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_ui_read_only)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_ui_read_only)
     |> Jsont.Object.mem "login_design" (Jsont.option Login_design.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.login_design)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.login_design)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Org_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "mfa_piv_key_requirements"
          (Jsont.option Mfa_piv_key_requirements.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_piv_key_requirements)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_piv_key_requirements)
     |> Jsont.Object.mem "mfa_required_for_all_apps" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_required_for_all_apps)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_required_for_all_apps)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "service_token_inactivity"
          (Jsont.option Service_token_inactivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_token_inactivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_token_inactivity)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "strict_service_token_auth" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strict_service_token_auth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strict_service_token_auth)
     |> Jsont.Object.mem "ui_read_only_toggle_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ui_read_only_toggle_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ui_read_only_toggle_reason)
     |> Jsont.Object.mem "user_seat_expiration_inactive_time"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_seat_expiration_inactive_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_seat_expiration_inactive_time)
     |> Jsont.Object.mem "warp_auth_non_browser_401" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_non_browser_401)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_non_browser_401)
     |> Jsont.Object.mem "warp_auth_session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -585,7 +573,7 @@ module Organizations = struct
     allow_authenticate_via_warp : bool option;
     auth_domain : string option;
     auto_redirect_to_identity : bool option;
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
     deny_unmatched_requests_exempted_zone_names : string list option;
@@ -600,7 +588,7 @@ module Organizations = struct
     session_duration : string option;
     strict_service_token_auth : bool option;
     ui_read_only_toggle_reason : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     user_seat_expiration_inactive_time : string option;
     warp_auth_non_browser_401 : bool option;
     warp_auth_session_duration : string option;
@@ -657,76 +645,76 @@ module Organizations = struct
           warp_auth_session_duration;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "auth_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_domain)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_pages" (Jsont.option Custom_pages.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_pages)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "deny_unmatched_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deny_unmatched_requests)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deny_unmatched_requests)
     |> Jsont.Object.mem "deny_unmatched_requests_exempted_zone_names"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deny_unmatched_requests_exempted_zone_names)
     |> Jsont.Object.mem "disable_end_user_app_creation"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.disable_end_user_app_creation)
     |> Jsont.Object.mem "is_ui_read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_ui_read_only)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_ui_read_only)
     |> Jsont.Object.mem "login_design" (Jsont.option Login_design.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.login_design)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.login_design)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Org_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "mfa_piv_key_requirements"
          (Jsont.option Mfa_piv_key_requirements.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_piv_key_requirements)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_piv_key_requirements)
     |> Jsont.Object.mem "mfa_required_for_all_apps" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_required_for_all_apps)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_required_for_all_apps)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "service_token_inactivity"
          (Jsont.option Service_token_inactivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_token_inactivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_token_inactivity)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "strict_service_token_auth" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strict_service_token_auth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strict_service_token_auth)
     |> Jsont.Object.mem "ui_read_only_toggle_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ui_read_only_toggle_reason)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ui_read_only_toggle_reason)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "user_seat_expiration_inactive_time"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_seat_expiration_inactive_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_seat_expiration_inactive_time)
     |> Jsont.Object.mem "warp_auth_non_browser_401" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_non_browser_401)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_non_browser_401)
     |> Jsont.Object.mem "warp_auth_session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -801,70 +789,70 @@ module Update_body = struct
           warp_auth_session_duration;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "auth_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_domain)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_pages" (Jsont.option Custom_pages.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_pages)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "deny_unmatched_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deny_unmatched_requests)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deny_unmatched_requests)
     |> Jsont.Object.mem "deny_unmatched_requests_exempted_zone_names"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deny_unmatched_requests_exempted_zone_names)
     |> Jsont.Object.mem "disable_end_user_app_creation"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.disable_end_user_app_creation)
     |> Jsont.Object.mem "is_ui_read_only" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.is_ui_read_only)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_ui_read_only)
     |> Jsont.Object.mem "login_design" (Jsont.option Login_design.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.login_design)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.login_design)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Org_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "mfa_piv_key_requirements"
          (Jsont.option Mfa_piv_key_requirements.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_piv_key_requirements)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_piv_key_requirements)
     |> Jsont.Object.mem "mfa_required_for_all_apps" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_required_for_all_apps)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_required_for_all_apps)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "service_token_inactivity"
          (Jsont.option Service_token_inactivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_token_inactivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_token_inactivity)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "strict_service_token_auth" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strict_service_token_auth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strict_service_token_auth)
     |> Jsont.Object.mem "ui_read_only_toggle_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ui_read_only_toggle_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ui_read_only_toggle_reason)
     |> Jsont.Object.mem "user_seat_expiration_inactive_time"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_seat_expiration_inactive_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_seat_expiration_inactive_time)
     |> Jsont.Object.mem "warp_auth_non_browser_401" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_non_browser_401)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_non_browser_401)
     |> Jsont.Object.mem "warp_auth_session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.warp_auth_session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

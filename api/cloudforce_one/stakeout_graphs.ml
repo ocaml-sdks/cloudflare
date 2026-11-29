@@ -73,8 +73,8 @@ module Get_result = struct
             (Jsont.list Get_result_edges_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.edges)
-    |> Jsont.Object.mem "node" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.node)
+    |> Jsont.Object.mem "node" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.node)
     |> Jsont.Object.mem "nodes"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]

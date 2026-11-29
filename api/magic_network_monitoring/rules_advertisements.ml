@@ -9,7 +9,8 @@ module Mnm_rule_advertisable_response = struct
     Jsont.Object.map ~kind:"Mnm_rule_advertisable_response"
       (fun automatic_advertisement -> { automatic_advertisement })
     |> Jsont.Object.mem "automatic_advertisement" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.automatic_advertisement)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.automatic_advertisement)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -26,6 +27,6 @@ let edit ~rule_id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Mnm_rule_advertisable_response.jsont)))
     ()

@@ -24,10 +24,11 @@ module Sending_limits_properties_quota = struct
         { unit; value })
     |> Jsont.Object.mem "unit"
          (Jsont.option Sending_limits_properties_quota_unit.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.unit)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.unit)
+    |> Jsont.Object.mem "value" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -59,13 +60,15 @@ module Sending_limits_properties_usage = struct
   let jsont =
     Jsont.Object.map ~kind:"Sending_limits_properties_usage"
       (fun over_quota resets_at sent -> { over_quota; resets_at; sent })
-    |> Jsont.Object.mem "over_quota" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.over_quota)
+    |> Jsont.Object.mem "over_quota" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.over_quota)
     |> Jsont.Object.mem "resets_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resets_at)
-    |> Jsont.Object.mem "sent" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.sent)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resets_at)
+    |> Jsont.Object.mem "sent" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -81,16 +84,16 @@ module Sending_limits_properties = struct
       (fun quota recipient_mode usage -> { quota; recipient_mode; usage })
     |> Jsont.Object.mem "quota"
          (Jsont.option Sending_limits_properties_quota.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.quota)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.quota)
     |> Jsont.Object.mem "recipient_mode"
          (Jsont.option Sending_limits_properties_recipient_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.recipient_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recipient_mode)
     |> Jsont.Object.mem "usage"
          (Jsont.option Sending_limits_properties_usage.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.usage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

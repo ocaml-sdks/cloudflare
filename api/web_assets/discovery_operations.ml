@@ -2,25 +2,16 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Traffic_stats_traffic_stats = struct
-  type t = {
-    last_updated : Timestamp_2.t;
-    period_seconds : int;
-    requests : float;
-  }
+  type t = { last_updated : string; period_seconds : int; requests : float }
 
   let jsont =
     Jsont.Object.map ~kind:"Traffic_stats_traffic_stats"
       (fun last_updated period_seconds requests ->
         { last_updated; period_seconds; requests })
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "period_seconds"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.period_seconds)
@@ -37,15 +28,9 @@ module Traffic_stats = struct
         { traffic_stats })
     |> Jsont.Object.mem "traffic_stats"
          (Jsont.option Traffic_stats_traffic_stats.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.traffic_stats)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.traffic_stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Api_discovery_origin = struct
@@ -132,8 +117,8 @@ end
 module Discovery_operation = struct
   type t = {
     features : Traffic_stats.t option;
-    id : Uuid_2.t;
-    last_updated : Timestamp_2.t;
+    id : string;
+    last_updated : string;
     origin : Api_discovery_origin.t list;
     state : Api_discovery_state.t;
     endpoint : string;
@@ -146,11 +131,13 @@ module Discovery_operation = struct
       (fun features id last_updated origin state endpoint host method_ ->
         { features; id; last_updated; origin; state; endpoint; host; method_ })
     |> Jsont.Object.mem "features" (Jsont.option Traffic_stats.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.features)
-    |> Jsont.Object.mem "id" Uuid_2.jsont ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.features)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "origin"
          (Cloudflare_runtime.lenient [] (Jsont.list Api_discovery_origin.jsont))
          ~dec_absent:[]
@@ -163,12 +150,6 @@ module Discovery_operation = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module List_direction = struct
@@ -235,8 +216,8 @@ module Api_discovery_patch_multiple_request_entry = struct
     Jsont.Object.map ~kind:"Api_discovery_patch_multiple_request_entry"
       (fun state -> { state })
     |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state_patch.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -246,8 +227,8 @@ module Edit_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun state -> { state })
     |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state_patch.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -257,8 +238,8 @@ module Edit_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_result" (fun state -> { state })
     |> Jsont.Object.mem "state" (Jsont.option Api_discovery_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -269,22 +250,21 @@ let list ~zone_id ?page ?per_page ?host ?method_ ?endpoint ?direction ?order
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/discovery/operations";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt_list "host" Stdlib.Fun.id host;
            Cloudflare_runtime.Query.opt_list "method" Stdlib.Fun.id method_;
            Cloudflare_runtime.Query.opt "endpoint" Stdlib.Fun.id endpoint;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt "diff" string_of_bool diff;
+           Cloudflare_runtime.Query.opt "diff" Stdlib.string_of_bool diff;
            Cloudflare_runtime.Query.opt "origin" Api_discovery_origin.to_string
              origin;
            Cloudflare_runtime.Query.opt "state" Api_discovery_state.to_string
@@ -301,8 +281,7 @@ let bulk_edit ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/discovery/operations";
          ])
     ~body:
@@ -324,11 +303,9 @@ let get ~zone_id ~discovery_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/discovery/operations/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) discovery_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id discovery_id);
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -341,11 +318,9 @@ let edit ~zone_id ~discovery_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/discovery/operations/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) discovery_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id discovery_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:

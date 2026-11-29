@@ -44,24 +44,24 @@ module List_item = struct
           started_at;
         })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "end_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.end_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_reason)
     |> Jsont.Object.mem "ended_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ended_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ended_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_seen_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_seen_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "source" List_item_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.started_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -71,8 +71,8 @@ module Create_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun description -> { description })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -100,24 +100,24 @@ module Create_result = struct
           started_at;
         })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "end_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.end_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_reason)
     |> Jsont.Object.mem "ended_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ended_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ended_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_seen_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_seen_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "source" List_item_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.started_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -169,8 +169,8 @@ let list_account ~id ~account_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
@@ -244,8 +244,8 @@ let logs_account ~id ~job_id ~account_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Logs_item.jsont))
@@ -267,8 +267,8 @@ let list_account_2 ~id ~account_id ~namespace ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
@@ -350,8 +350,8 @@ let logs_account_2 ~id ~job_id ~account_id ~namespace ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Logs_item.jsont))

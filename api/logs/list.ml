@@ -9,7 +9,7 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun keys -> { keys })
     |> Jsont.Object.mem "keys"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -31,7 +31,7 @@ let get ~account_id ~start ~end_ ~bucket ?prefix ?limit ~r2_access_key_id
            [ ("end", Stdlib.Fun.id end_) ];
            [ ("bucket", Stdlib.Fun.id bucket) ];
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~headers:
       (Stdlib.List.concat

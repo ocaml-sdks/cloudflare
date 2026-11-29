@@ -10,25 +10,19 @@ module Bulk_post_labels_on_operation_request_managed = struct
       (fun labels -> { labels })
     |> Jsont.Object.mem "labels"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Operation_id_selector_include = struct
-  type t = { operation_ids : Uuid_2.t list }
+  type t = { operation_ids : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Operation_id_selector_include" (fun operation_ids ->
         { operation_ids })
     |> Jsont.Object.mem "operation_ids"
-         (Cloudflare_runtime.lenient [] (Jsont.list Uuid_2.jsont))
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operation_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -53,7 +47,7 @@ module Bulk_post_labels_on_operation_request_user = struct
       (fun labels -> { labels })
     |> Jsont.Object.mem "labels"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -70,14 +64,14 @@ module Bulk_post_labels_on_operation_request = struct
       (fun managed selector user -> { managed; selector; user })
     |> Jsont.Object.mem "managed"
          (Jsont.option Bulk_post_labels_on_operation_request_managed.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.managed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.managed)
     |> Jsont.Object.mem "selector" Operation_id_selector.jsont
          ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.mem "user"
          (Jsont.option Bulk_post_labels_on_operation_request_user.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -122,12 +116,6 @@ module Method = struct
     Jsont.map ~kind:"Method" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Label_source = struct
   type t = User | Managed | Other of string
 
@@ -147,9 +135,9 @@ end
 
 module Label = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
     name : string;
     source : Label_source.t;
@@ -159,13 +147,15 @@ module Label = struct
     Jsont.Object.map ~kind:"Label"
       (fun created_at description last_updated metadata name source ->
         { created_at; description; last_updated; metadata; name; source })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -179,8 +169,8 @@ module Operation_with_labels_only = struct
     endpoint : string;
     host : string;
     method_ : Method.t;
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     labels : Label.t list option;
   }
 
@@ -193,21 +183,17 @@ module Operation_with_labels_only = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
-    |> Jsont.Object.mem "operation_id" Uuid_2.jsont ~enc:(fun (r : t) ->
-        r.operation_id)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
+    |> Jsont.Object.mem "operation_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.mem "labels"
          (Jsont.option (Jsont.list Label.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Bulk_put_labels_on_operation_request_managed = struct
@@ -264,7 +250,7 @@ module Bulk_delete_labels_on_operation_request_managed = struct
       (fun labels -> { labels })
     |> Jsont.Object.mem "labels"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -277,7 +263,7 @@ module Bulk_delete_labels_on_operation_request_user = struct
       (fun labels -> { labels })
     |> Jsont.Object.mem "labels"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -294,14 +280,14 @@ module Bulk_delete_labels_on_operation_request = struct
       (fun managed selector user -> { managed; selector; user })
     |> Jsont.Object.mem "managed"
          (Jsont.option Bulk_delete_labels_on_operation_request_managed.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.managed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.managed)
     |> Jsont.Object.mem "selector" Operation_id_selector.jsont
          ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.mem "user"
          (Jsont.option Bulk_delete_labels_on_operation_request_user.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -313,11 +299,11 @@ module Post_labels_on_operation_request = struct
       (fun managed user -> { managed; user })
     |> Jsont.Object.mem "managed"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed)
     |> Jsont.Object.mem "user"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -330,11 +316,11 @@ module Put_labels_on_operation_request = struct
       (fun managed user -> { managed; user })
     |> Jsont.Object.mem "managed"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed)
     |> Jsont.Object.mem "user"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -347,11 +333,11 @@ module Delete_labels_on_operation_request = struct
       (fun managed user -> { managed; user })
     |> Jsont.Object.mem "managed"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed)
     |> Jsont.Object.mem "user"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -362,8 +348,7 @@ let bulk_create ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/labels";
          ])
     ~body:
@@ -381,8 +366,7 @@ let bulk_update ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/labels";
          ])
     ~body:
@@ -400,8 +384,7 @@ let bulk_delete ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/labels";
          ])
     ~body:
@@ -419,8 +402,7 @@ let create ~zone_id ~operation_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
            "/labels";
@@ -439,8 +421,7 @@ let update ~zone_id ~operation_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
            "/labels";
@@ -458,8 +439,7 @@ let delete ~zone_id ~operation_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
            "/labels";

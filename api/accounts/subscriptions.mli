@@ -220,7 +220,7 @@ end
 module Create_bulk_body : sig
   type t = {
     coupon_code : string option;
-    payment_hold_id : int option;
+    payment_hold_id : int64 option;
     subscriptions : Subscription_v2.t list option;
     user_is_on_session : bool option;
   }

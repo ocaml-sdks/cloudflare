@@ -14,6 +14,7 @@ depends: [
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
   "jsont" {>= "0.4.0"}
+  "bytesrw" {>= "0.1"}
   "odoc" {with-doc}
 ]
 build: [

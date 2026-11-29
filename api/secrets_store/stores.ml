@@ -16,8 +16,8 @@ module Store_object = struct
       (fun account_id created id modified name ->
         { account_id; created; id; modified; name })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -82,8 +82,8 @@ let list ~account_id ?direction ?page ?per_page ?order () =
          [
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
          ])
     ~response:
@@ -133,8 +133,9 @@ let delete ~account_id ~store_id ?force () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "force" string_of_bool force ])
+         [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()

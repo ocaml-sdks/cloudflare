@@ -103,8 +103,8 @@ module New_dns_protection_rule = struct
           scope;
         })
     |> Jsont.Object.mem "block_any_queries" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.block_any_queries)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.block_any_queries)
     |> Jsont.Object.mem "burst_sensitivity"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.burst_sensitivity)
@@ -149,20 +149,20 @@ module Dns_protection_rule_update = struct
           rate_sensitivity;
         })
     |> Jsont.Object.mem "block_any_queries" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.block_any_queries)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.block_any_queries)
     |> Jsont.Object.mem "burst_sensitivity" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.burst_sensitivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.burst_sensitivity)
     |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "profile_sensitivity" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_sensitivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_sensitivity)
     |> Jsont.Object.mem "rate_sensitivity" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rate_sensitivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rate_sensitivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -178,8 +178,9 @@ let list ~account_id ?page ?per_page ?order ?direction () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.Int64.to_string page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "order" Stdlib.Fun.id order;
            Cloudflare_runtime.Query.opt "direction" Stdlib.Fun.id direction;
          ])

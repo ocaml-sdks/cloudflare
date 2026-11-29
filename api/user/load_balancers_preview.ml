@@ -15,16 +15,17 @@ module Origin_health_data = struct
       (fun failure_reason healthy response_code rtt ->
         { failure_reason; healthy; response_code; rtt })
     |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.failure_reason)
-    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.healthy)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failure_reason)
+    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.healthy)
     |> Jsont.Object.mem "response_code" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.response_code)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.response_code)
     |> Jsont.Object.mem "rtt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rtt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rtt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -37,12 +38,13 @@ module Preview_result_value = struct
   let jsont =
     Jsont.Object.map ~kind:"Preview_result_value" (fun healthy origins ->
         { healthy; origins })
-    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.healthy)
+    |> Jsont.Object.mem "healthy" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.healthy)
     |> Jsont.Object.mem "origins"
          (Jsont.option
             (Jsont.list (Jsont.Object.as_string_map Origin_health_data.jsont)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

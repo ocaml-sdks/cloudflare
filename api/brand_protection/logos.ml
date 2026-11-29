@@ -8,14 +8,15 @@ module Logo = struct
   let jsont =
     Jsont.Object.map ~kind:"Logo" (fun id tag upload_path ->
         { id; tag; upload_path })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.mem "upload_path" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.upload_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.upload_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -51,13 +52,13 @@ module Get_response_item = struct
           uploaded_at;
         })
     |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.content_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image_data)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image_data)
     |> Jsont.Object.mem "r2_path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.r2_path)
     |> Jsont.Object.mem "similarity_threshold"
@@ -66,7 +67,7 @@ module Get_response_item = struct
     |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.mem "uploaded_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.uploaded_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploaded_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -86,8 +87,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.image_data)
     |> Jsont.Object.mem "search_lookback" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search_lookback)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_lookback)
     |> Jsont.Object.mem "similarity_threshold"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.similarity_threshold)

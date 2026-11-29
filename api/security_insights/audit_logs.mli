@@ -47,7 +47,7 @@ Example: [019b0000-0000-7000-8000-000000000001]. *)
         (** The value of the field before the change. Null if the field was not previously set. *)
     rationale : string option;
         (** Optional rationale provided for the change. *)
-    zone_id : int option;
+    zone_id : int64 option;
         (** The zone ID associated with the insight. Only present for zone-level insights. *)
   }
 

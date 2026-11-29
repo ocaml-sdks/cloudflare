@@ -44,8 +44,8 @@ let list ~account_id ?page_no ?per_page ?search ?sort_order () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page_no" string_of_int page_no;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page_no" Stdlib.string_of_int page_no;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "sort_order" List_sort_order.to_string
              sort_order;

@@ -52,8 +52,8 @@ module Certificate_pack_certificate_geo_restrictions = struct
       (fun label -> { label })
     |> Jsont.Object.mem "label"
          (Jsont.option Certificate_pack_certificate_geo_restrictions_label.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -104,15 +104,15 @@ module Certificate_pack_certificate = struct
           zone_id;
         })
     |> Jsont.Object.mem "bundle_method" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bundle_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bundle_method)
     |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expires_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "geo_restrictions"
          (Jsont.option Certificate_pack_certificate_geo_restrictions.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.geo_restrictions)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.geo_restrictions)
     |> Jsont.Object.mem "hosts"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -120,25 +120,25 @@ module Certificate_pack_certificate = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.issuer)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.issuer)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.priority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.signature)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.signature)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.uploaded_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zone_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -177,30 +177,30 @@ module Validation_record = struct
           txt_value;
         })
     |> Jsont.Object.mem "cname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cname)
     |> Jsont.Object.mem "cname_target" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cname_target)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cname_target)
     |> Jsont.Object.mem "emails"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.emails)
     |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_body)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_body)
     |> Jsont.Object.mem "http_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_url)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "txt_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.txt_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.txt_name)
     |> Jsont.Object.mem "txt_value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.txt_value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.txt_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -326,8 +326,8 @@ module Certificate_pack_validation_errors_item = struct
     Jsont.Object.map ~kind:"Certificate_pack_validation_errors_item"
       (fun message -> { message })
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -402,19 +402,19 @@ module Certificate_pack = struct
         })
     |> Jsont.Object.mem "certificate_authority"
          (Jsont.option Certificate_authority_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.certificate_authority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.certificate_authority)
     |> Jsont.Object.mem "certificates"
          (Cloudflare_runtime.lenient []
             (Jsont.list Certificate_pack_certificate.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.certificates)
     |> Jsont.Object.mem "cloudflare_branding" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cloudflare_branding)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cloudflare_branding)
     |> Jsont.Object.mem "dcv_delegation_records"
          (Jsont.option (Jsont.list Validation_record.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dcv_delegation_records)
     |> Jsont.Object.mem "hosts"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -423,26 +423,26 @@ module Certificate_pack = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "primary_certificate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.primary_certificate)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.primary_certificate)
     |> Jsont.Object.mem "status" Status_5.jsont ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "type" Type_2.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "validation_errors"
          (Jsont.option
             (Jsont.list Certificate_pack_validation_errors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_errors)
     |> Jsont.Object.mem "validation_method"
          (Jsont.option Validation_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.mem "validation_records"
          (Jsont.option (Jsont.list Validation_record.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_records)
     |> Jsont.Object.mem "validity_days" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validity_days)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -494,8 +494,8 @@ module Create_body = struct
     |> Jsont.Object.mem "certificate_authority" Certificate_authority_2.jsont
          ~enc:(fun (r : t) -> r.certificate_authority)
     |> Jsont.Object.mem "cloudflare_branding" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cloudflare_branding)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cloudflare_branding)
     |> Jsont.Object.mem "hosts"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -542,8 +542,8 @@ module Certificate_pack_order = struct
         })
     |> Jsont.Object.mem "certificate_authority"
          (Jsont.option Certificate_authority_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.certificate_authority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.certificate_authority)
     |> Jsont.Object.mem "hosts"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -554,11 +554,11 @@ module Certificate_pack_order = struct
     |> Jsont.Object.mem "type" Type_2.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "validation_method"
          (Jsont.option Validation_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.mem "validity_days" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validity_days)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -569,8 +569,8 @@ module Edit_body = struct
     Jsont.Object.map ~kind:"Edit_body" (fun cloudflare_branding ->
         { cloudflare_branding })
     |> Jsont.Object.mem "cloudflare_branding" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cloudflare_branding)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cloudflare_branding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -580,8 +580,8 @@ module Delete_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

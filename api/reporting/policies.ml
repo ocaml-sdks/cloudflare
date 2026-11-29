@@ -39,8 +39,8 @@ module List_result_item = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "policy_description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_description)
     |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.mem "policy_name"
@@ -50,10 +50,10 @@ module List_result_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.policy_schedule)
     |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.valid_from)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
     |> Jsont.Object.mem "valid_to" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.valid_to)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -96,8 +96,8 @@ module Get_result = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "policy_description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_description)
     |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.mem "policy_name"
@@ -107,10 +107,10 @@ module Get_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.policy_schedule)
     |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.valid_from)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
     |> Jsont.Object.mem "valid_to" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.valid_to)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -127,7 +127,7 @@ let list ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option (Jsont.list List_result_item.jsont))))
     ()
 
@@ -143,6 +143,6 @@ let get ~policy_id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Get_result.jsont)))
     ()

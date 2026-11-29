@@ -87,8 +87,8 @@ let get ~account_id ~app_id ~session_id ?include_breakout_rooms () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_breakout_rooms" string_of_bool
-             include_breakout_rooms;
+           Cloudflare_runtime.Query.opt "include_breakout_rooms"
+             Stdlib.string_of_bool include_breakout_rooms;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 

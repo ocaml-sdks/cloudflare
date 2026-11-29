@@ -65,8 +65,8 @@ end
 val list :
   account_id:string ->
   ?mode:string ->
-  ?page:int ->
-  ?per_page:int ->
+  ?page:int64 ->
+  ?per_page:int64 ->
   ?order:string ->
   ?direction:string ->
   unit ->

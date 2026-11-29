@@ -40,31 +40,32 @@ module Access_requests = struct
           user_email;
         })
     |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.action)
-    |> Jsont.Object.mem "allowed" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.allowed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.action)
+    |> Jsont.Object.mem "allowed" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allowed)
     |> Jsont.Object.mem "app_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_domain)
     |> Jsont.Object.mem "app_uid" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_uid)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_uid)
     |> Jsont.Object.mem "connection" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connection)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connection)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip_address)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip_address)
     |> Jsont.Object.mem "ray_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ray_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ray_id)
     |> Jsont.Object.mem "user_email" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_email)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -121,15 +122,16 @@ let list ~account_id ?limit ?direction ?since ?until ?page ?per_page ?email
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "email" Stdlib.Fun.id email;
-           Cloudflare_runtime.Query.opt "email_exact" string_of_bool email_exact;
+           Cloudflare_runtime.Query.opt "email_exact" Stdlib.string_of_bool
+             email_exact;
            Cloudflare_runtime.Query.opt "user_id" Stdlib.Fun.id user_id;
            Cloudflare_runtime.Query.opt "allowedOp" List_allowed_op.to_string
              allowed_op;

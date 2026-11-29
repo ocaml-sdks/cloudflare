@@ -13,13 +13,15 @@ module Legacy_create_body_destination_batch = struct
     Jsont.Object.map ~kind:"Legacy_create_body_destination_batch"
       (fun max_bytes max_duration_s max_rows ->
         { max_bytes; max_duration_s; max_rows })
-    |> Jsont.Object.mem "max_bytes" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_bytes)
+    |> Jsont.Object.mem "max_bytes" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_bytes)
     |> Jsont.Object.mem "max_duration_s" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_duration_s)
-    |> Jsont.Object.mem "max_rows" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_rows)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_duration_s)
+    |> Jsont.Object.mem "max_rows" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -51,8 +53,8 @@ module Legacy_create_body_destination_compression = struct
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type"
          (Jsont.option Legacy_create_body_destination_compression_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -78,16 +80,10 @@ module Legacy_create_body_destination_credentials = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Legacy_create_body_destination_path_filename = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Legacy_create_body_destination_path = struct
   type t = {
     bucket : string;
-    filename : Legacy_create_body_destination_path_filename.t option;
+    filename : string option;
     filepath : string option;
     prefix : string option;
   }
@@ -98,16 +94,15 @@ module Legacy_create_body_destination_path = struct
         { bucket; filename; filepath; prefix })
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "filename"
-         (Jsont.option Legacy_create_body_destination_path_filename.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filename)
+    |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.mem "filepath" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filepath)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filepath)
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -150,7 +145,7 @@ module Workers_pipelines_http_source_cors = struct
         { origins })
     |> Jsont.Object.mem "origins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -168,12 +163,12 @@ module Workers_pipelines_http_source = struct
       (fun authentication cors format type_ ->
         { authentication; cors; format; type_ })
     |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.authentication)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.authentication)
     |> Jsont.Object.mem "cors"
          (Jsont.option Workers_pipelines_http_source_cors.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors)
     |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -493,8 +488,8 @@ module Pipeline_extended = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "failure_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.failure_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failure_reason)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_at"
@@ -621,8 +616,8 @@ module Validate_sql_result = struct
     Jsont.Object.map ~kind:"Validate_sql_result" (fun graph tables ->
         { graph; tables })
     |> Jsont.Object.mem "graph" (Jsont.option Pipeline_graph.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.graph)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.graph)
     |> Jsont.Object.mem "tables"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Validate_sql_result_tables_value.jsont))
@@ -652,8 +647,8 @@ module Legacy_update_body_destination = struct
            r.compression)
     |> Jsont.Object.mem "credentials"
          (Jsont.option Legacy_create_body_destination_credentials.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.credentials)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.credentials)
     |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.mem "path" Legacy_create_body_destination_path.jsont

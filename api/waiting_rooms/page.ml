@@ -19,8 +19,8 @@ module Preview_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Preview_result" (fun preview_url -> { preview_url })
     |> Jsont.Object.mem "preview_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.preview_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.preview_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -141,11 +141,11 @@ module Create_response_2_result = struct
       (fun errors failed inserted -> { errors; failed; inserted })
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Create_response_2_result_errors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "failed" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.failed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failed)
     |> Jsont.Object.mem "inserted" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.inserted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -312,8 +312,8 @@ module Search_body_filter_1 = struct
     |> Jsont.Object.mem "op" Search_body_filter_1_op.jsont ~enc:(fun (r : t) ->
         r.op)
     |> Jsont.Object.mem "value" (Jsont.option Search_body_filter_1_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -400,8 +400,8 @@ module Search_body_sort = struct
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
     |> Jsont.Object.mem "order" (Jsont.option Search_body_sort_order.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.order)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.order)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -418,19 +418,20 @@ module Search_body = struct
     Jsont.Object.map ~kind:"Search_body" (fun cursor filter limit q sort ->
         { cursor; filter; limit; q; sort })
     |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cursor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.mem "filter" (Jsont.option Search_body_filter.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
+    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "q" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.q)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.q)
     |> Jsont.Object.mem "sort" (Jsont.option Search_body_sort.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sort)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sort)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

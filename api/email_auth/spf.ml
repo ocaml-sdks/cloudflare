@@ -94,8 +94,9 @@ module Spf_component = struct
         { lookup_count; nested; result; type_; value })
     |> Jsont.Object.mem "lookup_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.lookup_count)
-    |> Jsont.Object.mem "nested" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.nested)
+    |> Jsont.Object.mem "nested" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.nested)
     |> Jsont.Object.mem "result" Spf_result.jsont ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.mem "type" Spf_component_type.jsont ~enc:(fun (r : t) ->
         r.type_)
@@ -118,8 +119,8 @@ module Inspect_error = struct
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "details" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.details)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.details)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -148,7 +149,7 @@ module Spf_tree = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Inspect_error.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "record" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.record)

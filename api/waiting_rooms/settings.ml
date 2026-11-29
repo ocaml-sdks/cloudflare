@@ -21,8 +21,8 @@ module Zone_settings = struct
     Jsont.Object.map ~kind:"Zone_settings" (fun search_engine_crawler_bypass ->
         { search_engine_crawler_bypass })
     |> Jsont.Object.mem "search_engine_crawler_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search_engine_crawler_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

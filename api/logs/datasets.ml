@@ -123,14 +123,14 @@ module Create_dataset_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
     |> Jsont.Object.mem "fields"
          (Jsont.option (Jsont.list Log_field.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter_attack_traffic)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -202,11 +202,11 @@ module Dataset_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter_attack_traffic)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -238,15 +238,16 @@ module Available_destination_schema = struct
   let jsont =
     Jsont.Object.map ~kind:"Available_destination_schema"
       (fun properties required type_ -> { properties; required; type_ })
-    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.properties)
+    |> Jsont.Object.mem "properties" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.properties)
     |> Jsont.Object.mem "required"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -288,20 +289,20 @@ module Update_dataset_request = struct
       (fun deletion_protection enabled fields filter filter_attack_traffic ->
         { deletion_protection; enabled; fields; filter; filter_attack_traffic })
     |> Jsont.Object.mem "deletion_protection" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deletion_protection)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deletion_protection)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "fields"
          (Jsont.option (Jsont.list Log_field.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter_attack_traffic)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -320,12 +321,12 @@ let list ~account_or_zone ~account_or_zone_id ?include_zones () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_zones" string_of_bool
+           Cloudflare_runtime.Query.opt "include_zones" Stdlib.string_of_bool
              include_zones;
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option (Jsont.list Dataset_summary.jsont))))
     ()
 
@@ -361,7 +362,7 @@ let available ~account_or_zone ~account_or_zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option (Jsont.list Available_destination.jsont))))
     ()
 

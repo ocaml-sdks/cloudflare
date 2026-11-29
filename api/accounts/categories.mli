@@ -19,7 +19,7 @@ Example: [2025-01-01T00:00:00Z]. *)
         (** Returns the category description.
 
 Example: [Category description]. *)
-    id : int;
+    id : int64;
         (** Numeric identifier for an application category.
 
 Example: [12]. *)
@@ -60,7 +60,7 @@ List the categories available for classifying applications, ordered by name, ign
 @param cursor Opaque value from [result_info.cursor] of the previous response. Returns the categories that follow it. [limit] may change between requests. An empty value is the same as no cursor. A modified cursor, or one returned by a different list, returns [400]. *)
 
 val get :
-  account_id:string -> id:int -> unit -> Category.t Cloudflare_runtime.op
+  account_id:string -> id:int64 -> unit -> Category.t Cloudflare_runtime.op
 (** Get application category.
 
 Retrieve an application category by its numeric ID.

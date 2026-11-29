@@ -103,8 +103,8 @@ module Mitigation_list_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "scheduled_removal_date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scheduled_removal_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_removal_date)
     |> Jsont.Object.mem "status" Mitigation_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -200,8 +200,8 @@ let list ~account_id ~report_id ?page ?per_page ?sort ?type_ ?effective_before
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "sort" List_sort.to_string sort;
            Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
            Cloudflare_runtime.Query.opt "effective_before" Stdlib.Fun.id

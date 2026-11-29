@@ -65,7 +65,7 @@ Example: [Example Hosting]. *)
         (** The IP address observed for the host.
 
 Example: [203.0.113.5]. *)
-    issue_count : int option;
+    issue_count : int64 option;
         (** Number of active Security Center insights associated with the host. Present only in zone-level shadow-host responses.
 
 Example: [4]. *)
@@ -92,7 +92,7 @@ Example: [example.com]. *)
 Example: [premium]. *)
     items : Shadow_host.t list;
         (** Paginated shadow hosts. Empty for baseline accounts. *)
-    total_count : int;
+    total_count : int64;
         (** Total number of shadow hosts discovered beneath the domain.
 
 Example: [30]. *)

@@ -7,8 +7,9 @@ module Retention_flag = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Retention_flag" (fun flag -> { flag })
-    |> Jsont.Object.mem "flag" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.flag)
+    |> Jsont.Object.mem "flag" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.flag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -23,7 +24,7 @@ let get ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Retention_flag.jsont)))
     ()
 
@@ -39,6 +40,6 @@ let create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Retention_flag.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Retention_flag.jsont)))
     ()

@@ -95,7 +95,7 @@ let prefixes ?limit ?name ?date_range ?date_start ?date_end ?asn ?update_type
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;

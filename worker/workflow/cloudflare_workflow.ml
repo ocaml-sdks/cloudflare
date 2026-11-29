@@ -9,16 +9,14 @@ exception Non_retryable of string
 
 let time_of_date d = if J.absent d then 0. else J.float (J.meth_call d "getTime" [||])
 
-(* Lwt to JS promise; Non_retryable becomes a NonRetryableError. *)
-let promise non_retryable t =
+(* Lwt to JS promise; synchronous and async Non_retryable become a NonRetryableError. *)
+let promise non_retryable f =
   Cloudflare_stream.promise_of_lwt
-    (Lwt.catch
-       (fun () -> t)
-       (function
-         | Non_retryable msg ->
-             let err = Js.Unsafe.new_obj non_retryable [| J.js_str msg |] in
-             Js.Js_error.raise_ (Js.Js_error.of_error (Js.Unsafe.coerce err))
-         | e -> Lwt.fail e))
+    (Lwt.catch f (function
+      | Non_retryable msg ->
+          let err = Js.Unsafe.new_obj non_retryable [| J.js_str msg |] in
+          Lwt.fail (Js.Js_error.Exn (Js.Js_error.of_error (Js.Unsafe.coerce err)))
+      | e -> Lwt.fail e))
 
 module Step = struct
   type t = { step : any; non_retryable : any }
@@ -57,7 +55,8 @@ module Step = struct
   let do_ ?retries ?timeout s name codec f =
     let callback =
       Js.Unsafe.callback_with_arity 1 (fun (ctx : any) ->
-          promise s.non_retryable (Lwt.bind (Lwt.apply f (context ctx)) (fun v -> Lwt.return (J.encode codec v))))
+          promise s.non_retryable (fun () ->
+              Lwt.bind (f (context ctx)) (fun v -> Lwt.wrap (fun () -> J.encode codec v))))
     in
     let args =
       match config retries timeout with
@@ -70,14 +69,16 @@ module Step = struct
         Lwt.map (J.decode ~what:("result of step " ^ name) codec)
           (Promise.to_lwt (Promise.of_any (J.meth_call s.step "do" args))))
       (function
+        | Js.Js_error.Exn e ->
+            Lwt.fail (J.error (J.message ~what:("step " ^ name) (Js.Unsafe.inject (Js.Js_error.to_error e))))
         | Promise.Rejected e ->
             let e = Promise.error_to_any e in
             let msg = J.message ~what:("step " ^ name) e in
-            let name = if J.absent e then "" else J.opt J.str (Js.Unsafe.get e "name") |> Option.value ~default:"" in
+            let ename = if J.absent e then "" else J.opt J.str (Js.Unsafe.get e "name") |> Option.value ~default:"" in
             (* The runtime serialises the step's error: its class becomes a
                "NonRetryableError: " prefix of the message. *)
             let prefix = "NonRetryableError: " in
-            if name = "NonRetryableError" then Lwt.fail (Non_retryable msg)
+            if ename = "NonRetryableError" then Lwt.fail (Non_retryable msg)
             else if String.starts_with ~prefix msg then
               Lwt.fail (Non_retryable (String.sub msg (String.length prefix) (String.length msg - String.length prefix)))
             else Lwt.fail (J.error msg)
@@ -108,14 +109,13 @@ let define name ~params ~output run =
   Cloudflare_worker.Exports.add "workflows" name
     (Js.Unsafe.inject
        (Js.Unsafe.callback_with_arity 4 (fun (event : any) (step : any) (env : any) (non_retryable : any) ->
-            promise non_retryable
-              (Lwt.bind
-                 (Lwt.wrap (fun () ->
-                      {
-                        payload = J.decode ~what:("params of workflow " ^ name) params (Js.Unsafe.get event "payload");
-                        timestamp = time_of_date (Js.Unsafe.get event "timestamp");
-                        instance_id = J.str (Js.Unsafe.get event "instanceId");
-                        workflow_name = (let n = Js.Unsafe.get event "workflowName" in if J.absent n then name else J.str n);
-                      }))
-                 (fun ev ->
-                   Lwt.map (J.encode output) (run env ev { Step.step; non_retryable }))))))
+            promise non_retryable (fun () ->
+                let ev =
+                  {
+                    payload = J.decode ~what:("params of workflow " ^ name) params (Js.Unsafe.get event "payload");
+                    timestamp = time_of_date (Js.Unsafe.get event "timestamp");
+                    instance_id = J.str (Js.Unsafe.get event "instanceId");
+                    workflow_name = (let n = Js.Unsafe.get event "workflowName" in if J.absent n then name else J.str n);
+                  }
+                in
+                Lwt.bind (run env ev { Step.step; non_retryable }) (fun v -> Lwt.wrap (fun () -> J.encode output v))))))

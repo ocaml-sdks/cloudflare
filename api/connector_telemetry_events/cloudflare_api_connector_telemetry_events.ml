@@ -31,8 +31,8 @@ module Customer_events_list_result = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cursor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.mem "items"
          (Cloudflare_runtime.lenient [] (Jsont.list Event_metadata.jsont))
          ~dec_absent:[]
@@ -161,8 +161,8 @@ module Recorded_event = struct
     |> Jsont.Object.mem "t" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.t)
     |> Jsont.Object.mem "v" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.v)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.v)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

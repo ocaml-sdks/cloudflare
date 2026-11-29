@@ -35,8 +35,8 @@ module Device_dex_test_schemas_data = struct
     |> Jsont.Object.mem "kind" Device_dex_test_schemas_data_kind.jsont
          ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "method" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.method_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -46,13 +46,14 @@ module Dex_target_policy = struct
   let jsont =
     Jsont.Object.map ~kind:"Dex_target_policy" (fun default id name ->
         { default; id; name })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.default)
+    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -97,13 +98,13 @@ module Device_dex_test_schemas_http = struct
           updated;
         })
     |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "data" Device_dex_test_schemas_data.jsont
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -112,16 +113,17 @@ module Device_dex_test_schemas_http = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "target_policies"
          (Jsont.option (Jsont.list Dex_target_policy.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_policies)
-    |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.targeted)
+    |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.targeted)
     |> Jsont.Object.mem "test_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.test_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.test_id)
     |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -149,7 +151,7 @@ module Delete_result = struct
     Jsont.Object.map ~kind:"Delete_result" (fun dex_tests -> { dex_tests })
     |> Jsont.Object.mem "dex_tests"
          (Jsont.option (Jsont.list Device_dex_test_schemas_http.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dex_tests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

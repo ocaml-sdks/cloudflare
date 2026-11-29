@@ -3,16 +3,17 @@
 [@@@warning "-30"]
 
 module Stream_usage_data_point = struct
-  type t = { stream_minutes_viewed : int option; ts : int option }
+  type t = { stream_minutes_viewed : int64 option; ts : int64 option }
 
   let jsont =
     Jsont.Object.map ~kind:"Stream_usage_data_point"
       (fun stream_minutes_viewed ts -> { stream_minutes_viewed; ts })
-    |> Jsont.Object.mem "streamMinutesViewed" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.stream_minutes_viewed)
-    |> Jsont.Object.mem "ts" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ts)
+    |> Jsont.Object.mem "streamMinutesViewed" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stream_minutes_viewed)
+    |> Jsont.Object.mem "ts" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -80,7 +81,7 @@ let get ~account_or_zone ~account_or_zone_id ?metrics ?since ?until ?time_delta
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
            Cloudflare_runtime.Query.opt "time_delta" Get_time_delta.to_string
              time_delta;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;
          ])
     ~response:

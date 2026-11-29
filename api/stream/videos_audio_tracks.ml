@@ -32,17 +32,18 @@ module Additional_audio = struct
   let jsont =
     Jsont.Object.map ~kind:"Additional_audio" (fun default label status uid ->
         { default; label; status; uid })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.default)
+    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "status" (Jsont.option Audio_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.uid)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -53,7 +54,7 @@ module List_result = struct
     Jsont.Object.map ~kind:"List_result" (fun audio -> { audio })
     |> Jsont.Object.mem "audio"
          (Jsont.option (Jsont.list Additional_audio.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -66,8 +67,8 @@ module Copy_audio_track = struct
     |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -77,11 +78,12 @@ module Edit_audio_track = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_audio_track" (fun default label ->
         { default; label })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.default)
+    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

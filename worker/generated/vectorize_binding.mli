@@ -13,9 +13,12 @@ module Index_info : sig
     dimensions : float;
         (** Number of dimensions the index has been configured for. *)
     processed_up_to_datetime : string;
-        (** ISO 8601 datetime of the last processed mutation on in the index. All changes before this mutation will be reflected in the index state. *)
+        (** ISO 8601 datetime of the last processed mutation on in the index.
+            All changes before this mutation will be reflected in the index
+            state. *)
     processed_up_to_mutation : string;
-        (** UUIDv4 of the last mutation processed by the index. All changes before this mutation will be reflected in the index state. *)
+        (** UUIDv4 of the last mutation processed by the index. All changes
+            before this mutation will be reflected in the index state. *)
   }
 
   val jsont : t Jsont.t
@@ -110,15 +113,19 @@ module Vector_metadata : sig
   (** JSON codec. *)
 end
 
-(** Represents a matched vector for a query along with its score and (if specified) the matching vector information. *)
+(** Represents a matched vector for a query along with its score and (if
+    specified) the matching vector information. *)
 module Match : sig
   type t = {
     values : float list option;  (** The vector values *)
     id : string;
-        (** The ID for the vector. This can be user-defined, and must be unique. It should uniquely identify the object, and is best set based on the ID of what the vector represents. *)
+        (** The ID for the vector. This can be user-defined, and must be unique.
+            It should uniquely identify the object, and is best set based on the
+            ID of what the vector represents. *)
     namespace : string option;  (** The namespace this vector belongs to. *)
     metadata : Vector_metadata.t Cloudflare_runtime.String_map.t option;
-        (** Metadata associated with the vector. Includes the values of other fields and potentially additional details. *)
+        (** Metadata associated with the vector. Includes the values of other
+            fields and potentially additional details. *)
     score : float;
         (** The score or rank for similarity, when returned as a result *)
   }
@@ -139,22 +146,28 @@ end
 module Vector : sig
   type t = {
     id : string;
-        (** The ID for the vector. This can be user-defined, and must be unique. It should uniquely identify the object, and is best set based on the ID of what the vector represents. *)
+        (** The ID for the vector. This can be user-defined, and must be unique.
+            It should uniquely identify the object, and is best set based on the
+            ID of what the vector represents. *)
     values : float list;  (** The vector values *)
     namespace : string option;  (** The namespace this vector belongs to. *)
     metadata : Vector_metadata.t Cloudflare_runtime.String_map.t option;
-        (** Metadata associated with the vector. Includes the values of other fields and potentially additional details. *)
+        (** Metadata associated with the vector. Includes the values of other
+            fields and potentially additional details. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Result type indicating a mutation on the Vectorize Index. Actual mutations are processed async where the [mutationId] is the unique identifier for the operation. *)
+(** Result type indicating a mutation on the Vectorize Index. Actual mutations
+    are processed async where the [mutationId] is the unique identifier for the
+    operation. *)
 module Async_mutation : sig
   type t = {
     mutation_id : string;
-        (** The unique identifier for the async mutation operation containing the changeset. *)
+        (** The unique identifier for the async mutation operation containing
+            the changeset. *)
   }
 
   val jsont : t Jsont.t
@@ -170,46 +183,57 @@ val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
 val describe : t -> Index_info.t Lwt.t
 (** Get information about the currently bound index.
-    
+
     @return A promise that resolves with information about the current index. *)
 
 val query : ?options:Query_options.t -> t -> float list -> Matches.t Lwt.t
 (** Use the provided vector to perform a similarity search across the index.
-    
+
     @param vector Input vector that will be used to drive the similarity search.
     @param options Configuration options to massage the returned data.
     @return A promise that resolves with matched and scored vectors. *)
 
 val query_by_id : ?options:Query_options.t -> t -> string -> Matches.t Lwt.t
 (** Use the provided vector-id to perform a similarity search across the index.
-    
-    @param vector_id Id for a vector in the index against which the index should be queried.
+
+    @param vector_id
+      Id for a vector in the index against which the index should be queried.
     @param options Configuration options to massage the returned data.
     @return A promise that resolves with matched and scored vectors. *)
 
 val insert : t -> Vector.t list -> Async_mutation.t Lwt.t
-(** Insert a list of vectors into the index dataset. If a provided id exists, an error will be thrown.
-    
+(** Insert a list of vectors into the index dataset. If a provided id exists, an
+    error will be thrown.
+
     @param vectors List of vectors that will be inserted.
-    @return A promise that resolves with a unique identifier of a mutation containing the insert changeset. *)
+    @return
+      A promise that resolves with a unique identifier of a mutation containing
+      the insert changeset. *)
 
 val upsert : t -> Vector.t list -> Async_mutation.t Lwt.t
-(** Upsert a list of vectors into the index dataset. If a provided id exists, it will be replaced with the new values.
-    
+(** Upsert a list of vectors into the index dataset. If a provided id exists, it
+    will be replaced with the new values.
+
     @param vectors List of vectors that will be upserted.
-    @return A promise that resolves with a unique identifier of a mutation containing the upsert changeset. *)
+    @return
+      A promise that resolves with a unique identifier of a mutation containing
+      the upsert changeset. *)
 
 val delete_by_ids : t -> string list -> Async_mutation.t Lwt.t
 (** Delete a list of vectors with a matching id.
-    
+
     @param ids List of vector ids that should be deleted.
-    @return A promise that resolves with a unique identifier of a mutation containing the delete changeset. *)
+    @return
+      A promise that resolves with a unique identifier of a mutation containing
+      the delete changeset. *)
 
 val get_by_ids : t -> string list -> Vector.t list Lwt.t
 (** Get a list of vectors with a matching id.
-    
+
     @param ids List of vector ids that should be returned.
-    @return A promise that resolves with the raw unscored vectors matching the id set. *)
+    @return
+      A promise that resolves with the raw unscored vectors matching the id set.
+*)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 (** [of_env env name]: the binding [name] of the Worker's environment. *)

@@ -414,7 +414,7 @@ Example: [shop.example.com]. *)
         (** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed.
 
 Example: [production_webinar]. *)
-    new_users_per_minute : int option;
+    new_users_per_minute : int64 option;
         (** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. *)
     next_event_prequeue_start_time : string option;
         (** An ISO 8601 timestamp that marks when the next event will begin queueing.
@@ -450,7 +450,7 @@ Example: [202]. *)
         (** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. *)
     suspended : bool option;
         (** Suspends or allows traffic going to the waiting room. If set to [true], the traffic will not go to the waiting room. *)
-    total_active_users : int option;
+    total_active_users : int64 option;
         (** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. *)
     turnstile_action : Turnstile_action.t option;
         (** Which action to take when a bot is detected using Turnstile. [log] will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. [infinite_queue] will send bots to a false queueing state, where they will never reach your origin. [infinite_queue] requires Advanced Waiting Room. *)

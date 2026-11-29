@@ -140,9 +140,9 @@ let list ~account_id ?zone_id ?zone_name ?service ?hostname ?environment
            Cloudflare_runtime.Query.opt "service" Stdlib.Fun.id service;
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
            Cloudflare_runtime.Query.opt "environment" Stdlib.Fun.id environment;
-           Cloudflare_runtime.Query.opt "previews_enabled" string_of_bool
+           Cloudflare_runtime.Query.opt "previews_enabled" Stdlib.string_of_bool
              previews_enabled;
-           Cloudflare_runtime.Query.opt "enabled" string_of_bool enabled;
+           Cloudflare_runtime.Query.opt "enabled" Stdlib.string_of_bool enabled;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Domain.jsont))

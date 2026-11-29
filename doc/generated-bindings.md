@@ -61,11 +61,13 @@ the modules; they are committed in `worker/generated/`
   `quickAction(action: "pdf", …)` becomes `pdf`, `screenshot`, ….
   - A parameter whose type is a single string literal is passed as a
     constant, not exposed.
-  - `SendEmail.send` exposes only the builder form: the other takes an
-    `EmailMessage` instance, a JS class that OCaml can't construct.
+  - `SendEmail.send` exposes both the builder form (`send`) and the raw
+    `Email_message.t` form (`send_message`, constructed with
+    `Email_message.make`).
 - **Bytes:** `ArrayBuffer`, `ArrayBufferView` and `Uint8Array` values are
-  OCaml strings (`Cloudflare_js.bytes_jsont`), right in results. In
-  arguments, the JS side receives an array of numbers.
+  OCaml strings (`Cloudflare_js.bytes_jsont`): `decode` accepts
+  `ArrayBuffer`s, typed arrays and `DataView`s, and `encode` produces a JS
+  `Uint8Array`.
 - **Promise-typed properties** (e.g. `ExecProcess.exitCode`) are Lwt
   getters.
 - **Getters:** objects of runtime classes often keep their properties as

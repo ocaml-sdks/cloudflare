@@ -10,11 +10,11 @@ module App_settings_request = struct
       (fun allow_iframe skip_interstitial ->
         { allow_iframe; skip_interstitial })
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -26,11 +26,11 @@ module App_settings_response = struct
       (fun allow_iframe skip_interstitial ->
         { allow_iframe; skip_interstitial })
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

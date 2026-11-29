@@ -20,8 +20,8 @@ module Bgp_control = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.extra_prefixes)
     |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.md5_key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -78,11 +78,11 @@ module Cni = struct
     |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
     |> Jsont.Object.mem "bgp" (Jsont.option Bgp_control.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp)
     |> Jsont.Object.mem "bgp_mode" (Jsont.option Bgp_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp_mode)
     |> Jsont.Object.mem "cust_ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cust_ip)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -106,8 +106,9 @@ module Cni_list = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Cni.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "next" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.next)
+    |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -125,8 +126,8 @@ module Cni_create = struct
     |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
     |> Jsont.Object.mem "bgp" (Jsont.option Bgp_control.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bgp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bgp)
     |> Jsont.Object.mem "interconnect"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.interconnect)
@@ -149,8 +150,8 @@ let list ~account_id ?slot ?tunnel_id ?cursor ?limit () =
          [
            Cloudflare_runtime.Query.opt "slot" Stdlib.Fun.id slot;
            Cloudflare_runtime.Query.opt "tunnel_id" Stdlib.Fun.id tunnel_id;
-           Cloudflare_runtime.Query.opt "cursor" string_of_int cursor;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "cursor" Stdlib.string_of_int cursor;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:(Cloudflare_runtime.Json Cni_list.jsont) ()
 

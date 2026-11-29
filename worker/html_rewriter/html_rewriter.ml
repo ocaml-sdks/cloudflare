@@ -4,7 +4,8 @@ module J = Cloudflare_js
 type any = Js.Unsafe.any
 type t = any
 
-let create () = Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "HTMLRewriter") [||]
+let create () =
+  J.sync ~what:"HTMLRewriter" (fun () -> Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "HTMLRewriter") [||])
 
 type content = Text of string | Html of string | Stream of { stream : Cloudflare_stream.t; html : bool }
 
@@ -36,7 +37,7 @@ module End_tag = struct
   type t = any
 
   let name e = J.str (Js.Unsafe.get e "name")
-  let set_name e n = Js.Unsafe.set e "name" (Js.string n)
+  let set_name e n = J.sync ~what:"HTMLRewriter EndTag.name" (fun () -> Js.Unsafe.set e "name" (Js.string n))
   let before e c = insert e "before" c
   let after e c = insert e "after" c
   let remove e = call e "remove" [||]
@@ -46,17 +47,21 @@ module Element = struct
   type t = any
 
   let tag_name e = J.str (Js.Unsafe.get e "tagName")
-  let set_tag_name e n = Js.Unsafe.set e "tagName" (Js.string n)
+  let set_tag_name e n = J.sync ~what:"HTMLRewriter Element.tagName" (fun () -> Js.Unsafe.set e "tagName" (Js.string n))
   let namespace_uri e = J.str (Js.Unsafe.get e "namespaceURI")
   let array_from = Js.Unsafe.get (Js.Unsafe.get Js.Unsafe.global "Array") "from"
 
   let attributes e =
-    List.map
-      (fun pair -> match J.list pair with [ k; v ] -> (J.str k, J.str v) | _ -> assert false)
-      (J.list (Js.Unsafe.fun_call array_from [| Js.Unsafe.get e "attributes" |]))
+    J.sync ~what:"HTMLRewriter Element.attributes" (fun () ->
+        List.map
+          (fun pair -> match J.list pair with [ k; v ] -> (J.str k, J.str v) | _ -> assert false)
+          (J.list (Js.Unsafe.fun_call array_from [| Js.Unsafe.get e "attributes" |])))
 
-  let attribute e k = opt_str (J.meth_call e "getAttribute" [| J.js_str k |])
-  let has_attribute e k = J.bool (J.meth_call e "hasAttribute" [| J.js_str k |])
+  let attribute e k =
+    J.sync ~what:"HTMLRewriter Element.getAttribute" (fun () -> opt_str (J.meth_call e "getAttribute" [| J.js_str k |]))
+
+  let has_attribute e k =
+    J.sync ~what:"HTMLRewriter Element.hasAttribute" (fun () -> J.bool (J.meth_call e "hasAttribute" [| J.js_str k |]))
   let set_attribute e k v = call e "setAttribute" [| J.js_str k; J.js_str v |]
   let remove_attribute e k = call e "removeAttribute" [| J.js_str k |]
   let before e c = insert e "before" c
@@ -87,7 +92,7 @@ module Comment = struct
   type t = any
 
   let text c = J.str (Js.Unsafe.get c "text")
-  let set_text c s = Js.Unsafe.set c "text" (Js.string s)
+  let set_text c s = J.sync ~what:"HTMLRewriter Comment.text" (fun () -> Js.Unsafe.set c "text" (Js.string s))
   let before c x = insert ~strings_only:true c "before" x
   let after c x = insert ~strings_only:true c "after" x
   let replace c x = insert ~strings_only:true c "replace" x

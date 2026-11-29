@@ -24,11 +24,11 @@ module Custom_ns_dns_records_item = struct
         { type_; value })
     |> Jsont.Object.mem "type"
          (Jsont.option Custom_ns_dns_records_item_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -73,8 +73,8 @@ module Custom_ns = struct
     |> Jsont.Object.mem "ns_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ns_name)
     |> Jsont.Object.mem "ns_set" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ns_set)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ns_set)
     |> Jsont.Object.mem "status" Custom_ns_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "zone_tag" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -109,8 +109,8 @@ module Custom_ns_input = struct
     |> Jsont.Object.mem "ns_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ns_name)
     |> Jsont.Object.mem "ns_set" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ns_set)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ns_set)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

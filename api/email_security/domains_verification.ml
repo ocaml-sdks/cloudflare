@@ -36,16 +36,16 @@ module Domain_verification_info = struct
       (fun last_checked_at status txt_record_name txt_record_value ->
         { last_checked_at; status; txt_record_name; txt_record_value })
     |> Jsont.Object.mem "last_checked_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_checked_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_checked_at)
     |> Jsont.Object.mem "status" (Jsont.option Domain_status.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.status)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "txt_record_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.txt_record_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.txt_record_name)
     |> Jsont.Object.mem "txt_record_value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.txt_record_value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.txt_record_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

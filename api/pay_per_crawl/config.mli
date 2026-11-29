@@ -30,7 +30,7 @@ module Daric_config : sig
   type t = {
     bot_overrides : Bot_access_mode.t Cloudflare_runtime.String_map.t option;
     enabled : bool option;
-    price_usd_microcents : int option;
+    price_usd_microcents : int64 option;
         (** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 [0.001. Range: $0.001–]9,999.999. *)
   }
 
@@ -43,7 +43,7 @@ module Daric_config_create : sig
   type t = {
     bot_overrides : Bot_access_mode.t Cloudflare_runtime.String_map.t;
     enabled : bool;
-    price_usd_microcents : int;
+    price_usd_microcents : int64;
         (** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 [0.001. Range: $0.001–]9,999.999. *)
   }
 

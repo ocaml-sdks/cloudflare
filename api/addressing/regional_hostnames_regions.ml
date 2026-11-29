@@ -8,11 +8,11 @@ module List_item = struct
   let jsont =
     Jsont.Object.map ~kind:"List_item" (fun key label -> { key; label })
     |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

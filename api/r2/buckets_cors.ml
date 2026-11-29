@@ -38,7 +38,7 @@ module Cors_rule_allowed = struct
         { headers; methods; origins })
     |> Jsont.Object.mem "headers"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "methods"
          (Cloudflare_runtime.lenient []
@@ -68,14 +68,14 @@ module Cors_rule = struct
         r.allowed)
     |> Jsont.Object.mem "exposeHeaders"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expose_headers)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "maxAgeSeconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_age_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_age_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -86,7 +86,7 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun rules -> { rules })
     |> Jsont.Object.mem "rules"
          (Jsont.option (Jsont.list Cors_rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

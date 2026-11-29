@@ -11,8 +11,8 @@ module Include_split_tunnel_with_address = struct
     |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -23,8 +23,8 @@ module Include_split_tunnel_with_host = struct
     Jsont.Object.map ~kind:"Include_split_tunnel_with_host"
       (fun description host -> { description; host })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -74,8 +74,8 @@ module Include_split_tunnel_with_address_request = struct
     |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -86,8 +86,8 @@ module Include_split_tunnel_with_host_request = struct
     Jsont.Object.map ~kind:"Include_split_tunnel_with_host_request"
       (fun description host -> { description; host })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

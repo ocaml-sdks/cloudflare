@@ -10,15 +10,24 @@ Worker bindings", and "Services".
 
 {1 Writing Workers}
 
-{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Cloudflare_worker.Service Cloudflare_durable_object Cloudflare_workflow Html_rewriter Cloudflare_email Email_message Cloudflare_tail Cloudflare_socket}
+{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Cloudflare_durable_object Cloudflare_workflow Html_rewriter Cloudflare_email Email_message Cloudflare_tail Cloudflare_socket}
 
-{1 Service bindings}
+{1 Built-in bindings}
 
-{!modules: Cloudflare_worker.Kv Cloudflare_worker.R2 Cloudflare_worker.D1 Cloudflare_worker.Queues Cloudflare_worker.Ai Cloudflare_worker.Analytics_engine Cloudflare_worker.Rate_limit}
+{!modules: Cloudflare_worker.Kv Cloudflare_worker.R2 Cloudflare_worker.D1 Cloudflare_worker.Queues Cloudflare_worker.Ai Cloudflare_worker.Service Cloudflare_worker.Analytics_engine Cloudflare_worker.Rate_limit}
 
 {1 Generated bindings}
 
 {!modules: Vectorize_binding Hyperdrive_binding Workflow_binding Secrets_store_binding Send_email_binding Images_binding Browser_run_binding Dispatch_namespace_binding Ai_search_binding Media_binding Stream_binding Artifacts_binding Agent_memory_binding Analytics_sql_binding Pipeline_binding Hello_world_binding Container_binding Incoming_email Trace_item}
+
+{1 Workers with Eio}
+
+Optional direct-style libraries (built when [js_of_ocaml-eio] is installed):
+[cloudflare-worker.eio] ([Cloudflare_worker_eio]),
+[cloudflare-worker.eio.durable-object] ([Cloudflare_durable_object_eio]),
+[cloudflare-worker.eio.flow] ([Cloudflare_worker_eio_flow]), and
+[cloudflare-worker.eio.bindings] ([*_eio] wrappers for the generated bindings,
+HTMLRewriter, Workflows, Email, Tail and rate limiting).
 
 {1 For writing bindings}
 

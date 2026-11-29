@@ -8,8 +8,8 @@ module Create_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_result" (fun jwt -> { jwt })
     |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jwt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jwt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -47,11 +47,11 @@ module Create_session_result = struct
         { buckets; jwt })
     |> Jsont.Object.mem "buckets"
          (Jsont.option (Jsont.list (Jsont.list Jsont.string)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.buckets)
     |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jwt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jwt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -70,7 +70,7 @@ let create ~account_id ~base64 ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/workers/assets/upload";
          ])
-    ~query:(Stdlib.List.concat [ [ ("base64", string_of_bool base64) ] ])
+    ~query:(Stdlib.List.concat [ [ ("base64", Stdlib.string_of_bool base64) ] ])
     ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json

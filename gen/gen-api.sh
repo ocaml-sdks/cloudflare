@@ -7,7 +7,10 @@
 set -eu
 cd "$(dirname "$0")/.."
 dune build ./gen/src/main.exe
-rm -rf _api.new && mkdir _api.new
+rm -rf _api.new
+trap 'rm -rf _api.new' EXIT INT TERM
+mkdir _api.new
 CFGEN_OVERRIDES=gen/overrides.json CFGEN_GROUPS=gen/groups.json ./_build/default/gen/src/main.exe --tree gen/spec/openapi.json _api.new
-find _api.new -name '*.ml' -o -name '*.mli' | xargs -P "$(nproc)" -n 20 ocamlformat --enable-outside-detected-project -i
+JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
+find _api.new \( -name '*.ml' -o -name '*.mli' \) -print0 | xargs -0 -P "$JOBS" -n 20 ocamlformat --enable-outside-detected-project -i
 rm -rf api && mv _api.new api

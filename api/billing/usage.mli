@@ -562,43 +562,43 @@ end
 (** A single billing usage data point for a time period, containing metrics for all billable products. *)
 module Billing_usage_data_point : sig
   type t = {
-    argo_accelerated_bytes : int option;
+    argo_accelerated_bytes : int64 option;
         (** Number of Argo accelerated bytes in this time period.
 
 Example: [5000000]. *)
-    image_resizing_requests : int option;
+    image_resizing_requests : int64 option;
         (** Number of Image Resizing requests in this time period.
 
 Example: [15000]. *)
-    load_balancing_queries : int option;
+    load_balancing_queries : int64 option;
         (** Number of Load Balancing DNS queries in this time period.
 
 Example: [10000]. *)
-    media_unique_transformations : int option;
+    media_unique_transformations : int64 option;
         (** Number of Media unique image transformations in this time period.
 
 Example: [45000]. *)
-    rate_limiting_requests_allowed : int option;
+    rate_limiting_requests_allowed : int64 option;
         (** Number of Rate Limiting requests allowed in this time period.
 
 Example: [50000]. *)
-    spectrum_bytes_transferred : int option;
+    spectrum_bytes_transferred : int64 option;
         (** Number of Spectrum bytes transferred in this time period.
 
 Example: [8000000]. *)
-    stream_minutes_viewed : int option;
+    stream_minutes_viewed : int64 option;
         (** Number of Stream billable minutes viewed in this time period.
 
 Example: [125000]. *)
-    ts : int option;
+    ts : int64 option;
         (** Unix timestamp (epoch seconds) for the start of this time period.
 
 Example: [1693526400]. *)
-    workers_kv_reads : int option;
+    workers_kv_reads : int64 option;
         (** Number of Workers KV reads in this time period.
 
 Example: [30000]. *)
-    workers_requests : int option;
+    workers_requests : int64 option;
         (** Number of Workers requests in this time period.
 
 Example: [200000]. *)

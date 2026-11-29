@@ -31,8 +31,8 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result"
       (fun migrated_at migration_available platform ->
         { migrated_at; migration_available; platform })
-    |> Jsont.Object.mem "migrated_at" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.migrated_at)
+    |> Jsont.Object.mem "migrated_at" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.migrated_at)
     |> Jsont.Object.mem "migration_available"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.migration_available)

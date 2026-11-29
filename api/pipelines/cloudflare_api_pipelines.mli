@@ -74,15 +74,6 @@ Example: [<secret key>]. *)
   (** JSON codec. *)
 end
 
-(** Specifies the name pattern to for individual data files. *)
-module Legacy_create_body_destination_path_filename : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [path] member of {!Legacy_create_body_destination.t}. *)
 module Legacy_create_body_destination_path : sig
   type t = {
@@ -90,7 +81,7 @@ module Legacy_create_body_destination_path : sig
         (** Specifies the R2 Bucket to store files.
 
 Example: [bucket]. *)
-    filename : Legacy_create_body_destination_path_filename.t option;
+    filename : string option;
         (** Specifies the name pattern to for individual data files.
 
 Example: [${slug}${extension}]. *)

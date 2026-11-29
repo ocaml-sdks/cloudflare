@@ -18,24 +18,30 @@ let check_limit = function
   | _ -> ()
 
 let json_of_string s =
-  match Jsont_bytesrw.decode_string Jsont.json s with Ok j -> j | Error e -> failwith e
+  match Jsont_bytesrw.decode_string Jsont.json s with
+  | Ok j -> j
+  | Error e -> raise (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e))
 
 let json_to_string j =
-  match Jsont_bytesrw.encode_string Jsont.json j with Ok s -> s | Error e -> failwith e
+  match Jsont_bytesrw.encode_string Jsont.json j with
+  | Ok s -> s
+  | Error e -> raise (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e))
 
 module Make (K : S) = struct
   include K
 
   let get_json kv codec key =
-    K.Io.map
-      (Option.map (fun s ->
-           match Jsont_bytesrw.decode_string codec s with Ok v -> v | Error e -> failwith e))
-      (K.get kv key)
+    K.Io.bind (K.get kv key) (function
+      | None -> K.Io.return None
+      | Some s -> (
+          match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.decode_string codec s) with
+          | Ok v -> K.Io.return (Some v)
+          | Error e -> K.Io.fail (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e))))
 
-  let put_json ?expiration ?expiration_ttl kv codec key v =
-    match Jsont_bytesrw.encode_string codec v with
-    | Ok s -> K.put ?expiration ?expiration_ttl kv key s
-    | Error e -> K.Io.fail (Failure e)
+  let put_json ?expiration ?expiration_ttl ?metadata kv codec key v =
+    match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string codec v) with
+    | Ok s -> K.put ?expiration ?expiration_ttl ?metadata kv key s
+    | Error e -> K.Io.fail (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e))
 
   let fold_keys ?prefix kv f acc =
     let rec fold acc = function

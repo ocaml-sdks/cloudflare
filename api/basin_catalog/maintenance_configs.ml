@@ -79,7 +79,7 @@ end
 module Snapshot_expiration_config = struct
   type t = {
     max_snapshot_age : string;
-    min_snapshots_to_keep : int;
+    min_snapshots_to_keep : int64;
     state : Catalog_maintenance_state.t;
   }
 
@@ -91,7 +91,7 @@ module Snapshot_expiration_config = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.max_snapshot_age)
     |> Jsont.Object.mem "min_snapshots_to_keep"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
     |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
          ~enc:(fun (r : t) -> r.state)
@@ -111,15 +111,15 @@ module Catalog_maintenance_config = struct
         { compaction; interval; snapshot_expiration })
     |> Jsont.Object.mem "compaction"
          (Jsont.option Catalog_compaction_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.compaction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compaction)
     |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interval)
     |> Jsont.Object.mem "snapshot_expiration"
          (Jsont.option Snapshot_expiration_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.snapshot_expiration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -150,19 +150,19 @@ module Compaction_update_params = struct
     Jsont.Object.map ~kind:"Compaction_update_params"
       (fun state target_size_mb -> { state; target_size_mb })
     |> Jsont.Object.mem "state" (Jsont.option Catalog_maintenance_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "target_size_mb"
          (Jsont.option Catalog_target_file_size.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_size_mb)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_size_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Snapshot_expiration_update_params = struct
   type t = {
     max_snapshot_age : string option;
-    min_snapshots_to_keep : int option;
+    min_snapshots_to_keep : int64 option;
     state : Catalog_maintenance_state.t option;
   }
 
@@ -171,14 +171,14 @@ module Snapshot_expiration_update_params = struct
       (fun max_snapshot_age min_snapshots_to_keep state ->
         { max_snapshot_age; min_snapshots_to_keep; state })
     |> Jsont.Object.mem "max_snapshot_age" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_snapshot_age)
-    |> Jsont.Object.mem "min_snapshots_to_keep" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_snapshots_to_keep)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_snapshot_age)
+    |> Jsont.Object.mem "min_snapshots_to_keep" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
     |> Jsont.Object.mem "state" (Jsont.option Catalog_maintenance_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -194,12 +194,12 @@ module Catalog_maintenance_update_request = struct
         { compaction; snapshot_expiration })
     |> Jsont.Object.mem "compaction"
          (Jsont.option Compaction_update_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.compaction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compaction)
     |> Jsont.Object.mem "snapshot_expiration"
          (Jsont.option Snapshot_expiration_update_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.snapshot_expiration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

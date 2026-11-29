@@ -7,10 +7,12 @@ module Quota = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Quota" (fun allocated used -> { allocated; used })
-    |> Jsont.Object.mem "allocated" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.allocated)
-    |> Jsont.Object.mem "used" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.used)
+    |> Jsont.Object.mem "allocated" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allocated)
+    |> Jsont.Object.mem "used" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -19,8 +21,9 @@ module Get_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun advanced -> { advanced })
-    |> Jsont.Object.mem "advanced" (Jsont.option Quota.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.advanced)
+    |> Jsont.Object.mem "advanced" (Jsont.option Quota.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.advanced)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

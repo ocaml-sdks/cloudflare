@@ -20,15 +20,16 @@ module Scim_authentication_scheme = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "documentationUri" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.documentation_uri)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.documentation_uri)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "primary" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.primary)
+    |> Jsont.Object.mem "primary" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.primary)
     |> Jsont.Object.mem "specUri" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.spec_uri)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.spec_uri)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -124,8 +125,8 @@ module Scim_service_provider_config = struct
     |> Jsont.Object.mem "changePassword" Scim_feature.jsont ~enc:(fun (r : t) ->
         r.change_password)
     |> Jsont.Object.mem "documentationUri" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.documentation_uri)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.documentation_uri)
     |> Jsont.Object.mem "etag" Scim_feature.jsont ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "filter" Scim_filter_feature.jsont ~enc:(fun (r : t) ->
         r.filter)

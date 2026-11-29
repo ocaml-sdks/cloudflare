@@ -10,18 +10,12 @@ module List_result = struct
         { schemas; timestamp })
     |> Jsont.Object.mem "schemas"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module List_feature_item = struct
@@ -57,8 +51,7 @@ let list ~zone_id ?host ?feature ?include_schema_kind () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/schemas";
          ])
     ~query:

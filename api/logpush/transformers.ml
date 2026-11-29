@@ -32,18 +32,19 @@ module Transformer_job_ref = struct
     Jsont.Object.map ~kind:"Transformer_job_ref"
       (fun id name object_tag object_type ->
         { id; name; object_tag; object_type })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "object_tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.object_tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.object_tag)
     |> Jsont.Object.mem "object_type"
          (Jsont.option Transformer_job_ref_object_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.object_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.object_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -72,25 +73,26 @@ module Transformer = struct
         })
     |> Jsont.Object.mem "associated_jobs"
          (Jsont.option (Jsont.list Transformer_job_ref.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.associated_jobs)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "dataset" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dataset)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dataset)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -103,8 +105,8 @@ module Transformer_create_request = struct
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -129,11 +131,11 @@ module Transformer_update_request = struct
     Jsont.Object.map ~kind:"Transformer_update_request"
       (fun code description name -> { code; description; name })
     |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.code)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -144,8 +146,9 @@ module Delete_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -193,7 +196,7 @@ let preview ~account_id ~body () =
       (Cloudflare_runtime.Json_body (Transformer_preview_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option (Jsont.list Jsont.json))))
     ()
 
@@ -205,7 +208,7 @@ let get ~account_id ~transformer_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/logpush/transformers/";
-           Cloudflare_runtime.path_segment (string_of_int transformer_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int transformer_id);
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -220,7 +223,7 @@ let update ~account_id ~transformer_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/logpush/transformers/";
-           Cloudflare_runtime.path_segment (string_of_int transformer_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int transformer_id);
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Transformer_update_request.jsont, body))
@@ -237,7 +240,7 @@ let delete ~account_id ~transformer_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/logpush/transformers/";
-           Cloudflare_runtime.path_segment (string_of_int transformer_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int transformer_id);
          ])
     ~response:
       (Cloudflare_runtime.Json

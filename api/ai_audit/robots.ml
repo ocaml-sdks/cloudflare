@@ -46,14 +46,14 @@ module Content_signal = struct
     Jsont.Object.map ~kind:"Content_signal" (fun ai_input ai_train search ->
         { ai_input; ai_train; search })
     |> Jsont.Object.mem "ai-input" (Jsont.option Content_signal_ai_input.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_input)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_input)
     |> Jsont.Object.mem "ai-train" (Jsont.option Content_signal_ai_train.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_train)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_train)
     |> Jsont.Object.mem "search" (Jsont.option Content_signal_search.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -74,11 +74,11 @@ module User_agent_rules = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.allow)
     |> Jsont.Object.mem "contentSignals" (Jsont.option Content_signal.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.content_signals)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_signals)
     |> Jsont.Object.mem "crawlDelay" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.crawl_delay)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.crawl_delay)
     |> Jsont.Object.mem "disallow"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -98,10 +98,11 @@ module Robots_rules = struct
         { sitemaps; status; user_agents })
     |> Jsont.Object.mem "sitemaps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sitemaps)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "userAgents"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map User_agent_rules.jsont))

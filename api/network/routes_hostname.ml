@@ -3,9 +3,39 @@
 [@@@warning "-30"]
 
 module Hostname_route_tun_type = struct
-  type t = Jsont.json
+  type t =
+    | Cfd_tunnel
+    | Warp_connector
+    | Warp
+    | Magic
+    | Ip_sec
+    | Gre
+    | Cni
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "cfd_tunnel" -> Cfd_tunnel
+    | "warp_connector" -> Warp_connector
+    | "warp" -> Warp
+    | "magic" -> Magic
+    | "ip_sec" -> Ip_sec
+    | "gre" -> Gre
+    | "cni" -> Cni
+    | s -> Other s
+
+  let to_string = function
+    | Cfd_tunnel -> "cfd_tunnel"
+    | Warp_connector -> "warp_connector"
+    | Warp -> "warp"
+    | Magic -> "magic"
+    | Ip_sec -> "ip_sec"
+    | Gre -> "gre"
+    | Cni -> "cni"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Hostname_route_tun_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Hostname_route = struct
@@ -43,29 +73,29 @@ module Hostname_route = struct
           tunnel_name;
         })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.comment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "deleted_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deleted_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hostname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "tun_type" (Jsont.option Hostname_route_tun_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tun_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tun_type)
     |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tunnel_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.mem "tunnel_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tunnel_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tunnel_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -80,14 +110,14 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body" (fun comment hostname tunnel_id ->
         { comment; hostname; tunnel_id })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.comment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hostname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tunnel_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -109,7 +139,8 @@ let list ~account_id ?id ?hostname ?tunnel_id ?comment ?existed_at ?is_deleted
            Cloudflare_runtime.Query.opt "tunnel_id" Stdlib.Fun.id tunnel_id;
            Cloudflare_runtime.Query.opt "comment" Stdlib.Fun.id comment;
            Cloudflare_runtime.Query.opt "existed_at" Stdlib.Fun.id existed_at;
-           Cloudflare_runtime.Query.opt "is_deleted" string_of_bool is_deleted;
+           Cloudflare_runtime.Query.opt "is_deleted" Stdlib.string_of_bool
+             is_deleted;
            Cloudflare_runtime.Query.opt "per_page"
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float

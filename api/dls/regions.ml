@@ -77,7 +77,7 @@ let list ~account_id ?cursor ?per_page ?type_ () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "type" List_type.to_string type_;
          ])
     ~response:

@@ -40,13 +40,14 @@ module Search_body = struct
         { entity_types; include_analytics_datasets; limit; query })
     |> Jsont.Object.mem "entity_types"
          (Jsont.option (Jsont.list Search_body_entity_types_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entity_types)
     |> Jsont.Object.mem "include_analytics_datasets" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_analytics_datasets)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_analytics_datasets)
+    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -70,9 +71,9 @@ module Search_result_items_item_Article = struct
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "published_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.published_at)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.title)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published_at)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -91,12 +92,12 @@ module Search_result_items_item_Actor = struct
     |> Jsont.Object.mem "actor_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.actor_id)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.description)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "retrieval_score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval_score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -107,7 +108,7 @@ module Search_result_items_item_Tag = struct
     Jsont.Object.map ~kind:"Search_result_items_item_Tag"
       (fun description tag_id value -> { description; tag_id; value })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.description)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "tag_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tag_id)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -138,8 +139,8 @@ module Search_result_items_item_Indicator_tags_item = struct
     Jsont.Object.map ~kind:"Search_result_items_item_Indicator_tags_item"
       (fun category_name uuid value -> { category_name; uuid; value })
     |> Jsont.Object.mem "category_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.category_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.category_name)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -193,41 +194,29 @@ module Search_result_items_item = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "article"; "actor"; "tag"; "event"; "indicator" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Article =
-      Jsont.Object.Case.map "article" Search_result_items_item_Article.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Article x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "article")
+        Search_result_items_item_Article.jsont ~dec:(fun x -> Article x)
     in
     let case_Actor =
-      Jsont.Object.Case.map "actor" Search_result_items_item_Actor.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Actor x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "actor")
+        Search_result_items_item_Actor.jsont ~dec:(fun x -> Actor x)
     in
     let case_Tag =
-      Jsont.Object.Case.map "tag" Search_result_items_item_Tag.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tag x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tag")
+        Search_result_items_item_Tag.jsont ~dec:(fun x -> Tag x)
     in
     let case_Event =
-      Jsont.Object.Case.map "event" Search_result_items_item_Event.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Event x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "event")
+        Search_result_items_item_Event.jsont ~dec:(fun x -> Event x)
     in
     let case_Indicator =
-      Jsont.Object.Case.map "indicator" Search_result_items_item_Indicator.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Indicator x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "indicator")
+        Search_result_items_item_Indicator.jsont ~dec:(fun x -> Indicator x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -235,7 +224,7 @@ module Search_result_items_item = struct
     in
     Jsont.Object.map ~kind:"Search_result_items_item" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function

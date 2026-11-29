@@ -23,23 +23,30 @@ let options ?delay_seconds content_type =
             Option.map (fun d -> ("delaySeconds", Js.Unsafe.inject d)) delay_seconds ]))
 
 let send_any ?delay_seconds q p =
-  let body, ct = encode p in
-  call q "send" [| body; options ?delay_seconds (Some ct) |]
+  Lwt.bind (Lwt.wrap (fun () -> encode p)) (fun (body, ct) ->
+      call q "send" [| body; options ?delay_seconds (Some ct) |])
 
-let send ?delay_seconds q (p : Cloudflare_queues.payload) = send_any ?delay_seconds q (p :> [ Cloudflare_queues.payload | `Bytes of string ])
+let send ?delay_seconds q (p : Cloudflare_queues.payload) =
+  send_any ?delay_seconds q (p :> [ Cloudflare_queues.payload | `Bytes of string ])
+
 let send_bytes ?delay_seconds q s = send_any ?delay_seconds q (`Bytes s)
 
-let send_batch ?delay_seconds q ps =
-  let msgs =
-    List.map
-      (fun p ->
-        let body, ct = encode (p :> [ Cloudflare_queues.payload | `Bytes of string ]) in
-        Js.Unsafe.obj [| ("body", body); ("contentType", Js.Unsafe.inject (Js.string ct)) |])
-      ps
-  in
-  call q "sendBatch" [| Js.Unsafe.inject (Js.array (Array.of_list msgs)); options ?delay_seconds None |]
+let send_batch ?delay_seconds q = function
+  | [] -> Lwt.return ()
+  | ps ->
+      Lwt.bind
+        (Lwt.wrap (fun () ->
+             List.map
+               (fun p ->
+                 let body, ct = encode (p :> [ Cloudflare_queues.payload | `Bytes of string ]) in
+                 Js.Unsafe.obj [| ("body", body); ("contentType", Js.Unsafe.inject (Js.string ct)) |])
+               ps))
+        (fun msgs -> call q "sendBatch" [| Js.Unsafe.inject (Js.array (Array.of_list msgs)); options ?delay_seconds None |])
 
 let json_of_js = Cloudflare_js.to_json
+
+let is_array_buffer_view v =
+  Cloudflare_js.bool (Cloudflare_js.meth_call (Js.Unsafe.get Js.Unsafe.global "ArrayBuffer") "isView" [| v |])
 
 let body_of_js (v : Js.Unsafe.any) : Cloudflare_queues.body =
   if Js.to_string (Js.typeof v) = "string" then `Text (Js.to_string (Js.Unsafe.coerce v))
@@ -47,4 +54,9 @@ let body_of_js (v : Js.Unsafe.any) : Cloudflare_queues.body =
     `Bytes (Typed_array.String.of_arrayBuffer (Js.Unsafe.coerce v))
   else if Js.instanceof v (Js.Unsafe.get Js.Unsafe.global "Uint8Array") then
     `Bytes (Typed_array.String.of_uint8Array (Js.Unsafe.coerce v))
+  else if is_array_buffer_view v then
+    `Bytes
+      (Typed_array.String.of_uint8Array
+         (Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "Uint8Array")
+            [| Js.Unsafe.get v "buffer"; Js.Unsafe.get v "byteOffset"; Js.Unsafe.get v "byteLength" |]))
   else `Json (json_of_js v)

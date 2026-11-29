@@ -9,11 +9,11 @@ module Environment_position = struct
     Jsont.Object.map ~kind:"Environment_position" (fun after before ->
         { after; before })
     |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.before)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -25,7 +25,7 @@ module Environment = struct
     name : string;
     position : Environment_position.t;
     ref : string;
-    version : int option;
+    version : int64 option;
   }
 
   let jsont =
@@ -52,18 +52,19 @@ module Environment = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.mem "http_application_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_application_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_application_id)
     |> Jsont.Object.mem "locked_on_deployment" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.locked_on_deployment)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.locked_on_deployment)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "position" Environment_position.jsont
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

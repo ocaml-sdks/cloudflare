@@ -18,7 +18,7 @@ Stateful and long-running Workers, and calls between Workers.
 
 {2 Typed RPC to TypeScript Workers}
 
-[gen-env.sh wrangler.toml DIR target/wrangler.toml…] takes the configurations of the Workers that service bindings point to. With them, [wrangler types] types each such binding as [Service<typeof import("…/src/index").default>].
+[worker/gen-env.sh wrangler.toml DIR target/wrangler.toml…] takes the configurations of the Workers that service bindings point to. With them, [wrangler types] types each such binding as [Service<typeof import("…/src/index").default>].
 
 {ul
 {- [gen/workers/extract/targets.mjs] extracts the target's TypeScript source. The checker infers unannotated parameter and return types; private members are skipped.}

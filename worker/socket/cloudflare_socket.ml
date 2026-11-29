@@ -50,7 +50,10 @@ let opened t =
 let closed t = Lwt.map ignore (J.await ~what:"Socket.closed" (Js.Unsafe.get t.socket "closed"))
 
 let secure_transport t =
-  match J.str (Js.Unsafe.get t.socket "secureTransport") with "on" -> `On | "starttls" -> `Starttls | _ -> `Off
+  match J.opt J.str (Js.Unsafe.get t.socket "secureTransport") with
+  | Some "on" -> `On
+  | Some "starttls" -> `Starttls
+  | _ -> `Off
 
 let upgraded t = J.bool (Js.Unsafe.get t.socket "upgraded")
 

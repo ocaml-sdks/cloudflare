@@ -695,8 +695,8 @@ module Generate_result_intent = struct
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "exclusions"
          (Jsont.option Generate_result_intent_exclusions.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.exclusions)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exclusions)
     |> Jsont.Object.mem "indicators"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]

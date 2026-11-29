@@ -3,15 +3,15 @@
 [@@@warning "-30"]
 
 module Metric_requests = struct
-  type t = { metric : string; requests : int }
+  type t = { metric : string; requests : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Metric_requests" (fun metric requests ->
         { metric; requests })
     |> Jsont.Object.mem "metric" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
-    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -39,11 +39,11 @@ module Feedback_report = struct
     expression : string;
     first_request_seen_at : string;
     last_request_seen_at : string;
-    requests : int;
+    requests : int64;
     requests_by_attribute :
       Metric_requests.t list Cloudflare_runtime.String_map.t;
-    requests_by_score : int Cloudflare_runtime.String_map.t;
-    requests_by_score_src : int Cloudflare_runtime.String_map.t;
+    requests_by_score : int64 Cloudflare_runtime.String_map.t;
+    requests_by_score_src : int64 Cloudflare_runtime.String_map.t;
     subtype : string option;
     type_ : Feedback_type.t;
   }
@@ -77,8 +77,8 @@ module Feedback_report = struct
           type_;
         })
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -91,8 +91,8 @@ module Feedback_report = struct
     |> Jsont.Object.mem "last_request_seen_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.last_request_seen_at)
-    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.mem "requests_by_attribute"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map (Jsont.list Metric_requests.jsont)))
@@ -100,17 +100,17 @@ module Feedback_report = struct
          ~enc:(fun (r : t) -> r.requests_by_attribute)
     |> Jsont.Object.mem "requests_by_score"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.int))
+            (Jsont.Object.as_string_map Jsont.int64))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.requests_by_score)
     |> Jsont.Object.mem "requests_by_score_src"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.int))
+            (Jsont.Object.as_string_map Jsont.int64))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.requests_by_score_src)
     |> Jsont.Object.mem "subtype" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.subtype)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.subtype)
     |> Jsont.Object.mem "type" Feedback_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

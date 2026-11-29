@@ -108,8 +108,8 @@ let get ~account_id ?page ?per_page ?order_by ?direction () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order_by" Get_order_by.to_string
              order_by;
            Cloudflare_runtime.Query.opt "direction" Get_direction.to_string

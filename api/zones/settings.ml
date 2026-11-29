@@ -22,11 +22,12 @@ module M0rtt = struct
   let jsont =
     Jsont.Object.map ~kind:"M0rtt" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" M0rtt_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -52,11 +53,12 @@ module Advanced_ddos = struct
   let jsont =
     Jsont.Object.map ~kind:"Advanced_ddos" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Advanced_ddos_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -68,11 +70,12 @@ module Cache_rules_aegis_value = struct
   let jsont =
     Jsont.Object.map ~kind:"Cache_rules_aegis_value" (fun enabled pool_id ->
         { enabled; pool_id })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "pool_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.pool_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pool_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -86,11 +89,11 @@ module Cache_rules_aegis = struct
     Jsont.Object.map ~kind:"Cache_rules_aegis" (fun modified_on value ->
         { modified_on; value })
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Jsont.option Cache_rules_aegis_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -115,11 +118,12 @@ module Always_online = struct
   let jsont =
     Jsont.Object.map ~kind:"Always_online" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Always_online_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -146,11 +150,12 @@ module Always_use_https_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Always_use_https_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Always_use_https_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -177,11 +182,12 @@ module Automatic_https_rewrites_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Automatic_https_rewrites_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Automatic_https_rewrites_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -207,11 +213,12 @@ module Brotli = struct
   let jsont =
     Jsont.Object.map ~kind:"Brotli" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Brotli_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -222,11 +229,12 @@ module Browser_cache_ttl_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Browser_cache_ttl_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -253,11 +261,12 @@ module Browser_check_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Browser_check_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Browser_check_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -293,11 +302,12 @@ module Cache_level_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Cache_level_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Cache_level_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -313,11 +323,12 @@ module Challenge_ttl = struct
   let jsont =
     Jsont.Object.map ~kind:"Challenge_ttl" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -333,11 +344,12 @@ module Ciphers = struct
   let jsont =
     Jsont.Object.map ~kind:"Ciphers" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -366,11 +378,12 @@ module Content_converter = struct
   let jsont =
     Jsont.Object.map ~kind:"Content_converter"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Content_converter_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -404,11 +417,12 @@ module Cname_flattening = struct
   let jsont =
     Jsont.Object.map ~kind:"Cname_flattening" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Cname_flattening_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -437,16 +451,17 @@ module Development_mode = struct
     Jsont.Object.map ~kind:"Development_mode"
       (fun editable modified_on value time_remaining ->
         { editable; modified_on; value; time_remaining })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Development_mode_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.mem "time_remaining" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.time_remaining)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.time_remaining)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -471,11 +486,12 @@ module Early_hints = struct
   let jsont =
     Jsont.Object.map ~kind:"Early_hints" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Early_hints_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -491,11 +507,12 @@ module Edge_cache_ttl_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Edge_cache_ttl_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -522,11 +539,12 @@ module Email_obfuscation_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Email_obfuscation_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Email_obfuscation_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -562,11 +580,12 @@ module H2_prioritization = struct
   let jsont =
     Jsont.Object.map ~kind:"H2_prioritization"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" H2_prioritization_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -593,11 +612,12 @@ module Hotlink_protection = struct
   let jsont =
     Jsont.Object.map ~kind:"Hotlink_protection"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Hotlink_protection_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -623,11 +643,12 @@ module Http2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Http2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Http2_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -652,11 +673,12 @@ module Http3 = struct
   let jsont =
     Jsont.Object.map ~kind:"Http3" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Http3_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -691,11 +713,12 @@ module Image_resizing = struct
   let jsont =
     Jsont.Object.map ~kind:"Image_resizing" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Image_resizing_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -722,11 +745,12 @@ module Ip_geolocation_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Ip_geolocation_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ip_geolocation_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -752,11 +776,12 @@ module Ipv6 = struct
   let jsont =
     Jsont.Object.map ~kind:"Ipv6" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ipv6_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -767,11 +792,12 @@ module Max_upload = struct
   let jsont =
     Jsont.Object.map ~kind:"Max_upload" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -809,11 +835,12 @@ module Min_tls_version = struct
   let jsont =
     Jsont.Object.map ~kind:"Min_tls_version" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Min_tls_version_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -839,11 +866,12 @@ module Mirage_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Mirage_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Mirage_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -853,8 +881,9 @@ module Nel_value = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Nel_value" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -868,11 +897,12 @@ module Nel = struct
   let jsont =
     Jsont.Object.map ~kind:"Nel" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Nel_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -898,11 +928,12 @@ module Opportunistic_encryption_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Opportunistic_encryption_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Opportunistic_encryption_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -929,11 +960,12 @@ module Opportunistic_onion = struct
   let jsont =
     Jsont.Object.map ~kind:"Opportunistic_onion"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Opportunistic_onion_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -960,11 +992,12 @@ module Orange_to_orange = struct
   let jsont =
     Jsont.Object.map ~kind:"Orange_to_orange" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Orange_to_orange_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -991,11 +1024,12 @@ module Origin_error_page_pass_thru_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Origin_error_page_pass_thru_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Origin_error_page_pass_thru_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1008,10 +1042,11 @@ module Cache_rules_origin_h2_max_streams = struct
     Jsont.Object.map ~kind:"Cache_rules_origin_h2_max_streams"
       (fun modified_on value -> { modified_on; value })
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
+    |> Jsont.Object.mem "value" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1036,12 +1071,12 @@ module Cache_rules_origin_max_http_version = struct
     Jsont.Object.map ~kind:"Cache_rules_origin_max_http_version"
       (fun modified_on value -> { modified_on; value })
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value"
          (Jsont.option Cache_rules_origin_max_http_version_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1074,11 +1109,12 @@ module Polish_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Polish_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Polish_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1104,11 +1140,12 @@ module Prefetch_preload = struct
   let jsont =
     Jsont.Object.map ~kind:"Prefetch_preload" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Prefetch_preload_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1135,11 +1172,12 @@ module Pre_render = struct
   let jsont =
     Jsont.Object.map ~kind:"Pre_render" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Pre_render_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1166,11 +1204,12 @@ module Privacy_pass = struct
   let jsont =
     Jsont.Object.map ~kind:"Privacy_pass" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Privacy_pass_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1208,11 +1247,12 @@ module Proxy_read_timeout = struct
   let jsont =
     Jsont.Object.map ~kind:"Proxy_read_timeout"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Proxy_read_timeout_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1248,11 +1288,12 @@ module Pseudo_ipv4 = struct
   let jsont =
     Jsont.Object.map ~kind:"Pseudo_ipv4" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Pseudo_ipv4_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1279,11 +1320,12 @@ module Redirects_for_ai_training = struct
   let jsont =
     Jsont.Object.map ~kind:"Redirects_for_ai_training"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Redirects_for_ai_training_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1310,11 +1352,12 @@ module Replace_insecure_js = struct
   let jsont =
     Jsont.Object.map ~kind:"Replace_insecure_js"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Replace_insecure_js_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1341,11 +1384,12 @@ module Response_buffering_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Response_buffering_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Response_buffering_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1372,11 +1416,12 @@ module Rocket_loader_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Rocket_loader_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Rocket_loader_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1426,11 +1471,12 @@ module Schemas_automatic_platform_optimization = struct
   let jsont =
     Jsont.Object.map ~kind:"Schemas_automatic_platform_optimization"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Automatic_platform_optimization.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1457,11 +1503,12 @@ module Search_for_agents = struct
   let jsont =
     Jsont.Object.map ~kind:"Search_for_agents"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Search_for_agents_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1480,18 +1527,21 @@ module Security_header_value_strict_transport_security = struct
     Jsont.Object.map ~kind:"Security_header_value_strict_transport_security"
       (fun enabled include_subdomains max_age nosniff preload ->
         { enabled; include_subdomains; max_age; nosniff; preload })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.mem "max_age" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_age)
-    |> Jsont.Object.mem "nosniff" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.nosniff)
-    |> Jsont.Object.mem "preload" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.preload)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_age)
+    |> Jsont.Object.mem "nosniff" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.nosniff)
+    |> Jsont.Object.mem "preload" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.preload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1506,8 +1556,8 @@ module Security_header_value = struct
       (fun strict_transport_security -> { strict_transport_security })
     |> Jsont.Object.mem "strict_transport_security"
          (Jsont.option Security_header_value_strict_transport_security.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strict_transport_security)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strict_transport_security)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1521,11 +1571,12 @@ module Security_header = struct
   let jsont =
     Jsont.Object.map ~kind:"Security_header" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Security_header_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1574,11 +1625,12 @@ module Security_level_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Security_level_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Security_level_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1605,11 +1657,12 @@ module Server_side_exclude = struct
   let jsont =
     Jsont.Object.map ~kind:"Server_side_exclude"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Server_side_exclude_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1636,11 +1689,12 @@ module Sha1_support = struct
   let jsont =
     Jsont.Object.map ~kind:"Sha1_support" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Sha1_support_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1667,11 +1721,12 @@ module Sort_query_string_for_cache_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Sort_query_string_for_cache_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Sort_query_string_for_cache_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1708,11 +1763,12 @@ module Ssl_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Ssl_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ssl_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1722,8 +1778,9 @@ module Ssl_recommender = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Ssl_recommender" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1748,11 +1805,12 @@ module Tls_1_2_only = struct
   let jsont =
     Jsont.Object.map ~kind:"Tls_1_2_only" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Tls_1_2_only_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1787,11 +1845,12 @@ module Tls_1_3 = struct
   let jsont =
     Jsont.Object.map ~kind:"Tls_1_3" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Tls_1_3_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1818,11 +1877,12 @@ module Tls_client_auth = struct
   let jsont =
     Jsont.Object.map ~kind:"Tls_client_auth" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Tls_client_auth_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1838,11 +1898,12 @@ module Transformations = struct
   let jsont =
     Jsont.Object.map ~kind:"Transformations" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Image_resizing_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1858,11 +1919,12 @@ module Transformations_allowed_origins = struct
   let jsont =
     Jsont.Object.map ~kind:"Transformations_allowed_origins"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1889,11 +1951,12 @@ module True_client_ip_header_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"True_client_ip_header_2"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" True_client_ip_header_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1919,11 +1982,12 @@ module Waf_2 = struct
   let jsont =
     Jsont.Object.map ~kind:"Waf_2" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Waf_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1949,11 +2013,12 @@ module Webmcp_enabled = struct
   let jsont =
     Jsont.Object.map ~kind:"Webmcp_enabled" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Webmcp_enabled_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1969,11 +2034,12 @@ module Webmcp_mcp_url = struct
   let jsont =
     Jsont.Object.map ~kind:"Webmcp_mcp_url" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1989,11 +2055,12 @@ module Webmcp_packs = struct
   let jsont =
     Jsont.Object.map ~kind:"Webmcp_packs" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2019,11 +2086,12 @@ module Webp = struct
   let jsont =
     Jsont.Object.map ~kind:"Webp" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Webp_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -2048,11 +2116,12 @@ module Avif = struct
   let jsont =
     Jsont.Object.map ~kind:"Avif" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Avif_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -2078,11 +2147,12 @@ module Websockets = struct
   let jsont =
     Jsont.Object.map ~kind:"Websockets" (fun editable modified_on value ->
         { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Websockets_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2235,380 +2305,288 @@ module List_result_item = struct
         "websockets";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_M0rtt =
-      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          M0rtt x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "0rtt") M0rtt.jsont
+        ~dec:(fun x -> M0rtt x)
     in
     let case_Advanced_ddos =
-      Jsont.Object.Case.map "advanced_ddos" Advanced_ddos.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Advanced_ddos x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "advanced_ddos")
+        Advanced_ddos.jsont ~dec:(fun x -> Advanced_ddos x)
     in
     let case_Aegis =
-      Jsont.Object.Case.map "aegis" Cache_rules_aegis.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Aegis x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "aegis") Cache_rules_aegis.jsont
+        ~dec:(fun x -> Aegis x)
     in
     let case_Always_online =
-      Jsont.Object.Case.map "always_online" Always_online.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Always_online x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "always_online")
+        Always_online.jsont ~dec:(fun x -> Always_online x)
     in
     let case_Always_use_https =
-      Jsont.Object.Case.map "always_use_https" Always_use_https_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Always_use_https x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "always_use_https")
+        Always_use_https_2.jsont ~dec:(fun x -> Always_use_https x)
     in
     let case_Automatic_https_rewrites =
-      Jsont.Object.Case.map "automatic_https_rewrites"
+      Jsont.Object.Case.map (Stdlib.Option.Some "automatic_https_rewrites")
         Automatic_https_rewrites_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Brotli =
-      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Brotli x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "brotli") Brotli.jsont
+        ~dec:(fun x -> Brotli x)
     in
     let case_Browser_cache_ttl =
-      Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Browser_cache_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "browser_cache_ttl")
+        Browser_cache_ttl_2.jsont ~dec:(fun x -> Browser_cache_ttl x)
     in
     let case_Browser_check =
-      Jsont.Object.Case.map "browser_check" Browser_check_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Browser_check x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "browser_check")
+        Browser_check_2.jsont ~dec:(fun x -> Browser_check x)
     in
     let case_Cache_level =
-      Jsont.Object.Case.map "cache_level" Cache_level_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cache_level x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "cache_level")
+        Cache_level_2.jsont ~dec:(fun x -> Cache_level x)
     in
     let case_Challenge_ttl =
-      Jsont.Object.Case.map "challenge_ttl" Challenge_ttl.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Challenge_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "challenge_ttl")
+        Challenge_ttl.jsont ~dec:(fun x -> Challenge_ttl x)
     in
     let case_Ciphers =
-      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ciphers x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ciphers") Ciphers.jsont
+        ~dec:(fun x -> Ciphers x)
     in
     let case_Content_converter =
-      Jsont.Object.Case.map "content_converter" Content_converter.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Content_converter x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "content_converter")
+        Content_converter.jsont ~dec:(fun x -> Content_converter x)
     in
     let case_Cname_flattening =
-      Jsont.Object.Case.map "cname_flattening" Cname_flattening.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cname_flattening x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "cname_flattening")
+        Cname_flattening.jsont ~dec:(fun x -> Cname_flattening x)
     in
     let case_Development_mode =
-      Jsont.Object.Case.map "development_mode" Development_mode.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Development_mode x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "development_mode")
+        Development_mode.jsont ~dec:(fun x -> Development_mode x)
     in
     let case_Early_hints =
-      Jsont.Object.Case.map "early_hints" Early_hints.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Early_hints x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "early_hints") Early_hints.jsont
+        ~dec:(fun x -> Early_hints x)
     in
     let case_Edge_cache_ttl =
-      Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Edge_cache_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "edge_cache_ttl")
+        Edge_cache_ttl_2.jsont ~dec:(fun x -> Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
-      Jsont.Object.Case.map "email_obfuscation" Email_obfuscation_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Email_obfuscation x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "email_obfuscation")
+        Email_obfuscation_2.jsont ~dec:(fun x -> Email_obfuscation x)
     in
     let case_H2_prioritization =
-      Jsont.Object.Case.map "h2_prioritization" H2_prioritization.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          H2_prioritization x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "h2_prioritization")
+        H2_prioritization.jsont ~dec:(fun x -> H2_prioritization x)
     in
     let case_Hotlink_protection =
-      Jsont.Object.Case.map "hotlink_protection" Hotlink_protection.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Hotlink_protection x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "hotlink_protection")
+        Hotlink_protection.jsont ~dec:(fun x -> Hotlink_protection x)
     in
     let case_Http2 =
-      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Http2 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "http2") Http2.jsont
+        ~dec:(fun x -> Http2 x)
     in
     let case_Http3 =
-      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Http3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "http3") Http3.jsont
+        ~dec:(fun x -> Http3 x)
     in
     let case_Image_resizing =
-      Jsont.Object.Case.map "image_resizing" Image_resizing.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Image_resizing x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "image_resizing")
+        Image_resizing.jsont ~dec:(fun x -> Image_resizing x)
     in
     let case_Ip_geolocation =
-      Jsont.Object.Case.map "ip_geolocation" Ip_geolocation_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip_geolocation x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip_geolocation")
+        Ip_geolocation_2.jsont ~dec:(fun x -> Ip_geolocation x)
     in
     let case_Ipv6 =
-      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ipv6 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ipv6") Ipv6.jsont
+        ~dec:(fun x -> Ipv6 x)
     in
     let case_Max_upload =
-      Jsont.Object.Case.map "max_upload" Max_upload.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Max_upload x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "max_upload") Max_upload.jsont
+        ~dec:(fun x -> Max_upload x)
     in
     let case_Min_tls_version =
-      Jsont.Object.Case.map "min_tls_version" Min_tls_version.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Min_tls_version x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "min_tls_version")
+        Min_tls_version.jsont ~dec:(fun x -> Min_tls_version x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Mirage x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "mirage") Mirage_2.jsont
+        ~dec:(fun x -> Mirage x)
     in
     let case_Nel =
-      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
+      Jsont.Object.Case.map (Stdlib.Option.Some "nel") Nel.jsont ~dec:(fun x ->
           Nel x)
     in
     let case_Opportunistic_encryption =
-      Jsont.Object.Case.map "opportunistic_encryption"
+      Jsont.Object.Case.map (Stdlib.Option.Some "opportunistic_encryption")
         Opportunistic_encryption_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Opportunistic_onion =
-      Jsont.Object.Case.map "opportunistic_onion" Opportunistic_onion.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Opportunistic_onion x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "opportunistic_onion")
+        Opportunistic_onion.jsont ~dec:(fun x -> Opportunistic_onion x)
     in
     let case_Orange_to_orange =
-      Jsont.Object.Case.map "orange_to_orange" Orange_to_orange.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Orange_to_orange x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "orange_to_orange")
+        Orange_to_orange.jsont ~dec:(fun x -> Orange_to_orange x)
     in
     let case_Origin_error_page_pass_thru =
-      Jsont.Object.Case.map "origin_error_page_pass_thru"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_error_page_pass_thru")
         Origin_error_page_pass_thru_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Origin_h2_max_streams =
-      Jsont.Object.Case.map "origin_h2_max_streams"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_h2_max_streams")
         Cache_rules_origin_h2_max_streams.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_h2_max_streams x)
     in
     let case_Origin_max_http_version =
-      Jsont.Object.Case.map "origin_max_http_version"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_max_http_version")
         Cache_rules_origin_max_http_version.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_max_http_version x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Polish x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "polish") Polish_2.jsont
+        ~dec:(fun x -> Polish x)
     in
     let case_Prefetch_preload =
-      Jsont.Object.Case.map "prefetch_preload" Prefetch_preload.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Prefetch_preload x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "prefetch_preload")
+        Prefetch_preload.jsont ~dec:(fun x -> Prefetch_preload x)
     in
     let case_Pre_render =
-      Jsont.Object.Case.map "pre_render" Pre_render.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pre_render x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "pre_render") Pre_render.jsont
+        ~dec:(fun x -> Pre_render x)
     in
     let case_Privacy_pass =
-      Jsont.Object.Case.map "privacy_pass" Privacy_pass.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Privacy_pass x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "privacy_pass")
+        Privacy_pass.jsont ~dec:(fun x -> Privacy_pass x)
     in
     let case_Proxy_read_timeout =
-      Jsont.Object.Case.map "proxy_read_timeout" Proxy_read_timeout.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Proxy_read_timeout x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "proxy_read_timeout")
+        Proxy_read_timeout.jsont ~dec:(fun x -> Proxy_read_timeout x)
     in
     let case_Pseudo_ipv4 =
-      Jsont.Object.Case.map "pseudo_ipv4" Pseudo_ipv4.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pseudo_ipv4 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "pseudo_ipv4") Pseudo_ipv4.jsont
+        ~dec:(fun x -> Pseudo_ipv4 x)
     in
     let case_Redirects_for_ai_training =
-      Jsont.Object.Case.map "redirects_for_ai_training"
+      Jsont.Object.Case.map (Stdlib.Option.Some "redirects_for_ai_training")
         Redirects_for_ai_training.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Redirects_for_ai_training x)
     in
     let case_Replace_insecure_js =
-      Jsont.Object.Case.map "replace_insecure_js" Replace_insecure_js.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Replace_insecure_js x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "replace_insecure_js")
+        Replace_insecure_js.jsont ~dec:(fun x -> Replace_insecure_js x)
     in
     let case_Response_buffering =
-      Jsont.Object.Case.map "response_buffering" Response_buffering_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Response_buffering x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "response_buffering")
+        Response_buffering_2.jsont ~dec:(fun x -> Response_buffering x)
     in
     let case_Rocket_loader =
-      Jsont.Object.Case.map "rocket_loader" Rocket_loader_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Rocket_loader x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "rocket_loader")
+        Rocket_loader_2.jsont ~dec:(fun x -> Rocket_loader x)
     in
     let case_Automatic_platform_optimization =
-      Jsont.Object.Case.map "automatic_platform_optimization"
+      Jsont.Object.Case.map
+        (Stdlib.Option.Some "automatic_platform_optimization")
         Schemas_automatic_platform_optimization.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Automatic_platform_optimization x)
     in
     let case_Search_for_agents =
-      Jsont.Object.Case.map "search_for_agents" Search_for_agents.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Search_for_agents x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "search_for_agents")
+        Search_for_agents.jsont ~dec:(fun x -> Search_for_agents x)
     in
     let case_Security_header =
-      Jsont.Object.Case.map "security_header" Security_header.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Security_header x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "security_header")
+        Security_header.jsont ~dec:(fun x -> Security_header x)
     in
     let case_Security_level =
-      Jsont.Object.Case.map "security_level" Security_level_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Security_level x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "security_level")
+        Security_level_2.jsont ~dec:(fun x -> Security_level x)
     in
     let case_Server_side_exclude =
-      Jsont.Object.Case.map "server_side_exclude" Server_side_exclude.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Server_side_exclude x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "server_side_exclude")
+        Server_side_exclude.jsont ~dec:(fun x -> Server_side_exclude x)
     in
     let case_Sha1_support =
-      Jsont.Object.Case.map "sha1_support" Sha1_support.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Sha1_support x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "sha1_support")
+        Sha1_support.jsont ~dec:(fun x -> Sha1_support x)
     in
     let case_Sort_query_string_for_cache =
-      Jsont.Object.Case.map "sort_query_string_for_cache"
+      Jsont.Object.Case.map (Stdlib.Option.Some "sort_query_string_for_cache")
         Sort_query_string_for_cache_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ssl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ssl") Ssl_2.jsont
+        ~dec:(fun x -> Ssl x)
     in
     let case_Ssl_recommender =
-      Jsont.Object.Case.map "ssl_recommender" Ssl_recommender.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ssl_recommender x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ssl_recommender")
+        Ssl_recommender.jsont ~dec:(fun x -> Ssl_recommender x)
     in
     let case_Tls_1_2_only =
-      Jsont.Object.Case.map "tls_1_2_only" Tls_1_2_only.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_1_2_only x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_1_2_only")
+        Tls_1_2_only.jsont ~dec:(fun x -> Tls_1_2_only x)
     in
     let case_Tls_1_3 =
-      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_1_3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_1_3") Tls_1_3.jsont
+        ~dec:(fun x -> Tls_1_3 x)
     in
     let case_Tls_client_auth =
-      Jsont.Object.Case.map "tls_client_auth" Tls_client_auth.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_client_auth x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_client_auth")
+        Tls_client_auth.jsont ~dec:(fun x -> Tls_client_auth x)
     in
     let case_Transformations =
-      Jsont.Object.Case.map "transformations" Transformations.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Transformations x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "transformations")
+        Transformations.jsont ~dec:(fun x -> Transformations x)
     in
     let case_Transformations_allowed_origins =
-      Jsont.Object.Case.map "transformations_allowed_origins"
+      Jsont.Object.Case.map
+        (Stdlib.Option.Some "transformations_allowed_origins")
         Transformations_allowed_origins.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Transformations_allowed_origins x)
     in
     let case_True_client_ip_header =
-      Jsont.Object.Case.map "true_client_ip_header"
-        True_client_ip_header_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          True_client_ip_header x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "true_client_ip_header")
+        True_client_ip_header_2.jsont ~dec:(fun x -> True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Waf x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "waf") Waf_2.jsont
+        ~dec:(fun x -> Waf x)
     in
     let case_Webmcp_enabled =
-      Jsont.Object.Case.map "webmcp_enabled" Webmcp_enabled.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_enabled x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_enabled")
+        Webmcp_enabled.jsont ~dec:(fun x -> Webmcp_enabled x)
     in
     let case_Webmcp_mcp_url =
-      Jsont.Object.Case.map "webmcp_mcp_url" Webmcp_mcp_url.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_mcp_url x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_mcp_url")
+        Webmcp_mcp_url.jsont ~dec:(fun x -> Webmcp_mcp_url x)
     in
     let case_Webmcp_packs =
-      Jsont.Object.Case.map "webmcp_packs" Webmcp_packs.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_packs x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_packs")
+        Webmcp_packs.jsont ~dec:(fun x -> Webmcp_packs x)
     in
     let case_Webp =
-      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webp x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webp") Webp.jsont
+        ~dec:(fun x -> Webp x)
     in
     let case_Avif =
-      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Avif x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "avif") Avif.jsont
+        ~dec:(fun x -> Avif x)
     in
     let case_Websockets =
-      Jsont.Object.Case.map "websockets" Websockets.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Websockets x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "websockets") Websockets.jsont
+        ~dec:(fun x -> Websockets x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -2616,7 +2594,7 @@ module List_result_item = struct
     in
     Jsont.Object.map ~kind:"List_result_item" (fun id -> { id })
     |> Jsont.Object.case_mem "id"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
@@ -2811,11 +2789,12 @@ module China_network_enabled = struct
   let jsont =
     Jsont.Object.map ~kind:"China_network_enabled"
       (fun editable modified_on value -> { editable; modified_on; value })
-    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.editable)
+    |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" China_network_enabled_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2964,369 +2943,278 @@ module Multiple_settings_item = struct
         "websockets";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_M0rtt =
-      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          M0rtt x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "0rtt") M0rtt.jsont
+        ~dec:(fun x -> M0rtt x)
     in
     let case_Advanced_ddos =
-      Jsont.Object.Case.map "advanced_ddos" Advanced_ddos.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Advanced_ddos x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "advanced_ddos")
+        Advanced_ddos.jsont ~dec:(fun x -> Advanced_ddos x)
     in
     let case_Aegis =
-      Jsont.Object.Case.map "aegis" Cache_rules_aegis.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Aegis x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "aegis") Cache_rules_aegis.jsont
+        ~dec:(fun x -> Aegis x)
     in
     let case_Always_online =
-      Jsont.Object.Case.map "always_online" Always_online.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Always_online x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "always_online")
+        Always_online.jsont ~dec:(fun x -> Always_online x)
     in
     let case_Always_use_https =
-      Jsont.Object.Case.map "always_use_https" Always_use_https_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Always_use_https x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "always_use_https")
+        Always_use_https_2.jsont ~dec:(fun x -> Always_use_https x)
     in
     let case_Automatic_https_rewrites =
-      Jsont.Object.Case.map "automatic_https_rewrites"
+      Jsont.Object.Case.map (Stdlib.Option.Some "automatic_https_rewrites")
         Automatic_https_rewrites_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Brotli =
-      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Brotli x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "brotli") Brotli.jsont
+        ~dec:(fun x -> Brotli x)
     in
     let case_Browser_cache_ttl =
-      Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Browser_cache_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "browser_cache_ttl")
+        Browser_cache_ttl_2.jsont ~dec:(fun x -> Browser_cache_ttl x)
     in
     let case_Browser_check =
-      Jsont.Object.Case.map "browser_check" Browser_check_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Browser_check x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "browser_check")
+        Browser_check_2.jsont ~dec:(fun x -> Browser_check x)
     in
     let case_Cache_level =
-      Jsont.Object.Case.map "cache_level" Cache_level_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cache_level x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "cache_level")
+        Cache_level_2.jsont ~dec:(fun x -> Cache_level x)
     in
     let case_Challenge_ttl =
-      Jsont.Object.Case.map "challenge_ttl" Challenge_ttl.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Challenge_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "challenge_ttl")
+        Challenge_ttl.jsont ~dec:(fun x -> Challenge_ttl x)
     in
     let case_China_network_enabled =
-      Jsont.Object.Case.map "china_network_enabled" China_network_enabled.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          China_network_enabled x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "china_network_enabled")
+        China_network_enabled.jsont ~dec:(fun x -> China_network_enabled x)
     in
     let case_Content_converter =
-      Jsont.Object.Case.map "content_converter" Content_converter.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Content_converter x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "content_converter")
+        Content_converter.jsont ~dec:(fun x -> Content_converter x)
     in
     let case_Ciphers =
-      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ciphers x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ciphers") Ciphers.jsont
+        ~dec:(fun x -> Ciphers x)
     in
     let case_Cname_flattening =
-      Jsont.Object.Case.map "cname_flattening" Cname_flattening.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cname_flattening x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "cname_flattening")
+        Cname_flattening.jsont ~dec:(fun x -> Cname_flattening x)
     in
     let case_Development_mode =
-      Jsont.Object.Case.map "development_mode" Development_mode.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Development_mode x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "development_mode")
+        Development_mode.jsont ~dec:(fun x -> Development_mode x)
     in
     let case_Early_hints =
-      Jsont.Object.Case.map "early_hints" Early_hints.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Early_hints x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "early_hints") Early_hints.jsont
+        ~dec:(fun x -> Early_hints x)
     in
     let case_Edge_cache_ttl =
-      Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Edge_cache_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "edge_cache_ttl")
+        Edge_cache_ttl_2.jsont ~dec:(fun x -> Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
-      Jsont.Object.Case.map "email_obfuscation" Email_obfuscation_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Email_obfuscation x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "email_obfuscation")
+        Email_obfuscation_2.jsont ~dec:(fun x -> Email_obfuscation x)
     in
     let case_H2_prioritization =
-      Jsont.Object.Case.map "h2_prioritization" H2_prioritization.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          H2_prioritization x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "h2_prioritization")
+        H2_prioritization.jsont ~dec:(fun x -> H2_prioritization x)
     in
     let case_Hotlink_protection =
-      Jsont.Object.Case.map "hotlink_protection" Hotlink_protection.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Hotlink_protection x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "hotlink_protection")
+        Hotlink_protection.jsont ~dec:(fun x -> Hotlink_protection x)
     in
     let case_Http2 =
-      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Http2 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "http2") Http2.jsont
+        ~dec:(fun x -> Http2 x)
     in
     let case_Http3 =
-      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Http3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "http3") Http3.jsont
+        ~dec:(fun x -> Http3 x)
     in
     let case_Ip_geolocation =
-      Jsont.Object.Case.map "ip_geolocation" Ip_geolocation_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip_geolocation x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip_geolocation")
+        Ip_geolocation_2.jsont ~dec:(fun x -> Ip_geolocation x)
     in
     let case_Ipv6 =
-      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ipv6 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ipv6") Ipv6.jsont
+        ~dec:(fun x -> Ipv6 x)
     in
     let case_Max_upload =
-      Jsont.Object.Case.map "max_upload" Max_upload.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Max_upload x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "max_upload") Max_upload.jsont
+        ~dec:(fun x -> Max_upload x)
     in
     let case_Min_tls_version =
-      Jsont.Object.Case.map "min_tls_version" Min_tls_version.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Min_tls_version x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "min_tls_version")
+        Min_tls_version.jsont ~dec:(fun x -> Min_tls_version x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Mirage x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "mirage") Mirage_2.jsont
+        ~dec:(fun x -> Mirage x)
     in
     let case_Nel =
-      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
+      Jsont.Object.Case.map (Stdlib.Option.Some "nel") Nel.jsont ~dec:(fun x ->
           Nel x)
     in
     let case_Opportunistic_encryption =
-      Jsont.Object.Case.map "opportunistic_encryption"
+      Jsont.Object.Case.map (Stdlib.Option.Some "opportunistic_encryption")
         Opportunistic_encryption_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Opportunistic_onion =
-      Jsont.Object.Case.map "opportunistic_onion" Opportunistic_onion.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Opportunistic_onion x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "opportunistic_onion")
+        Opportunistic_onion.jsont ~dec:(fun x -> Opportunistic_onion x)
     in
     let case_Orange_to_orange =
-      Jsont.Object.Case.map "orange_to_orange" Orange_to_orange.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Orange_to_orange x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "orange_to_orange")
+        Orange_to_orange.jsont ~dec:(fun x -> Orange_to_orange x)
     in
     let case_Origin_error_page_pass_thru =
-      Jsont.Object.Case.map "origin_error_page_pass_thru"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_error_page_pass_thru")
         Origin_error_page_pass_thru_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Origin_h2_max_streams =
-      Jsont.Object.Case.map "origin_h2_max_streams"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_h2_max_streams")
         Cache_rules_origin_h2_max_streams.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_h2_max_streams x)
     in
     let case_Origin_max_http_version =
-      Jsont.Object.Case.map "origin_max_http_version"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_max_http_version")
         Cache_rules_origin_max_http_version.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_max_http_version x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Polish x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "polish") Polish_2.jsont
+        ~dec:(fun x -> Polish x)
     in
     let case_Prefetch_preload =
-      Jsont.Object.Case.map "prefetch_preload" Prefetch_preload.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Prefetch_preload x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "prefetch_preload")
+        Prefetch_preload.jsont ~dec:(fun x -> Prefetch_preload x)
     in
     let case_Pre_render =
-      Jsont.Object.Case.map "pre_render" Pre_render.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pre_render x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "pre_render") Pre_render.jsont
+        ~dec:(fun x -> Pre_render x)
     in
     let case_Privacy_pass =
-      Jsont.Object.Case.map "privacy_pass" Privacy_pass.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Privacy_pass x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "privacy_pass")
+        Privacy_pass.jsont ~dec:(fun x -> Privacy_pass x)
     in
     let case_Proxy_read_timeout =
-      Jsont.Object.Case.map "proxy_read_timeout" Proxy_read_timeout.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Proxy_read_timeout x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "proxy_read_timeout")
+        Proxy_read_timeout.jsont ~dec:(fun x -> Proxy_read_timeout x)
     in
     let case_Pseudo_ipv4 =
-      Jsont.Object.Case.map "pseudo_ipv4" Pseudo_ipv4.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pseudo_ipv4 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "pseudo_ipv4") Pseudo_ipv4.jsont
+        ~dec:(fun x -> Pseudo_ipv4 x)
     in
     let case_Redirects_for_ai_training =
-      Jsont.Object.Case.map "redirects_for_ai_training"
+      Jsont.Object.Case.map (Stdlib.Option.Some "redirects_for_ai_training")
         Redirects_for_ai_training.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Redirects_for_ai_training x)
     in
     let case_Replace_insecure_js =
-      Jsont.Object.Case.map "replace_insecure_js" Replace_insecure_js.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Replace_insecure_js x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "replace_insecure_js")
+        Replace_insecure_js.jsont ~dec:(fun x -> Replace_insecure_js x)
     in
     let case_Response_buffering =
-      Jsont.Object.Case.map "response_buffering" Response_buffering_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Response_buffering x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "response_buffering")
+        Response_buffering_2.jsont ~dec:(fun x -> Response_buffering x)
     in
     let case_Rocket_loader =
-      Jsont.Object.Case.map "rocket_loader" Rocket_loader_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Rocket_loader x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "rocket_loader")
+        Rocket_loader_2.jsont ~dec:(fun x -> Rocket_loader x)
     in
     let case_Automatic_platform_optimization =
-      Jsont.Object.Case.map "automatic_platform_optimization"
+      Jsont.Object.Case.map
+        (Stdlib.Option.Some "automatic_platform_optimization")
         Schemas_automatic_platform_optimization.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Automatic_platform_optimization x)
     in
     let case_Search_for_agents =
-      Jsont.Object.Case.map "search_for_agents" Search_for_agents.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Search_for_agents x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "search_for_agents")
+        Search_for_agents.jsont ~dec:(fun x -> Search_for_agents x)
     in
     let case_Security_header =
-      Jsont.Object.Case.map "security_header" Security_header.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Security_header x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "security_header")
+        Security_header.jsont ~dec:(fun x -> Security_header x)
     in
     let case_Security_level =
-      Jsont.Object.Case.map "security_level" Security_level_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Security_level x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "security_level")
+        Security_level_2.jsont ~dec:(fun x -> Security_level x)
     in
     let case_Server_side_exclude =
-      Jsont.Object.Case.map "server_side_exclude" Server_side_exclude.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Server_side_exclude x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "server_side_exclude")
+        Server_side_exclude.jsont ~dec:(fun x -> Server_side_exclude x)
     in
     let case_Sha1_support =
-      Jsont.Object.Case.map "sha1_support" Sha1_support.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Sha1_support x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "sha1_support")
+        Sha1_support.jsont ~dec:(fun x -> Sha1_support x)
     in
     let case_Sort_query_string_for_cache =
-      Jsont.Object.Case.map "sort_query_string_for_cache"
+      Jsont.Object.Case.map (Stdlib.Option.Some "sort_query_string_for_cache")
         Sort_query_string_for_cache_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ssl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ssl") Ssl_2.jsont
+        ~dec:(fun x -> Ssl x)
     in
     let case_Ssl_recommender =
-      Jsont.Object.Case.map "ssl_recommender" Ssl_recommender.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ssl_recommender x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ssl_recommender")
+        Ssl_recommender.jsont ~dec:(fun x -> Ssl_recommender x)
     in
     let case_Tls_1_2_only =
-      Jsont.Object.Case.map "tls_1_2_only" Tls_1_2_only.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_1_2_only x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_1_2_only")
+        Tls_1_2_only.jsont ~dec:(fun x -> Tls_1_2_only x)
     in
     let case_Tls_1_3 =
-      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_1_3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_1_3") Tls_1_3.jsont
+        ~dec:(fun x -> Tls_1_3 x)
     in
     let case_Tls_client_auth =
-      Jsont.Object.Case.map "tls_client_auth" Tls_client_auth.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_client_auth x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_client_auth")
+        Tls_client_auth.jsont ~dec:(fun x -> Tls_client_auth x)
     in
     let case_True_client_ip_header =
-      Jsont.Object.Case.map "true_client_ip_header"
-        True_client_ip_header_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          True_client_ip_header x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "true_client_ip_header")
+        True_client_ip_header_2.jsont ~dec:(fun x -> True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Waf x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "waf") Waf_2.jsont
+        ~dec:(fun x -> Waf x)
     in
     let case_Webmcp_enabled =
-      Jsont.Object.Case.map "webmcp_enabled" Webmcp_enabled.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_enabled x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_enabled")
+        Webmcp_enabled.jsont ~dec:(fun x -> Webmcp_enabled x)
     in
     let case_Webmcp_mcp_url =
-      Jsont.Object.Case.map "webmcp_mcp_url" Webmcp_mcp_url.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_mcp_url x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_mcp_url")
+        Webmcp_mcp_url.jsont ~dec:(fun x -> Webmcp_mcp_url x)
     in
     let case_Webmcp_packs =
-      Jsont.Object.Case.map "webmcp_packs" Webmcp_packs.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_packs x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_packs")
+        Webmcp_packs.jsont ~dec:(fun x -> Webmcp_packs x)
     in
     let case_Webp =
-      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webp x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webp") Webp.jsont
+        ~dec:(fun x -> Webp x)
     in
     let case_Avif =
-      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Avif x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "avif") Avif.jsont
+        ~dec:(fun x -> Avif x)
     in
     let case_Websockets =
-      Jsont.Object.Case.map "websockets" Websockets.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Websockets x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "websockets") Websockets.jsont
+        ~dec:(fun x -> Websockets x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -3334,7 +3222,7 @@ module Multiple_settings_item = struct
     in
     Jsont.Object.map ~kind:"Multiple_settings_item" (fun id -> { id })
     |> Jsont.Object.case_mem "id"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
@@ -3653,386 +3541,292 @@ module Setting = struct
         "websockets";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_M0rtt =
-      Jsont.Object.Case.map "0rtt" M0rtt.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          M0rtt x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "0rtt") M0rtt.jsont
+        ~dec:(fun x -> M0rtt x)
     in
     let case_Advanced_ddos =
-      Jsont.Object.Case.map "advanced_ddos" Advanced_ddos.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Advanced_ddos x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "advanced_ddos")
+        Advanced_ddos.jsont ~dec:(fun x -> Advanced_ddos x)
     in
     let case_Aegis =
-      Jsont.Object.Case.map "aegis" Cache_rules_aegis.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Aegis x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "aegis") Cache_rules_aegis.jsont
+        ~dec:(fun x -> Aegis x)
     in
     let case_Always_online =
-      Jsont.Object.Case.map "always_online" Always_online.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Always_online x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "always_online")
+        Always_online.jsont ~dec:(fun x -> Always_online x)
     in
     let case_Always_use_https =
-      Jsont.Object.Case.map "always_use_https" Always_use_https_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Always_use_https x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "always_use_https")
+        Always_use_https_2.jsont ~dec:(fun x -> Always_use_https x)
     in
     let case_Automatic_https_rewrites =
-      Jsont.Object.Case.map "automatic_https_rewrites"
+      Jsont.Object.Case.map (Stdlib.Option.Some "automatic_https_rewrites")
         Automatic_https_rewrites_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Automatic_https_rewrites x)
     in
     let case_Brotli =
-      Jsont.Object.Case.map "brotli" Brotli.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Brotli x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "brotli") Brotli.jsont
+        ~dec:(fun x -> Brotli x)
     in
     let case_Browser_cache_ttl =
-      Jsont.Object.Case.map "browser_cache_ttl" Browser_cache_ttl_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Browser_cache_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "browser_cache_ttl")
+        Browser_cache_ttl_2.jsont ~dec:(fun x -> Browser_cache_ttl x)
     in
     let case_Browser_check =
-      Jsont.Object.Case.map "browser_check" Browser_check_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Browser_check x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "browser_check")
+        Browser_check_2.jsont ~dec:(fun x -> Browser_check x)
     in
     let case_Cache_level =
-      Jsont.Object.Case.map "cache_level" Cache_level_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cache_level x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "cache_level")
+        Cache_level_2.jsont ~dec:(fun x -> Cache_level x)
     in
     let case_Challenge_ttl =
-      Jsont.Object.Case.map "challenge_ttl" Challenge_ttl.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Challenge_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "challenge_ttl")
+        Challenge_ttl.jsont ~dec:(fun x -> Challenge_ttl x)
     in
     let case_China_network_enabled =
-      Jsont.Object.Case.map "china_network_enabled" China_network_enabled.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          China_network_enabled x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "china_network_enabled")
+        China_network_enabled.jsont ~dec:(fun x -> China_network_enabled x)
     in
     let case_Content_converter =
-      Jsont.Object.Case.map "content_converter" Content_converter.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Content_converter x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "content_converter")
+        Content_converter.jsont ~dec:(fun x -> Content_converter x)
     in
     let case_Ciphers =
-      Jsont.Object.Case.map "ciphers" Ciphers.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ciphers x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ciphers") Ciphers.jsont
+        ~dec:(fun x -> Ciphers x)
     in
     let case_Cname_flattening =
-      Jsont.Object.Case.map "cname_flattening" Cname_flattening.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cname_flattening x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "cname_flattening")
+        Cname_flattening.jsont ~dec:(fun x -> Cname_flattening x)
     in
     let case_Development_mode =
-      Jsont.Object.Case.map "development_mode" Development_mode.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Development_mode x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "development_mode")
+        Development_mode.jsont ~dec:(fun x -> Development_mode x)
     in
     let case_Early_hints =
-      Jsont.Object.Case.map "early_hints" Early_hints.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Early_hints x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "early_hints") Early_hints.jsont
+        ~dec:(fun x -> Early_hints x)
     in
     let case_Edge_cache_ttl =
-      Jsont.Object.Case.map "edge_cache_ttl" Edge_cache_ttl_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Edge_cache_ttl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "edge_cache_ttl")
+        Edge_cache_ttl_2.jsont ~dec:(fun x -> Edge_cache_ttl x)
     in
     let case_Email_obfuscation =
-      Jsont.Object.Case.map "email_obfuscation" Email_obfuscation_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Email_obfuscation x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "email_obfuscation")
+        Email_obfuscation_2.jsont ~dec:(fun x -> Email_obfuscation x)
     in
     let case_H2_prioritization =
-      Jsont.Object.Case.map "h2_prioritization" H2_prioritization.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          H2_prioritization x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "h2_prioritization")
+        H2_prioritization.jsont ~dec:(fun x -> H2_prioritization x)
     in
     let case_Hotlink_protection =
-      Jsont.Object.Case.map "hotlink_protection" Hotlink_protection.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Hotlink_protection x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "hotlink_protection")
+        Hotlink_protection.jsont ~dec:(fun x -> Hotlink_protection x)
     in
     let case_Http2 =
-      Jsont.Object.Case.map "http2" Http2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Http2 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "http2") Http2.jsont
+        ~dec:(fun x -> Http2 x)
     in
     let case_Http3 =
-      Jsont.Object.Case.map "http3" Http3.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Http3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "http3") Http3.jsont
+        ~dec:(fun x -> Http3 x)
     in
     let case_Image_resizing =
-      Jsont.Object.Case.map "image_resizing" Image_resizing.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Image_resizing x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "image_resizing")
+        Image_resizing.jsont ~dec:(fun x -> Image_resizing x)
     in
     let case_Ip_geolocation =
-      Jsont.Object.Case.map "ip_geolocation" Ip_geolocation_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip_geolocation x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip_geolocation")
+        Ip_geolocation_2.jsont ~dec:(fun x -> Ip_geolocation x)
     in
     let case_Ipv6 =
-      Jsont.Object.Case.map "ipv6" Ipv6.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ipv6 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ipv6") Ipv6.jsont
+        ~dec:(fun x -> Ipv6 x)
     in
     let case_Max_upload =
-      Jsont.Object.Case.map "max_upload" Max_upload.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Max_upload x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "max_upload") Max_upload.jsont
+        ~dec:(fun x -> Max_upload x)
     in
     let case_Min_tls_version =
-      Jsont.Object.Case.map "min_tls_version" Min_tls_version.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Min_tls_version x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "min_tls_version")
+        Min_tls_version.jsont ~dec:(fun x -> Min_tls_version x)
     in
     let case_Mirage =
-      Jsont.Object.Case.map "mirage" Mirage_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Mirage x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "mirage") Mirage_2.jsont
+        ~dec:(fun x -> Mirage x)
     in
     let case_Nel =
-      Jsont.Object.Case.map "nel" Nel.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
+      Jsont.Object.Case.map (Stdlib.Option.Some "nel") Nel.jsont ~dec:(fun x ->
           Nel x)
     in
     let case_Opportunistic_encryption =
-      Jsont.Object.Case.map "opportunistic_encryption"
+      Jsont.Object.Case.map (Stdlib.Option.Some "opportunistic_encryption")
         Opportunistic_encryption_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Opportunistic_encryption x)
     in
     let case_Opportunistic_onion =
-      Jsont.Object.Case.map "opportunistic_onion" Opportunistic_onion.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Opportunistic_onion x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "opportunistic_onion")
+        Opportunistic_onion.jsont ~dec:(fun x -> Opportunistic_onion x)
     in
     let case_Orange_to_orange =
-      Jsont.Object.Case.map "orange_to_orange" Orange_to_orange.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Orange_to_orange x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "orange_to_orange")
+        Orange_to_orange.jsont ~dec:(fun x -> Orange_to_orange x)
     in
     let case_Origin_error_page_pass_thru =
-      Jsont.Object.Case.map "origin_error_page_pass_thru"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_error_page_pass_thru")
         Origin_error_page_pass_thru_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_error_page_pass_thru x)
     in
     let case_Origin_h2_max_streams =
-      Jsont.Object.Case.map "origin_h2_max_streams"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_h2_max_streams")
         Cache_rules_origin_h2_max_streams.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_h2_max_streams x)
     in
     let case_Origin_max_http_version =
-      Jsont.Object.Case.map "origin_max_http_version"
+      Jsont.Object.Case.map (Stdlib.Option.Some "origin_max_http_version")
         Cache_rules_origin_max_http_version.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Origin_max_http_version x)
     in
     let case_Polish =
-      Jsont.Object.Case.map "polish" Polish_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Polish x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "polish") Polish_2.jsont
+        ~dec:(fun x -> Polish x)
     in
     let case_Prefetch_preload =
-      Jsont.Object.Case.map "prefetch_preload" Prefetch_preload.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Prefetch_preload x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "prefetch_preload")
+        Prefetch_preload.jsont ~dec:(fun x -> Prefetch_preload x)
     in
     let case_Pre_render =
-      Jsont.Object.Case.map "pre_render" Pre_render.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pre_render x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "pre_render") Pre_render.jsont
+        ~dec:(fun x -> Pre_render x)
     in
     let case_Privacy_pass =
-      Jsont.Object.Case.map "privacy_pass" Privacy_pass.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Privacy_pass x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "privacy_pass")
+        Privacy_pass.jsont ~dec:(fun x -> Privacy_pass x)
     in
     let case_Proxy_read_timeout =
-      Jsont.Object.Case.map "proxy_read_timeout" Proxy_read_timeout.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Proxy_read_timeout x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "proxy_read_timeout")
+        Proxy_read_timeout.jsont ~dec:(fun x -> Proxy_read_timeout x)
     in
     let case_Pseudo_ipv4 =
-      Jsont.Object.Case.map "pseudo_ipv4" Pseudo_ipv4.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pseudo_ipv4 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "pseudo_ipv4") Pseudo_ipv4.jsont
+        ~dec:(fun x -> Pseudo_ipv4 x)
     in
     let case_Redirects_for_ai_training =
-      Jsont.Object.Case.map "redirects_for_ai_training"
+      Jsont.Object.Case.map (Stdlib.Option.Some "redirects_for_ai_training")
         Redirects_for_ai_training.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Redirects_for_ai_training x)
     in
     let case_Replace_insecure_js =
-      Jsont.Object.Case.map "replace_insecure_js" Replace_insecure_js.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Replace_insecure_js x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "replace_insecure_js")
+        Replace_insecure_js.jsont ~dec:(fun x -> Replace_insecure_js x)
     in
     let case_Response_buffering =
-      Jsont.Object.Case.map "response_buffering" Response_buffering_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Response_buffering x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "response_buffering")
+        Response_buffering_2.jsont ~dec:(fun x -> Response_buffering x)
     in
     let case_Rocket_loader =
-      Jsont.Object.Case.map "rocket_loader" Rocket_loader_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Rocket_loader x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "rocket_loader")
+        Rocket_loader_2.jsont ~dec:(fun x -> Rocket_loader x)
     in
     let case_Automatic_platform_optimization =
-      Jsont.Object.Case.map "automatic_platform_optimization"
+      Jsont.Object.Case.map
+        (Stdlib.Option.Some "automatic_platform_optimization")
         Schemas_automatic_platform_optimization.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Automatic_platform_optimization x)
     in
     let case_Search_for_agents =
-      Jsont.Object.Case.map "search_for_agents" Search_for_agents.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Search_for_agents x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "search_for_agents")
+        Search_for_agents.jsont ~dec:(fun x -> Search_for_agents x)
     in
     let case_Security_header =
-      Jsont.Object.Case.map "security_header" Security_header.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Security_header x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "security_header")
+        Security_header.jsont ~dec:(fun x -> Security_header x)
     in
     let case_Security_level =
-      Jsont.Object.Case.map "security_level" Security_level_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Security_level x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "security_level")
+        Security_level_2.jsont ~dec:(fun x -> Security_level x)
     in
     let case_Server_side_exclude =
-      Jsont.Object.Case.map "server_side_exclude" Server_side_exclude.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Server_side_exclude x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "server_side_exclude")
+        Server_side_exclude.jsont ~dec:(fun x -> Server_side_exclude x)
     in
     let case_Sha1_support =
-      Jsont.Object.Case.map "sha1_support" Sha1_support.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Sha1_support x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "sha1_support")
+        Sha1_support.jsont ~dec:(fun x -> Sha1_support x)
     in
     let case_Sort_query_string_for_cache =
-      Jsont.Object.Case.map "sort_query_string_for_cache"
+      Jsont.Object.Case.map (Stdlib.Option.Some "sort_query_string_for_cache")
         Sort_query_string_for_cache_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Sort_query_string_for_cache x)
     in
     let case_Ssl =
-      Jsont.Object.Case.map "ssl" Ssl_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ssl x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ssl") Ssl_2.jsont
+        ~dec:(fun x -> Ssl x)
     in
     let case_Ssl_recommender =
-      Jsont.Object.Case.map "ssl_recommender" Ssl_recommender.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ssl_recommender x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ssl_recommender")
+        Ssl_recommender.jsont ~dec:(fun x -> Ssl_recommender x)
     in
     let case_Tls_1_2_only =
-      Jsont.Object.Case.map "tls_1_2_only" Tls_1_2_only.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_1_2_only x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_1_2_only")
+        Tls_1_2_only.jsont ~dec:(fun x -> Tls_1_2_only x)
     in
     let case_Tls_1_3 =
-      Jsont.Object.Case.map "tls_1_3" Tls_1_3.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_1_3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_1_3") Tls_1_3.jsont
+        ~dec:(fun x -> Tls_1_3 x)
     in
     let case_Tls_client_auth =
-      Jsont.Object.Case.map "tls_client_auth" Tls_client_auth.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Tls_client_auth x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "tls_client_auth")
+        Tls_client_auth.jsont ~dec:(fun x -> Tls_client_auth x)
     in
     let case_Transformations =
-      Jsont.Object.Case.map "transformations" Transformations.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Transformations x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "transformations")
+        Transformations.jsont ~dec:(fun x -> Transformations x)
     in
     let case_Transformations_allowed_origins =
-      Jsont.Object.Case.map "transformations_allowed_origins"
+      Jsont.Object.Case.map
+        (Stdlib.Option.Some "transformations_allowed_origins")
         Transformations_allowed_origins.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Transformations_allowed_origins x)
     in
     let case_True_client_ip_header =
-      Jsont.Object.Case.map "true_client_ip_header"
-        True_client_ip_header_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          True_client_ip_header x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "true_client_ip_header")
+        True_client_ip_header_2.jsont ~dec:(fun x -> True_client_ip_header x)
     in
     let case_Waf =
-      Jsont.Object.Case.map "waf" Waf_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Waf x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "waf") Waf_2.jsont
+        ~dec:(fun x -> Waf x)
     in
     let case_Webmcp_enabled =
-      Jsont.Object.Case.map "webmcp_enabled" Webmcp_enabled.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_enabled x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_enabled")
+        Webmcp_enabled.jsont ~dec:(fun x -> Webmcp_enabled x)
     in
     let case_Webmcp_mcp_url =
-      Jsont.Object.Case.map "webmcp_mcp_url" Webmcp_mcp_url.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_mcp_url x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_mcp_url")
+        Webmcp_mcp_url.jsont ~dec:(fun x -> Webmcp_mcp_url x)
     in
     let case_Webmcp_packs =
-      Jsont.Object.Case.map "webmcp_packs" Webmcp_packs.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webmcp_packs x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webmcp_packs")
+        Webmcp_packs.jsont ~dec:(fun x -> Webmcp_packs x)
     in
     let case_Webp =
-      Jsont.Object.Case.map "webp" Webp.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Webp x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "webp") Webp.jsont
+        ~dec:(fun x -> Webp x)
     in
     let case_Avif =
-      Jsont.Object.Case.map "avif" Avif.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Avif x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "avif") Avif.jsont
+        ~dec:(fun x -> Avif x)
     in
     let case_Websockets =
-      Jsont.Object.Case.map "websockets" Websockets.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Websockets x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "websockets") Websockets.jsont
+        ~dec:(fun x -> Websockets x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -4040,7 +3834,7 @@ module Setting = struct
     in
     Jsont.Object.map ~kind:"Setting" (fun id -> { id })
     |> Jsont.Object.case_mem "id"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.id)
          ~enc_case:(function
@@ -4223,8 +4017,9 @@ module Zone_settings_single_request_1 = struct
   let jsont =
     Jsont.Object.map ~kind:"Zone_settings_single_request_1" (fun enabled ->
         { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -4712,8 +4507,8 @@ module Zone_settings_single_request_2 = struct
     Jsont.Object.map ~kind:"Zone_settings_single_request_2" (fun value ->
         { value })
     |> Jsont.Object.mem "value" (Jsont.option Setting_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

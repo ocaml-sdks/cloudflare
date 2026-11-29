@@ -14,7 +14,7 @@ module Crawler_entry : sig
     bot_management : bool option;
     category : string option;
     category_id : int option;
-    heuristic_id : int option;
+    heuristic_id : int64 option;
     info_url : string option;
     managed : bool option;
     name : string option;
@@ -23,7 +23,7 @@ module Crawler_entry : sig
     slug : string option;
     testing_id : string option;
     user_agent : string option;
-    verified_id : int option;
+    verified_id : int64 option;
     visible : bool option;
     wba_id : string option;
   }

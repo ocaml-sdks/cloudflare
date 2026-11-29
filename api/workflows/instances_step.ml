@@ -69,12 +69,13 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun error event_type output status ->
         { error; event_type; output; status })
     |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "event_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event_type)
-    |> Jsont.Object.mem "output" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.output)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_type)
+    |> Jsont.Object.mem "output" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.output)
     |> Jsont.Object.mem "status" Get_result_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -115,7 +116,7 @@ let get ~workflow_name ~instance_id ~account_id ~name ~type_ ?attempt () =
          [
            [ ("name", Stdlib.Fun.id name) ];
            [ ("type", Get_type.to_string type_) ];
-           Cloudflare_runtime.Query.opt "attempt" string_of_int attempt;
+           Cloudflare_runtime.Query.opt "attempt" Stdlib.Int64.to_string attempt;
          ])
     ~response:
       (Cloudflare_runtime.Json

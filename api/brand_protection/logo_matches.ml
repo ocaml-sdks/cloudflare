@@ -13,10 +13,11 @@ module Logo_match = struct
         { matches; total })
     |> Jsont.Object.mem "matches"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.total)
+    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -58,26 +59,26 @@ module Get_response_matches_item = struct
           url_scan_id;
         })
     |> Jsont.Object.mem "content_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.content_type)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_type)
+    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "image_data" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image_data)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image_data)
     |> Jsont.Object.mem "matched_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.matched_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.matched_at)
     |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.registrar)
+    |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registrar)
     |> Jsont.Object.mem "similarity_score"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.similarity_score)
     |> Jsont.Object.mem "url_scan_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.url_scan_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url_scan_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -12,7 +12,7 @@
 module Ppu_proposal : sig
   type t = {
     created_at : string;
-    price_id : int;
+    price_id : int64;
         (** Use this value to accept or reject this specific pending proposal. *)
     price_usd_microcents : int;
     zone_name : string option;
@@ -51,7 +51,7 @@ end
 module Ppu_operator_proposal_action_request : sig
   type t = {
     action : Ppu_operator_proposal_action_request_action.t;
-    price_id : int;
+    price_id : int64;
         (** Pending pay-per-use price id returned in the operator proposal queue. *)
   }
 

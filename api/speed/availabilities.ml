@@ -13,14 +13,18 @@ module Plan_properties_info = struct
   let jsont =
     Jsont.Object.map ~kind:"Plan_properties_info"
       (fun business enterprise free pro -> { business; enterprise; free; pro })
-    |> Jsont.Object.mem "business" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.business)
-    |> Jsont.Object.mem "enterprise" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "free" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.free)
-    |> Jsont.Object.mem "pro" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.pro)
+    |> Jsont.Object.mem "business" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.business)
+    |> Jsont.Object.mem "enterprise" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enterprise)
+    |> Jsont.Object.mem "free" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.free)
+    |> Jsont.Object.mem "pro" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pro)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -31,8 +35,8 @@ module Availabilities_quota_quotas_per_plan = struct
     Jsont.Object.map ~kind:"Availabilities_quota_quotas_per_plan" (fun value ->
         { value })
     |> Jsont.Object.mem "value" (Jsont.option Plan_properties_info.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -43,8 +47,8 @@ module Availabilities_quota_schedule_quotas_per_plan = struct
     Jsont.Object.map ~kind:"Availabilities_quota_schedule_quotas_per_plan"
       (fun value -> { value })
     |> Jsont.Object.mem "value" (Jsont.option Plan_properties_info.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -75,22 +79,22 @@ module Availabilities_quota = struct
           schedule_quotas_per_plan;
         })
     |> Jsont.Object.mem "plan" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.plan)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.plan)
     |> Jsont.Object.mem "quotasPerPlan"
          (Jsont.option Availabilities_quota_quotas_per_plan.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.quotas_per_plan)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.quotas_per_plan)
     |> Jsont.Object.mem "remainingSchedules" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.remaining_schedules)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.remaining_schedules)
     |> Jsont.Object.mem "remainingTests" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.remaining_tests)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.remaining_tests)
     |> Jsont.Object.mem "scheduleQuotasPerPlan"
          (Jsont.option Availabilities_quota_schedule_quotas_per_plan.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.schedule_quotas_per_plan)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.schedule_quotas_per_plan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -178,11 +182,11 @@ module Labeled_region = struct
     Jsont.Object.map ~kind:"Labeled_region" (fun label value ->
         { label; value })
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "value" (Jsont.option Region.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -199,19 +203,19 @@ module Availabilities_regions_per_plan = struct
       (fun business enterprise free pro -> { business; enterprise; free; pro })
     |> Jsont.Object.mem "business"
          (Jsont.option (Jsont.list Labeled_region.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.business)
     |> Jsont.Object.mem "enterprise"
          (Jsont.option (Jsont.list Labeled_region.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enterprise)
     |> Jsont.Object.mem "free"
          (Jsont.option (Jsont.list Labeled_region.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.free)
     |> Jsont.Object.mem "pro"
          (Jsont.option (Jsont.list Labeled_region.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pro)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -228,16 +232,16 @@ module Availabilities = struct
       (fun quota regions regions_per_plan ->
         { quota; regions; regions_per_plan })
     |> Jsont.Object.mem "quota" (Jsont.option Availabilities_quota.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.quota)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.quota)
     |> Jsont.Object.mem "regions"
          (Jsont.option (Jsont.list Labeled_region.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.regions)
     |> Jsont.Object.mem "regionsPerPlan"
          (Jsont.option Availabilities_regions_per_plan.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.regions_per_plan)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.regions_per_plan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

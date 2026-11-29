@@ -10,7 +10,7 @@ module Aggregate_all_response_combined_fields_attacker = struct
       (fun distinct_values distinct_values_truncated ->
         { distinct_values; distinct_values_truncated })
     |> Jsont.Object.mem "distinct_values" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.distinct_values)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.distinct_values)
     |> Jsont.Object.mem "distinct_values_truncated"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.distinct_values_truncated)
@@ -47,28 +47,28 @@ module Aggregate_all_response_combined_fields = struct
         })
     |> Jsont.Object.mem "attacker"
          (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attacker_country"
          (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "indicator"
          (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicator_type"
          (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "tags"
          (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tags)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_industry"
          (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -163,33 +163,33 @@ module Aggregate_all_response_priorities_item_fields = struct
     |> Jsont.Object.mem "attacker"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attacker_country"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "indicator"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicator_type"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "tags"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tags)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_industry"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -226,22 +226,22 @@ module Aggregate_all_response_priorities_item = struct
       (fun error fields id matches pause_reason title ->
         { error; fields; id; matches; pause_reason; title })
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "fields"
          (Jsont.option Aggregate_all_response_priorities_item_fields.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fields)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "matches"
          (Jsont.option Aggregate_all_response_priorities_item_matches.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.matches)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.mem "pause_reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.pause_reason)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.title)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pause_reason)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -382,33 +382,33 @@ module Aggregate_response_fields = struct
     |> Jsont.Object.mem "attacker"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attacker_country"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "indicator"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicator_type"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "tags"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tags)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_industry"
          (Jsont.option
             Aggregate_all_response_priorities_item_fields_attacker.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -489,7 +489,7 @@ let aggregate_all ~account_id ~aggregate_by ?limit ?since ?triage_state
       (Stdlib.List.concat
          [
            [ ("aggregate_by", Stdlib.Fun.id aggregate_by) ];
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "triage_state"
              Aggregate_all_triage_state.to_string triage_state;
@@ -513,7 +513,7 @@ let list ~account_id ~priority_id ?cursor ?per_page ?triage_state () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "triage_state"
              Aggregate_all_triage_state.to_string triage_state;
          ])
@@ -549,7 +549,7 @@ let aggregate ~account_id ~priority_id ~aggregate_by ?limit ?since ?triage_state
       (Stdlib.List.concat
          [
            [ ("aggregate_by", Stdlib.Fun.id aggregate_by) ];
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "triage_state"
              Aggregate_all_triage_state.to_string triage_state;

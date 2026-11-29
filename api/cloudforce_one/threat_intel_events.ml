@@ -127,8 +127,8 @@ module List_response_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.indicator_type_id)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "killChain" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.kill_chain)
     |> Jsont.Object.mem "mitreAttack"
@@ -164,8 +164,8 @@ module List_response_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.references_ids)
     |> Jsont.Object.mem "releasabilityId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.releasability_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.releasability_id)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -739,31 +739,31 @@ module Search_body = struct
           search_branches;
         })
     |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cursor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.mem "datasetId"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "order" (Jsont.option List_order.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.order)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.order)
     |> Jsont.Object.mem "orderBy" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.order_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.order_by)
     |> Jsont.Object.mem "page" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.page)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.page)
     |> Jsont.Object.mem "pageSize" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.page_size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.page_size)
     |> Jsont.Object.mem "search"
          (Jsont.option (Jsont.list List_search_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search)
     |> Jsont.Object.mem "searchBranches"
          (Jsont.option (Jsont.list (Jsont.list List_search_item.jsont)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_branches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -796,8 +796,8 @@ module Aggregate_response_aggregations_item = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -808,11 +808,11 @@ module Aggregate_response_date_range = struct
     Jsont.Object.map ~kind:"Aggregate_response_date_range"
       (fun end_date start_date -> { end_date; start_date })
     |> Jsont.Object.mem "endDate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.end_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "startDate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.start_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -838,8 +838,8 @@ module Aggregate_response = struct
          ~enc:(fun (r : t) -> r.aggregations)
     |> Jsont.Object.mem "dateRange"
          (Jsont.option Aggregate_response_date_range.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.date_range)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -869,14 +869,14 @@ module Create_body_raw = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body_raw" (fun data source tlp ->
         { data; source; tlp })
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.data)
+    |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tlp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -901,8 +901,8 @@ module Create_body_source = struct
     |> Jsont.Object.mem "system" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.system)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.title)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -968,50 +968,50 @@ module Create_body = struct
           tlp;
         })
     |> Jsont.Object.mem "accountId" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dataset_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicatorType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "indicators"
          (Jsont.option (Jsont.list Create_body_indicators_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicators)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "raw" Create_body_raw.jsont ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "source" (Jsont.option Create_body_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "targetCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_country)
     |> Jsont.Object.mem "targetIndustry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1142,8 +1142,8 @@ module Create_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.indicator_type_id)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "killChain" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.kill_chain)
     |> Jsont.Object.mem "mitreAttack"
@@ -1179,8 +1179,8 @@ module Create_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.references_ids)
     |> Jsont.Object.mem "releasabilityId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.releasability_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.releasability_id)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -1260,47 +1260,47 @@ module Bulk_create_body_data_item = struct
           tlp;
         })
     |> Jsont.Object.mem "accountId" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dataset_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicatorType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "indicators"
          (Jsont.option (Jsont.list Create_body_indicators_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicators)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "raw" Create_body_raw.jsont ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "targetCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_country)
     |> Jsont.Object.mem "targetIndustry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1325,8 +1325,8 @@ module Bulk_create_body = struct
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "includeCreatedEvents" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_created_events)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_created_events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1392,12 +1392,12 @@ module Bulk_create_response = struct
           queued_indicators_count;
         })
     |> Jsont.Object.mem "createBulkEventsRequestId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.create_bulk_events_request_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.create_bulk_events_request_id)
     |> Jsont.Object.mem "createdEvents"
          (Jsont.option
             (Jsont.list Bulk_create_response_created_events_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_events)
     |> Jsont.Object.mem "createdEventsCount"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -1410,7 +1410,7 @@ module Bulk_create_response = struct
          ~enc:(fun (r : t) -> r.error_count)
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Bulk_create_response_errors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "queuedIndicatorsCount"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -1466,7 +1466,7 @@ module Copy_response = struct
          ~enc:(fun (r : t) -> r.indicators_copied)
     |> Jsont.Object.mem "insertFailures"
          (Jsont.option (Jsont.list Copy_response_insert_failures_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.insert_failures)
     |> Jsont.Object.mem "relationshipsCopied"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -1514,14 +1514,14 @@ module Move_response = struct
         })
     |> Jsont.Object.mem "deletionFailures"
          (Jsont.option (Jsont.list Move_response_deletion_failures_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deletion_failures)
     |> Jsont.Object.mem "indicatorsCopied"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.indicators_copied)
     |> Jsont.Object.mem "insertFailures"
          (Jsont.option (Jsont.list Copy_response_insert_failures_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.insert_failures)
     |> Jsont.Object.mem "moved" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.moved)
@@ -1537,11 +1537,12 @@ module Graphql_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Graphql_response" (fun data errors ->
         { data; errors })
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.data)
+    |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1556,14 +1557,15 @@ module Bulk_update_body_updates_raw = struct
   let jsont =
     Jsont.Object.map ~kind:"Bulk_update_body_updates_raw"
       (fun data source tlp -> { data; source; tlp })
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.data)
+    |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tlp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1614,41 +1616,41 @@ module Bulk_update_body_updates = struct
           tlp;
         })
     |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.category)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicatorType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "raw" (Jsont.option Bulk_update_body_updates_raw.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.raw)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "targetCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_country)
     |> Jsont.Object.mem "targetIndustry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tlp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1702,7 +1704,7 @@ module Bulk_update_response = struct
          ~enc:(fun (r : t) -> r.failed_count)
     |> Jsont.Object.mem "failures"
          (Jsont.option (Jsont.list Bulk_update_response_failures_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failures)
     |> Jsont.Object.mem "updatedCount"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -1763,46 +1765,46 @@ module Replace_body = struct
           tlp;
         })
     |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attacker_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.category)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicatorType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indicator_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "raw" (Jsont.option Bulk_update_body_updates_raw.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.raw)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "targetCountry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_country)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_country)
     |> Jsont.Object.mem "targetIndustry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_industry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tlp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1834,7 +1836,7 @@ let list ~account_id ?cursor ?search ?search_branches ?page ?page_size ?order_by
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt_list "datasetId" Stdlib.Fun.id
              dataset_id;
-           Cloudflare_runtime.Query.opt "forceRefresh" string_of_bool
+           Cloudflare_runtime.Query.opt "forceRefresh" Stdlib.string_of_bool
              force_refresh;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
            Cloudflare_runtime.Query.opt "cache" Stdlib.Fun.id cache;
@@ -1854,7 +1856,7 @@ let search ~account_id ?force_refresh ?format ?cache ~body () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "forceRefresh" string_of_bool
+           Cloudflare_runtime.Query.opt "forceRefresh" Stdlib.string_of_bool
              force_refresh;
            Cloudflare_runtime.Query.opt "format" Search_format.to_string format;
            Cloudflare_runtime.Query.opt "cache" Stdlib.Fun.id cache;
@@ -1881,7 +1883,7 @@ let aggregate ~account_id ~aggregate_by ?dataset_id ?start_date ?end_date
              dataset_id;
            Cloudflare_runtime.Query.opt "startDate" Stdlib.Fun.id start_date;
            Cloudflare_runtime.Query.opt "endDate" Stdlib.Fun.id end_date;
-           Cloudflare_runtime.Query.opt "groupByDate" string_of_bool
+           Cloudflare_runtime.Query.opt "groupByDate" Stdlib.string_of_bool
              group_by_date;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
              limit;
@@ -1926,7 +1928,7 @@ let copy ~account_id ~dataset_id ?keep_raw_data ~body () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "keepRawData" string_of_bool
+           Cloudflare_runtime.Query.opt "keepRawData" Stdlib.string_of_bool
              keep_raw_data;
          ])
     ~body:(Cloudflare_runtime.Json_body (Copy_body.jsont, body))
@@ -1960,7 +1962,7 @@ let move ~account_id ~dataset_id ?keep_raw_data ~body () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "keepRawData" string_of_bool
+           Cloudflare_runtime.Query.opt "keepRawData" Stdlib.string_of_bool
              keep_raw_data;
          ])
     ~body:(Cloudflare_runtime.Json_body (Copy_body.jsont, body))

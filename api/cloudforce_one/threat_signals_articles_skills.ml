@@ -66,13 +66,14 @@ module List_result_skills_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "output_saved_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.output_saved_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_saved_at)
     |> Jsont.Object.mem "output_status"
          List_result_skills_item_output_status.jsont ~enc:(fun (r : t) ->
            r.output_status)
     |> Jsont.Object.mem "output_validation_status"
          (Jsont.option List_result_skills_item_output_validation_status.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.output_validation_status)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.output_validation_status)
     |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -221,9 +222,10 @@ module Get_output_result = struct
          Get_output_result_custom_output_validation_status.jsont
          ~enc:(fun (r : t) -> r.custom_output_validation_status)
     |> Jsont.Object.mem "custom_skill_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.custom_skill_version)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.custom_skill_version)
     |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.output_schema)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -261,8 +263,8 @@ module Run_result_1 = struct
       (fun bullet_points persisted skill_id skill_version summary ->
         { bullet_points; persisted; skill_id; skill_version; summary })
     |> Jsont.Object.mem "bullet_points"
-         (Jsont.option Run_result_1_bullet_points.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.bullet_points)
+         (Jsont.option Run_result_1_bullet_points.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bullet_points)
     |> Jsont.Object.mem "persisted"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.persisted)
@@ -311,7 +313,7 @@ module Run_result_2_tags_item = struct
     |> Jsont.Object.mem "applied_by" Run_result_2_tags_item_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.category_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -394,8 +396,8 @@ module Run_result_3_custom_output_enrichments_item_context = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.source_article_id)
     |> Jsont.Object.mem "source_feed_category" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_feed_category)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_feed_category)
     |> Jsont.Object.mem "source_feed_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.source_feed_id)
@@ -518,8 +520,8 @@ struct
          Run_result_3_custom_output_enrichments_item_infrastructure_assessment_ownership
          .jsont ~enc:(fun (r : t) -> r.ownership)
     |> Jsont.Object.mem "parent_domain_legitimate" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parent_domain_legitimate)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parent_domain_legitimate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -650,7 +652,7 @@ module Run_result_3_custom_output_enrichments_item_role_classification = struct
             (Jsont.list
                Run_result_3_custom_output_enrichments_item_role_classification_alternative_roles_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alternative_roles)
     |> Jsont.Object.mem "confidence"
          Run_result_3_custom_output_enrichments_item_role_classification_confidence

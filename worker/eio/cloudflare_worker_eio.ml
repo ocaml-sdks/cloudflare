@@ -56,22 +56,39 @@ module Stream = struct
   type t = Cloudflare_stream.t
 
   let chunk_of_uint8array v = Typed_array.String.of_uint8Array (Js.Unsafe.coerce v)
+  let release r = try ignore (Js.Unsafe.meth_call r "releaseLock" [||]) with _ -> ()
 
-  let reader s =
-    let r = Js.Unsafe.meth_call (Cloudflare_stream.to_any s) "getReader" [||] in
-    fun () ->
-      let res = await (Promise.of_any (Js.Unsafe.meth_call r "read" [||])) in
-      if Js.to_bool (Js.Unsafe.get res "done") then None else Some (chunk_of_uint8array (Js.Unsafe.get res "value"))
+  let open_reader s =
+    let r =
+      Cloudflare_js.sync ~what:"ReadableStream.getReader" (fun () ->
+          Js.Unsafe.meth_call (Cloudflare_stream.to_any s) "getReader" [||])
+    in
+    let next () =
+      try
+        let res = await_lwt (Cloudflare_js.await ~what:"ReadableStream read" (Js.Unsafe.meth_call r "read" [||])) in
+        if Js.to_bool (Js.Unsafe.get res "done") then (
+          release r;
+          None)
+        else Some (chunk_of_uint8array (Js.Unsafe.get res "value"))
+      with e ->
+        release r;
+        raise e
+    in
+    (r, next)
+
+  let reader s = snd (open_reader s)
 
   let fold f acc s =
-    let next = reader s in
-    let rec loop acc = match next () with None -> acc | Some c -> loop (f acc c) in
-    loop acc
+    let r, next = open_reader s in
+    Fun.protect
+      ~finally:(fun () -> release r)
+      (fun () ->
+        let rec loop acc = match next () with None -> acc | Some c -> loop (f acc c) in
+        loop acc)
 
   let iter f s = fold (fun () c -> f c) () s
   let to_string s = String.concat "" (List.rev (fold (fun l c -> c :: l) [] s))
   let of_chunks next = Cloudflare_stream.of_chunks (fun () -> to_lwt next)
-
 end
 
 module Websocket = struct
@@ -324,6 +341,24 @@ module Rest = struct
       let op = text_op t model (Cloudflare_ai.Text_stream.input input) in
       let d = await_lwt (Cloudflare_lwt.Client.download (client t) op) in
       let p = Cloudflare_ai.Text_stream.parser () in
-      pull_of_lwt_stream (Lwt_stream.flatten (Lwt_stream.map (fun c -> Cloudflare_ai.Text_stream.feed p c) d.body))
+      let pending = ref [] in
+      let finished = ref false in
+      let rec next () =
+        match !pending with
+        | x :: xs ->
+            pending := xs;
+            Some x
+        | [] when !finished -> None
+        | [] -> (
+            match await_lwt (Lwt_stream.get d.body) with
+            | Some chunk ->
+                pending := Cloudflare_ai.Text_stream.feed p chunk;
+                next ()
+            | None ->
+                finished := true;
+                pending := Cloudflare_ai.Text_stream.finish p;
+                next ())
+      in
+      next
   end
 end

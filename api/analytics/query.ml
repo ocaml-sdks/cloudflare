@@ -159,7 +159,7 @@ module Query_top_n = struct
     group_by : string list;
     stats : string list;
     to_ : string;
-    n : int;
+    n : int64;
     order_by : string;
   }
 
@@ -183,8 +183,8 @@ module Query_top_n = struct
          ~enc:(fun (r : t) -> r.stats)
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.n)
+    |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.mem "orderBy" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.order_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

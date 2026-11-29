@@ -54,8 +54,8 @@ module Pattern = struct
     |> Jsont.Object.mem "regex" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.regex)
     |> Jsont.Object.mem "validation" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -94,20 +94,20 @@ module Entry_Custom = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "pattern" Pattern.jsont ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "validator_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -128,8 +128,8 @@ module Entry_Custom_prompt_topic = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "updated_at"
@@ -179,8 +179,8 @@ module Predefined_entry_variant_Prompt_topic = struct
     Jsont.Object.map ~kind:"Predefined_entry_variant_Prompt_topic"
       (fun description topic_type -> { description; topic_type })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "topic_type" Prompt_topic_type.jsont
          ~enc:(fun (r : t) -> r.topic_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -193,8 +193,8 @@ module Predefined_entry_variant_General = struct
     Jsont.Object.map ~kind:"Predefined_entry_variant_General"
       (fun description -> { description })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -209,23 +209,18 @@ module Predefined_entry_variant = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "PromptTopic"; "General" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Prompt_topic =
-      Jsont.Object.Case.map "PromptTopic"
+      Jsont.Object.Case.map (Stdlib.Option.Some "PromptTopic")
         Predefined_entry_variant_Prompt_topic.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Prompt_topic x)
     in
     let case_General =
-      Jsont.Object.Case.map "General" Predefined_entry_variant_General.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          General x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "General")
+        Predefined_entry_variant_General.jsont ~dec:(fun x -> General x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -233,7 +228,7 @@ module Predefined_entry_variant = struct
     in
     Jsont.Object.map ~kind:"Predefined_entry_variant" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -262,16 +257,17 @@ module Entry_Predefined = struct
         { confidence; deprecated; enabled; profile_id; variant })
     |> Jsont.Object.mem "confidence" Entry_confidence.jsont ~enc:(fun (r : t) ->
         r.confidence)
-    |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.deprecated)
+    |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deprecated)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "variant" (Jsont.option Predefined_entry_variant.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.variant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -293,8 +289,8 @@ module Entry_Integration = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
@@ -322,8 +318,8 @@ module Entry_Exact_data = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -350,8 +346,8 @@ module Entry_Document_fingerprint = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "updated_at"
@@ -379,8 +375,8 @@ module Entry_Word_list = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profile_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
@@ -417,48 +413,37 @@ module Entry = struct
         "word_list";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Custom =
-      Jsont.Object.Case.map "custom" Entry_Custom.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Custom x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "custom") Entry_Custom.jsont
+        ~dec:(fun x -> Custom x)
     in
     let case_Custom_prompt_topic =
-      Jsont.Object.Case.map "custom_prompt_topic"
-        Entry_Custom_prompt_topic.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Custom_prompt_topic x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "custom_prompt_topic")
+        Entry_Custom_prompt_topic.jsont ~dec:(fun x -> Custom_prompt_topic x)
     in
     let case_Predefined =
-      Jsont.Object.Case.map "predefined" Entry_Predefined.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Predefined x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "predefined")
+        Entry_Predefined.jsont ~dec:(fun x -> Predefined x)
     in
     let case_Integration =
-      Jsont.Object.Case.map "integration" Entry_Integration.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Integration x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "integration")
+        Entry_Integration.jsont ~dec:(fun x -> Integration x)
     in
     let case_Exact_data =
-      Jsont.Object.Case.map "exact_data" Entry_Exact_data.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Exact_data x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "exact_data")
+        Entry_Exact_data.jsont ~dec:(fun x -> Exact_data x)
     in
     let case_Document_fingerprint =
-      Jsont.Object.Case.map "document_fingerprint"
-        Entry_Document_fingerprint.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Document_fingerprint x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "document_fingerprint")
+        Entry_Document_fingerprint.jsont ~dec:(fun x -> Document_fingerprint x)
     in
     let case_Word_list =
-      Jsont.Object.Case.map "word_list" Entry_Word_list.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Word_list x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "word_list")
+        Entry_Word_list.jsont ~dec:(fun x -> Word_list x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -470,7 +455,7 @@ module Entry = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -569,35 +554,35 @@ module Profile_Custom = struct
           updated_at;
         })
     |> Jsont.Object.mem "ai_context_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_context_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_context_enabled)
     |> Jsont.Object.mem "allowed_match_count"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.allowed_match_count)
     |> Jsont.Object.mem "confidence_threshold" (Jsont.option Confidence.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.confidence_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confidence_threshold)
     |> Jsont.Object.mem "context_awareness"
          (Jsont.option Context_awareness.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.context_awareness)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context_awareness)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "data_classes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data_classes)
     |> Jsont.Object.mem "data_tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data_tags)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "entries"
          (Jsont.option (Jsont.list Entry.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -608,11 +593,11 @@ module Profile_Custom = struct
          ~enc:(fun (r : t) -> r.ocr_enabled)
     |> Jsont.Object.mem "sensitivity_levels"
          (Jsont.option (Jsont.list Sensitivity_level_ref.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sensitivity_levels)
     |> Jsont.Object.mem "shared_entries"
          (Jsont.option (Jsont.list Entry.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shared_entries)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -658,18 +643,18 @@ module Profile_Predefined = struct
           open_access;
         })
     |> Jsont.Object.mem "ai_context_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_context_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_context_enabled)
     |> Jsont.Object.mem "allowed_match_count"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.allowed_match_count)
     |> Jsont.Object.mem "confidence_threshold" (Jsont.option Confidence.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.confidence_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confidence_threshold)
     |> Jsont.Object.mem "context_awareness"
          (Jsont.option Context_awareness.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.context_awareness)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context_awareness)
     |> Jsont.Object.mem "entries"
          (Cloudflare_runtime.lenient [] (Jsont.list Entry.jsont))
          ~dec_absent:[]
@@ -678,10 +663,12 @@ module Profile_Predefined = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "ocr_enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ocr_enabled)
-    |> Jsont.Object.mem "open_access" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.open_access)
+    |> Jsont.Object.mem "ocr_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ocr_enabled)
+    |> Jsont.Object.mem "open_access" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.open_access)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -723,8 +710,8 @@ module Profile_Integration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "entries"
          (Cloudflare_runtime.lenient [] (Jsont.list Entry.jsont))
          ~dec_absent:[]
@@ -758,27 +745,21 @@ module Profile = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "custom"; "predefined"; "integration" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Custom =
-      Jsont.Object.Case.map "custom" Profile_Custom.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Custom x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "custom") Profile_Custom.jsont
+        ~dec:(fun x -> Custom x)
     in
     let case_Predefined =
-      Jsont.Object.Case.map "predefined" Profile_Predefined.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Predefined x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "predefined")
+        Profile_Predefined.jsont ~dec:(fun x -> Predefined x)
     in
     let case_Integration =
-      Jsont.Object.Case.map "integration" Profile_Integration.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Integration x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "integration")
+        Profile_Integration.jsont ~dec:(fun x -> Integration x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -786,7 +767,7 @@ module Profile = struct
     in
     Jsont.Object.map ~kind:"Profile" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -817,7 +798,7 @@ let list ~account_id ?all () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "all" string_of_bool all ])
+         [ Cloudflare_runtime.Query.opt "all" Stdlib.string_of_bool all ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Profile.jsont)))

@@ -78,7 +78,7 @@ end
 module Create_body : sig
   type t = {
     after_inactivity_seconds : int option;
-    after_occurrences : int option;
+    after_occurrences : int64 option;
     enabled : bool option;
     name : string option;
     policy_id : string;

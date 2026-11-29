@@ -34,15 +34,6 @@ end
    schema for this operation}\n\
    {- [\"none\"] - will skip mitigation for this operation}}"]
 
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Per_operation_setting : sig
   type t = {
@@ -58,17 +49,8 @@ module Per_operation_setting : sig
            conform to schema for this operation}\n\
            {- [\"none\"] - will skip mitigation for this operation}}\n\n\
            Example: [block]."]
-    operation_id : Uuid_2.t;
+    operation_id : string;
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -181,7 +163,7 @@ end
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
-  type t = { operation_id : Uuid_2.t option }
+  type t = { operation_id : string option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -192,7 +174,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -210,7 +192,7 @@ Lists per-operation schema validation settings configured for the zone.
 @param per_page Maximum number of results per page. *)
 
 val bulk_edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Bulk_edit_body_value.t Cloudflare_runtime.String_map.t ->
   unit ->
   Per_operation_setting_change_base.t Cloudflare_runtime.String_map.t
@@ -224,7 +206,7 @@ Updates schema validation settings for multiple API operations in a single reque
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   unit ->
   Per_operation_setting.t Cloudflare_runtime.op
@@ -239,7 +221,7 @@ Retrieves the schema validation settings configured for a specific API operation
 @param operation_id Identifier for the operation *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   body:Update_body.t ->
   unit ->
@@ -255,7 +237,7 @@ Fully updates schema validation settings for a specific API operation.
 @param operation_id Identifier for the operation *)
 
 val delete :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op

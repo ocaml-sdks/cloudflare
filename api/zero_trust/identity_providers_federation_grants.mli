@@ -8,19 +8,10 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Idp_federation_grant.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Idp_federation_grant : sig
   type t = {
-    created_at : Created_at.t;
+    created_at : string;
     id : string;
         (** UID of the IdP federation grant.
 

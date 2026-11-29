@@ -2,24 +2,12 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Public_schema_schema_id = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Public_schema = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     kind : string;
     name : string;
-    schema_id : Public_schema_schema_id.t;
+    schema_id : string;
     source : string;
     validation_enabled : bool option;
   }
@@ -28,26 +16,21 @@ module Public_schema = struct
     Jsont.Object.map ~kind:"Public_schema"
       (fun created_at kind name schema_id source validation_enabled ->
         { created_at; kind; name; schema_id; source; validation_enabled })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema_id" Public_schema_schema_id.jsont
-         ~enc:(fun (r : t) -> r.schema_id)
+    |> Jsont.Object.mem "schema_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.schema_id)
     |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "validation_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Create_body = struct
@@ -74,12 +57,6 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Get_schema_id = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Set_validation_body = struct
   type t = { validation_enabled : bool option }
 
@@ -87,8 +64,8 @@ module Set_validation_body = struct
     Jsont.Object.map ~kind:"Set_validation_body" (fun validation_enabled ->
         { validation_enabled })
     |> Jsont.Object.mem "validation_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -98,18 +75,18 @@ let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/schemas";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt "omit_source" string_of_bool omit_source;
-           Cloudflare_runtime.Query.opt "validation_enabled" string_of_bool
-             validation_enabled;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "omit_source" Stdlib.string_of_bool
+             omit_source;
+           Cloudflare_runtime.Query.opt "validation_enabled"
+             Stdlib.string_of_bool validation_enabled;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -122,8 +99,7 @@ let create ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/schemas";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
@@ -138,16 +114,15 @@ let get ~zone_id ~schema_id ?omit_source () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/schemas/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Get_schema_id.jsont) schema_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id schema_id);
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "omit_source" string_of_bool omit_source;
+           Cloudflare_runtime.Query.opt "omit_source" Stdlib.string_of_bool
+             omit_source;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -160,11 +135,9 @@ let set_validation ~zone_id ~schema_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/schemas/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Get_schema_id.jsont) schema_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id schema_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Set_validation_body.jsont, body))
     ~response:
@@ -178,15 +151,14 @@ let delete ~zone_id ~schema_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/schemas/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Get_schema_id.jsont) schema_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id schema_id);
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 (** {1 Subgroups} *)

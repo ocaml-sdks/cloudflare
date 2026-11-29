@@ -8,15 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Groups_2.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [group] member of {!Access_group_rule.t}. *)
 module Access_group_rule_group : sig
   type t = {
@@ -689,19 +680,10 @@ module Rule : sig
   (** JSON codec. *)
 end
 
-(** Type of the [updated_at] member of {!Groups_2.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Groups_2 : sig
   type t = {
-    created_at : Created_at.t option;
+    created_at : string option;
     exclude : Rule.t list option;
         (** Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules. *)
     id : string option;
@@ -718,7 +700,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 Example: [Allow devs]. *)
     require : Rule.t list option;
         (** Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t

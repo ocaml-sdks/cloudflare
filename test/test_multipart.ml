@@ -19,18 +19,41 @@ let show body =
   let lines = Str.split_delim (Str.regexp_string "\r\n") body in
   String.concat "" (List.map (fun l -> "  | " ^ esc l ^ "\n") lines)
 
+let is_hex_boundary b =
+  String.length b = 38
+  && String.starts_with ~prefix:"cfgen-" b
+  && String.for_all
+       (fun c -> (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))
+       (String.sub b 6 32)
+
+let boundary_placeholder = "cfgen-00000000000000000000000000000000"
+
+let normalize_boundary ~ct body =
+  let prefix = "multipart/form-data; boundary=" in
+  if String.starts_with ~prefix ct then (
+    let b = String.sub ct (String.length prefix) (String.length ct - String.length prefix) in
+    if not (is_hex_boundary b) then failwith ("bad boundary: " ^ b);
+    let rep = Str.global_replace (Str.regexp_string b) boundary_placeholder in
+    (rep ct, rep body))
+  else (ct, body)
+
 let print ?dir name op =
   let r = R.to_http ~auth op in
+  let ct_raw = Option.value (List.assoc_opt "Content-Type" r.headers) ~default:"" in
+  let body_raw = Option.value r.body ~default:"" in
+  let ct_norm, body = normalize_boundary ~ct:ct_raw body_raw in
   Printf.printf "== %s\n%s %s\n" name r.meth r.url;
   (* The User-Agent (with the OCaml version) is checked in test_client. *)
-  List.iter (fun (k, v) -> if k <> "User-Agent" then Printf.printf "%s: %s\n" k v) r.headers;
-  let body = Option.value r.body ~default:"" in
+  List.iter
+    (fun (k, v) ->
+      if k <> "User-Agent" then
+        Printf.printf "%s: %s\n" k (if k = "Content-Type" then ct_norm else v))
+    r.headers;
   Printf.printf "body (%d bytes, lines ending with CRLF):\n%s" (String.length body) (show body);
   Option.iter
     (fun dir ->
-      let ct = List.assoc "Content-Type" r.headers in
       Out_channel.with_open_bin (Filename.concat dir (name ^ ".eml")) (fun oc ->
-          Printf.fprintf oc "Content-Type: %s\r\n\r\n%s" ct body))
+          Printf.fprintf oc "Content-Type: %s\r\n\r\n%s" ct_raw body_raw))
     dir
 
 let () =
@@ -93,14 +116,23 @@ let () =
       ()
   in
   print ?dir "ai_to_markdown" md;
-  (* The boundary occurs in no part: here the first candidate does. *)
+  (* Boundaries are random 128-bit hex strings and never occur inside any part. *)
   let first, _ = Mp.encode [] in
   let b0 = List.nth (String.split_on_char '=' first) 1 in
   let ct, body = Mp.encode [ Mp.text "a" ("x--" ^ b0 ^ "\r\n") ] in
   let b1 = List.nth (String.split_on_char '=' ct) 1 in
-  Printf.printf "== boundary\nfirst candidate in the data: %s; then %s, %d occurrences of it\n"
-    (if b1 = b0 then "kept" else "skipped") b1
+  Printf.printf "== boundary\nvalid: %b; distinct: %b; %d occurrences of it\n"
+    (is_hex_boundary b0 && is_hex_boundary b1)
+    (b1 <> b0)
     (List.length (Str.split_delim (Str.regexp_string b1) body) - 1);
+  (* Invalid CRLF in part Content-Type is rejected. *)
+  let crlf_rejected =
+    try
+      ignore (Mp.encode [ ("f", Mp.file ~content_type:"text/plain\r\nX-Injected: 1" "body") ]);
+      false
+    with Invalid_argument _ -> true
+  in
+  Printf.printf "crlf content_type rejected: %b\n" crlf_rejected;
   (* The one application/x-www-form-urlencoded body. *)
   let logo =
     Cloudflare_api_brand_protection.Logos.create_from_images ~account_id:"0123abcd" ~tag:"brand" ~threshold:0.5

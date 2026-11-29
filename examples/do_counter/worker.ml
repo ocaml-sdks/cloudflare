@@ -3,7 +3,7 @@
    its calls one at a time, with consistent storage, so no increment is
    lost.
 
-   GET /some/name  increments the counter "some/name" and returns it
+   GET /some/name  increments the counter "/some/name" and returns it
 
    The class (Counter) and the Worker calling it are in the same program;
    worker-bundle exports the class (see dune). The method is described

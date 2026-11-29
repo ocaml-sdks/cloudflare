@@ -6,8 +6,8 @@ module Ppu_usage_stats_buyer = struct
   type t = {
     operator_id : string;
     operator_name : string;
-    total_price_usd_microcents : int;
-    usage_count : int;
+    total_price_usd_microcents : int64;
+    usage_count : int64;
   }
 
   let jsont =
@@ -21,10 +21,11 @@ module Ppu_usage_stats_buyer = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operator_name)
     |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "usage_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.usage_count)
+    |> Jsont.Object.mem "usage_count"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -33,8 +34,8 @@ module Ppu_usage_stats_data_point = struct
     operator_id : string;
     operator_name : string;
     period_start : string;
-    total_price_usd_microcents : int;
-    usage_count : int;
+    total_price_usd_microcents : int64;
+    usage_count : int64;
   }
 
   let jsont =
@@ -63,10 +64,11 @@ module Ppu_usage_stats_data_point = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.period_start)
     |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "usage_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.usage_count)
+    |> Jsont.Object.mem "usage_count"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -82,17 +84,18 @@ module Ppu_usage_stats_interval = struct
 end
 
 module Ppu_usage_stats_totals = struct
-  type t = { total_price_usd_microcents : int; usage_count : int }
+  type t = { total_price_usd_microcents : int64; usage_count : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_usage_stats_totals"
       (fun total_price_usd_microcents usage_count ->
         { total_price_usd_microcents; usage_count })
     |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
-    |> Jsont.Object.mem "usage_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.usage_count)
+    |> Jsont.Object.mem "usage_count"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -124,7 +127,7 @@ module Ppu_usage_stats = struct
     |> Jsont.Object.mem "interval" Ppu_usage_stats_interval.jsont
          ~enc:(fun (r : t) -> r.interval)
     |> Jsont.Object.mem "last_updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.last_updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_updated_at)
     |> Jsont.Object.mem "since" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "totals" Ppu_usage_stats_totals.jsont
@@ -170,8 +173,8 @@ let get_account ~account_or_zone ~account_or_zone_id ~since ~until ?page
          [
            [ ("since", Stdlib.Fun.id since) ];
            [ ("until", Stdlib.Fun.id until) ];
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

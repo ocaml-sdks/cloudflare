@@ -29,8 +29,8 @@ module Bgp_settings = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.cloudflare_asn)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "redistribute" Bgp_redistribute_sources.jsont
          ~enc:(fun (r : t) -> r.redistribute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -42,8 +42,9 @@ module Update_bgp_settings_redistribute_sources = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_bgp_settings_redistribute_sources"
       (fun static_wan -> { static_wan })
-    |> Jsont.Object.mem "static:wan" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.static_wan)
+    |> Jsont.Object.mem "static:wan" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.static_wan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -57,12 +58,12 @@ module Update_bgp_settings_request = struct
     Jsont.Object.map ~kind:"Update_bgp_settings_request"
       (fun cloudflare_asn redistribute -> { cloudflare_asn; redistribute })
     |> Jsont.Object.mem "cloudflare_asn" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cloudflare_asn)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cloudflare_asn)
     |> Jsont.Object.mem "redistribute"
          (Jsont.option Update_bgp_settings_redistribute_sources.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.redistribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.redistribute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

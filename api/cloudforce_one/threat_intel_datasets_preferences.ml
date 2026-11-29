@@ -40,8 +40,8 @@ module Get_response_account = struct
          ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
     |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.updated_by)
+    |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -125,8 +125,8 @@ module Get_response_user = struct
          ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
     |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.updated_by)
+    |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -141,11 +141,11 @@ module Get_response = struct
     Jsont.Object.map ~kind:"Get_response" (fun account effective user ->
         { account; effective; user })
     |> Jsont.Object.mem "account" (Jsont.option Get_response_account.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.account)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account)
     |> Jsont.Object.mem "effective" Get_response_effective.jsont
          ~enc:(fun (r : t) -> r.effective)
     |> Jsont.Object.mem "user" (Jsont.option Get_response_user.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.user)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

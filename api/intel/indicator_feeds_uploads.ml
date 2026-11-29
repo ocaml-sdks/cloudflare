@@ -46,7 +46,7 @@ module Upload_status = struct
     stage : Upload_status_stage.t option;
     status : string;
     updated_at : string option;
-    upload_id : int;
+    upload_id : int64;
   }
 
   let jsont =
@@ -78,11 +78,11 @@ module Upload_status = struct
     |> Jsont.Object.mem "attempts" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.attempts)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -91,15 +91,15 @@ module Upload_status = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.poll_after_seconds)
     |> Jsont.Object.mem "stage" (Jsont.option Upload_status_stage.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.stage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stage)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
-    |> Jsont.Object.mem "upload_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.upload_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "upload_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.upload_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -111,9 +111,9 @@ let get ~account_id ~feed_id ~upload_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/intel/indicator-feeds/";
-           Cloudflare_runtime.path_segment (string_of_int feed_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int feed_id);
            "/uploads/";
-           Cloudflare_runtime.path_segment (string_of_int upload_id);
+           Cloudflare_runtime.path_segment (Stdlib.Int64.to_string upload_id);
          ])
     ~response:
       (Cloudflare_runtime.Json

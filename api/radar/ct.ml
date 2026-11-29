@@ -181,7 +181,7 @@ module Summary_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1290,7 +1290,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?limit_per_group
            Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
              date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt_list "ca" Stdlib.Fun.id ca;
            Cloudflare_runtime.Query.opt_list "caOwner" Stdlib.Fun.id ca_owner;
@@ -1300,9 +1300,10 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?limit_per_group
              Summary_entry_type_item.to_string entry_type;
            Cloudflare_runtime.Query.opt_list "expirationStatus"
              Summary_expiration_status_item.to_string expiration_status;
-           Cloudflare_runtime.Query.opt_list "hasIps" string_of_bool has_ips;
-           Cloudflare_runtime.Query.opt_list "hasWildcards" string_of_bool
-             has_wildcards;
+           Cloudflare_runtime.Query.opt_list "hasIps" Stdlib.string_of_bool
+             has_ips;
+           Cloudflare_runtime.Query.opt_list "hasWildcards"
+             Stdlib.string_of_bool has_wildcards;
            Cloudflare_runtime.Query.opt_list "log" Stdlib.Fun.id log;
            Cloudflare_runtime.Query.opt_list "logApi"
              Summary_log_api_item.to_string log_api;
@@ -1351,9 +1352,10 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?ca
              Summary_entry_type_item.to_string entry_type;
            Cloudflare_runtime.Query.opt_list "expirationStatus"
              Summary_expiration_status_item.to_string expiration_status;
-           Cloudflare_runtime.Query.opt_list "hasIps" string_of_bool has_ips;
-           Cloudflare_runtime.Query.opt_list "hasWildcards" string_of_bool
-             has_wildcards;
+           Cloudflare_runtime.Query.opt_list "hasIps" Stdlib.string_of_bool
+             has_ips;
+           Cloudflare_runtime.Query.opt_list "hasWildcards"
+             Stdlib.string_of_bool has_wildcards;
            Cloudflare_runtime.Query.opt_list "log" Stdlib.Fun.id log;
            Cloudflare_runtime.Query.opt_list "logApi"
              Summary_log_api_item.to_string log_api;
@@ -1399,7 +1401,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
            Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
              date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt_list "ca" Stdlib.Fun.id ca;
            Cloudflare_runtime.Query.opt_list "caOwner" Stdlib.Fun.id ca_owner;
@@ -1409,9 +1411,10 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
              Summary_entry_type_item.to_string entry_type;
            Cloudflare_runtime.Query.opt_list "expirationStatus"
              Summary_expiration_status_item.to_string expiration_status;
-           Cloudflare_runtime.Query.opt_list "hasIps" string_of_bool has_ips;
-           Cloudflare_runtime.Query.opt_list "hasWildcards" string_of_bool
-             has_wildcards;
+           Cloudflare_runtime.Query.opt_list "hasIps" Stdlib.string_of_bool
+             has_ips;
+           Cloudflare_runtime.Query.opt_list "hasWildcards"
+             Stdlib.string_of_bool has_wildcards;
            Cloudflare_runtime.Query.opt_list "log" Stdlib.Fun.id log;
            Cloudflare_runtime.Query.opt_list "logApi"
              Summary_log_api_item.to_string log_api;

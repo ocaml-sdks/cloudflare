@@ -254,7 +254,7 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -486,8 +486,8 @@ module Top_result_meta = struct
           units;
         })
     |> Jsont.Object.mem "confidenceInfo"
-         (Jsont.option Top_result_meta_confidence_info.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.confidence_info)
+         (Jsont.option Top_result_meta_confidence_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
             (Jsont.list Timeseries_groups_result_meta_date_range_item.jsont))
@@ -545,7 +545,7 @@ let categories ?limit ?name ?date ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "date" Stdlib.Fun.id date;
            Cloudflare_runtime.Query.opt "format" Categories_format.to_string
@@ -567,7 +567,7 @@ let timeseries_groups ?service_category ?limit ?name ?date_range ?date_start
          [
            Cloudflare_runtime.Query.opt_list "serviceCategory" Stdlib.Fun.id
              service_category;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -590,7 +590,7 @@ let top ?service_category ?limit ?name ?date ?format () =
          [
            Cloudflare_runtime.Query.opt_list "serviceCategory" Stdlib.Fun.id
              service_category;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "date" Stdlib.Fun.id date;
            Cloudflare_runtime.Query.opt "format" Categories_format.to_string

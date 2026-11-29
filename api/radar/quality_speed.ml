@@ -209,7 +209,7 @@ module Histogram_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -523,7 +523,8 @@ let histogram ?name ?date_end ?asn ?location ?continent ?bucket_size
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt "bucketSize" string_of_int bucket_size;
+           Cloudflare_runtime.Query.opt "bucketSize" Stdlib.string_of_int
+             bucket_size;
            Cloudflare_runtime.Query.opt "metricGroup"
              Histogram_metric_group.to_string metric_group;
            Cloudflare_runtime.Query.opt "format" Histogram_format.to_string

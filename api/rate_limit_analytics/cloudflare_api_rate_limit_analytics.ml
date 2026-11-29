@@ -4,26 +4,31 @@
 
 module Rate_limit_analytics_action_counters = struct
   type t = {
-    all : int option;
-    allow : int option;
-    ban : int option;
-    error : int option;
-    simulate : int option;
+    all : int64 option;
+    allow : int64 option;
+    ban : int64 option;
+    error : int64 option;
+    simulate : int64 option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Rate_limit_analytics_action_counters"
       (fun all allow ban error simulate -> { all; allow; ban; error; simulate })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "allow" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.allow)
-    |> Jsont.Object.mem "ban" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ban)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "simulate" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.simulate)
+    |> Jsont.Object.mem "all" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.all)
+    |> Jsont.Object.mem "allow" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow)
+    |> Jsont.Object.mem "ban" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ban)
+    |> Jsont.Object.mem "error" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
+    |> Jsont.Object.mem "simulate" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.simulate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -89,7 +94,7 @@ module Rate_limit_analytics = struct
     time_delta : int;
     timeseries : Rate_limit_analytics_timeseries_point.t list;
     until : string;
-    zone_id : int option;
+    zone_id : int64 option;
   }
 
   let jsont =
@@ -112,8 +117,9 @@ module Rate_limit_analytics = struct
          ~enc:(fun (r : t) -> r.timeseries)
     |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.zone_id)
+    |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -131,6 +137,6 @@ let get ~zone_id ~since ~until ~time_delta () =
          [
            [ ("since", Stdlib.Fun.id since) ];
            [ ("until", Stdlib.Fun.id until) ];
-           [ ("time_delta", string_of_int time_delta) ];
+           [ ("time_delta", Stdlib.string_of_int time_delta) ];
          ])
     ~response:(Cloudflare_runtime.Json Rate_limit_analytics.jsont) ()

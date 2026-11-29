@@ -398,8 +398,8 @@ module Evaluation_rule_rollout = struct
     Jsont.Object.map ~kind:"Evaluation_rule_rollout"
       (fun attribute percentage -> { attribute; percentage })
     |> Jsont.Object.mem "attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attribute)
     |> Jsont.Object.mem "percentage"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.percentage)
@@ -422,8 +422,8 @@ module Evaluation_rule = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.conditions)
     |> Jsont.Object.mem "rollout" (Jsont.option Evaluation_rule_rollout.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rollout)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rollout)
     |> Jsont.Object.mem "serve_variation"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.serve_variation)
@@ -458,7 +458,7 @@ module Flag_definitions_flags_value = struct
          (Jsont.option
             (Jsont.Object.as_string_map
                Flag_definitions_flags_value_metadata_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Evaluation_rule.jsont))

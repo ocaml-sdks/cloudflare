@@ -11,7 +11,7 @@
 (** Response of {!val-list}. *)
 module Client_version : sig
   type t = {
-    package_size : int option;
+    package_size : int64 option;
         (** Size of the package in bytes.
 
 Example: [123125760]. *)

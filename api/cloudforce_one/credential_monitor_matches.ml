@@ -34,8 +34,8 @@ let list ~account_id ?domain ?username ?page ?per_page () =
          [
            Cloudflare_runtime.Query.opt "domain" Stdlib.Fun.id domain;
            Cloudflare_runtime.Query.opt "username" Stdlib.Fun.id username;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))

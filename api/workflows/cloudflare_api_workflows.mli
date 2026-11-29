@@ -81,7 +81,7 @@ end
 (** Type of the [concurrency] member of {!Update_body.t}. *)
 module Update_body_concurrency : sig
   type t = {
-    limit : int option;
+    limit : int64 option;
         (** Maximum number of instances of this workflow that can run concurrently. Additional instances are queued and started as running instances complete. Must not exceed the account concurrency limit. *)
   }
 
@@ -133,7 +133,7 @@ end
 
 (** Type of the [limits] member of {!Update_body.t}. *)
 module Update_body_limits : sig
-  type t = { steps : int option }
+  type t = { steps : int64 option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

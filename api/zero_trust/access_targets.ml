@@ -9,11 +9,11 @@ module Ip_info_ipv4 = struct
     Jsont.Object.map ~kind:"Ip_info_ipv4" (fun ip_addr virtual_network_id ->
         { ip_addr; virtual_network_id })
     |> Jsont.Object.mem "ip_addr" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip_addr)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip_addr)
     |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.virtual_network_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -24,11 +24,11 @@ module Ip_info_ipv6 = struct
     Jsont.Object.map ~kind:"Ip_info_ipv6" (fun ip_addr virtual_network_id ->
         { ip_addr; virtual_network_id })
     |> Jsont.Object.mem "ip_addr" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip_addr)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip_addr)
     |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.virtual_network_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -38,11 +38,11 @@ module Ip_info = struct
   let jsont =
     Jsont.Object.map ~kind:"Ip_info" (fun ipv4 ipv6 -> { ipv4; ipv6 })
     |> Jsont.Object.mem "ipv4" (Jsont.option Ip_info_ipv4.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ipv4)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "ipv6" (Jsont.option Ip_info_ipv6.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ipv6)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -73,7 +73,7 @@ module Target = struct
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -121,7 +121,7 @@ module Create_body = struct
     |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -141,7 +141,7 @@ module Bulk_create_body_item = struct
     |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -227,8 +227,8 @@ let list ~account_id ?hostname ?hostname_contains ?virtual_network_id ?ip_v4
            Cloudflare_runtime.Query.opt "ipv6_start" Stdlib.Fun.id ipv6_start;
            Cloudflare_runtime.Query.opt "ipv6_end" Stdlib.Fun.id ipv6_end;
            Cloudflare_runtime.Query.opt_list "tag" Stdlib.Fun.id tag;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" Sorting_direction.to_string
              direction;

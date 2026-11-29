@@ -21,7 +21,7 @@ module Custom_topics = struct
     Jsont.Object.map ~kind:"Custom_topics" (fun topics -> { topics })
     |> Jsont.Object.mem "topics"
          (Jsont.option (Jsont.list Custom_topic.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

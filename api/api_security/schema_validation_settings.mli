@@ -62,15 +62,6 @@ Example: [block]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 module Update_body_validation_default_mitigation_action : sig
   type t =
     | None
@@ -155,8 +146,7 @@ end
 
     Each function describes a request; run it with a transport. *)
 
-val get :
-  zone_id:Identifier_2.t -> unit -> Global_settings.t Cloudflare_runtime.op
+val get : zone_id:string -> unit -> Global_settings.t Cloudflare_runtime.op
 (** Get global schema validation settings.
 
 Retrieves the current global schema validation settings for a zone.
@@ -166,7 +156,7 @@ Retrieves the current global schema validation settings for a zone.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read. *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Update_body.t ->
   unit ->
   Global_settings.t Cloudflare_runtime.op
@@ -179,7 +169,7 @@ Fully updates global schema validation settings for a zone, replacing existing c
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Global_setting_change_base.t ->
   unit ->
   Global_settings.t Cloudflare_runtime.op

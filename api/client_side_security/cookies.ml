@@ -92,43 +92,43 @@ module Cookie = struct
           type_;
         })
     |> Jsont.Object.mem "domain_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain_attribute)
     |> Jsont.Object.mem "expires_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expires_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_attribute)
     |> Jsont.Object.mem "first_seen_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.first_seen_at)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "http_only_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_attribute)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_seen_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "max_age_attribute" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_age_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_age_attribute)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "page_urls"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.page_urls)
     |> Jsont.Object.mem "path_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_attribute)
     |> Jsont.Object.mem "same_site_attribute"
          (Jsont.option Cookie_same_site_attribute.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_attribute)
     |> Jsont.Object.mem "secure_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.secure_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secure_attribute)
     |> Jsont.Object.mem "type" Cookie_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -220,8 +220,9 @@ let list ~zone_id ?hosts ?page ?per_page ?order_by ?direction ?page_url ?export
            Cloudflare_runtime.Query.opt "page_url" Stdlib.Fun.id page_url;
            Cloudflare_runtime.Query.opt "export" Stdlib.Fun.id export;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
-           Cloudflare_runtime.Query.opt "secure" string_of_bool secure;
-           Cloudflare_runtime.Query.opt "http_only" string_of_bool http_only;
+           Cloudflare_runtime.Query.opt "secure" Stdlib.string_of_bool secure;
+           Cloudflare_runtime.Query.opt "http_only" Stdlib.string_of_bool
+             http_only;
            Cloudflare_runtime.Query.opt "same_site" List_same_site.to_string
              same_site;
            Cloudflare_runtime.Query.opt "type" List_type.to_string type_;

@@ -71,7 +71,7 @@ end
 
 module Ppu_publisher_price_propose_request : sig
   type t = {
-    price_usd_microcents : int;
+    price_usd_microcents : int64;
         (** Price in microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999. *)
   }
 

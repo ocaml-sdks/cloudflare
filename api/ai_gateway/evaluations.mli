@@ -179,7 +179,7 @@ end
 val list :
   account_id:string ->
   gateway_id:string ->
-  ?page:int ->
+  ?page:int64 ->
   ?per_page:int ->
   ?name:string ->
   ?processed:bool ->

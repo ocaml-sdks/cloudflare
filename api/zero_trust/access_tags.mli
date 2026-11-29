@@ -8,24 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Tag.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [updated_at] member of {!Tag.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A tag *)
 module Tag : sig
   type t = {
@@ -33,11 +15,11 @@ module Tag : sig
         (** The number of applications that have this tag
 
 Example: [1]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     name : string;  (** The name of the tag
 
 Example: [engineers]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t
@@ -59,11 +41,11 @@ end
 (** A tag *)
 module Tag_without_app_count : sig
   type t = {
-    created_at : Created_at.t option;
+    created_at : string option;
     name : string;  (** The name of the tag
 
 Example: [engineers]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t

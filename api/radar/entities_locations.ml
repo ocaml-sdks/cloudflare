@@ -152,8 +152,8 @@ let list ?limit ?offset ?location ?region ?subregion ?continent ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt "region" Stdlib.Fun.id region;
            Cloudflare_runtime.Query.opt "subregion" Stdlib.Fun.id subregion;

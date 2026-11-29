@@ -46,8 +46,8 @@ module Filter_field = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.deprecated)
     |> Jsont.Object.mem "false_label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.false_label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.false_label)
     |> Jsont.Object.mem "field_type"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.field_type)
@@ -55,18 +55,18 @@ module Filter_field = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.map)
     |> Jsont.Object.mem "operators"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.operators)
     |> Jsont.Object.mem "splat" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.splat)
     |> Jsont.Object.mem "true_label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.true_label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.true_label)
     |> Jsont.Object.mem "ui_string" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ui_string)
     |> Jsont.Object.mem "values"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.mem "wf_string" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.wf_string)
@@ -84,11 +84,11 @@ module Filter_schema = struct
         { policy_fields; workload_fields })
     |> Jsont.Object.mem "policy_fields"
          (Jsont.option (Jsont.list Filter_field.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.policy_fields)
     |> Jsont.Object.mem "workload_fields"
          (Jsont.option (Jsont.list Filter_field.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.workload_fields)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

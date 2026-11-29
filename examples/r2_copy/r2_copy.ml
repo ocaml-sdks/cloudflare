@@ -34,11 +34,26 @@ let put bucket file key =
 let get bucket key file =
   let* o = R2.get_stream bucket key in
   match o with
-  | None -> Lwt_io.eprintf "%s: no such object\n" key
+  | None ->
+      let* () = Lwt_io.eprintf "%s: no such object\n" key in
+      exit 1
   | Some (info, chunks) ->
+      let tmp = Printf.sprintf "%s.%d.tmp" file (Unix.getpid ()) in
       let* () =
-        Lwt_io.with_file ~mode:Output file (fun oc ->
-            Lwt_stream.iter_s (Lwt_io.write oc) chunks)
+        Lwt.catch
+          (fun () ->
+            let* () =
+              Lwt_io.with_file ~mode:Output tmp (fun oc ->
+                  Lwt_stream.iter_s (Lwt_io.write oc) chunks)
+            in
+            Lwt_unix.rename tmp file)
+          (fun exn ->
+            let* () =
+              Lwt.catch
+                (fun () -> Lwt_unix.unlink tmp)
+                (fun _ -> Lwt.return_unit)
+            in
+            Lwt.fail exn)
       in
       Lwt_io.printf "%s -> %s (%.0f bytes)\n" key file info.size
 
@@ -52,9 +67,15 @@ let () =
       ~bucket:(getenv "R2_BUCKET")
       (Cloudflare_lwt.Client.from_env ~user_agent:"r2-copy/1.0" ())
   in
+  let run m =
+    try Lwt_main.run m
+    with Cloudflare_runtime.Error e ->
+      Format.eprintf "r2_copy: %a@." Cloudflare_runtime.pp_error e;
+      exit 1
+  in
   match Array.to_list Sys.argv with
-  | [ _; "put"; file; key ] -> Lwt_main.run (put (bucket ()) file key)
-  | [ _; "get"; key; file ] -> Lwt_main.run (get (bucket ()) key file)
+  | [ _; "put"; file; key ] -> run (put (bucket ()) file key)
+  | [ _; "get"; key; file ] -> run (get (bucket ()) key file)
   | _ ->
       prerr_endline "usage: r2_copy put FILE KEY | r2_copy get KEY FILE";
       exit 2

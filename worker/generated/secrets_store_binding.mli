@@ -11,7 +11,8 @@ val to_any : t -> Js_of_ocaml.Js.Unsafe.any
 val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
 val get : t -> string Lwt.t
-(** Get a secret from the Secrets Store, returning a string of the secret value if it exists, or throws an error if it does not exist *)
+(** Get a secret from the Secrets Store, returning a string of the secret value
+    if it exists, or throws an error if it does not exist *)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 (** [of_env env name]: the binding [name] of the Worker's environment. *)

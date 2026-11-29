@@ -10,7 +10,7 @@ module Index_delete_vectors_by_id_request = struct
         { ids })
     |> Jsont.Object.mem "ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -22,8 +22,8 @@ module Index_delete_vectors_by_id_v2_response = struct
     Jsont.Object.map ~kind:"Index_delete_vectors_by_id_v2_response"
       (fun mutation_id -> { mutation_id })
     |> Jsont.Object.mem "mutationId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mutation_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -35,7 +35,7 @@ module Index_get_vectors_by_id_request = struct
         { ids })
     |> Jsont.Object.mem "ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -52,16 +52,17 @@ module Index_get_vectors_by_id_response_item = struct
     Jsont.Object.map ~kind:"Index_get_vectors_by_id_response_item"
       (fun id metadata namespace values -> { id; metadata; namespace; values })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.namespace)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "values"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -73,8 +74,8 @@ module Index_insert_v2_response = struct
     Jsont.Object.map ~kind:"Index_insert_v2_response" (fun mutation_id ->
         { mutation_id })
     |> Jsont.Object.mem "mutationId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mutation_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -137,14 +138,14 @@ module Index_list_vectors_response = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "cursorExpirationTimestamp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cursor_expiration_timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cursor_expiration_timestamp)
     |> Jsont.Object.mem "isTruncated"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_truncated)
     |> Jsont.Object.mem "nextCursor" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.next_cursor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.next_cursor)
     |> Jsont.Object.mem "totalCount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "vectors"
@@ -187,18 +188,19 @@ module Index_query_v2_request = struct
     Jsont.Object.map ~kind:"Index_query_v2_request"
       (fun filter return_metadata return_values top_k vector ->
         { filter; return_metadata; return_values; top_k; vector })
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.filter)
+    |> Jsont.Object.mem "filter" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "returnMetadata"
          (Jsont.option Index_query_v2_request_return_metadata.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.return_metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.return_metadata)
     |> Jsont.Object.mem "returnValues" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.return_values)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.return_values)
     |> Jsont.Object.mem "topK" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_k)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.mem "vector"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
          ~dec_absent:[]
@@ -220,19 +222,20 @@ module Index_query_v2_response_matches_item = struct
       (fun id metadata namespace score values ->
         { id; metadata; namespace; score; values })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.namespace)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.mem "values"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -246,11 +249,12 @@ module Index_query_v2_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Index_query_v2_response" (fun count matches ->
         { count; matches })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "matches"
          (Jsont.option (Jsont.list Index_query_v2_response_matches_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -262,8 +266,8 @@ module Index_upsert_v2_response = struct
     Jsont.Object.map ~kind:"Index_upsert_v2_response" (fun mutation_id ->
         { mutation_id })
     |> Jsont.Object.mem "mutationId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mutation_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -345,7 +349,7 @@ let list ~account_id ~index_name ?count ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "count" string_of_int count;
+           Cloudflare_runtime.Query.opt "count" Stdlib.string_of_int count;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:

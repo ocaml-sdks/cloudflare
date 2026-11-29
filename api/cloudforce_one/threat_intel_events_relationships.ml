@@ -127,8 +127,8 @@ module List_response_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.indicator_type_id)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "killChain" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.kill_chain)
     |> Jsont.Object.mem "mitreAttack"
@@ -164,8 +164,8 @@ module List_response_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.references_ids)
     |> Jsont.Object.mem "releasabilityId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.releasability_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.releasability_id)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -297,7 +297,7 @@ let list ~account_id ~event_id ?direction ?max_depth ?relationship_types
            Cloudflare_runtime.Query.opt_list "indicatorTypeIds" Stdlib.Fun.id
              indicator_type_ids;
            [ ("datasetId", Stdlib.Fun.id dataset_id) ];
-           Cloudflare_runtime.Query.opt "includeParent" string_of_bool
+           Cloudflare_runtime.Query.opt "includeParent" Stdlib.string_of_bool
              include_parent;
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;

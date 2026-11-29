@@ -10,8 +10,30 @@
 
 (** Vendors whose assets a finding type can evaluate. *)
 module Finding_type_asset_vendor : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | ANTHROPIC
+    | AWS
+    | BITBUCKET
+    | BOX
+    | CONFLUENCE
+    | DROPBOX
+    | GITHUB
+    | GOOGLE_CLOUD_PLATFORM
+    | GOOGLE_WORKSPACE
+    | JIRA
+    | MICROSOFT
+    | OPENAI
+    | SALESFORCE
+    | SERVICENOW
+    | SLACK
+    | ZOOM
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -108,8 +130,18 @@ end
 
 (** The severity level of a finding. *)
 module Finding_type_severity : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Critical
+    | High
+    | Medium
+    | Low
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -177,7 +209,7 @@ Example: [a20895dd-9c3b-43bd-a608-71c98c6c2d94]. *)
           "Integrations this finding type applies to when \
            applies_to_all_integrations is false.\n\n\
            Example: [[\"550e8400-e29b-41d4-a716-446655440000\"]]."]
-    match_count : int option;
+    match_count : int64 option;
         (** Number of currently active finding instances across the account's integrations. Zero when none have been detected.
 
 Example: [142]. *)

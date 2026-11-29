@@ -9,8 +9,8 @@ module Ppu_zone_can_be_enabled_update = struct
     Jsont.Object.map ~kind:"Ppu_zone_can_be_enabled_update"
       (fun can_be_enabled id -> { can_be_enabled; id })
     |> Jsont.Object.mem "can_be_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_be_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.can_be_enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -56,15 +56,16 @@ module Ppu_zone_can_be_enabled = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_be_enabled)
     |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.disabled_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "non_billable_since" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.non_billable_since)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -85,13 +86,14 @@ module Ppu_zone_configuration_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_be_enabled)
     |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.disabled_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "non_billable_since" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.non_billable_since)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -101,8 +103,9 @@ module Ppu_zone_configuration_update = struct
   let jsont =
     Jsont.Object.map ~kind:"Ppu_zone_configuration_update" (fun enabled ->
         { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -122,11 +125,11 @@ module Ppu_zone_configuration = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_be_enabled)
     |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.disabled_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

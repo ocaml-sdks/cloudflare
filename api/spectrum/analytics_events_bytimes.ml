@@ -42,11 +42,11 @@ module Column = struct
         { dimensions; metrics })
     |> Jsont.Object.mem "dimensions"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dimensions)
     |> Jsont.Object.mem "metrics" (Jsont.option Column_metrics.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metrics)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -106,27 +106,15 @@ module Metrics_item = struct
     Jsont.map ~kind:"Metrics_item" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Since = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Until = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Query = struct
   type t = {
     dimensions : Dimensions_item.t list option;
     filters : string option;
     limit : float option;
     metrics : Metrics_item.t list option;
-    since : Since.t option;
+    since : string option;
     sort : string list option;
-    until : Until.t option;
+    until : string option;
   }
 
   let jsont =
@@ -135,26 +123,28 @@ module Query = struct
         { dimensions; filters; limit; metrics; since; sort; until })
     |> Jsont.Object.mem "dimensions"
          (Jsont.option (Jsont.list Dimensions_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dimensions)
     |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filters)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "metrics"
          (Jsont.option (Jsont.list Metrics_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "since" (Jsont.option Since.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.since)
+    |> Jsont.Object.mem "since" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "sort"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.mem "until" (Jsont.option Until.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.until)
+    |> Jsont.Object.mem "until" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -195,7 +185,7 @@ module Get_result = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "time_intervals"
          (Jsont.option (Jsont.list (Jsont.list Jsont.string)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_intervals)
     |> Jsont.Object.mem "totals"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
@@ -259,15 +249,11 @@ let get ~zone_id ?dimensions ?sort ?until ?metrics ?filters ?since ~time_delta
            Cloudflare_runtime.Query.opt_list "dimensions"
              Dimensions_item.to_string dimensions;
            Cloudflare_runtime.Query.opt_list "sort" Stdlib.Fun.id sort;
-           Cloudflare_runtime.Query.opt "until"
-             (Cloudflare_runtime.Query.json Until.jsont)
-             until;
+           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
            Cloudflare_runtime.Query.opt_list "metrics" Metrics_item.to_string
              metrics;
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;
-           Cloudflare_runtime.Query.opt "since"
-             (Cloudflare_runtime.Query.json Since.jsont)
-             since;
+           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            [ ("time_delta", Get_time_delta.to_string time_delta) ];
          ])
     ~response:

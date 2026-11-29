@@ -61,23 +61,23 @@ module List_response_notices_item = struct
           status;
           updated_at;
         })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.match_id)
+    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType"
          (Jsont.option List_response_notices_item_match_type.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.query_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "status" List_response_notices_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -142,16 +142,18 @@ module Create_body = struct
         { domain; match_id; match_type; query_id; status })
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.match_id)
+    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType" (Jsont.option Create_body_match_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.query_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_type)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "status" (Jsont.option Create_body_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -181,23 +183,23 @@ module Create_response = struct
           status;
           updated_at;
         })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.match_id)
+    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType"
          (Jsont.option List_response_notices_item_match_type.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.query_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "status" List_response_notices_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -215,11 +217,12 @@ module Lookup_body = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.query_id)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "queryIds"
          (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -250,23 +253,23 @@ module Lookup_response_notices_item_notice = struct
           status;
           updated_at;
         })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.match_id)
+    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType"
          (Jsont.option List_response_notices_item_match_type.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.query_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "status" List_response_notices_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -284,9 +287,9 @@ module Lookup_response_notices_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "notice"
          (Jsont.option Lookup_response_notices_item_notice.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.notice)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.query_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.notice)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -317,20 +320,22 @@ module Update_body = struct
       (fun domain match_id match_type query_id status ->
         { domain; match_id; match_type; query_id; status })
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.match_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
+    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType"
          (Jsont.option List_response_notices_item_match_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.query_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_type)
+    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "status"
          (Jsont.option List_response_notices_item_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -377,7 +382,7 @@ let get ~account_id ~notice_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/brand-protection/takedown-notices/";
-           Cloudflare_runtime.path_segment (string_of_int notice_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int notice_id);
          ])
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
 
@@ -389,7 +394,7 @@ let update ~account_id ~notice_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/brand-protection/takedown-notices/";
-           Cloudflare_runtime.path_segment (string_of_int notice_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int notice_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
@@ -402,6 +407,6 @@ let delete ~account_id ~notice_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/brand-protection/takedown-notices/";
-           Cloudflare_runtime.path_segment (string_of_int notice_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int notice_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

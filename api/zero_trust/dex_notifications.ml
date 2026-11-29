@@ -3,17 +3,17 @@
 [@@@warning "-30"]
 
 module Notification_outcome_counts = struct
-  type t = { delivered : int; expired : int; failed : int }
+  type t = { delivered : int64; expired : int64; failed : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Notification_outcome_counts"
       (fun delivered expired failed -> { delivered; expired; failed })
-    |> Jsont.Object.mem "delivered" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.delivered)
-    |> Jsont.Object.mem "expired" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "failed" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.failed)
+    |> Jsont.Object.mem "delivered" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.delivered)
+    |> Jsont.Object.mem "expired" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.expired)
+    |> Jsont.Object.mem "failed" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.failed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -101,18 +101,18 @@ module Client_notification = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "outcome_counts"
          (Jsont.option Notification_outcome_counts.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.outcome_counts)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.outcome_counts)
     |> Jsont.Object.mem "recipient_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.recipient_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recipient_count)
     |> Jsont.Object.mem "scope" Client_notification_scope.jsont
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.mem "status" Client_notification_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.support_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.support_url)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -183,11 +183,11 @@ module Create_notification_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "registration_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registration_ids)
     |> Jsont.Object.mem "support_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.support_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.support_url)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -205,8 +205,8 @@ let list ~account_id ?page ?per_page ?search ?from ?to_ ?scope ?status () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "from" Stdlib.Fun.id from;
            Cloudflare_runtime.Query.opt "to" Stdlib.Fun.id to_;

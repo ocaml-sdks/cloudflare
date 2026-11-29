@@ -8,27 +8,9 @@
 
 (** {1 Types} *)
 
-(** Type of the [timestamp] member of {!Get_result.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Get_result : sig
-  type t = { schemas : Jsont.json list; timestamp : Timestamp_2.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t = { schemas : Jsont.json list; timestamp : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -38,7 +20,7 @@ end
 
     Each function describes a request; run it with a transport. *)
 
-val get : zone_id:Identifier_2.t -> unit -> Get_result.t Cloudflare_runtime.op
+val get : zone_id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Export discovered API operations as OpenAPI schemas.
 
 Returns the latest API operations discovered from zone traffic, rendered as OpenAPI schemas.

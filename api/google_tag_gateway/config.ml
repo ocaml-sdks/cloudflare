@@ -25,8 +25,9 @@ module Google_tag_gateway_config_response = struct
     |> Jsont.Object.mem "measurementId"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.measurement_id)
-    |> Jsont.Object.mem "setUpTag" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.set_up_tag)
+    |> Jsont.Object.mem "setUpTag" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.set_up_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -48,13 +49,14 @@ module Google_tag_gateway_config = struct
     |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
     |> Jsont.Object.mem "hideOriginalIp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hide_original_ip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_original_ip)
     |> Jsont.Object.mem "measurementId"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.measurement_id)
-    |> Jsont.Object.mem "setUpTag" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.set_up_tag)
+    |> Jsont.Object.mem "setUpTag" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.set_up_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

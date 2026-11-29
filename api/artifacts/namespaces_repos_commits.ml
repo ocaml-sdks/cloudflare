@@ -18,8 +18,8 @@ end
 module Get_result = struct
   type t = {
     author : Get_result_author.t;
-    authored_at : int;
-    committed_at : int;
+    authored_at : int64;
+    committed_at : int64;
     committer : Get_result_author.t;
     hash : string;
     message : string;
@@ -51,10 +51,11 @@ module Get_result = struct
         })
     |> Jsont.Object.mem "author" Get_result_author.jsont ~enc:(fun (r : t) ->
         r.author)
-    |> Jsont.Object.mem "authoredAt" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.authored_at)
-    |> Jsont.Object.mem "committedAt" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.committed_at)
+    |> Jsont.Object.mem "authoredAt" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.authored_at)
+    |> Jsont.Object.mem "committedAt"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.committed_at)
     |> Jsont.Object.mem "committer" Get_result_author.jsont ~enc:(fun (r : t) ->
         r.committer)
     |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)

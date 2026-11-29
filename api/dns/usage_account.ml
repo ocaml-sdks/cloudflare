@@ -21,13 +21,13 @@ module Get_result = struct
           record_usage;
         })
     |> Jsont.Object.mem "internal_record_quota" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.internal_record_quota)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.internal_record_quota)
     |> Jsont.Object.mem "internal_record_usage" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.internal_record_usage)
-    |> Jsont.Object.mem "record_quota" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.record_quota)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.internal_record_usage)
+    |> Jsont.Object.mem "record_quota" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.record_quota)
     |> Jsont.Object.mem "record_usage" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.record_usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

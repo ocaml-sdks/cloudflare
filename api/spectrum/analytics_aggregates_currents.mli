@@ -8,19 +8,10 @@
 
 (** {1 Types} *)
 
-(** Application identifier. *)
-module Get_result_item_app_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Get_result_item : sig
   type t = {
-    app_id : Get_result_item_app_id.t;
+    app_id : string;
     bytes_egress : float;  (** Number of bytes sent. *)
     bytes_ingress : float;  (** Number of bytes received. *)
     connections : float;  (** Number of connections. *)

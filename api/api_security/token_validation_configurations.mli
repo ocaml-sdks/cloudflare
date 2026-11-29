@@ -8,15 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Token_configuration.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Algorithm *)
 module Credentials_jwt_key_rsa_alg : sig
   type t =
@@ -137,24 +128,15 @@ module Credentials : sig
   (** JSON codec. *)
 end
 
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Token_configuration : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     credentials : Credentials.t;
     description : string;
         (** Example: [Long description for Token Validation Configuration]. *)
-    id : Uuid_2.t;
-    last_updated : Timestamp_2.t;
+    id : string;
+    last_updated : string;
     title : string;  (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list;
         [@ocaml.doc
@@ -162,15 +144,6 @@ module Token_configuration : sig
            [[\"http.request.headers[\\\\\"x-auth\\\\\"][0]\",\"http.request.cookies[\\\\\"Authorization\\\\\"][0]\"]]."]
     token_type : string;  (** Example: [JWT]. *)
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -256,7 +229,7 @@ module Edit_result : sig
   type t = {
     description : string option;
         (** Example: [Long description for Token Validation Configuration]. *)
-    id : Uuid_2.t option;
+    id : string option;
     title : string option;
         (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list option;
@@ -271,7 +244,7 @@ end
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
-  type t = { id : Uuid_2.t option }
+  type t = { id : string option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -282,7 +255,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -300,7 +273,7 @@ Lists the JWT validation configurations defined for the zone.
 @param per_page Maximum number of results per page. *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Create_body.t ->
   unit ->
   Token_configuration.t Cloudflare_runtime.op
@@ -313,8 +286,8 @@ Creates a JWT validation configuration for the zone.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val get :
-  zone_id:Identifier_2.t ->
-  config_id:Uuid_2.t ->
+  zone_id:string ->
+  config_id:string ->
   unit ->
   Token_configuration.t Cloudflare_runtime.op
 (** Get a token validation configuration.
@@ -328,8 +301,8 @@ Returns a JWT validation configuration by ID.
 @param config_id Token Configuration ID *)
 
 val edit :
-  zone_id:Identifier_2.t ->
-  config_id:Uuid_2.t ->
+  zone_id:string ->
+  config_id:string ->
   body:Edit_body.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op
@@ -344,8 +317,8 @@ Updates only the supplied fields on a JWT validation configuration.
 @param config_id Token Configuration ID *)
 
 val delete :
-  zone_id:Identifier_2.t ->
-  config_id:Uuid_2.t ->
+  zone_id:string ->
+  config_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a token validation configuration.

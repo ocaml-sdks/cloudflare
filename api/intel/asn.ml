@@ -10,7 +10,7 @@ let get ~asn ~account_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/intel/asn/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -79,7 +79,7 @@ end
 module Format_Parquet : sig
   type t = {
     compression : Parquet_compression.t option;
-    row_group_bytes : int option;
+    row_group_bytes : int64 option;
   }
 
   val jsont : t Jsont.t

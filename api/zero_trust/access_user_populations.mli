@@ -8,28 +8,10 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!User_population.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [updated_at] member of {!User_population.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module User_population : sig
   type t = {
-    created_at : Created_at.t;
+    created_at : string;
     id : string;  (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
@@ -37,7 +19,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** The name of the user population. Leading and trailing whitespace is trimmed before validation. After trimming, the name must contain at least one non-whitespace character and must not exceed 128 UTF-8 bytes.
 
 Example: [Employees]. *)
-    updated_at : Updated_at.t;
+    updated_at : string;
   }
 
   val jsont : t Jsont.t

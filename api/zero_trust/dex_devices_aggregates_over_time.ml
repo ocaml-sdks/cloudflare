@@ -14,14 +14,14 @@ module Schemas_aggregate_stat = struct
       (fun timestamp unique_devices_total value ->
         { timestamp; unique_devices_total; value })
     |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "uniqueDevicesTotal" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.unique_devices_total)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -38,15 +38,15 @@ module Get_result_device_stats = struct
         { by_mode; by_status; unique_devices_total })
     |> Jsont.Object.mem "byMode"
          (Jsont.option (Jsont.list Schemas_aggregate_stat.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.by_mode)
     |> Jsont.Object.mem "byStatus"
          (Jsont.option (Jsont.list Schemas_aggregate_stat.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.by_status)
     |> Jsont.Object.mem "uniqueDevicesTotal" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.unique_devices_total)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -57,8 +57,8 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun device_stats -> { device_stats })
     |> Jsont.Object.mem "deviceStats"
          (Jsont.option Get_result_device_stats.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.device_stats)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

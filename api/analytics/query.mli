@@ -170,7 +170,7 @@ Example: [2024-11-05T00:00:00Z]. *)
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 
 Example: [2024-11-06T00:00:00Z]. *)
-    n : int;  (** Maximum number of results to return.
+    n : int64;  (** Maximum number of results to return.
 
 Example: [10]. *)
     order_by : string;

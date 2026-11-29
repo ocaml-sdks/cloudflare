@@ -26,7 +26,7 @@ Example: [/intel/indicator-feeds/12/uploads/12345]. *)
         (** Current status of the upload at the moment the request returned. This is NOT a terminal state: the file is unified inline, but the durable loader has only accepted it, so the upload is still [Unifying]. Poll [poll_url] until the status reaches a terminal value ([Unified] or [Error]).
 
 Example: [Unifying]. *)
-    upload_id : int option;
+    upload_id : int64 option;
         (** Identifier of the upload row, for polling this upload to a terminal state via [poll_url].
 
 Example: [12345]. *)

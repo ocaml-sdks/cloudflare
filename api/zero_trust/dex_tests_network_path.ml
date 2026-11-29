@@ -46,14 +46,17 @@ module Traceroute_test_network_path_response_network_path_slots_item = struct
           timestamp;
         })
     |> Jsont.Object.mem "clientToAppRttMs" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.client_to_app_rtt_ms)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.client_to_app_rtt_ms)
     |> Jsont.Object.mem "clientToCfEgressRttMs" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.client_to_cf_egress_rtt_ms)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.client_to_cf_egress_rtt_ms)
     |> Jsont.Object.mem "clientToCfIngressRttMs" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.client_to_cf_ingress_rtt_ms)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.client_to_cf_ingress_rtt_ms)
     |> Jsont.Object.mem "clientToIspRttMs" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.client_to_isp_rtt_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.client_to_isp_rtt_ms)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -74,8 +77,8 @@ module Traceroute_test_network_path_response_network_path = struct
     |> Jsont.Object.mem "sampling"
          (Jsont.option
             Traceroute_test_network_path_response_network_path_sampling.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sampling)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sampling)
     |> Jsont.Object.mem "slots"
          (Cloudflare_runtime.lenient []
             (Jsont.list
@@ -102,26 +105,26 @@ module Traceroute_test_network_path_response = struct
       (fun device_name id interval kind name network_path url ->
         { device_name; id; interval; kind; name; network_path; url })
     |> Jsont.Object.mem "deviceName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.device_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_name)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interval)
     |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.kind)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "networkPath"
          (Jsont.option Traceroute_test_network_path_response_network_path.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.network_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.network_path)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

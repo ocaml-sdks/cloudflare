@@ -168,8 +168,8 @@ let list ~account_id ~share_id ?status ?resource_type ?page ?per_page () =
              status;
            Cloudflare_runtime.Query.opt "resource_type" Resource_type.to_string
              resource_type;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

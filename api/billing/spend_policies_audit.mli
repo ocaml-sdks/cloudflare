@@ -49,7 +49,7 @@ module Policy_audit_entry : sig
         (** The action taken when the threshold is reached. [notification] sends an email to [notification_email]. [usage_block] blocks further usage of the product until the end of the billing period. Raising the threshold above the current balance, disabling the policy, or deleting it lifts the block early.
 
 Example: [notification]. *)
-    balance_cents : int;
+    balance_cents : int64;
         (** The account's balance for the product at evaluation time, in US cents.
 
 Example: [104]. *)
@@ -65,7 +65,7 @@ Example: [2026-10-01T00:00:00Z]. *)
         (** When the entry was recorded.
 
 Example: [2026-10-14T12:34:56Z]. *)
-    policy_version : int;
+    policy_version : int64;
         (** The policy [version] that was evaluated.
 
 Example: [2]. *)
@@ -77,7 +77,7 @@ Example: [balance reached or exceeded the configured threshold]. *)
         (** What caused the evaluation. [kafka] means a balance update. [policy_revision] means a change to the policy.
 
 Example: [kafka]. *)
-    threshold_cents : int;
+    threshold_cents : int64;
         (** The policy threshold at evaluation time, in US cents.
 
 Example: [100]. *)

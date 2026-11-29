@@ -79,8 +79,8 @@ module Dataset_availability = struct
     |> Jsont.Object.mem "scope" Dataset_availability_scope.jsont
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.mem "zone" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zone)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -156,20 +156,20 @@ module Introspection_dataset_kind = struct
         { availability; events; logs; states })
     |> Jsont.Object.mem "availability"
          (Jsont.option (Jsont.list Dataset_availability.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.availability)
     |> Jsont.Object.mem "events"
          (Jsont.option Introspection_dataset_kind_events.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.events)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.mem "logs"
          (Jsont.option Introspection_dataset_kind_logs.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logs)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.mem "states"
          (Jsont.option Introspection_dataset_kind_states.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.states)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.states)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -212,17 +212,17 @@ module Introspection_dataset = struct
         })
     |> Jsont.Object.mem "attributes"
          (Jsont.option (Jsont.list Attribute.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attributes)
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "columns"
          (Jsont.option (Jsont.list Introspection_column.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.columns)
     |> Jsont.Object.mem "custom_attributes"
          (Jsont.option (Jsont.list Custom_attribute.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_attributes)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -265,14 +265,16 @@ let get ~account_id ?include_columns ?include_custom_attributes
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_columns" string_of_bool
+           Cloudflare_runtime.Query.opt "include_columns" Stdlib.string_of_bool
              include_columns;
            Cloudflare_runtime.Query.opt "include_custom_attributes"
-             string_of_bool include_custom_attributes;
-           Cloudflare_runtime.Query.opt "include_attributes" string_of_bool
-             include_attributes;
-           Cloudflare_runtime.Query.opt "include_wae" string_of_bool include_wae;
-           Cloudflare_runtime.Query.opt "include_lex" string_of_bool include_lex;
+             Stdlib.string_of_bool include_custom_attributes;
+           Cloudflare_runtime.Query.opt "include_attributes"
+             Stdlib.string_of_bool include_attributes;
+           Cloudflare_runtime.Query.opt "include_wae" Stdlib.string_of_bool
+             include_wae;
+           Cloudflare_runtime.Query.opt "include_lex" Stdlib.string_of_bool
+             include_lex;
            Cloudflare_runtime.Query.opt "dataset_name" Stdlib.Fun.id
              dataset_name;
          ])

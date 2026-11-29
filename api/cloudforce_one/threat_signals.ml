@@ -20,9 +20,9 @@ module Search_result_results_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.article_id)
     |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.event_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)

@@ -104,9 +104,9 @@ end
 module Extension_event_filter_value = struct
   type t =
     | String of string
-    | Int of int
+    | Int of int64
     | List of string list
-    | List_2 of int list
+    | List_2 of int64 list
     | Other of Jsont.json
 
   let jsont =
@@ -117,18 +117,19 @@ module Extension_event_filter_value = struct
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
-            Jsont.int (fun x -> Int x);
+            Jsont.int64 (fun x -> Int x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Jsont.string) (fun x -> List x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.int) (fun x -> List_2 x);
+            (Jsont.list Jsont.int64) (fun x -> List_2 x);
         ]
     in
     let enc = function
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int x
+      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int64 x
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | List_2 x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.int) x
+      | List_2 x ->
+          Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.int64) x
       | Other j -> j
     in
     Jsont.map ~kind:"Extension_event_filter_value" ~dec ~enc Jsont.json
@@ -170,21 +171,23 @@ module Extension_events_search_request = struct
         { fields; filters; from; include_total; limit; page; to_ })
     |> Jsont.Object.mem "fields"
          (Jsont.option (Jsont.list Extension_event_field.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "filters"
          (Jsont.option (Jsont.list Extension_event_filter.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "includeTotal" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_total)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "page" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.page)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_total)
+    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "page" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.page)
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -240,45 +243,45 @@ module Extension_event_log_row = struct
           user_email;
         })
     |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "durationMs" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.duration_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.duration_ms)
     |> Jsont.Object.mem "eventId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.mem "eventName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_name)
     |> Jsont.Object.mem "inventoryExtensionId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.inventory_extension_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.inventory_extension_id)
     |> Jsont.Object.mem "inventoryExtensionName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.inventory_extension_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.inventory_extension_name)
     |> Jsont.Object.mem "inventoryExtensionVersion" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.inventory_extension_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.inventory_extension_version)
     |> Jsont.Object.mem "matchedDlpProfiles"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matched_dlp_profiles)
     |> Jsont.Object.mem "policyId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.mem "registrationId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.registration_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.registration_id)
     |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "userEmail" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_email)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -316,21 +319,21 @@ module Extension_events_timeseries_request = struct
         { filters; from; group_by; resolution; stats; to_ })
     |> Jsont.Object.mem "filters"
          (Jsont.option (Jsont.list Extension_event_filter.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "groupBy"
          (Jsont.option
             (Jsont.list Extension_events_timeseries_request_group_by_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.group_by)
     |> Jsont.Object.mem "resolution" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resolution)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resolution)
     |> Jsont.Object.mem "stats"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stats)
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
@@ -350,11 +353,11 @@ module Extension_events_timeseries_slot = struct
       (fun action event_name events_total timestamp ->
         { action; event_name; events_total; timestamp })
     |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "eventName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_name)
     |> Jsont.Object.mem "eventsTotal" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.events_total)
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)

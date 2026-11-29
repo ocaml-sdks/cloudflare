@@ -2,12 +2,6 @@
 
 [@@@warning "-30"]
 
-module Created_at = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Access_group_rule_group = struct
   type t = { id : string }
 
@@ -176,8 +170,8 @@ module Device_posture_rule_device_posture = struct
     Jsont.Object.map ~kind:"Device_posture_rule_device_posture"
       (fun account_id integration_uid -> { account_id; integration_uid })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "integration_uid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_uid)
@@ -310,8 +304,8 @@ module Github_organization_rule_github_organization = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "team" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.team)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.team)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -633,8 +627,8 @@ module Cloudflare_account_member_rule_cloudflare_account_member = struct
       ~kind:"Cloudflare_account_member_rule_cloudflare_account_member"
       (fun account_id -> { account_id })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -874,22 +868,16 @@ module Rule = struct
     Jsont.map ~kind:"Rule" ~dec ~enc Jsont.json
 end
 
-module Updated_at = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Groups_2 = struct
   type t = {
-    created_at : Created_at.t option;
+    created_at : string option;
     exclude : Rule.t list option;
     id : string option;
     include_ : Rule.t list option;
     is_default : Rule.t list option;
     name : string option;
     require : Rule.t list option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   let jsont =
@@ -905,34 +893,34 @@ module Groups_2 = struct
           require;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "exclude"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "include"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.mem "is_default"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_default)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "require"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -969,19 +957,20 @@ module Create_body = struct
         { exclude; include_; is_default; name; require })
     |> Jsont.Object.mem "exclude"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "include"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.include_)
-    |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.is_default)
+    |> Jsont.Object.mem "is_default" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_default)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "require"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -992,8 +981,8 @@ module Delete_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1014,8 +1003,8 @@ let list ~account_or_zone ~account_or_zone_id ?name ?search ?page ?per_page () =
          [
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Groups_2.jsont))

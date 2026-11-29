@@ -192,8 +192,8 @@ module Application_list = struct
          ~enc:(fun (r : t) -> r.dlp_enabled)
     |> Jsont.Object.mem "id" Application_list_id.jsont ~enc:(fun (r : t) ->
         r.id)
-    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.logo)
+    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logo)
     |> Jsont.Object.mem "permissions"
          (Cloudflare_runtime.lenient [] (Jsont.list Permission.jsont))
          ~dec_absent:[]
@@ -431,9 +431,9 @@ module Application_detail = struct
     |> Jsont.Object.mem "id" Application_detail_id.jsont ~enc:(fun (r : t) ->
         r.id)
     |> Jsont.Object.mem "instructions" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.instructions)
-    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.logo)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.instructions)
+    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logo)
     |> Jsont.Object.mem "use_cases"
          (Cloudflare_runtime.lenient [] (Jsont.list Use_case_detail.jsont))
          ~dec_absent:[]
@@ -518,8 +518,9 @@ let list ~account_id ?environment ?page ?page_size () =
          [
            Cloudflare_runtime.Query.opt "environment" List_environment.to_string
              environment;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
          ])
     ~response:
       (Cloudflare_runtime.Json

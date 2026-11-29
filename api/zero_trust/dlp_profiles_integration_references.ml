@@ -22,7 +22,8 @@ module Referencing_data_class = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "resulting_expression" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.resulting_expression)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.resulting_expression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

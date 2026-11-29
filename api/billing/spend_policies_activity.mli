@@ -84,9 +84,9 @@ end
 (** Durable desired cap and delivery bookkeeping for this policy, or null if no owned effect exists. Separate from threshold evaluation: pending/leased/retry can lag the new billing period. Succeeded with equal generations means delivery completed, not an EWC readback. *)
 module Policy_current_state_enforcement : sig
   type t = {
-    applied_generation : int;
+    applied_generation : int64;
     delivery_status : Policy_current_state_enforcement_delivery_status.t;
-    desired_generation : int;
+    desired_generation : int64;
     desired_state : Policy_current_state_enforcement_desired_state.t;
     expires_at : string option;
   }
@@ -118,7 +118,7 @@ end
 (** Read-only state on list/get responses, evaluated from the latest owning projector snapshot at request time, independently of the API replica. Configuration enabled/version/ETag do not change when a cycle rolls over. Audit history remains unchanged. Missing during a rolling upgrade or on mutation responses; clients must treat missing state as unavailable. Balances are asynchronous estimates, not a synchronous usage read. *)
 module Policy_current_state : sig
   type t = {
-    balance_cents : int option;
+    balance_cents : int64 option;
     billing_period_end : string option;
     billing_period_start : string option;
     enforcement : Policy_current_state_enforcement.t option;
@@ -153,7 +153,7 @@ end
 (** A spend policy. *)
 module Policy : sig
   type t = {
-    account_id : int;
+    account_id : int64;
         (** Internal numeric ID of the account that owns the policy. This is not the account tag used in the path.
 
 Example: [1234567]. *)
@@ -181,11 +181,11 @@ Example: [billing@example.com]. *)
         (** The product the policy applies to: [workers] or [durable_objects]. Each product's balance and policies are separate. Both products support [notification] and [usage_block] policies on create and update.
 
 Example: [workers]. *)
-    threshold_cents : int;
+    threshold_cents : int64;
         (** The spend threshold for the current billing period, in US cents.
 
 Example: [100]. *)
-    version : int;
+    version : int64;
         (** Optimistic-concurrency version. It starts at 1 and goes up by one on every update or delete. This value is also returned in [ETag].
 
 Example: [1]. *)
@@ -220,7 +220,7 @@ module Policy_activity_event : sig
         (** The unique identifier of the spend policy.
 
 Example: [6f1c2b8e-3d4a-4f5b-9c6d-7e8f9a0b1c2d]. *)
-    policy_version : int;
+    policy_version : int64;
     product_id : string;
   }
 

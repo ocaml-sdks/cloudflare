@@ -34,7 +34,7 @@ Example: [2026-09-01T12:00:00Z]. *)
         (** Identifier for a nameserver set.
 
 Example: [0123456789abcdef0123456789abcdef]. *)
-    ip_set : int;
+    ip_set : int64;
         (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
 
 Example: [1]. *)
@@ -101,7 +101,7 @@ Example: [2026-09-01T12:00:00Z]. *)
         (** Identifier for a nameserver set.
 
 Example: [0123456789abcdef0123456789abcdef]. *)
-    ip_set : int;
+    ip_set : int64;
         (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
 
 Example: [1]. *)
@@ -134,7 +134,7 @@ end
 (** Type of the [nameservers] member of {!Nameserver_set_create.t}. *)
 module Nameserver_set_create_member : sig
   type t = {
-    ip_count : int option;
+    ip_count : int64 option;
         (** Number of IPv4 addresses and number of IPv6 addresses to allocate to this nameserver. All nameservers in an Advanced nameserver set must use the same value.
 
 Example: [1]. *)
@@ -155,7 +155,7 @@ module Nameserver_set_create : sig
         (** Whether to allocate the nameservers from distinct Advanced anycast groups.
 
 Example: [false]. *)
-    ip_set : int option;
+    ip_set : int64 option;
         (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
 
 Example: [1]. *)

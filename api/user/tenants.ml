@@ -9,11 +9,11 @@ module Legacy_tenant_tenant_contacts = struct
     Jsont.Object.map ~kind:"Legacy_tenant_tenant_contacts" (fun email website ->
         { email; website })
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.email)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.mem "website" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.website)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -23,10 +23,10 @@ module Legacy_tenant_tenant_metadata_dns_ns_pool = struct
   let jsont =
     Jsont.Object.map ~kind:"Legacy_tenant_tenant_metadata_dns_ns_pool"
       (fun primary secondary -> { primary; secondary })
-    |> Jsont.Object.mem "primary" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.primary)
-    |> Jsont.Object.mem "secondary" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.secondary)
+    |> Jsont.Object.mem "primary" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.primary)
+    |> Jsont.Object.mem "secondary" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.secondary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -115,29 +115,29 @@ module Legacy_tenant_tenant_metadata = struct
           tenant_entitlements;
         })
     |> Jsont.Object.mem "billing_account_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.billing_account_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.billing_account_type)
     |> Jsont.Object.mem "configuration_account" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.configuration_account)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.configuration_account)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_by)
     |> Jsont.Object.mem "dns"
          (Jsont.option Legacy_tenant_tenant_metadata_dns.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dns)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dns)
     |> Jsont.Object.mem "flags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flags)
     |> Jsont.Object.mem "innate_account_entitlements"
          (Jsont.option (Jsont.list User_tenant_entitlement.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.innate_account_entitlements)
     |> Jsont.Object.mem "tenant_entitlements"
          (Jsont.option (Jsont.list User_tenant_entitlement.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tenant_entitlements)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -150,7 +150,7 @@ module Legacy_tenant_tenant_network = struct
         { choices })
     |> Jsont.Object.mem "choices"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.choices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -192,7 +192,7 @@ module Tenant_unit = struct
         { unit_memberships; unit_metadata; unit_name; unit_status; unit_tag })
     |> Jsont.Object.mem "unit_memberships"
          (Jsont.option (Jsont.list Tenant_unit_membership.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.unit_memberships)
     |> Jsont.Object.mem "unit_metadata" Jsont.json ~enc:(fun (r : t) ->
         r.unit_metadata)
@@ -273,14 +273,14 @@ module Legacy_tenant = struct
     |> Jsont.Object.mem "cdate" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cdate)
     |> Jsont.Object.mem "customer_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.customer_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_id)
     |> Jsont.Object.mem "edate" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.edate)
     |> Jsont.Object.mem "tenant_contacts" Legacy_tenant_tenant_contacts.jsont
          ~enc:(fun (r : t) -> r.tenant_contacts)
     |> Jsont.Object.mem "tenant_labels"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.tenant_labels)
     |> Jsont.Object.mem "tenant_metadata" Legacy_tenant_tenant_metadata.jsont
          ~enc:(fun (r : t) -> r.tenant_metadata)
@@ -300,7 +300,7 @@ module Legacy_tenant = struct
          ~enc:(fun (r : t) -> r.tenant_type)
     |> Jsont.Object.mem "tenant_units"
          (Jsont.option (Jsont.list Tenant_unit.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.tenant_units)
     |> Jsont.Object.mem "ui_flags" Legacy_tenant_ui_flags.jsont
          ~enc:(fun (r : t) -> r.ui_flags)

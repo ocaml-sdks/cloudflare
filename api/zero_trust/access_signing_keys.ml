@@ -22,14 +22,14 @@ module Key_config = struct
           last_key_rotation_at;
         })
     |> Jsont.Object.mem "days_until_next_rotation" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.days_until_next_rotation)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.days_until_next_rotation)
     |> Jsont.Object.mem "key_rotation_interval_days" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.key_rotation_interval_days)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key_rotation_interval_days)
     |> Jsont.Object.mem "last_key_rotation_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_key_rotation_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_key_rotation_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -40,34 +40,35 @@ module Create_body = struct
           window_days;
         })
     |> Jsont.Object.mem "as_of" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.as_of)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.as_of)
     |> Jsont.Object.mem "backtest_days" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.backtest_days)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.backtest_days)
     |> Jsont.Object.mem "candidate_limit" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.candidate_limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.candidate_limit)
     |> Jsont.Object.mem "dataset_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_ids)
     |> Jsont.Object.mem "emerging_min_current_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.emerging_min_current_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.emerging_min_current_count)
     |> Jsont.Object.mem "established_min_absolute_delta"
-         (Jsont.option Jsont.int) ~dec_absent:None
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.established_min_absolute_delta)
     |> Jsont.Object.mem "established_min_prior_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.established_min_prior_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.established_min_prior_count)
     |> Jsont.Object.mem "established_min_relative_delta"
          (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.established_min_relative_delta)
-    |> Jsont.Object.mem "window_days" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.window_days)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.established_min_relative_delta)
+    |> Jsont.Object.mem "window_days" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.window_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

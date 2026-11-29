@@ -10,10 +10,10 @@ module List_result_asn_info_value = struct
         { asn; country; name })
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -29,12 +29,13 @@ module List_result_meta = struct
     Jsont.Object.map ~kind:"List_result_meta"
       (fun data_time effective_collector query_time stale ->
         { data_time; effective_collector; query_time; stale })
-    |> Jsont.Object.mem "dataTime" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.data_time)
+    |> Jsont.Object.mem "dataTime" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.data_time)
     |> Jsont.Object.mem "effectiveCollector" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.effective_collector)
-    |> Jsont.Object.mem "queryTime" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.query_time)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.effective_collector)
+    |> Jsont.Object.mem "queryTime" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -82,7 +83,7 @@ module List_result = struct
     |> Jsont.Object.mem "asnInfo"
          (Jsont.option
             (Jsont.Object.as_string_map List_result_asn_info_value.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.asn_info)
     |> Jsont.Object.mem "collectors"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -124,7 +125,7 @@ let list ~asn ?ip_version ?collector ?format () =
       (Stdlib.String.concat ""
          [
            "/radar/bgp/routes/paths/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
          ])
     ~query:
       (Stdlib.List.concat

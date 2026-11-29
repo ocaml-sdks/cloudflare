@@ -102,8 +102,8 @@ let list ?limit ?offset ?tld_manager ?tld_type ?tld ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "tldManager" Stdlib.Fun.id tld_manager;
            Cloudflare_runtime.Query.opt "tldType" List_tld_type.to_string
              tld_type;

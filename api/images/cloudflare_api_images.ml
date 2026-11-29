@@ -26,25 +26,26 @@ module Image = struct
           variants;
         })
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.creator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filename)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "meta" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.meta)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
     |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.uploaded)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "variants"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variants)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -56,11 +57,11 @@ module Images_stats_count = struct
     Jsont.Object.map ~kind:"Images_stats_count" (fun allowed current ->
         { allowed; current })
     |> Jsont.Object.mem "allowed" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allowed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allowed)
     |> Jsont.Object.mem "current" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.current)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.current)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -70,8 +71,8 @@ module Images_stats = struct
   let jsont =
     Jsont.Object.map ~kind:"Images_stats" (fun count -> { count })
     |> Jsont.Object.mem "count" (Jsont.option Images_stats_count.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -87,13 +88,14 @@ module Image_patch_request = struct
       (fun creator metadata require_signed_ur_ls ->
         { creator; metadata; require_signed_ur_ls })
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.creator)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.creator)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -104,11 +106,11 @@ module List_result = struct
     Jsont.Object.map ~kind:"List_result" (fun continuation_token images ->
         { continuation_token; images })
     |> Jsont.Object.mem "continuation_token" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.continuation_token)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.continuation_token)
     |> Jsont.Object.mem "images"
          (Jsont.option (Jsont.list Image.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.images)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -130,11 +132,11 @@ module Direct_upload_result = struct
     Jsont.Object.map ~kind:"Direct_upload_result" (fun id upload_url ->
         { id; upload_url })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "uploadURL" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.upload_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.upload_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -165,7 +167,7 @@ module Create_body = struct
         | Some v ->
             [
               Cloudflare_runtime.Multipart.text "requireSignedURLs"
-                (string_of_bool v);
+                (Stdlib.string_of_bool v);
             ]
         | None -> []);
         (match r.url with
@@ -204,7 +206,7 @@ module Direct_upload_body = struct
         | Some v ->
             [
               Cloudflare_runtime.Multipart.text "requireSignedURLs"
-                (string_of_bool v);
+                (Stdlib.string_of_bool v);
             ]
         | None -> []);
       ]

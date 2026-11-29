@@ -51,7 +51,7 @@ module Shadow_host = struct
     hosting_provider : string;
     hostname : string;
     ip_address : string;
-    issue_count : int option;
+    issue_count : int64 option;
   }
 
   let jsont =
@@ -85,8 +85,9 @@ module Shadow_host = struct
     |> Jsont.Object.mem "ip_address"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "issue_count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.issue_count)
+    |> Jsont.Object.mem "issue_count" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.issue_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -96,7 +97,7 @@ module List_result = struct
     domain : string;
     entitlement : Partner_entitlement.t;
     items : Shadow_host.t list;
-    total_count : int;
+    total_count : int64;
   }
 
   let jsont =
@@ -114,8 +115,9 @@ module List_result = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Shadow_host.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "total_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -136,7 +138,7 @@ let list ~account_id ~partner ~domain ?cursor ?per_page () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

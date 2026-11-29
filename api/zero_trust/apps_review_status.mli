@@ -11,12 +11,12 @@
 (** Response of {!val-list}. *)
 module Applications_review_status_response_content : sig
   type t = {
-    approved_apps : int list option;
+    approved_apps : int64 list option;
         (** Contains the ids of the approved applications. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    in_review_apps : int list option;
+    in_review_apps : int64 list option;
         (** Contains the ids of the applications in review. *)
-    unapproved_apps : int list option;
+    unapproved_apps : int64 list option;
         (** Contains the ids of the unapproved applications. *)
     updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
@@ -28,11 +28,11 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    approved_apps : int list;
+    approved_apps : int64 list;
         (** Contains the ids of the approved applications. *)
-    in_review_apps : int list;
+    in_review_apps : int64 list;
         (** Contains the ids of the applications in review. *)
-    unapproved_apps : int list;
+    unapproved_apps : int64 list;
         (** Contains the ids of the unapproved applications. *)
   }
 

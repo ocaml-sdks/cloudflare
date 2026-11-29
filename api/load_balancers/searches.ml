@@ -61,22 +61,22 @@ module Resource_reference = struct
         })
     |> Jsont.Object.mem "reference_type"
          (Jsont.option Resource_reference_reference_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reference_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reference_type)
     |> Jsont.Object.mem "references"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.references)
     |> Jsont.Object.mem "resource_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource_id)
     |> Jsont.Object.mem "resource_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource_name)
     |> Jsont.Object.mem "resource_type"
          (Jsont.option Resource_reference_resource_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -87,7 +87,7 @@ module Search = struct
     Jsont.Object.map ~kind:"Search" (fun resources -> { resources })
     |> Jsont.Object.mem "resources"
          (Jsont.option (Jsont.list Resource_reference.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

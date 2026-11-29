@@ -129,63 +129,63 @@ module Submission = struct
           type_;
         })
     |> Jsont.Object.mem "customer_status" (Jsont.option Customer_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.customer_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.customer_status)
     |> Jsont.Object.mem "escalated_as"
          (Jsont.option Optional_submission_disposition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_as)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_as)
     |> Jsont.Object.mem "escalated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_at)
     |> Jsont.Object.mem "escalated_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_by)
     |> Jsont.Object.mem "escalated_submission_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_submission_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_submission_id)
     |> Jsont.Object.mem "original_disposition"
          (Jsont.option Optional_submission_disposition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.original_disposition)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.original_disposition)
     |> Jsont.Object.mem "original_edf_hash" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.original_edf_hash)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.original_edf_hash)
     |> Jsont.Object.mem "original_postfix_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.original_postfix_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.original_postfix_id)
     |> Jsont.Object.mem "outcome" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.outcome)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.outcome)
     |> Jsont.Object.mem "outcome_disposition"
          (Jsont.option Optional_submission_disposition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.outcome_disposition)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.outcome_disposition)
     |> Jsont.Object.mem "requested_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.requested_at)
     |> Jsont.Object.mem "requested_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.requested_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested_by)
     |> Jsont.Object.mem "requested_disposition"
          (Jsont.option Optional_submission_disposition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.requested_disposition)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested_disposition)
     |> Jsont.Object.mem "requested_ts" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.requested_ts)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested_ts)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "subject" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.subject)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.subject)
     |> Jsont.Object.mem "submission_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.submission_id)
     |> Jsont.Object.mem "type" (Jsont.option Submission_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -288,8 +288,8 @@ module Reclassification_submission = struct
     |> Jsont.Object.mem "alert_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.alert_id)
     |> Jsont.Object.mem "escalated_submission_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_submission_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_submission_id)
     |> Jsont.Object.mem "expected_disposition" Submission_disposition.jsont
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -338,11 +338,11 @@ module Missed_detection_submission = struct
           recipient_emails;
         })
     |> Jsont.Object.mem "eml_content" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.eml_content)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.eml_content)
     |> Jsont.Object.mem "escalated_submission_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_submission_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_submission_id)
     |> Jsont.Object.mem "expected_disposition" Submission_disposition.jsont
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.mem "message_id"
@@ -383,23 +383,17 @@ module Create_body = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "reclassification"; "missed_detection" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Reclassification =
-      Jsont.Object.Case.map "reclassification"
-        Create_body_Reclassification.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Reclassification x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "reclassification")
+        Create_body_Reclassification.jsont ~dec:(fun x -> Reclassification x)
     in
     let case_Missed_detection =
-      Jsont.Object.Case.map "missed_detection"
-        Create_body_Missed_detection.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Missed_detection x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "missed_detection")
+        Create_body_Missed_detection.jsont ~dec:(fun x -> Missed_detection x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -407,7 +401,7 @@ module Create_body = struct
     in
     Jsont.Object.map ~kind:"Create_body" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -436,8 +430,8 @@ module Submission_result = struct
     |> Jsont.Object.mem "accepted" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.accepted)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -482,13 +476,13 @@ let list ~account_id ?start ?end_ ?type_ ?submission_id ?original_disposition
              Submission_disposition.to_string outcome_disposition;
            Cloudflare_runtime.Query.opt "status" Stdlib.Fun.id status;
            Cloudflare_runtime.Query.opt "query" Stdlib.Fun.id query;
-           Cloudflare_runtime.Query.opt "escalated_from_user" string_of_bool
-             escalated_from_user;
+           Cloudflare_runtime.Query.opt "escalated_from_user"
+             Stdlib.string_of_bool escalated_from_user;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Submission.jsont))

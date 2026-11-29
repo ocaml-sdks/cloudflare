@@ -145,7 +145,7 @@ let get ?limit ?name ?date_range ?date_start ?date_end ?asn ?prefix ?update_type
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -170,7 +170,7 @@ let prefixes ?country ?limit ?format () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "country" Stdlib.Fun.id country;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "format" Get_format.to_string format;
          ])
     ~response:

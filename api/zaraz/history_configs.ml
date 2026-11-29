@@ -14,13 +14,14 @@ module Zaraz_config_return_analytics = struct
       (fun default_purpose enabled session_exp_time ->
         { default_purpose; enabled; session_exp_time })
     |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_purpose)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_purpose)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "sessionExpTime" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_exp_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_exp_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -160,57 +161,58 @@ module Zaraz_config_return_consent = struct
     |> Jsont.Object.mem "buttonTextTranslations"
          (Jsont.option
             Zaraz_config_return_consent_button_text_translations.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.button_text_translations)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.button_text_translations)
     |> Jsont.Object.mem "companyEmail" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.company_email)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.company_email)
     |> Jsont.Object.mem "companyName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.company_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.company_name)
     |> Jsont.Object.mem "companyStreetAddress" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.company_street_address)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.company_street_address)
     |> Jsont.Object.mem "consentModalIntroHTML" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.consent_modal_intro_html)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.consent_modal_intro_html)
     |> Jsont.Object.mem "consentModalIntroHTMLWithTranslations"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consent_modal_intro_html_with_translations)
     |> Jsont.Object.mem "cookieName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cookie_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cookie_name)
     |> Jsont.Object.mem "customCSS" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_css)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_css)
     |> Jsont.Object.mem "customIntroDisclaimerDismissed"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.custom_intro_disclaimer_dismissed)
     |> Jsont.Object.mem "defaultLanguage" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_language)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_language)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "hideModal" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.hide_modal)
+    |> Jsont.Object.mem "hideModal" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_modal)
     |> Jsont.Object.mem "purposes"
          (Jsont.option
             (Jsont.Object.as_string_map
                Zaraz_config_return_consent_purposes_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.purposes)
     |> Jsont.Object.mem "purposesWithTranslations"
          (Jsont.option
             (Jsont.Object.as_string_map
                Zaraz_config_return_consent_purposes_with_translations_value
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.purposes_with_translations)
     |> Jsont.Object.mem "tcfCompliant" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tcf_compliant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tcf_compliant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -232,7 +234,7 @@ end
 module Zaraz_config_return_settings = struct
   type t = {
     auto_inject_script : bool;
-    bot_score_threshold : int option;
+    bot_score_threshold : int64 option;
     context_enricher : Zaraz_config_return_settings_context_enricher.t option;
     cookie_domain : string option;
     ecommerce : bool option;
@@ -287,48 +289,49 @@ module Zaraz_config_return_settings = struct
     |> Jsont.Object.mem "autoInjectScript"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.auto_inject_script)
-    |> Jsont.Object.mem "botScoreThreshold" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bot_score_threshold)
+    |> Jsont.Object.mem "botScoreThreshold" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bot_score_threshold)
     |> Jsont.Object.mem "contextEnricher"
          (Jsont.option Zaraz_config_return_settings_context_enricher.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.context_enricher)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context_enricher)
     |> Jsont.Object.mem "cookieDomain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cookie_domain)
-    |> Jsont.Object.mem "ecommerce" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ecommerce)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cookie_domain)
+    |> Jsont.Object.mem "ecommerce" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ecommerce)
     |> Jsont.Object.mem "eventsApiPath" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.events_api_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.events_api_path)
     |> Jsont.Object.mem "hideExternalReferer" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hide_external_referer)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_external_referer)
     |> Jsont.Object.mem "hideIPAddress" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hide_ip_address)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_ip_address)
     |> Jsont.Object.mem "hideQueryParams" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hide_query_params)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_query_params)
     |> Jsont.Object.mem "hideUserAgent" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hide_user_agent)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_user_agent)
     |> Jsont.Object.mem "initPath" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.init_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.init_path)
     |> Jsont.Object.mem "injectIframes" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.inject_iframes)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.inject_iframes)
     |> Jsont.Object.mem "mcRootPath" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mc_root_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mc_root_path)
     |> Jsont.Object.mem "scriptPath" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.script_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.script_path)
     |> Jsont.Object.mem "trackPath" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.track_path)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.track_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -681,8 +684,8 @@ module Zaraz_config_return_triggers_value = struct
       (fun description exclude_rules load_rules name system ->
         { description; exclude_rules; load_rules; name; system })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "excludeRules"
          (Cloudflare_runtime.lenient []
             (Jsont.list
@@ -698,8 +701,8 @@ module Zaraz_config_return_triggers_value = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "system" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.system)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.system)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -760,26 +763,21 @@ module Zaraz_config_return_variables_value = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "string"; "secret"; "worker" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_String =
-      Jsont.Object.Case.map "string" String_variable.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          String x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "string") String_variable.jsont
+        ~dec:(fun x -> String x)
     in
     let case_Secret =
-      Jsont.Object.Case.map "secret" Secret_variable.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Secret x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "secret") Secret_variable.jsont
+        ~dec:(fun x -> Secret x)
     in
     let case_Worker =
-      Jsont.Object.Case.map "worker" Worker_variable.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Worker x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker") Worker_variable.jsont
+        ~dec:(fun x -> Worker x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -790,7 +788,7 @@ module Zaraz_config_return_variables_value = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -875,8 +873,8 @@ module Custom_managed_component_worker = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.escaped_worker_name)
     |> Jsont.Object.mem "mutableId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mutable_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mutable_id)
     |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -924,25 +922,19 @@ module Zaraz_config_return_tools_value = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "component"; "custom-mc" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Component =
-      Jsont.Object.Case.map "component"
+      Jsont.Object.Case.map (Stdlib.Option.Some "component")
         (Jsont.Object.map ~kind:"component" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Component)
+        ~dec:(fun () -> Component)
     in
     let case_Custom_mc =
-      Jsont.Object.Case.map "custom-mc" Custom_managed_component.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Custom_mc x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "custom-mc")
+        Custom_managed_component.jsont ~dec:(fun x -> Custom_mc x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -990,30 +982,30 @@ module Zaraz_config_return_tools_value = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.default_fields)
     |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_purpose)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_purpose)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "vendorName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vendor_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vendor_name)
     |> Jsont.Object.mem "vendorPolicyUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vendor_policy_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vendor_policy_url)
     |> Jsont.Object.mem "actions"
          (Jsont.option
             (Jsont.Object.as_string_map
                Zaraz_config_return_tools_value_actions_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.actions)
     |> Jsont.Object.mem "component" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.component)
     |> Jsont.Object.mem "neoEvents"
          (Jsont.option
             (Jsont.list Zaraz_config_return_tools_value_actions_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.neo_events)
     |> Jsont.Object.mem "permissions"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -1026,7 +1018,7 @@ module Zaraz_config_return_tools_value = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -1084,20 +1076,20 @@ module Zaraz_config_return = struct
         })
     |> Jsont.Object.mem "analytics"
          (Jsont.option Zaraz_config_return_analytics.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.analytics)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.analytics)
     |> Jsont.Object.mem "consent"
          (Jsont.option Zaraz_config_return_consent.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.consent)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.consent)
     |> Jsont.Object.mem "dataLayer"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.data_layer)
     |> Jsont.Object.mem "debugKey" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.debug_key)
     |> Jsont.Object.mem "historyChange" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.history_change)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.history_change)
     |> Jsont.Object.mem "settings" Zaraz_config_return_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.mem "triggers"
@@ -1158,7 +1150,7 @@ let get ~zone_id ~ids () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.list "ids" string_of_int ids ])
+         [ Cloudflare_runtime.Query.csv "ids" Stdlib.string_of_int ids ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont

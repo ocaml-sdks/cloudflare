@@ -8,15 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Custom_page_without_html.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Custom page type. *)
 module Type_2 : sig
   type t =
@@ -31,15 +22,6 @@ module Type_2 : sig
   (** The JSON (and query string) representation. *)
 
   val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [updated_at] member of {!Custom_page_without_html.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -66,14 +48,14 @@ module Custom_page_without_html : sig
         (** Number of apps the custom page is assigned to. *)
     contract_version : int option;
         (** Contract version of the page's Liquid template. Present (>= 1) marks a sanitized template; absent or 0 marks a legacy page served verbatim. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     name : string;  (** Custom page name. *)
     type_ : Type_2.t;  (** Custom page type. *)
     uid : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     warnings : Template_violation.t list option;
         (** Advisory validation findings returned when creating or updating a template. Omitted when empty. *)
   }
@@ -89,7 +71,7 @@ module Custom_page : sig
         (** Number of apps the custom page is assigned to. *)
     contract_version : int option;
         (** Contract version of the page's Liquid template. Present (>= 1) marks a sanitized template; absent or 0 marks a legacy page served verbatim. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_html : string;
         (** Custom page HTML.
 
@@ -100,7 +82,7 @@ Example: [<html><body><h1>Access Denied</h1></body></html>]. *)
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t

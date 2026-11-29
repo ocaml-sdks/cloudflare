@@ -306,18 +306,6 @@ module Credentials = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Credentials_jwt_key_oct_patch_request = struct
   type t = {
     kid : string;
@@ -334,8 +322,8 @@ module Credentials_jwt_key_oct_patch_request = struct
     |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
          ~enc:(fun (r : t) -> r.alg)
     |> Jsont.Object.mem "k" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.k)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.k)
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -416,11 +404,9 @@ let update ~zone_id ~config_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) config_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id config_id);
            "/credentials";
          ])
     ~body:(Cloudflare_runtime.Json_body (Credentials_request.jsont, body))
@@ -435,11 +421,9 @@ let edit ~zone_id ~config_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) config_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id config_id);
            "/credentials";
          ])
     ~body:(Cloudflare_runtime.Json_body (Credentials_patch_request.jsont, body))

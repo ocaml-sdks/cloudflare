@@ -27,8 +27,8 @@ module Rule_output = struct
     Jsont.Object.map ~kind:"Rule_output" (fun description fields ref ->
         { description; fields; ref })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "fields"
          (Cloudflare_runtime.lenient [] (Jsont.list Field_output.jsont))
          ~dec_absent:[]
@@ -78,8 +78,8 @@ module Update_body_rules_item = struct
     Jsont.Object.map ~kind:"Update_body_rules_item"
       (fun description fields ref -> { description; fields; ref })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "fields"
          (Cloudflare_runtime.lenient []
             (Jsont.list Update_body_rules_item_fields_item.jsont))
@@ -146,5 +146,6 @@ let delete ~account_id ~extractor () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()

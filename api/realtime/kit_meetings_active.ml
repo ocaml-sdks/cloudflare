@@ -35,8 +35,8 @@ module Mute_all_body = struct
     Jsont.Object.map ~kind:"Mute_all_body" (fun allow_unmute ->
         { allow_unmute })
     |> Jsont.Object.mem "allow_unmute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_unmute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_unmute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

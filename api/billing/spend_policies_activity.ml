@@ -85,9 +85,9 @@ end
 
 module Policy_current_state_enforcement = struct
   type t = {
-    applied_generation : int;
+    applied_generation : int64;
     delivery_status : Policy_current_state_enforcement_delivery_status.t;
-    desired_generation : int;
+    desired_generation : int64;
     desired_state : Policy_current_state_enforcement_desired_state.t;
     expires_at : string option;
   }
@@ -109,19 +109,19 @@ module Policy_current_state_enforcement = struct
           expires_at;
         })
     |> Jsont.Object.mem "applied_generation"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.applied_generation)
     |> Jsont.Object.mem "delivery_status"
          Policy_current_state_enforcement_delivery_status.jsont
          ~enc:(fun (r : t) -> r.delivery_status)
     |> Jsont.Object.mem "desired_generation"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.desired_generation)
     |> Jsont.Object.mem "desired_state"
          Policy_current_state_enforcement_desired_state.jsont
          ~enc:(fun (r : t) -> r.desired_state)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -157,7 +157,7 @@ end
 
 module Policy_current_state = struct
   type t = {
-    balance_cents : int option;
+    balance_cents : int64 option;
     billing_period_end : string option;
     billing_period_start : string option;
     enforcement : Policy_current_state_enforcement.t option;
@@ -183,15 +183,17 @@ module Policy_current_state = struct
           evaluated_at;
           status;
         })
-    |> Jsont.Object.mem "balance_cents" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.balance_cents)
+    |> Jsont.Object.mem "balance_cents" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.balance_cents)
     |> Jsont.Object.mem "billing_period_end" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.billing_period_end)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.billing_period_end)
     |> Jsont.Object.mem "billing_period_start" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.billing_period_start)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.billing_period_start)
     |> Jsont.Object.mem "enforcement"
-         (Jsont.option Policy_current_state_enforcement.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.enforcement)
+         (Jsont.option Policy_current_state_enforcement.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enforcement)
     |> Jsont.Object.mem "evaluated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.evaluated_at)
@@ -219,7 +221,7 @@ end
 
 module Policy = struct
   type t = {
-    account_id : int;
+    account_id : int64;
     action : Policy_action.t;
     current_state : Policy_current_state.t option;
     enabled : bool;
@@ -227,8 +229,8 @@ module Policy = struct
     name : string;
     notification_email : string;
     product_id : Product_id.t;
-    threshold_cents : int;
-    version : int;
+    threshold_cents : int64;
+    version : int64;
   }
 
   let jsont =
@@ -257,14 +259,14 @@ module Policy = struct
           threshold_cents;
           version;
         })
-    |> Jsont.Object.mem "account_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.account_id)
+    |> Jsont.Object.mem "account_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "action" Policy_action.jsont ~enc:(fun (r : t) ->
         r.action)
     |> Jsont.Object.mem "current_state"
          (Jsont.option Policy_current_state.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.current_state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.current_state)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -277,10 +279,10 @@ module Policy = struct
     |> Jsont.Object.mem "product_id" Product_id.jsont ~enc:(fun (r : t) ->
         r.product_id)
     |> Jsont.Object.mem "threshold_cents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.threshold_cents)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -291,11 +293,11 @@ module Policy_activity_event_details = struct
     Jsont.Object.map ~kind:"Policy_activity_event_details" (fun after before ->
         { after; before })
     |> Jsont.Object.mem "after" (Jsont.option Policy.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.mem "before" (Jsont.option Policy.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.before)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -307,7 +309,7 @@ module Policy_activity_event = struct
     id : string;
     occurred_at : string;
     policy_id : string;
-    policy_version : int;
+    policy_version : int64;
     product_id : string;
   }
 
@@ -347,7 +349,7 @@ module Policy_activity_event = struct
     |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.mem "policy_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.policy_version)
     |> Jsont.Object.mem "product_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -384,7 +386,7 @@ let list ~account_id ?limit ?period ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "period" List_period.to_string period;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])

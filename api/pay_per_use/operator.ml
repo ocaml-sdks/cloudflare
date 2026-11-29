@@ -4,7 +4,7 @@
 
 module Ppu_operator_configuration_result = struct
   type t = {
-    default_price_usd_microcents : int;
+    default_price_usd_microcents : int64;
     enabled : bool;
     name : string;
     non_billable_since : string option;
@@ -15,26 +15,31 @@ module Ppu_operator_configuration_result = struct
       (fun default_price_usd_microcents enabled name non_billable_since ->
         { default_price_usd_microcents; enabled; name; non_billable_since })
     |> Jsont.Object.mem "default_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "non_billable_since" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.non_billable_since)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Ppu_operator_configuration = struct
-  type t = { default_price_usd_microcents : int; enabled : bool; name : string }
+  type t = {
+    default_price_usd_microcents : int64;
+    enabled : bool;
+    name : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_operator_configuration"
       (fun default_price_usd_microcents enabled name ->
         { default_price_usd_microcents; enabled; name })
     |> Jsont.Object.mem "default_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -45,7 +50,7 @@ end
 
 module Ppu_operator_configuration_update = struct
   type t = {
-    default_price_usd_microcents : int option;
+    default_price_usd_microcents : int64 option;
     enabled : bool option;
     name : string option;
   }
@@ -54,14 +59,16 @@ module Ppu_operator_configuration_update = struct
     Jsont.Object.map ~kind:"Ppu_operator_configuration_update"
       (fun default_price_usd_microcents enabled name ->
         { default_price_usd_microcents; enabled; name })
-    |> Jsont.Object.mem "default_price_usd_microcents" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "default_price_usd_microcents"
+         (Jsont.option Jsont.int64) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.default_price_usd_microcents)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

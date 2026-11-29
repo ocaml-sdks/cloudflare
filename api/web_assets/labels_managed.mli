@@ -8,24 +8,15 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Full_managed_label.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Full_managed_label : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -42,21 +33,12 @@ Example: [login]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   name:string ->
   ?with_mapped_resource_counts:bool ->
   unit ->

@@ -11,7 +11,11 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api-lwt" {= version}
+  "cohttp" {>= "6.0"}
+  "cohttp-lwt" {>= "6.0"}
   "cohttp-lwt-unix" {>= "6.0"}
+  "lwt" {>= "5.7"}
+  "uri"
   "odoc" {with-doc}
 ]
 conflicts: [

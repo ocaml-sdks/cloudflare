@@ -1,6 +1,7 @@
 (** D1 (serverless SQLite), with one interface for both ways of reaching it:
-    [Cloudflare_worker.D1] (cloudflare-worker), over a D1 binding inside a Worker, and
-    [Cloudflare_services_lwt.D1] (cloudflare-services-lwt), over the Cloudflare REST API, anywhere.
+    [Cloudflare_worker.D1] (cloudflare-worker), over a D1 binding inside a
+    Worker, and [Cloudflare_services_lwt.D1] / [Cloudflare_services_eio.D1] /
+    [Cloudflare_services_async.D1], over the Cloudflare REST API, anywhere.
 
     Rows are decoded with jsont codecs: a row is a JSON object whose
     members are the result columns. Failures (including SQL errors) are

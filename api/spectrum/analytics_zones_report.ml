@@ -40,31 +40,16 @@ module Zone_report = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Since = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Until = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 let get ?since ?until ?cdn_traffic () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/user/spectrum_analytics/zones/report" ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "since"
-             (Cloudflare_runtime.Query.json Since.jsont)
-             since;
-           Cloudflare_runtime.Query.opt "until"
-             (Cloudflare_runtime.Query.json Until.jsont)
-             until;
-           Cloudflare_runtime.Query.opt "cdn_traffic" string_of_bool cdn_traffic;
+           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
+           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "cdn_traffic" Stdlib.string_of_bool
+             cdn_traffic;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Zone_report.jsont))

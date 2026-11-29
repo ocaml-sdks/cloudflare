@@ -69,7 +69,7 @@ Example: [Human Resources]. *)
         (** Returns the application type description.
 
 Example: [Applications used to manage employees and workforce tools.]. *)
-    category_id : int option;
+    category_id : int64 option;
         (** Numeric identifier for an application category.
 
 Example: [12]. *)
@@ -89,7 +89,7 @@ Example: [1.5]. *)
         (** Human-readable identifier for the application.
 
 Example: [HR]. *)
-    id : int;  (** Numeric identifier for the application.
+    id : int64;  (** Numeric identifier for the application.
 
 Example: [498]. *)
     ip_subnets : string list option;
@@ -200,7 +200,7 @@ Example: [Human Resources]. *)
         (** Returns the application type description.
 
 Example: [Applications used to manage employees and workforce tools.]. *)
-    category_id : int;
+    category_id : int64;
         (** Numeric identifier for an application category.
 
 Example: [12]. *)
@@ -220,7 +220,7 @@ Example: [1.5]. *)
         (** Human-readable identifier for the application.
 
 Example: [HR]. *)
-    id : int;  (** Numeric identifier for the application.
+    id : int64;  (** Numeric identifier for the application.
 
 Example: [498]. *)
     ip_subnets : string list;
@@ -437,7 +437,7 @@ The authenticated principal must have access to the account identified by [accou
 @param fields Return only the listed properties on each application, as a comma-separated list. Accepts the same properties as the list endpoint. [id] is always returned. Omit this parameter to receive the full application object. *)
 
 val get :
-  account_id:string -> id:int -> unit -> Application.t Cloudflare_runtime.op
+  account_id:string -> id:int64 -> unit -> Application.t Cloudflare_runtime.op
 (** Get application.
 
 Retrieve an application available to the account by its numeric application ID.
@@ -452,7 +452,7 @@ Retrieve an application available to the account by its numeric application ID.
 
 val update :
   account_id:string ->
-  id:int ->
+  id:int64 ->
   body:Update_application_request.t ->
   unit ->
   Application.t Cloudflare_runtime.op
@@ -469,7 +469,10 @@ Replace the supplied network matchers for a custom application and create a new 
 @param id Application ID. *)
 
 val delete :
-  account_id:string -> id:int -> unit -> Jsont.json option Cloudflare_runtime.op
+  account_id:string ->
+  id:int64 ->
+  unit ->
+  Jsont.json option Cloudflare_runtime.op
 (** Delete application.
 
 Delete a custom application and all of its versions. Deletion is rejected when other resources reference the application.
@@ -484,7 +487,7 @@ Delete a custom application and all of its versions. Deletion is rejected when o
 
 val references :
   account_id:string ->
-  id:int ->
+  id:int64 ->
   unit ->
   Application_reference.t list Cloudflare_runtime.op
 (** Get application references.

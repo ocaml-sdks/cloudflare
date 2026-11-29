@@ -56,8 +56,8 @@ module Interconnect_physical_body = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "ccr_device_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ccr_device_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ccr_device_name)
     |> Jsont.Object.mem "facility" Facility_info.jsont ~enc:(fun (r : t) ->
         r.facility)
     |> Jsont.Object.mem "site" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -142,8 +142,8 @@ module Interconnect_gcp_partner_body = struct
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "speed" (Jsont.option Api_bandwidth.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.speed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.mem "virtual_port_reservation_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
@@ -219,8 +219,9 @@ module Interconnect_list = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Interconnect.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "next" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.next)
+    |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -242,8 +243,8 @@ module Interconnect_create_physical_body = struct
     |> Jsont.Object.mem "slot_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slot_id)
     |> Jsont.Object.mem "speed" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.speed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -325,8 +326,8 @@ module Status_info_Down = struct
   let jsont =
     Jsont.Object.map ~kind:"Status_info_Down" (fun reason -> { reason })
     |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -336,8 +337,8 @@ module Status_info_Unhealthy = struct
   let jsont =
     Jsont.Object.map ~kind:"Status_info_Unhealthy" (fun reason -> { reason })
     |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -354,38 +355,29 @@ module Status_info = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"state" in
     let known = [ "Pending"; "Down"; "Unhealthy"; "Healthy" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Pending =
-      Jsont.Object.Case.map "Pending"
+      Jsont.Object.Case.map (Stdlib.Option.Some "Pending")
         (Jsont.Object.map ~kind:"Pending" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pending)
+        ~dec:(fun () -> Pending)
     in
     let case_Down =
-      Jsont.Object.Case.map "Down" Status_info_Down.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Down x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "Down") Status_info_Down.jsont
+        ~dec:(fun x -> Down x)
     in
     let case_Unhealthy =
-      Jsont.Object.Case.map "Unhealthy" Status_info_Unhealthy.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Unhealthy x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "Unhealthy")
+        Status_info_Unhealthy.jsont ~dec:(fun x -> Unhealthy x)
     in
     let case_Healthy =
-      Jsont.Object.Case.map "Healthy"
+      Jsont.Object.Case.map (Stdlib.Option.Some "Healthy")
         (Jsont.Object.map ~kind:"Healthy" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Healthy)
+        ~dec:(fun () -> Healthy)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -393,7 +385,7 @@ module Status_info = struct
     in
     Jsont.Object.map ~kind:"Status_info" (fun state -> { state })
     |> Jsont.Object.case_mem "state"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.state)
          ~enc_case:(function
@@ -429,8 +421,8 @@ let list ~account_id ?site ?type_ ?cursor ?limit () =
          [
            Cloudflare_runtime.Query.opt "site" Stdlib.Fun.id site;
            Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
-           Cloudflare_runtime.Query.opt "cursor" string_of_int cursor;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "cursor" Stdlib.string_of_int cursor;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:(Cloudflare_runtime.Json Interconnect_list.jsont) ()
 

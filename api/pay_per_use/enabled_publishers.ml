@@ -25,7 +25,7 @@ module Enabled_publisher = struct
     domains : string list;
     license_expires_at : string option;
     license_status : Enabled_publisher_license_status.t;
-    price_usd_microcents : int;
+    price_usd_microcents : int64;
     publisher_id : string;
     publisher_name : string;
   }
@@ -53,11 +53,12 @@ module Enabled_publisher = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "license_expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.license_expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.license_expires_at)
     |> Jsont.Object.mem "license_status" Enabled_publisher_license_status.jsont
          ~enc:(fun (r : t) -> r.license_status)
     |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.mem "publisher_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -74,8 +75,8 @@ module Enabled_publishers_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Enabled_publishers_result" (fun cursor publishers ->
         { cursor; publishers })
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.cursor)
+    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.mem "publishers"
          (Cloudflare_runtime.lenient [] (Jsont.list Enabled_publisher.jsont))
          ~dec_absent:[]
@@ -96,7 +97,7 @@ let list ~account_id ?cursor ?per_page () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

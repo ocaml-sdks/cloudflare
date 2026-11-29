@@ -22,10 +22,10 @@ module Category_version_summary : sig
   type t = {
     bundle_format : string;
     bundle_hash : string;
-    category_count : int;
+    category_count : int64;
     created_at : string;
-    definition_count : int;
-    group_count : int;
+    definition_count : int64;
+    group_count : int64;
     id : string;
     metadata : Json_value.t Cloudflare_runtime.String_map.t;
     version : string;
@@ -49,7 +49,7 @@ module Bundle_group : sig
     description : string option;
     id : string;
     kind : string;
-    legacy_id : int option;
+    legacy_id : int64 option;
     member_ids : string list;
     metadata : Json_value.t Cloudflare_runtime.String_map.t option;
     name : string;
@@ -82,7 +82,7 @@ module Bundle_category : sig
     id : string;
     key : string;
     kind : string;
-    legacy_id : int option;
+    legacy_id : int64 option;
     metadata : Json_value.t Cloudflare_runtime.String_map.t option;
     name : string;
   }
@@ -109,10 +109,10 @@ module Category_version : sig
     bundle : Category_bundle.t;
     bundle_format : string;
     bundle_hash : string;
-    category_count : int;
+    category_count : int64;
     created_at : string;
-    definition_count : int;
-    group_count : int;
+    definition_count : int64;
+    group_count : int64;
     id : string;
     metadata : Json_value.t Cloudflare_runtime.String_map.t;
     version : string;
@@ -129,7 +129,7 @@ end
 val list :
   application_key:string ->
   ?cursor:string ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   unit ->
   Category_version_summary.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List application versions.

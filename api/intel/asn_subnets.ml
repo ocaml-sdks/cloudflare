@@ -16,23 +16,24 @@ module List_response = struct
     Jsont.Object.map ~kind:"List_response"
       (fun asn count ip_count_total page per_page subnets ->
         { asn; count; ip_count_total; page; per_page; subnets })
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.asn)
+    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "ip_count_total" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip_count_total)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip_count_total)
     |> Jsont.Object.mem "page" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.page)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.page)
     |> Jsont.Object.mem "per_page" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.per_page)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.per_page)
     |> Jsont.Object.mem "subnets"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -45,7 +46,7 @@ let list ~asn ~account_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/intel/asn/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
            "/subnets";
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()

@@ -8,8 +8,8 @@ module Schemas_ip_configuration = struct
   let jsont =
     Jsont.Object.map ~kind:"Schemas_ip_configuration" (fun value -> { value })
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -19,8 +19,8 @@ module Schemas_cidr_configuration = struct
   let jsont =
     Jsont.Object.map ~kind:"Schemas_cidr_configuration" (fun value -> { value })
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -35,22 +35,17 @@ module Configurations_item = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"target" in
     let known = [ "ip"; "ip_range" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Ip =
-      Jsont.Object.Case.map "ip" Schemas_ip_configuration.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip")
+        Schemas_ip_configuration.jsont ~dec:(fun x -> Ip x)
     in
     let case_Ip_range =
-      Jsont.Object.Case.map "ip_range" Schemas_cidr_configuration.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip_range x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip_range")
+        Schemas_cidr_configuration.jsont ~dec:(fun x -> Ip_range x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -58,7 +53,7 @@ module Configurations_item = struct
     in
     Jsont.Object.map ~kind:"Configurations_item" (fun target -> { target })
     |> Jsont.Object.case_mem "target"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.target)
          ~enc_case:(function
@@ -136,13 +131,14 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.configurations)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.priority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "urls"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -173,8 +169,8 @@ module Delete_response_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_response_result" (fun id -> { id })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -184,8 +180,8 @@ module Delete_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_response" (fun result -> { result })
     |> Jsont.Object.mem "result" (Jsont.option Delete_response_result.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.result)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

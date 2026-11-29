@@ -53,18 +53,23 @@ module Account_settings = struct
           use_account_custom_ns_by_default;
         })
     |> Jsont.Object.mem "abuse_contact_email" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.abuse_contact_email)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.abuse_contact_email)
     |> Jsont.Object.mem "access_approval_expiry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.access_approval_expiry)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.access_approval_expiry)
     |> Jsont.Object.mem "api_access_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.api_access_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.api_access_enabled)
     |> Jsont.Object.mem "default_nameservers" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.default_nameservers)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.default_nameservers)
     |> Jsont.Object.mem "enforce_twofactor" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.enforce_twofactor)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.enforce_twofactor)
     |> Jsont.Object.mem "use_account_custom_ns_by_default"
-         (Jsont.option Jsont.bool) ~dec_absent:None ~enc:(fun (r : t) ->
-           r.use_account_custom_ns_by_default)
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.use_account_custom_ns_by_default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -125,20 +130,20 @@ module Account = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "enterprise_provisioning_status"
          (Jsont.option Account_enterprise_provisioning_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enterprise_provisioning_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enterprise_provisioning_status)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "provisioning_mode" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.provisioning_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.provisioning_mode)
     |> Jsont.Object.mem "settings" Account_settings.jsont ~enc:(fun (r : t) ->
         r.settings)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -167,7 +172,8 @@ module Legacy_account_settings = struct
           use_account_custom_ns_by_default;
         })
     |> Jsont.Object.mem "access_approval_expiry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.access_approval_expiry)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.access_approval_expiry)
     |> Jsont.Object.mem "api_access_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.api_access_enabled)
@@ -194,7 +200,7 @@ module Legacy_account = struct
       (fun account_pubname account_tag account_type created_on settings ->
         { account_pubname; account_tag; account_type; created_on; settings })
     |> Jsont.Object.mem "account_pubname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.account_pubname)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account_pubname)
     |> Jsont.Object.mem "account_tag"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_tag)
@@ -324,12 +330,13 @@ let list ~organization_id ?account_pubname ?account_pubname_starts_with
            Cloudflare_runtime.Query.opt "order_by" Stdlib.Fun.id order_by;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "include_tags" string_of_bool
+           Cloudflare_runtime.Query.opt "include_tags" Stdlib.string_of_bool
              include_tags;
-           Cloudflare_runtime.Query.opt "include_total" string_of_bool
+           Cloudflare_runtime.Query.opt "include_total" Stdlib.string_of_bool
              include_total;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
          ])
     ~headers:
       (Stdlib.List.concat

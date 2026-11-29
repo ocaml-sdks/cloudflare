@@ -47,11 +47,11 @@ module Reclassify_request = struct
       (fun eml_content escalated_submission_id expected_disposition ->
         { eml_content; escalated_submission_id; expected_disposition })
     |> Jsont.Object.mem "eml_content" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.eml_content)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.eml_content)
     |> Jsont.Object.mem "escalated_submission_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.escalated_submission_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.escalated_submission_id)
     |> Jsont.Object.mem "expected_disposition"
          Reclassify_request_expected_disposition.jsont ~enc:(fun (r : t) ->
            r.expected_disposition)

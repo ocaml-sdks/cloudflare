@@ -23,8 +23,9 @@ module Create_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Create_result" (fun valid -> { valid })
-    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.valid)
+    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -61,6 +62,6 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Create_result.jsont)))
     ()

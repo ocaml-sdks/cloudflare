@@ -3,9 +3,66 @@
 [@@@warning "-30"]
 
 module Base_finding_type_asset_vendor = struct
-  type t = Jsont.json
+  type t =
+    | ANTHROPIC
+    | AWS
+    | BITBUCKET
+    | BOX
+    | CONFLUENCE
+    | DROPBOX
+    | GITHUB
+    | GOOGLE_CLOUD_PLATFORM
+    | GOOGLE_WORKSPACE
+    | JIRA
+    | MICROSOFT
+    | OPENAI
+    | SALESFORCE
+    | SERVICENOW
+    | SLACK
+    | ZOOM
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "ANTHROPIC" -> ANTHROPIC
+    | "AWS" -> AWS
+    | "BITBUCKET" -> BITBUCKET
+    | "BOX" -> BOX
+    | "CONFLUENCE" -> CONFLUENCE
+    | "DROPBOX" -> DROPBOX
+    | "GITHUB" -> GITHUB
+    | "GOOGLE_CLOUD_PLATFORM" -> GOOGLE_CLOUD_PLATFORM
+    | "GOOGLE_WORKSPACE" -> GOOGLE_WORKSPACE
+    | "JIRA" -> JIRA
+    | "MICROSOFT" -> MICROSOFT
+    | "OPENAI" -> OPENAI
+    | "SALESFORCE" -> SALESFORCE
+    | "SERVICENOW" -> SERVICENOW
+    | "SLACK" -> SLACK
+    | "ZOOM" -> ZOOM
+    | s -> Other s
+
+  let to_string = function
+    | ANTHROPIC -> "ANTHROPIC"
+    | AWS -> "AWS"
+    | BITBUCKET -> "BITBUCKET"
+    | BOX -> "BOX"
+    | CONFLUENCE -> "CONFLUENCE"
+    | DROPBOX -> "DROPBOX"
+    | GITHUB -> "GITHUB"
+    | GOOGLE_CLOUD_PLATFORM -> "GOOGLE_CLOUD_PLATFORM"
+    | GOOGLE_WORKSPACE -> "GOOGLE_WORKSPACE"
+    | JIRA -> "JIRA"
+    | MICROSOFT -> "MICROSOFT"
+    | OPENAI -> "OPENAI"
+    | SALESFORCE -> "SALESFORCE"
+    | SERVICENOW -> "SERVICENOW"
+    | SLACK -> "SLACK"
+    | ZOOM -> "ZOOM"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Base_finding_type_asset_vendor" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Observation_enum = struct
@@ -94,9 +151,25 @@ module Base_finding_type_origin = struct
 end
 
 module Base_finding_type_severity = struct
-  type t = Jsont.json
+  type t = Critical | High | Medium | Low | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "Critical" -> Critical
+    | "High" -> High
+    | "Medium" -> Medium
+    | "Low" -> Low
+    | s -> Other s
+
+  let to_string = function
+    | Critical -> "Critical"
+    | High -> "High"
+    | Medium -> "Medium"
+    | Low -> "Low"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Base_finding_type_severity" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Base_finding_type = struct
@@ -110,7 +183,7 @@ module Base_finding_type = struct
     expression : string option;
     id : string;
     integration_ids : string list option;
-    match_count : int option;
+    match_count : int64 option;
     name : string;
     origin : Base_finding_type_origin.t option;
     quarantined : bool option;
@@ -161,50 +234,53 @@ module Base_finding_type = struct
           version;
         })
     |> Jsont.Object.mem "applies_to_all_integrations" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.applies_to_all_integrations)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.applies_to_all_integrations)
     |> Jsont.Object.mem "asset_class" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.asset_class)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.asset_class)
     |> Jsont.Object.mem "asset_vendor"
          (Jsont.option Base_finding_type_asset_vendor.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.asset_vendor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.asset_vendor)
     |> Jsont.Object.mem "category" Base_finding_type_category.jsont
          ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expression)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "integration_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
-    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.match_count)
+    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "origin" (Jsont.option Base_finding_type_origin.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.origin)
-    |> Jsont.Object.mem "quarantined" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.quarantined)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.origin)
+    |> Jsont.Object.mem "quarantined" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.quarantined)
     |> Jsont.Object.mem "severity" Base_finding_type_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -360,9 +436,66 @@ module List_direction = struct
 end
 
 module Create_finding_type_request_asset_vendor = struct
-  type t = Jsont.json
+  type t =
+    | ANTHROPIC
+    | AWS
+    | BITBUCKET
+    | BOX
+    | CONFLUENCE
+    | DROPBOX
+    | GITHUB
+    | GOOGLE_CLOUD_PLATFORM
+    | GOOGLE_WORKSPACE
+    | JIRA
+    | MICROSOFT
+    | OPENAI
+    | SALESFORCE
+    | SERVICENOW
+    | SLACK
+    | ZOOM
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "ANTHROPIC" -> ANTHROPIC
+    | "AWS" -> AWS
+    | "BITBUCKET" -> BITBUCKET
+    | "BOX" -> BOX
+    | "CONFLUENCE" -> CONFLUENCE
+    | "DROPBOX" -> DROPBOX
+    | "GITHUB" -> GITHUB
+    | "GOOGLE_CLOUD_PLATFORM" -> GOOGLE_CLOUD_PLATFORM
+    | "GOOGLE_WORKSPACE" -> GOOGLE_WORKSPACE
+    | "JIRA" -> JIRA
+    | "MICROSOFT" -> MICROSOFT
+    | "OPENAI" -> OPENAI
+    | "SALESFORCE" -> SALESFORCE
+    | "SERVICENOW" -> SERVICENOW
+    | "SLACK" -> SLACK
+    | "ZOOM" -> ZOOM
+    | s -> Other s
+
+  let to_string = function
+    | ANTHROPIC -> "ANTHROPIC"
+    | AWS -> "AWS"
+    | BITBUCKET -> "BITBUCKET"
+    | BOX -> "BOX"
+    | CONFLUENCE -> "CONFLUENCE"
+    | DROPBOX -> "DROPBOX"
+    | GITHUB -> "GITHUB"
+    | GOOGLE_CLOUD_PLATFORM -> "GOOGLE_CLOUD_PLATFORM"
+    | GOOGLE_WORKSPACE -> "GOOGLE_WORKSPACE"
+    | JIRA -> "JIRA"
+    | MICROSOFT -> "MICROSOFT"
+    | OPENAI -> "OPENAI"
+    | SALESFORCE -> "SALESFORCE"
+    | SERVICENOW -> "SERVICENOW"
+    | SLACK -> "SLACK"
+    | ZOOM -> "ZOOM"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_finding_type_request_asset_vendor" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Create_finding_type_request = struct
@@ -416,7 +549,7 @@ module Create_finding_type_request = struct
          ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.mem "integration_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -436,7 +569,7 @@ module Custom_finding_type_response = struct
     expression : string;
     id : string;
     integration_ids : string list option;
-    match_count : int option;
+    match_count : int64 option;
     name : string;
     origin : Base_finding_type_origin.t;
     quarantined : bool option;
@@ -500,7 +633,7 @@ module Custom_finding_type_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.description)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "expression"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expression)
@@ -508,16 +641,18 @@ module Custom_finding_type_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "integration_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
-    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.match_count)
+    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "origin" Base_finding_type_origin.jsont
          ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "quarantined" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.quarantined)
+    |> Jsont.Object.mem "quarantined" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.quarantined)
     |> Jsont.Object.mem "severity" Base_finding_type_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "updated_at"
@@ -545,17 +680,19 @@ module Finding_type_validation_error = struct
       (fun code column detail field line message ->
         { code; column; detail; field; line; message })
     |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.code)
-    |> Jsont.Object.mem "column" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.column)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "column" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.column)
     |> Jsont.Object.mem "detail" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.detail)
     |> Jsont.Object.mem "field" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.field)
-    |> Jsont.Object.mem "line" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.line)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.field)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -578,9 +715,25 @@ module Validate_finding_type_result = struct
 end
 
 module Update_finding_type_request_severity = struct
-  type t = Jsont.json
+  type t = Critical | High | Medium | Low | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "Critical" -> Critical
+    | "High" -> High
+    | "Medium" -> Medium
+    | "Low" -> Low
+    | s -> Other s
+
+  let to_string = function
+    | Critical -> "Critical"
+    | High -> "High"
+    | Medium -> "Medium"
+    | Low -> "Low"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_finding_type_request_severity" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Update_finding_type_request = struct
@@ -607,19 +760,19 @@ module Update_finding_type_request = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.applies_to_all_integrations)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "integration_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "severity"
          (Jsont.option Update_finding_type_request_severity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.severity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -636,18 +789,19 @@ let list ~account_id ?page ?per_page ?vendors ?types ?origins ?severities
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt_list "vendors"
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt_csv "vendors"
              Finding_type_vendors_enum.to_string vendors;
-           Cloudflare_runtime.Query.opt_list "types"
+           Cloudflare_runtime.Query.opt_csv "types"
              Finding_category_type_enum.to_string types;
-           Cloudflare_runtime.Query.opt_list "origins"
+           Cloudflare_runtime.Query.opt_csv "origins"
              Finding_type_origin_enum.to_string origins;
-           Cloudflare_runtime.Query.opt_list "severities"
+           Cloudflare_runtime.Query.opt_csv "severities"
              Finding_type_severity_enum.to_string severities;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "quarantined" string_of_bool quarantined;
+           Cloudflare_runtime.Query.opt "quarantined" Stdlib.string_of_bool
+             quarantined;
            Cloudflare_runtime.Query.opt "min_updated_at" Stdlib.Fun.id
              min_updated_at;
            Cloudflare_runtime.Query.opt "max_updated_at" Stdlib.Fun.id

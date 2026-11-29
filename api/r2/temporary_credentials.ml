@@ -132,24 +132,24 @@ module Temp_access_creds_request = struct
     |> Jsont.Object.mem "actions"
          (Jsont.option
             (Jsont.list Temp_access_creds_request_actions_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.actions)
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "objects"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.objects)
     |> Jsont.Object.mem "parentAccessKeyId"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.parent_access_key_id)
     |> Jsont.Object.mem "permission"
          (Jsont.option Temp_access_creds_request_permission.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.permission)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.permission)
     |> Jsont.Object.mem "prefixes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefixes)
     |> Jsont.Object.mem "ttlSeconds"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -169,14 +169,14 @@ module Temp_access_creds_response = struct
       (fun access_key_id secret_access_key session_token ->
         { access_key_id; secret_access_key; session_token })
     |> Jsont.Object.mem "accessKeyId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.access_key_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.access_key_id)
     |> Jsont.Object.mem "secretAccessKey" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.secret_access_key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.mem "sessionToken" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_token)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

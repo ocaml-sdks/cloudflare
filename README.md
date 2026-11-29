@@ -29,7 +29,7 @@ let () =
 ```
 
 A Worker (built with wasm_of_ocaml or js_of_ocaml, then bundled with
-`worker-bundle`; see `checks/*/dune`):
+`worker-bundle`; see `examples/kv_counter/dune` or `examples/do_counter/dune`):
 
 ```ocaml
 let () =
@@ -47,7 +47,7 @@ let () =
 |---|---|
 | `cloudflare-api` | `Cloudflare_runtime`, plus one library per area of the API: `cloudflare-api.dns` (`Cloudflare_api_dns`), `cloudflare-api.zones`, … (144 areas, 3,686 operations) |
 | `cloudflare-api-lwt` | `Cloudflare_lwt`: `run`, `fold_pages`, `all`. A dune virtual library: link one of the three backends below |
-| `cloudflare-api-lwt-curl` | Native backend: libcurl (ezcurl) in Lwt's thread pool |
+| `cloudflare-api-lwt-curl` | Native backend: libcurl (ocurl) in Lwt's thread pool |
 | `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
 | `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
 | `cloudflare-api-eio` | `Cloudflare_eio`: the same with Eio, natively (cohttp-eio, TLS from tls-eio) |
@@ -56,7 +56,7 @@ let () =
 | `cloudflare-services-eio` | `Cloudflare_services_eio`: KV, R2, D1, Queues and Workers AI over the REST API, with Eio |
 | `cloudflare-services-async` | `Cloudflare_services_async`: the same with Async |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`), and their REST implementations as functors over a runner (`Cloudflare_services_rest`) |
-| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API), `Cloudflare_stream` (`.stream`), the binding implementations of the services (`.kv`, `.r2`, `.d1`, `.queues`, `.ai`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Cloudflare_worker.Service` (`.service`), `Cloudflare_worker.Analytics_engine` (`.analytics-engine`), `Cloudflare_worker.Rate_limit` (`.rate-limit`), the generated `Vectorize_binding`, `Hyperdrive_binding`, `Workflow_binding` and `Secrets_store_binding` (`.generated`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
+| `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API, WebSockets, and the `Kv`, `R2`, `D1`, `Queues`, `Ai`, `Service`, `Rate_limit` and `Analytics_engine` bindings), `Cloudflare_stream` (`.stream`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Cloudflare_email` (`.email`), `Email_message` (`.email-message`), `Cloudflare_tail` (`.tail`), `Cloudflare_socket` (`.socket`), the 19 generated runtime bindings (`.generated`), optional direct-style Eio support (`.eio`, `.eio.durable-object`, `.eio.flow`, `.eio.bindings`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cfgen` | The generators (`gen/gen-api.sh`; `gen/gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,

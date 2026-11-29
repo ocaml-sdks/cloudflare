@@ -8,15 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Full_label.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {ul
 {- [user] - label is owned by the user}
 {- [managed] - label is owned by cloudflare}} *)
@@ -39,12 +30,12 @@ end
 (** Response of {!val-list}. *)
 module Full_label : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -59,15 +50,6 @@ Example: [login]. *)
           "Provides counts of what resources are linked to this label\n\n\
            Example: [{\"operations\":29}]."]
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -115,7 +97,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   ?order:List_order.t ->

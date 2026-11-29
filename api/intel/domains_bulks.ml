@@ -9,8 +9,8 @@ module Additional_information = struct
     Jsont.Object.map ~kind:"Additional_information"
       (fun suspected_malware_family -> { suspected_malware_family })
     |> Jsont.Object.mem "suspected_malware_family" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.suspected_malware_family)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.suspected_malware_family)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -19,11 +19,12 @@ module Application = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Application" (fun id name -> { id; name })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -37,14 +38,15 @@ module Content_categories_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Content_categories_item"
       (fun id name super_category_id -> { id; name; super_category_id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.super_category_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -58,14 +60,15 @@ module Category_with_super_category_id = struct
   let jsont =
     Jsont.Object.map ~kind:"Category_with_super_category_id"
       (fun id name super_category_id -> { id; name; super_category_id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.super_category_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -112,38 +115,38 @@ module Get_item = struct
         })
     |> Jsont.Object.mem "additional_information"
          (Jsont.option Additional_information.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.additional_information)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.additional_information)
     |> Jsont.Object.mem "application" (Jsont.option Application.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.application)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.application)
     |> Jsont.Object.mem "content_categories"
          (Jsont.option (Jsont.list Content_categories_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_categories)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "inherited_content_categories"
          (Jsont.option (Jsont.list Category_with_super_category_id.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inherited_content_categories)
     |> Jsont.Object.mem "inherited_from" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.inherited_from)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.inherited_from)
     |> Jsont.Object.mem "inherited_risk_types"
          (Jsont.option (Jsont.list Category_with_super_category_id.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inherited_risk_types)
     |> Jsont.Object.mem "popularity_rank" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.popularity_rank)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.popularity_rank)
     |> Jsont.Object.mem "risk_score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.risk_score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.risk_score)
     |> Jsont.Object.mem "risk_types"
          (Jsont.option (Jsont.list Category_with_super_category_id.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -161,10 +164,11 @@ let get ~account_id ?domain ?include_ranking ?skip_dns ?skip_ranking () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt_list "domain" Stdlib.Fun.id domain;
-           Cloudflare_runtime.Query.opt "include_ranking" string_of_bool
+           Cloudflare_runtime.Query.opt "include_ranking" Stdlib.string_of_bool
              include_ranking;
-           Cloudflare_runtime.Query.opt "skip_dns" string_of_bool skip_dns;
-           Cloudflare_runtime.Query.opt "skip_ranking" string_of_bool
+           Cloudflare_runtime.Query.opt "skip_dns" Stdlib.string_of_bool
+             skip_dns;
+           Cloudflare_runtime.Query.opt "skip_ranking" Stdlib.string_of_bool
              skip_ranking;
          ])
     ~response:

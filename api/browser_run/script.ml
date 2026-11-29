@@ -33,10 +33,11 @@ module Create_body = struct
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "library" (Jsont.option Create_body_library.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.library)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.timeout)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.library)
+    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -93,13 +94,14 @@ module Execute_body = struct
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "library" (Jsont.option Create_body_library.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.library)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.library)
     |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_id)
-    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.timeout)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_id)
+    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -117,8 +119,9 @@ let create ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
          [
            Cloudflare_runtime.Query.opt "keep_alive"
              Cloudflare_runtime.Query.float keep_alive;
-           Cloudflare_runtime.Query.opt "lab" string_of_bool lab;
-           Cloudflare_runtime.Query.opt "recording" string_of_bool recording;
+           Cloudflare_runtime.Query.opt "lab" Stdlib.string_of_bool lab;
+           Cloudflare_runtime.Query.opt "recording" Stdlib.string_of_bool
+             recording;
            Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))

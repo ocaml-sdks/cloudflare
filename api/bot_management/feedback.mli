@@ -10,7 +10,7 @@
 
 (** Type of the [requests_by_attribute] member of {!Feedback_report.t}. *)
 module Metric_requests : sig
-  type t = { metric : string; requests : int }
+  type t = { metric : string; requests : int64 }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -42,13 +42,13 @@ module Feedback_report : sig
         (** Wirefilter expression describing the traffic being reported. *)
     first_request_seen_at : string;
     last_request_seen_at : string;
-    requests : int;
+    requests : int64;
     requests_by_attribute :
       Metric_requests.t list Cloudflare_runtime.String_map.t;
         (** Top attributes contributing to the feedback sample. Keys include topASNs, topCountries, topHosts, topIPs, topJA3Hashes, topJA4s, topPaths, topUserAgents. *)
-    requests_by_score : int Cloudflare_runtime.String_map.t;
+    requests_by_score : int64 Cloudflare_runtime.String_map.t;
         (** Map of bot scores (1-99) to request counts. Sum must equal [requests]. *)
-    requests_by_score_src : int Cloudflare_runtime.String_map.t;
+    requests_by_score_src : int64 Cloudflare_runtime.String_map.t;
         (** Map of score source to request counts. Sum must equal [requests]. *)
     subtype : string option;
     type_ : Feedback_type.t;

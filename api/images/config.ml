@@ -13,11 +13,11 @@ module Images_config = struct
       (fun flexible_variants preserve_content_credentials ->
         { flexible_variants; preserve_content_credentials })
     |> Jsont.Object.mem "flexible_variants" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.flexible_variants)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.flexible_variants)
     |> Jsont.Object.mem "preserve_content_credentials" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.preserve_content_credentials)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.preserve_content_credentials)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -32,11 +32,11 @@ module Images_config_edit_request = struct
       (fun flexible_variants preserve_content_credentials ->
         { flexible_variants; preserve_content_credentials })
     |> Jsont.Object.mem "flexible_variants" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.flexible_variants)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.flexible_variants)
     |> Jsont.Object.mem "preserve_content_credentials" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.preserve_content_credentials)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.preserve_content_credentials)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

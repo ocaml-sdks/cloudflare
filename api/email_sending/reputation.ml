@@ -3,7 +3,11 @@
 [@@@warning "-30"]
 
 module Reputation_threshold = struct
-  type t = { at_risk_at : float; minimum_denominator : int; warning_at : float }
+  type t = {
+    at_risk_at : float;
+    minimum_denominator : int64;
+    warning_at : float;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Reputation_threshold"
@@ -13,7 +17,7 @@ module Reputation_threshold = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.at_risk_at)
     |> Jsont.Object.mem "minimum_denominator"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.minimum_denominator)
     |> Jsont.Object.mem "warning_at"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -26,7 +30,7 @@ module Reputation_policy = struct
     complaint : Reputation_threshold.t;
     customer_bounce : Reputation_threshold.t;
     spam_rejection : Reputation_threshold.t;
-    suspension_after_hours : int;
+    suspension_after_hours : int64;
   }
 
   let jsont =
@@ -40,7 +44,7 @@ module Reputation_policy = struct
     |> Jsont.Object.mem "spam_rejection" Reputation_threshold.jsont
          ~enc:(fun (r : t) -> r.spam_rejection)
     |> Jsont.Object.mem "suspension_after_hours"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.suspension_after_hours)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -83,13 +87,13 @@ module Sending_reputation_properties = struct
     |> Jsont.Object.mem "active_policy" Reputation_policy.jsont
          ~enc:(fun (r : t) -> r.active_policy)
     |> Jsont.Object.mem "evaluated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.evaluated_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.evaluated_at)
     |> Jsont.Object.mem "grace_started_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.grace_started_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.grace_started_at)
     |> Jsont.Object.mem "status" Sending_reputation_properties_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "status_since" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.status_since)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

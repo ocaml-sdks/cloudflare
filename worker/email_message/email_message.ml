@@ -7,7 +7,8 @@ type t = Js.Unsafe.any
 let make ~from ~to_ raw =
   let cls = Js.Unsafe.get Js.Unsafe.global "__cloudflare_EmailMessage" in
   if Cloudflare_js.absent cls then invalid_arg "Email_message.make: not in a Worker bundled by worker-bundle";
-  Js.Unsafe.new_obj cls [| Cloudflare_js.js_str from; Cloudflare_js.js_str to_; Cloudflare_js.js_str raw |]
+  Cloudflare_js.sync ~what:"EmailMessage" (fun () ->
+      Js.Unsafe.new_obj cls [| Cloudflare_js.js_str from; Cloudflare_js.js_str to_; Cloudflare_js.js_str raw |])
 
 let from m = Cloudflare_js.str (Js.Unsafe.get m "from")
 let to_ m = Cloudflare_js.str (Js.Unsafe.get m "to")

@@ -141,7 +141,7 @@ module Fork_result : sig
     description : string option;
     id : string;
     name : string;
-    objects : int;
+    objects : int64;
     remote : string;
     token : string;
   }
@@ -155,7 +155,7 @@ module Import_body : sig
   type t = {
     branch : string option;
         (** Git branch name. Must match /^\[a-zA-Z0-9\]\[a-zA-Z0-9._/-\]*$/, must not contain '..', and must not end with '/' or '.'. *)
-    depth : int option;
+    depth : int64 option;
     read_only : bool option;
     url : string;
   }

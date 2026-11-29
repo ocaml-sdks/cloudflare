@@ -11,26 +11,26 @@
 (** Load balancer usage counts for an account. *)
 module List_result : sig
   type t = {
-    load_balancers : int;
+    load_balancers : int64;
         (** The number of configured load balancers.
 
 Example: [5]. *)
-    max_origins_per_pool : int;
+    max_origins_per_pool : int64;
         (** The largest number of origins in any single pool.
 
 Example: [5]. *)
-    minimum_monitor_interval : int;
+    minimum_monitor_interval : int64;
         (** The smallest monitor interval (in seconds) configured across all monitors.
 
 Example: [60]. *)
-    monitors : int;  (** The number of configured monitors.
+    monitors : int64;  (** The number of configured monitors.
 
 Example: [3]. *)
-    origins : int;
+    origins : int64;
         (** The number of configured origins across all pools.
 
 Example: [12]. *)
-    pools : int;  (** The number of configured pools.
+    pools : int64;  (** The number of configured pools.
 
 Example: [4]. *)
   }

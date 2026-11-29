@@ -161,7 +161,7 @@ end
 val list :
   account_id:string ->
   gateway_id:string ->
-  ?page:int ->
+  ?page:int64 ->
   ?per_page:int ->
   ?status:List_result_item_status.t ->
   ?search:string ->

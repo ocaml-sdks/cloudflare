@@ -242,10 +242,10 @@ let list ~account_id ~gateway_id ?page ?per_page ?name ?enable ?search () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.Int64.to_string page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
-           Cloudflare_runtime.Query.opt "enable" string_of_bool enable;
+           Cloudflare_runtime.Query.opt "enable" Stdlib.string_of_bool enable;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
          ])
     ~response:

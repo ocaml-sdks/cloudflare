@@ -33,8 +33,8 @@ module Dns_settings_account_response_soa = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.expire)
     |> Jsont.Object.mem "min_ttl" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.min_ttl)
-    |> Jsont.Object.mem "mname" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.mname)
+    |> Jsont.Object.mem "mname" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mname)
     |> Jsont.Object.mem "refresh" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.refresh)
     |> Jsont.Object.mem "retry" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -176,8 +176,8 @@ module Account_settings = struct
       (fun enforce_dns_only zone_defaults ->
         { enforce_dns_only; zone_defaults })
     |> Jsont.Object.mem "enforce_dns_only" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enforce_dns_only)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enforce_dns_only)
     |> Jsont.Object.mem "zone_defaults" Dns_settings_account_response.jsont
          ~enc:(fun (r : t) -> r.zone_defaults)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -208,8 +208,8 @@ module Internal_dns_base = struct
     Jsont.Object.map ~kind:"Internal_dns_base" (fun reference_zone_id ->
         { reference_zone_id })
     |> Jsont.Object.mem "reference_zone_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reference_zone_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reference_zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -229,26 +229,26 @@ module Soa_base = struct
       (fun expire min_ttl mname refresh retry rname ttl ->
         { expire; min_ttl; mname; refresh; retry; rname; ttl })
     |> Jsont.Object.mem "expire" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expire)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expire)
     |> Jsont.Object.mem "min_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_ttl)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_ttl)
     |> Jsont.Object.mem "mname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mname)
     |> Jsont.Object.mem "refresh" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.refresh)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.refresh)
     |> Jsont.Object.mem "retry" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retry)
     |> Jsont.Object.mem "rname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rname)
     |> Jsont.Object.mem "ttl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ttl)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -260,8 +260,8 @@ module Dns_settings_account_patch_nameservers = struct
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type"
          (Jsont.option Dns_settings_account_response_nameservers_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -300,30 +300,30 @@ module Dns_settings_account_patch = struct
           nameservers;
         })
     |> Jsont.Object.mem "flatten_all_cnames" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.flatten_all_cnames)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.flatten_all_cnames)
     |> Jsont.Object.mem "internal_dns" (Jsont.option Internal_dns_base.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.internal_dns)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.internal_dns)
     |> Jsont.Object.mem "multi_provider" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.multi_provider)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.multi_provider)
     |> Jsont.Object.mem "ns_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ns_ttl)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ns_ttl)
     |> Jsont.Object.mem "secondary_overrides" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.secondary_overrides)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secondary_overrides)
     |> Jsont.Object.mem "soa" (Jsont.option Soa_base.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.soa)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.soa)
     |> Jsont.Object.mem "zone_mode" (Jsont.option Zone_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zone_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zone_mode)
     |> Jsont.Object.mem "nameservers"
          (Jsont.option Dns_settings_account_patch_nameservers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.nameservers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.nameservers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -338,12 +338,12 @@ module Account_settings_patch = struct
       (fun enforce_dns_only zone_defaults ->
         { enforce_dns_only; zone_defaults })
     |> Jsont.Object.mem "enforce_dns_only" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enforce_dns_only)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enforce_dns_only)
     |> Jsont.Object.mem "zone_defaults"
          (Jsont.option Dns_settings_account_patch.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zone_defaults)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zone_defaults)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

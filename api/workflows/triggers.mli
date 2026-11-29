@@ -52,7 +52,7 @@ end
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
-  type t = { deleted : int }
+  type t = { deleted : int64 }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

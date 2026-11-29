@@ -16,9 +16,9 @@ let () =
 
 - **Building:** build the program with js_of_ocaml or wasm_of_ocaml. A dune
   rule turns the output into a Worker directory with `worker-bundle` (see
-  any `checks/*/dune`: `dist/` is the wasm build, `dist-js/` the js
-  build). The bundle includes the entry point and the wasm_of_ocaml loader
-  shim (`worker/shim/`).
+  `examples/kv_counter/dune` or `examples/do_counter/dune`: `dist/` is the
+  wasm build, `dist-js/` the js build). The bundle includes the entry point
+  and the wasm_of_ocaml loader shim (`worker/shim/`).
   - The entry point waits for OCaml initialisation with a top-level
     `await`. If initialisation fails, or never calls
     `Cloudflare_worker.run`, the Worker fails to start instead of failing
@@ -39,12 +39,13 @@ let () =
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
   `wrangler types`. Bindings with an OCaml implementation get their OCaml
   types (see "Other bindings" for the list); variables become strings.
-- **`Cloudflare_worker`:** `run ~fetch ~scheduled`, `Request` and
-  `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
+- **`Cloudflare_worker`:** `run ~fetch ~methods ~scheduled ~queue`, `Request`
+  and `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
   the `Response` accessors for outgoing requests), `fetch`, `wait_until`,
   `var`, the Cache API (`Cache.default`, `open_`, `match_`, `put`,
-  `delete`), and WebSockets (see below). An exception escaping a handler is logged and answered with a
-  500.
+  `delete`), WebSockets (see below), and built-in bindings (`Kv`, `R2`,
+  `D1`, `Queues`, `Ai`, `Service`, `Rate_limit`, `Analytics_engine`). An
+  exception escaping a handler is logged and answered with a 500.
 - **`Cloudflare_stream`:** JS `ReadableStream`s with Lwt (`iter`, `fold`,
   `to_string`, `of_chunks`). Streams can be passed through without
   entering OCaml memory, e.g. from R2 to a response.
@@ -365,5 +366,9 @@ Cloudflare_socket.close s
   limiter allows 3 calls per key, then refuses. The local Analytics
   Engine accepts everything, even invalid points.
 - **`cfgen-env` types:** KV, R2, D1, Queue (producer), Durable Object
-  namespace, service (`Fetcher`), AI, Analytics Engine and rate limiter
-  bindings. Any other binding is a raw JS value.
+  namespace, service (`Fetcher`, plus typed RPC modules for TypeScript
+  Workers—see [RPC and Durable Objects](durable-objects.md)), AI, Analytics
+  Engine, rate limiter, and all generated bindings from
+  `gen/workers/bindings.json` (see
+  [Generated Worker bindings](generated-bindings.md)). Any other binding is
+  a raw JS value.

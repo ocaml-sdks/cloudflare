@@ -32,24 +32,6 @@ module Method : sig
   (** JSON codec. *)
 end
 
-(** Type of the [last_updated] member of {!Operation.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [thresholds] member of {!Operation_feature_thresholds.t}. *)
 module Operation_feature_thresholds_thresholds : sig
   type t = {
@@ -220,7 +202,7 @@ end
 module Operation_feature_schema_info_schema_info_active_schema : sig
   type t = {
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    id : Uuid_2.t option;
+    id : string option;
     name : string option;
         (** Schema file name.
 
@@ -304,8 +286,8 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     features : Operation_features.t option;
   }
 
@@ -339,15 +321,6 @@ module List_item : sig
     | Operation of Operation.t
     | Basic_operation of Basic_operation.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -395,7 +368,7 @@ end
 
 val list :
   schema_id:string ->
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?feature:List_feature_item.t list ->
   ?host:string list ->
   ?method_:string list ->

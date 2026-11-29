@@ -397,8 +397,8 @@ module Rule_rollout = struct
     Jsont.Object.map ~kind:"Rule_rollout" (fun attribute percentage ->
         { attribute; percentage })
     |> Jsont.Object.mem "attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attribute)
     |> Jsont.Object.mem "percentage"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.percentage)
@@ -424,8 +424,8 @@ module Rule = struct
     |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "rollout" (Jsont.option Rule_rollout.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rollout)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rollout)
     |> Jsont.Object.mem "serve_variation"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.serve_variation)
@@ -497,15 +497,15 @@ module Flag = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.default_variation)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Flag_metadata_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
@@ -513,11 +513,11 @@ module Flag = struct
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.mem "type" Flag_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "updated_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.mem "variations"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Json_value.jsont))
@@ -533,11 +533,11 @@ module Changelog_entry_Update_diff_value = struct
     Jsont.Object.map ~kind:"Changelog_entry_Update_diff_value" (fun from to_ ->
         { from; to_ })
     |> Jsont.Object.mem "from" (Jsont.option Json_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.from)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "to" (Jsont.option Json_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.to_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -568,32 +568,25 @@ module Changelog_entry = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"event" in
     let known = [ "create"; "delete"; "update" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Create =
-      Jsont.Object.Case.map "create"
+      Jsont.Object.Case.map (Stdlib.Option.Some "create")
         (Jsont.Object.map ~kind:"create" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Create)
+        ~dec:(fun () -> Create)
     in
     let case_Delete =
-      Jsont.Object.Case.map "delete"
+      Jsont.Object.Case.map (Stdlib.Option.Some "delete")
         (Jsont.Object.map ~kind:"delete" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Delete)
+        ~dec:(fun () -> Delete)
     in
     let case_Update =
-      Jsont.Object.Case.map "update" Changelog_entry_Update.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Update x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "update")
+        Changelog_entry_Update.jsont ~dec:(fun x -> Update x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -605,7 +598,7 @@ module Changelog_entry = struct
     |> Jsont.Object.mem "flag_key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.flag_key)
     |> Jsont.Object.case_mem "event"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.event)
          ~enc_case:(function
@@ -641,7 +634,7 @@ let list ~account_id ~app_id ~flag_key ?limit ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:

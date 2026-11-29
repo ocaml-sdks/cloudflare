@@ -7,8 +7,9 @@ module Get_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun asn -> { asn })
-    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.asn)
+    |> Jsont.Object.mem "asn" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -34,7 +35,7 @@ let delete ~account_id ~asn_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/botnet_feed/configs/asn/";
-           Cloudflare_runtime.path_segment (string_of_int asn_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn_id);
          ])
     ~response:
       (Cloudflare_runtime.Json

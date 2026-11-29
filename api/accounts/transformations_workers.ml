@@ -10,7 +10,7 @@ module Worker_transformations_result = struct
       (fun allowed_origins enabled id -> { allowed_origins; enabled; id })
     |> Jsont.Object.mem "allowed_origins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -27,7 +27,7 @@ module Worker_transformations = struct
       (fun allowed_origins enabled -> { allowed_origins; enabled })
     |> Jsont.Object.mem "allowed_origins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -46,7 +46,7 @@ let get ~account_id ~script_name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Worker_transformations_result.jsont)))
     ()
 
@@ -63,7 +63,7 @@ let update ~account_id ~script_name ~body () =
     ~body:(Cloudflare_runtime.Json_body (Worker_transformations.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Worker_transformations_result.jsont)))
     ()
 
@@ -79,5 +79,6 @@ let delete ~account_id ~script_name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()

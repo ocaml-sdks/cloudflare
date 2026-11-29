@@ -39,10 +39,12 @@ module Start_body_video_config = struct
   let jsont =
     Jsont.Object.map ~kind:"Start_body_video_config" (fun height width ->
         { height; width })
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.width)
+    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.height)
+    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -56,12 +58,12 @@ module Start_body = struct
     Jsont.Object.map ~kind:"Start_body" (fun name video_config ->
         { name; video_config })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "video_config"
          (Jsont.option Start_body_video_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.video_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.video_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -80,10 +82,10 @@ let list ~account_id ~app_id ?exclude_meetings ?per_page ?page_no ?status
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "exclude_meetings" string_of_bool
+           Cloudflare_runtime.Query.opt "exclude_meetings" Stdlib.string_of_bool
              exclude_meetings;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt "page_no" string_of_int page_no;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page_no" Stdlib.string_of_int page_no;
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;
            Cloudflare_runtime.Query.opt "start_time" Stdlib.Fun.id start_time;
            Cloudflare_runtime.Query.opt "end_time" Stdlib.Fun.id end_time;
@@ -107,8 +109,8 @@ let get ~account_id ~app_id ~livestream_id ?page_no ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page_no" string_of_int page_no;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page_no" Stdlib.string_of_int page_no;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 

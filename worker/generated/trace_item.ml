@@ -62,8 +62,8 @@ module Fetch_event_info = struct
         { response; request })
     |> Jsont.Object.mem "response"
          (Jsont.option Fetch_event_info_response.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.response)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.mem "request" Jsont.json ~enc:(fun (r : t) -> r.request)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -227,7 +227,7 @@ module Tail_event_info_tail_item = struct
     Jsont.Object.map ~kind:"Tail_event_info_tail_item" (fun script_name ->
         { script_name })
     |> Jsont.Object.mem "scriptName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.script_name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -358,8 +358,8 @@ module Trace_log_error_info = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "stack" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.stack)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stack)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -382,7 +382,7 @@ module Trace_log = struct
     |> Jsont.Object.mem "message" Jsont.json ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "errorInfo"
          (Jsont.option (Jsont.list Trace_log_error_info.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -405,8 +405,8 @@ module Trace_exception = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "stack" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.stack)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stack)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -431,14 +431,14 @@ module Script_version = struct
     Jsont.Object.map ~kind:"Script_version" (fun id tag message ->
         { id; tag; message })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -494,86 +494,104 @@ let of_any x = x
 let event t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.event" Trace_item_event.jsont)
-    (Js_of_ocaml.Js.Unsafe.get t "event")
+    (Cloudflare_js.sync ~what:"TraceItem.event" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "event"))
 
 let event_timestamp t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.eventTimestamp" Jsont.number)
-    (Js_of_ocaml.Js.Unsafe.get t "eventTimestamp")
+    (Cloudflare_js.sync ~what:"TraceItem.eventTimestamp" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "eventTimestamp"))
 
 let logs t =
   (Cloudflare_js.decode ~what:"TraceItem.logs" (Jsont.list Trace_log.jsont))
-    (Js_of_ocaml.Js.Unsafe.get t "logs")
+    (Cloudflare_js.sync ~what:"TraceItem.logs" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "logs"))
 
 let exceptions t =
   (Cloudflare_js.decode ~what:"TraceItem.exceptions"
      (Jsont.list Trace_exception.jsont))
-    (Js_of_ocaml.Js.Unsafe.get t "exceptions")
+    (Cloudflare_js.sync ~what:"TraceItem.exceptions" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "exceptions"))
 
 let diagnostics_channel_events t =
   (Cloudflare_js.decode ~what:"TraceItem.diagnosticsChannelEvents"
      (Jsont.list Trace_diagnostic_channel_event.jsont))
-    (Js_of_ocaml.Js.Unsafe.get t "diagnosticsChannelEvents")
+    (Cloudflare_js.sync ~what:"TraceItem.diagnosticsChannelEvents" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "diagnosticsChannelEvents"))
 
 let script_name t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.scriptName" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "scriptName")
+    (Cloudflare_js.sync ~what:"TraceItem.scriptName" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "scriptName"))
 
 let entrypoint t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.entrypoint" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "entrypoint")
+    (Cloudflare_js.sync ~what:"TraceItem.entrypoint" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "entrypoint"))
 
 let script_version t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.scriptVersion" Script_version.jsont)
-    (Js_of_ocaml.Js.Unsafe.get t "scriptVersion")
+    (Cloudflare_js.sync ~what:"TraceItem.scriptVersion" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "scriptVersion"))
 
 let dispatch_namespace t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.dispatchNamespace" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "dispatchNamespace")
+    (Cloudflare_js.sync ~what:"TraceItem.dispatchNamespace" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "dispatchNamespace"))
 
 let script_tags t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.scriptTags" (Jsont.list Jsont.string))
-    (Js_of_ocaml.Js.Unsafe.get t "scriptTags")
+    (Cloudflare_js.sync ~what:"TraceItem.scriptTags" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "scriptTags"))
 
 let tail_attributes t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.tailAttributes"
        (Jsont.Object.as_string_map Trace_item_tail_attributes_value.jsont))
-    (Js_of_ocaml.Js.Unsafe.get t "tailAttributes")
+    (Cloudflare_js.sync ~what:"TraceItem.tailAttributes" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "tailAttributes"))
 
 let preview t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.preview" Trace_preview_info.jsont)
-    (Js_of_ocaml.Js.Unsafe.get t "preview")
+    (Cloudflare_js.sync ~what:"TraceItem.preview" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "preview"))
 
 let durable_object_id t =
   Cloudflare_js.opt
     (Cloudflare_js.decode ~what:"TraceItem.durableObjectId" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "durableObjectId")
+    (Cloudflare_js.sync ~what:"TraceItem.durableObjectId" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "durableObjectId"))
 
 let outcome t =
   (Cloudflare_js.decode ~what:"TraceItem.outcome" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "outcome")
+    (Cloudflare_js.sync ~what:"TraceItem.outcome" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "outcome"))
 
 let execution_model t =
   (Cloudflare_js.decode ~what:"TraceItem.executionModel" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "executionModel")
+    (Cloudflare_js.sync ~what:"TraceItem.executionModel" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "executionModel"))
 
 let truncated t =
   (Cloudflare_js.decode ~what:"TraceItem.truncated" Jsont.bool)
-    (Js_of_ocaml.Js.Unsafe.get t "truncated")
+    (Cloudflare_js.sync ~what:"TraceItem.truncated" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "truncated"))
 
 let cpu_time t =
   (Cloudflare_js.decode ~what:"TraceItem.cpuTime" Jsont.number)
-    (Js_of_ocaml.Js.Unsafe.get t "cpuTime")
+    (Cloudflare_js.sync ~what:"TraceItem.cpuTime" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "cpuTime"))
 
 let wall_time t =
   (Cloudflare_js.decode ~what:"TraceItem.wallTime" Jsont.number)
-    (Js_of_ocaml.Js.Unsafe.get t "wallTime")
+    (Cloudflare_js.sync ~what:"TraceItem.wallTime" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "wallTime"))
 
 let of_env env name = Js_of_ocaml.Js.Unsafe.get env (Js_of_ocaml.Js.string name)

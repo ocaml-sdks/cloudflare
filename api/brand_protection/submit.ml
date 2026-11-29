@@ -13,11 +13,11 @@ module Url_submit = struct
         { skipped_urls; submitted_urls })
     |> Jsont.Object.mem "skipped_urls"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skipped_urls)
     |> Jsont.Object.mem "submitted_urls"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.submitted_urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

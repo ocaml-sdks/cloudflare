@@ -6,8 +6,10 @@ type any = Js.Unsafe.any
 (* Names the runtime or the JS classes of worker/shim/index.js handle
    themselves, and [then], which would make stubs look like promises. *)
 let reserved =
-  [ "constructor"; "fetch"; "alarm"; "queue"; "scheduled"; "tail"; "trace"; "email"; "test"; "connect";
-    "webSocketMessage"; "webSocketClose"; "webSocketError"; "then"; "dup"; "env"; "ctx" ]
+  [ "constructor"; "fetch"; "alarm"; "queue"; "scheduled"; "tail"; "tailStream"; "trace"; "email"; "test"; "connect";
+    "webSocketMessage"; "webSocketClose"; "webSocketError"; "then"; "dup"; "env"; "ctx";
+    "__proto__"; "prototype"; "toString"; "valueOf"; "hasOwnProperty"; "isPrototypeOf"; "propertyIsEnumerable";
+    "toLocaleString"; "__defineGetter__"; "__defineSetter__"; "__lookupGetter__"; "__lookupSetter__" ]
 
 let check_name fn name =
   if name = "" || List.mem name reserved then invalid_arg (Printf.sprintf "Cloudflare_rpc.%s: %S is reserved" fn name)

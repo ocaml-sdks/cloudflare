@@ -94,7 +94,7 @@ module Table_snapshot_expiration_config : sig
         (** Specifies the maximum age for snapshots.
 
 Example: [7d]. *)
-    min_snapshots_to_keep : int;
+    min_snapshots_to_keep : int64;
         (** Specifies the minimum number of snapshots to retain. Defaults to 100.
 
 Example: [100]. *)
@@ -162,7 +162,7 @@ module Snapshot_expiration_update_params : sig
   type t = {
     max_snapshot_age : string option;
         (** Updates the maximum age for snapshots optionally. *)
-    min_snapshots_to_keep : int option;
+    min_snapshots_to_keep : int64 option;
         (** Updates the minimum number of snapshots to retain optionally. *)
     state : Catalog_maintenance_state.t option;
         (** Specifies the state of maintenance operations.

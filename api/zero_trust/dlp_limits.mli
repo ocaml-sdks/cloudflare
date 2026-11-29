@@ -11,17 +11,17 @@
 (** Response of {!val-list}. *)
 module Limits : sig
   type t = {
-    max_custom_regex_entries : int;
+    max_custom_regex_entries : int64;
         (** Maximum number of custom regex entries allowed for the account. *)
-    max_dataset_cells : int;
+    max_dataset_cells : int64;
         (** Maximum number of dataset cells allowed for the account, across all EDM and CWL datasets. *)
-    max_document_fingerprints : int;
+    max_document_fingerprints : int64;
         (** Maximum number of document fingerprints allowed for the account. *)
-    used_custom_regex_entries : int;
+    used_custom_regex_entries : int64;
         (** Number of custom regex entries currently configured for the account. *)
-    used_dataset_cells : int;
+    used_dataset_cells : int64;
         (** Number of dataset cells currently configured for the account, across all EDM and CWL datasets. Document fingerprints do not count towards this limit. *)
-    used_document_fingerprints : int;
+    used_document_fingerprints : int64;
         (** Number of document fingerprints currently configured for the account. *)
   }
 

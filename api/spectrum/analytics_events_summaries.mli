@@ -71,24 +71,6 @@ module Metrics_item : sig
   (** JSON codec. *)
 end
 
-(** Start of time interval to query, defaults to [until] - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. *)
-module Since : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. *)
-module Until : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [query] member of {!Get_result.t}. *)
 module Query : sig
   type t = {
@@ -134,13 +116,13 @@ Example: [event==disconnect%20AND%20coloName!=SFO]. *)
            duration99th              | 99th percentile connection duration | \
            1.0                      | Time in milliseconds.\n\n\
            Example: [[\"count\",\"bytesIngress\"]]."]
-    since : Since.t option;
+    since : string option;
     sort : string list option;
         [@ocaml.doc
           "The sort order for the result set; sort fields must be included in \
            [metrics] or [dimensions].\n\n\
            Example: [[\"+count\",\"-bytesIngress\"]]."]
-    until : Until.t option;
+    until : string option;
   }
 
   val jsont : t Jsont.t
@@ -188,10 +170,10 @@ val get :
   zone_id:string ->
   ?dimensions:Dimensions_item.t list ->
   ?sort:string list ->
-  ?until:Until.t ->
+  ?until:string ->
   ?metrics:Metrics_item.t list ->
   ?filters:string ->
-  ?since:Since.t ->
+  ?since:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get analytics summary.

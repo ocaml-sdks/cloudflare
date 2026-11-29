@@ -58,7 +58,7 @@ module Domain_acl = struct
          ~enc:(fun (r : t) -> r.default_action)
     |> Jsont.Object.mem "entries"
          (Jsont.option (Jsont.list Domain_acl_entry.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -125,7 +125,7 @@ module Create_domain_acl_input_body = struct
            r.default_action)
     |> Jsont.Object.mem "entries"
          (Jsont.option (Jsont.list Domain_acl_entry.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -147,7 +147,7 @@ module Update_domain_acl_input_body = struct
            r.default_action)
     |> Jsont.Object.mem "entries"
          (Jsont.option (Jsont.list Domain_acl_entry.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -178,7 +178,8 @@ let list ~account_id ?cursor ?per_page ?order ?direction ?name ?deployment_id ()
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;

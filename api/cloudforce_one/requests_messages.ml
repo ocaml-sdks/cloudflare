@@ -176,8 +176,8 @@ module List_response_messages_item = struct
     |> Jsont.Object.mem "is_published"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_published)
-    |> Jsont.Object.mem "published" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.published)
+    |> Jsont.Object.mem "published" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published)
     |> Jsont.Object.mem "tlp" List_response_messages_item_tlp.jsont
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -270,21 +270,22 @@ module Create_body = struct
         { attachment_asset_ids; author_id; author_name; content; publish; tlp })
     |> Jsont.Object.mem "attachment_asset_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attachment_asset_ids)
     |> Jsont.Object.mem "author_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.author_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.author_id)
     |> Jsont.Object.mem "author_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.author_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.author_name)
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "publish" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.publish)
+    |> Jsont.Object.mem "publish" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.publish)
     |> Jsont.Object.mem "tlp" (Jsont.option Create_body_tlp.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tlp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -342,8 +343,8 @@ module Create_response = struct
     |> Jsont.Object.mem "is_published"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_published)
-    |> Jsont.Object.mem "published" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.published)
+    |> Jsont.Object.mem "published" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published)
     |> Jsont.Object.mem "tlp" List_response_messages_item_tlp.jsont
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -397,7 +398,7 @@ module Update_body = struct
         { attachment_asset_ids; content; publish; tlp })
     |> Jsont.Object.mem "attachment_asset_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attachment_asset_ids)
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)

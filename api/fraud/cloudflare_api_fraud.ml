@@ -12,7 +12,7 @@ module Auth_criteria = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "status_codes"
          (Jsont.option (Jsont.list Jsont.int))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_codes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -28,11 +28,11 @@ module Authentication_settings = struct
       (fun failure_criteria success_criteria ->
         { failure_criteria; success_criteria })
     |> Jsont.Object.mem "failure_criteria" (Jsont.option Auth_criteria.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.failure_criteria)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failure_criteria)
     |> Jsont.Object.mem "success_criteria" (Jsont.option Auth_criteria.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.success_criteria)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.success_criteria)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -67,15 +67,15 @@ module Fraud_settings = struct
         { authentication_settings; user_profiles; username_expressions })
     |> Jsont.Object.mem "authentication_settings"
          (Jsont.option Authentication_settings.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.authentication_settings)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.authentication_settings)
     |> Jsont.Object.mem "user_profiles"
          (Jsont.option User_profiles_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.user_profiles)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_profiles)
     |> Jsont.Object.mem "username_expressions"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.username_expressions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

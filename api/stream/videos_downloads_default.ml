@@ -37,8 +37,8 @@ module Downloads = struct
     |> Jsont.Object.mem "status" Download_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -49,11 +49,11 @@ module List_result = struct
     Jsont.Object.map ~kind:"List_result" (fun audio default ->
         { audio; default })
     |> Jsont.Object.mem "audio" (Jsont.option Downloads.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.audio)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.mem "default" (Jsont.option Downloads.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

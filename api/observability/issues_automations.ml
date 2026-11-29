@@ -102,32 +102,35 @@ module List_result_automations_item = struct
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "createdByUserId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.created_by_user_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.created_by_user_id)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "inactivitySeconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.inactivity_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.inactivity_seconds)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "revision" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.mem "scope" List_result_automations_item_scope.jsont
          ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.service)
+    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.mem "serviceType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.service_type)
-    |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.threshold)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_type)
+    |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.mem "triggerType"
          List_result_automations_item_trigger_type.jsont ~enc:(fun (r : t) ->
            r.trigger_type)
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "updatedByUserId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.updated_by_user_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.updated_by_user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -147,7 +150,7 @@ end
 module Create_body = struct
   type t = {
     after_inactivity_seconds : int option;
-    after_occurrences : int option;
+    after_occurrences : int64 option;
     enabled : bool option;
     name : string option;
     policy_id : string;
@@ -173,21 +176,22 @@ module Create_body = struct
           service;
         })
     |> Jsont.Object.mem "afterInactivitySeconds" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after_inactivity_seconds)
-    |> Jsont.Object.mem "afterOccurrences" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after_occurrences)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after_inactivity_seconds)
+    |> Jsont.Object.mem "afterOccurrences" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after_occurrences)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "policyId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -252,32 +256,35 @@ module Create_result_automation = struct
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "createdByUserId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.created_by_user_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.created_by_user_id)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "inactivitySeconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.inactivity_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.inactivity_seconds)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "revision" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.mem "scope" List_result_automations_item_scope.jsont
          ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "service" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.service)
+    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.mem "serviceType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.service_type)
-    |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.threshold)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.service_type)
+    |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.mem "triggerType"
          List_result_automations_item_trigger_type.jsont ~enc:(fun (r : t) ->
            r.trigger_type)
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "updatedByUserId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.updated_by_user_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.updated_by_user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

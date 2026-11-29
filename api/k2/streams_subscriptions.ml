@@ -28,8 +28,8 @@ module K2_consumer_lag = struct
   let jsont =
     Jsont.Object.map ~kind:"K2_consumer_lag" (fun records status ->
         { records; status })
-    |> Jsont.Object.mem "records" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.records)
+    |> Jsont.Object.mem "records" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.records)
     |> Jsont.Object.mem "status" K2_consumer_lag_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

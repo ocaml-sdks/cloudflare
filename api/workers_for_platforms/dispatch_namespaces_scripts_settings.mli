@@ -34,15 +34,6 @@ Example: [true]. *)
   (** JSON codec. *)
 end
 
-(** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. *)
-module Namespace_script_and_version_settings_item_compatibility_date : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a [compatibility_date]. *)
 module Namespace_script_and_version_settings_item_compatibility_flags : sig
   type t = Jsont.json
@@ -835,8 +826,7 @@ module Namespace_script_and_version_settings_item : sig
     bindings : Namespace_script_and_version_settings_item_bindings.t option;
     cache_options : Cache_options.t option;
         (** Global CacheW configuration for the Worker. When caching is on, the platform provisions a [cloudflare.app] zone for the Worker. A [type: worker] entry in the [exports] map can override this value for a single entrypoint. *)
-    compatibility_date :
-      Namespace_script_and_version_settings_item_compatibility_date.t option;
+    compatibility_date : string option;
     compatibility_flags :
       Namespace_script_and_version_settings_item_compatibility_flags.t option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;

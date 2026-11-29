@@ -8,15 +8,6 @@
 
 (** {1 Types} *)
 
-(** A valid CIDR notation representing an IP range. *)
-module App_subnets_item : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Custom app defined for an account. *)
 module Account_app : sig
   type t = {
@@ -26,13 +17,13 @@ module Account_app : sig
 Example: [ac60d3d0435248289d446cedd870bcf4]. *)
     hostnames : string list option;
         (** FQDNs to associate with traffic decisions. *)
-    ip_subnets : App_subnets_item.t list option;
+    ip_subnets : string list option;
         (** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) *)
     name : string option;
         (** Display name for the app.
 
 Example: [Cloudflare Dashboard]. *)
-    source_subnets : App_subnets_item.t list option;
+    source_subnets : string list option;
         (** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) *)
     type_ : string option;  (** Category of the app.
 
@@ -48,7 +39,7 @@ module Managed_app : sig
   type t = {
     hostnames : string list option;
         (** FQDNs to associate with traffic decisions. *)
-    ip_subnets : App_subnets_item.t list option;
+    ip_subnets : string list option;
         (** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) *)
     managed_app_id : string;  (** Managed app ID.
 
@@ -57,7 +48,7 @@ Example: [cloudflare]. *)
         (** Display name for the app.
 
 Example: [Cloudflare Dashboard]. *)
-    source_subnets : App_subnets_item.t list option;
+    source_subnets : string list option;
         (** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) *)
     type_ : string option;  (** Category of the app.
 

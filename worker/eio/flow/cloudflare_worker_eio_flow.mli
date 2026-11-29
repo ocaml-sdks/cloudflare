@@ -24,7 +24,9 @@ val to_stream : _ Eio.Flow.source -> Cloudflare_worker_eio.Stream.t
 val of_socket : Cloudflare_worker_eio.Socket.t -> Eio.Flow.two_way_ty Eio.Resource.t
 (** A socket as an Eio flow: [shutdown `Send] is
     [Cloudflare_worker_eio.Socket.close_write], [shutdown `All] is
-    [Socket.close]. Don't mix it with [Socket.read]. *)
+    [Socket.close], and [shutdown `Receive] is a no-op (Cloudflare TCP
+    sockets do not support half-closing the read side). Don't mix it with
+    [Socket.read]. *)
 
 val new_buffer : int -> Cstruct.t
 val buffer_to_string : Cstruct.t -> int -> string

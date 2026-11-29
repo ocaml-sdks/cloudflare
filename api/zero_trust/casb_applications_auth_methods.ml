@@ -54,11 +54,11 @@ module Auth_method_detail = struct
     |> Jsont.Object.mem "instructions" Instructions.jsont ~enc:(fun (r : t) ->
         r.instructions)
     |> Jsont.Object.mem "payload_example" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.payload_example)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payload_example)
     |> Jsont.Object.mem "payload_schema" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.payload_schema)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payload_schema)
     |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.redirect_url)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redirect_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -160,8 +160,9 @@ let list ~account_id ~application_id ?environment ?page ?page_size () =
          [
            Cloudflare_runtime.Query.opt "environment" List_environment.to_string
              environment;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
          ])
     ~response:
       (Cloudflare_runtime.Json

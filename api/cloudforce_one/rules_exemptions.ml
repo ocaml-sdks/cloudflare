@@ -41,15 +41,15 @@ module Partial_account_exemptions = struct
         { namespace; tag_match; worker_name })
     |> Jsont.Object.mem "namespace"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "tag_match"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag_match)
     |> Jsont.Object.mem "worker_name"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -82,15 +82,15 @@ module Update_account_exemptions_body = struct
         { namespace; tag_match; worker_name })
     |> Jsont.Object.mem "namespace"
          (Jsont.option (Jsont.list Exemption_update_entry.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "tag_match"
          (Jsont.option (Jsont.list Exemption_update_entry.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag_match)
     |> Jsont.Object.mem "worker_name"
          (Jsont.option (Jsont.list Exemption_update_entry.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

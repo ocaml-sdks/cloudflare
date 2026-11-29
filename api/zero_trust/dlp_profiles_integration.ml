@@ -14,10 +14,14 @@ let delete ~account_id ~profile_id ?recursive () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "recursive" string_of_int recursive ])
+         [
+           Cloudflare_runtime.Query.opt "recursive" Stdlib.string_of_int
+             recursive;
+         ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 (** {1 Subgroups} *)

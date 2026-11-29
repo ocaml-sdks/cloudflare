@@ -82,7 +82,8 @@ module Request_init_cf_properties_vary_accept_header : sig
     media_types : string list option;
         (** Media types to keep when normalizing the [Accept] request header.
 
-Named [media_types] to match the serialized [cf.vary] configuration. *)
+            Named [media_types] to match the serialized [cf.vary] configuration.
+        *)
   }
 
   val jsont : t Jsont.t
@@ -95,7 +96,8 @@ module Request_init_cf_properties_vary_accept_language_header : sig
     action : Request_init_cf_properties_vary_action.t;
         (** How this request header contributes to cache variance. *)
     languages : string list option;
-        (** Language tags to keep when normalizing the [Accept-Language] request header. *)
+        (** Language tags to keep when normalizing the [Accept-Language] request
+            header. *)
   }
 
   val jsont : t Jsont.t
@@ -104,7 +106,8 @@ end
 
 (** Lowercase request header names and their Vary behavior.
 
-The index signature allows arbitrary custom request headers beyond the well-known [accept] and [accept-language] specializations. *)
+    The index signature allows arbitrary custom request headers beyond the
+    well-known [accept] and [accept-language] specializations. *)
 module Request_init_cf_properties_vary_headers : sig
   type t = {
     accept : Request_init_cf_properties_vary_accept_header.t option;
@@ -122,11 +125,14 @@ end
 module Request_init_cf_properties_vary : sig
   type t = {
     default : Request_init_cf_properties_vary_header.t;
-        (** The fallback action for varied request headers not listed in [headers]. *)
+        (** The fallback action for varied request headers not listed in
+            [headers]. *)
     headers : Request_init_cf_properties_vary_headers.t option;
         (** Lowercase request header names and their Vary configuration.
 
-The [accept] header can include [media_types], the [accept-language] header can include [languages], and other headers support only [action]. *)
+            The [accept] header can include [media_types], the [accept-language]
+            header can include [languages], and other headers support only
+            [action]. *)
   }
 
   val jsont : t Jsont.t
@@ -185,18 +191,34 @@ module Basic_image_transformations_gravity_coordinates : sig
   (** JSON codec. *)
 end
 
+module Request_init_cf_properties_image_gravity_2 : sig
+  type t =
+    | Auto
+    | Bottom
+    | Center
+    | Entropy
+    | Face
+    | Left
+    | Right
+    | Top
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module Request_init_cf_properties_image_gravity : sig
   type t =
     | Basic_image_transformations_gravity_coordinates of
         Basic_image_transformations_gravity_coordinates.t
-    | String of string
-    | String_2 of string
-    | String_3 of string
-    | String_4 of string
-    | String_5 of string
-    | String_6 of string
-    | String_7 of string
-    | String_8 of string
+    | Request_init_cf_properties_image_gravity_2 of
+        Request_init_cf_properties_image_gravity_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -214,16 +236,33 @@ end
    will crop each side to preserve as much as possible around a point at 20% \
    of the height of the source image."]
 
-(** Resizing mode as a string. It affects interpretation of width and height options:
+(** Resizing mode as a string. It affects interpretation of width and height
+    options:
 
-{ul
-{- scale-down: Similar to contain, but the image is never enlarged. If the image is larger than given width or height, it will be resized. Otherwise its original size will be kept.}
-{- scale-up: Similar to contain, but the image is never shrunk. If the image is smaller than the given width or height, it will be resized. Otherwise its original size will be kept.}
-{- contain: Resizes to maximum size that fits within the given width and height. If only a single dimension is given (e.g. only width), the image will be shrunk or enlarged to exactly match that dimension. Aspect ratio is always preserved.}
-{- cover: Resizes (shrinks or enlarges) to fill the entire area of width and height. If the image has an aspect ratio different from the ratio of width and height, it will be cropped to fit.}
-{- crop: The image will be shrunk and cropped to fit within the area specified by width and height. The image will not be enlarged. For images smaller than the given dimensions it's the same as scale-down. For images larger than the given dimensions, it's the same as cover. See also trim.}
-{- pad: Resizes to the maximum size that fits within the given width and height, and then fills the remaining area with a background color (white by default). Use of this mode is not recommended, as the same effect can be more efficiently achieved with the contain mode and the CSS object-fit: contain property.}
-{- squeeze: Stretches and deforms to the width and height given, even if it breaks aspect ratio}} *)
+    - scale-down: Similar to contain, but the image is never enlarged. If the
+      image is larger than given width or height, it will be resized. Otherwise
+      its original size will be kept.
+    - scale-up: Similar to contain, but the image is never shrunk. If the image
+      is smaller than the given width or height, it will be resized. Otherwise
+      its original size will be kept.
+    - contain: Resizes to maximum size that fits within the given width and
+      height. If only a single dimension is given (e.g. only width), the image
+      will be shrunk or enlarged to exactly match that dimension. Aspect ratio
+      is always preserved.
+    - cover: Resizes (shrinks or enlarges) to fill the entire area of width and
+      height. If the image has an aspect ratio different from the ratio of width
+      and height, it will be cropped to fit.
+    - crop: The image will be shrunk and cropped to fit within the area
+      specified by width and height. The image will not be enlarged. For images
+      smaller than the given dimensions it's the same as scale-down. For images
+      larger than the given dimensions, it's the same as cover. See also trim.
+    - pad: Resizes to the maximum size that fits within the given width and
+      height, and then fills the remaining area with a background color (white
+      by default). Use of this mode is not recommended, as the same effect can
+      be more efficiently achieved with the contain mode and the CSS object-fit:
+      contain property.
+    - squeeze: Stretches and deforms to the width and height given, even if it
+      breaks aspect ratio *)
 module Request_init_cf_properties_image_fit : sig
   type t =
     | Scale_down
@@ -282,19 +321,27 @@ module Request_init_cf_properties_image_trim_1 : sig
   (** JSON codec. *)
 end
 
-(** Allows you to trim your image. Takes dpr into account and is performed before resizing or rotation.
+(** Allows you to trim your image. Takes dpr into account and is performed
+    before resizing or rotation.
 
-It can be used as:
+    It can be used as:
 
-{ul
-{- left, top, right, bottom - it will specify the number of pixels to cut off each side}
-{- width, height - the width/height you'd like to end up with - can be used in combination with the properties above}
-{- border - this will automatically trim the surroundings of an image based on it's color. It consists of three properties:
+    {ul
+     {- left, top, right, bottom - it will specify the number of pixels to cut
+        off each side
+     }
+     {- width, height - the width/height you'd like to end up with - can be used
+        in combination with the properties above
+     }
+     {- border - this will automatically trim the surroundings of an image based
+        on it's color. It consists of three properties:
 
-{ul
-{- color: rgb or hex representation of the color you wish to trim (todo: verify the rgba bit)}
-{- tolerance: difference from color to treat as color}
-{- keep: the number of pixels of border to keep}}}} *)
+        - color: rgb or hex representation of the color you wish to trim (todo:
+          verify the rgba bit)
+        - tolerance: difference from color to treat as color
+        - keep: the number of pixels of border to keep
+     }
+    } *)
 module Request_init_cf_properties_image_trim : sig
   type t =
     | Request_init_cf_properties_image_trim_1 of
@@ -306,7 +353,9 @@ module Request_init_cf_properties_image_trim : sig
   (** JSON codec. *)
 end
 
-(** Flips the images horizontally, vertically, or both. Flipping is applied before rotation, so if you apply flip=h,rotate=90 then the image will be flipped horizontally, then rotated by 90 degrees. *)
+(** Flips the images horizontally, vertically, or both. Flipping is applied
+    before rotation, so if you apply flip=h,rotate=90 then the image will be
+    flipped horizontally, then rotated by 90 degrees. *)
 module Request_init_cf_properties_image_flip : sig
   type t =
     | H
@@ -344,7 +393,9 @@ module Request_init_cf_properties_image_border_2 : sig
   (** JSON codec. *)
 end
 
-(** Adds a border around the image. The border is added after resizing. Border width takes dpr into account, and can be specified either using a single width property, or individually for each side. *)
+(** Adds a border around the image. The border is added after resizing. Border
+    width takes dpr into account, and can be specified either using a single
+    width property, or individually for each side. *)
 module Request_init_cf_properties_image_border : sig
   type t =
     | Request_init_cf_properties_image_border_1 of
@@ -357,11 +408,15 @@ module Request_init_cf_properties_image_border : sig
   (** JSON codec. *)
 end
 
-(** Controls the algorithm used when an image needs to be enlarged. This parameter works with any fit mode that upscales, such as [contain], [cover], and [scale-up]. It has no effect when [fit=scale-down] or when the target dimensions are smaller than the source.
+(** Controls the algorithm used when an image needs to be enlarged. This
+    parameter works with any fit mode that upscales, such as [contain], [cover],
+    and [scale-up]. It has no effect when [fit=scale-down] or when the target
+    dimensions are smaller than the source.
 
-{ul
-{- interpolate: Uses bicubic interpolation, which may reduce image quality. This is the default behavior when [upscale] is not specified.}
-{- generate: Uses AI upscaling to produce sharper, more detailed results when enlarging images.}} *)
+    - interpolate: Uses bicubic interpolation, which may reduce image quality.
+      This is the default behavior when [upscale] is not specified.
+    - generate: Uses AI upscaling to produce sharper, more detailed results when
+      enlarging images. *)
 module Request_init_cf_properties_image_upscale : sig
   type t =
     | Interpolate
@@ -378,14 +433,32 @@ module Request_init_cf_properties_image_upscale : sig
   (** JSON codec. *)
 end
 
-(** Quality setting from 1-100 (useful values are in 60-90 range). Lower values make images look worse, but load faster. The default is 85. It applies only to JPEG and WebP images. It doesn’t have any effect on PNG. *)
+module Request_init_cf_properties_image_quality_2 : sig
+  type t =
+    | High
+    | Low
+    | Medium_high
+    | Medium_low
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Quality setting from 1-100 (useful values are in 60-90 range). Lower values
+    make images look worse, but load faster. The default is 85. It applies only
+    to JPEG and WebP images. It doesn’t have any effect on PNG. *)
 module Request_init_cf_properties_image_quality : sig
   type t =
     | Number of float
-    | String of string
-    | String_2 of string
-    | String_3 of string
-    | String_4 of string
+    | Request_init_cf_properties_image_quality_2 of
+        Request_init_cf_properties_image_quality_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -394,12 +467,14 @@ end
 
 (** Output format to generate. It can be:
 
-{ul
-{- avif: generate images in AVIF format.}
-{- webp: generate images in Google WebP format. Set quality to 100 to get the WebP-lossless format.}
-{- json: instead of generating an image, outputs information about the image, in JSON format. The JSON object will contain image size (before and after resizing), source image’s MIME type, file size, etc.}
-{- jpeg: generate images in JPEG format.}
-{- png: generate images in PNG format.}} *)
+    - avif: generate images in AVIF format.
+    - webp: generate images in Google WebP format. Set quality to 100 to get the
+      WebP-lossless format.
+    - json: instead of generating an image, outputs information about the image,
+      in JSON format. The JSON object will contain image size (before and after
+      resizing), source image’s MIME type, file size, etc.
+    - jpeg: generate images in JPEG format.
+    - png: generate images in PNG format. *)
 module Request_init_cf_properties_image_format : sig
   type t =
     | Avif
@@ -452,11 +527,27 @@ end
    {- none: Discard all invisible EXIF metadata. Currently WebP and PNG output \
    formats always discard metadata.}}"]
 
+module Request_init_cf_properties_image_draw_repeat_2 : sig
+  type t =
+    | X
+    | Y
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 module Request_init_cf_properties_image_draw_repeat : sig
   type t =
     | Bool of bool
-    | String of string
-    | String_2 of string
+    | Request_init_cf_properties_image_draw_repeat_2 of
+        Request_init_cf_properties_image_draw_repeat_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -512,69 +603,126 @@ module Request_init_cf_properties_image_draw : sig
            y:0.2\\}\\} will crop each side to preserve as much as possible \
            around a point at 20% of the height of the source image."]
     zoom : float option;
-        (** Specifies how closely the image is cropped toward detected faces when combined with the gravity=face option. Accepts a valid range between 0.0 (includes as much of the background as possible) and 1.0 (crops the image as closely to the face as possible). The default is 0. *)
+        (** Specifies how closely the image is cropped toward detected faces
+            when combined with the gravity=face option. Accepts a valid range
+            between 0.0 (includes as much of the background as possible) and 1.0
+            (crops the image as closely to the face as possible). The default is
+            0. *)
     fit : Request_init_cf_properties_image_fit.t option;
-        (** Resizing mode as a string. It affects interpretation of width and height options:
+        (** Resizing mode as a string. It affects interpretation of width and
+            height options:
 
-{ul
-{- scale-down: Similar to contain, but the image is never enlarged. If the image is larger than given width or height, it will be resized. Otherwise its original size will be kept.}
-{- scale-up: Similar to contain, but the image is never shrunk. If the image is smaller than the given width or height, it will be resized. Otherwise its original size will be kept.}
-{- contain: Resizes to maximum size that fits within the given width and height. If only a single dimension is given (e.g. only width), the image will be shrunk or enlarged to exactly match that dimension. Aspect ratio is always preserved.}
-{- cover: Resizes (shrinks or enlarges) to fill the entire area of width and height. If the image has an aspect ratio different from the ratio of width and height, it will be cropped to fit.}
-{- crop: The image will be shrunk and cropped to fit within the area specified by width and height. The image will not be enlarged. For images smaller than the given dimensions it's the same as scale-down. For images larger than the given dimensions, it's the same as cover. See also trim.}
-{- pad: Resizes to the maximum size that fits within the given width and height, and then fills the remaining area with a background color (white by default). Use of this mode is not recommended, as the same effect can be more efficiently achieved with the contain mode and the CSS object-fit: contain property.}
-{- squeeze: Stretches and deforms to the width and height given, even if it breaks aspect ratio}} *)
+            - scale-down: Similar to contain, but the image is never enlarged.
+              If the image is larger than given width or height, it will be
+              resized. Otherwise its original size will be kept.
+            - scale-up: Similar to contain, but the image is never shrunk. If
+              the image is smaller than the given width or height, it will be
+              resized. Otherwise its original size will be kept.
+            - contain: Resizes to maximum size that fits within the given width
+              and height. If only a single dimension is given (e.g. only width),
+              the image will be shrunk or enlarged to exactly match that
+              dimension. Aspect ratio is always preserved.
+            - cover: Resizes (shrinks or enlarges) to fill the entire area of
+              width and height. If the image has an aspect ratio different from
+              the ratio of width and height, it will be cropped to fit.
+            - crop: The image will be shrunk and cropped to fit within the area
+              specified by width and height. The image will not be enlarged. For
+              images smaller than the given dimensions it's the same as
+              scale-down. For images larger than the given dimensions, it's the
+              same as cover. See also trim.
+            - pad: Resizes to the maximum size that fits within the given width
+              and height, and then fills the remaining area with a background
+              color (white by default). Use of this mode is not recommended, as
+              the same effect can be more efficiently achieved with the contain
+              mode and the CSS object-fit: contain property.
+            - squeeze: Stretches and deforms to the width and height given, even
+              if it breaks aspect ratio *)
     trim : Request_init_cf_properties_image_trim.t option;
-        (** Allows you to trim your image. Takes dpr into account and is performed before resizing or rotation.
+        (** Allows you to trim your image. Takes dpr into account and is
+            performed before resizing or rotation.
 
-It can be used as:
+            It can be used as:
 
-{ul
-{- left, top, right, bottom - it will specify the number of pixels to cut off each side}
-{- width, height - the width/height you'd like to end up with - can be used in combination with the properties above}
-{- border - this will automatically trim the surroundings of an image based on it's color. It consists of three properties:
+            {ul
+             {- left, top, right, bottom - it will specify the number of pixels
+                to cut off each side
+             }
+             {- width, height - the width/height you'd like to end up with - can
+                be used in combination with the properties above
+             }
+             {- border - this will automatically trim the surroundings of an
+                image based on it's color. It consists of three properties:
 
-{ul
-{- color: rgb or hex representation of the color you wish to trim (todo: verify the rgba bit)}
-{- tolerance: difference from color to treat as color}
-{- keep: the number of pixels of border to keep}}}} *)
+                - color: rgb or hex representation of the color you wish to trim
+                  (todo: verify the rgba bit)
+                - tolerance: difference from color to treat as color
+                - keep: the number of pixels of border to keep
+             }
+            } *)
     background : string option;
-        (** Background color to add underneath the image. Applies only to images with transparency (such as PNG). Accepts any CSS color (#RRGGBB, rgba(…), hsl(…), etc.) *)
+        (** Background color to add underneath the image. Applies only to images
+            with transparency (such as PNG). Accepts any CSS color (#RRGGBB,
+            rgba(…), hsl(…), etc.) *)
     flip : Request_init_cf_properties_image_flip.t option;
-        (** Flips the images horizontally, vertically, or both. Flipping is applied before rotation, so if you apply flip=h,rotate=90 then the image will be flipped horizontally, then rotated by 90 degrees. *)
+        (** Flips the images horizontally, vertically, or both. Flipping is
+            applied before rotation, so if you apply flip=h,rotate=90 then the
+            image will be flipped horizontally, then rotated by 90 degrees. *)
     rotate : float option;
-        (** Number of degrees (90, 180, 270) to rotate the image by. width and height options refer to axes after rotation. *)
+        (** Number of degrees (90, 180, 270) to rotate the image by. width and
+            height options refer to axes after rotation. *)
     sharpen : float option;
-        (** Strength of sharpening filter to apply to the image. Floating-point number between 0 (no sharpening, default) and 10 (maximum). 1.0 is a recommended value for downscaled images. *)
+        (** Strength of sharpening filter to apply to the image. Floating-point
+            number between 0 (no sharpening, default) and 10 (maximum). 1.0 is a
+            recommended value for downscaled images. *)
     blur : float option;
-        (** Radius of a blur filter (approximate gaussian). Maximum supported radius is 250. *)
+        (** Radius of a blur filter (approximate gaussian). Maximum supported
+            radius is 250. *)
     contrast : float option;
-        (** Increase contrast by a factor. A value of 1.0 equals no change, a value of 0.5 equals low contrast, and a value of 2.0 equals high contrast. 0 is ignored. *)
+        (** Increase contrast by a factor. A value of 1.0 equals no change, a
+            value of 0.5 equals low contrast, and a value of 2.0 equals high
+            contrast. 0 is ignored. *)
     brightness : float option;
-        (** Increase brightness by a factor. A value of 1.0 equals no change, a value of 0.5 equals half brightness, and a value of 2.0 equals twice as bright. 0 is ignored. *)
+        (** Increase brightness by a factor. A value of 1.0 equals no change, a
+            value of 0.5 equals half brightness, and a value of 2.0 equals twice
+            as bright. 0 is ignored. *)
     gamma : float option;
-        (** Increase exposure by a factor. A value of 1.0 equals no change, a value of 0.5 darkens the image, and a value of 2.0 lightens the image. 0 is ignored. *)
+        (** Increase exposure by a factor. A value of 1.0 equals no change, a
+            value of 0.5 darkens the image, and a value of 2.0 lightens the
+            image. 0 is ignored. *)
     saturation : float option;
-        (** Increase contrast by a factor. A value of 1.0 equals no change, a value of 0.5 equals low contrast, and a value of 2.0 equals high contrast. 0 is ignored. *)
+        (** Increase contrast by a factor. A value of 1.0 equals no change, a
+            value of 0.5 equals low contrast, and a value of 2.0 equals high
+            contrast. 0 is ignored. *)
     dpr : float option;
-        (** Device Pixel Ratio. Default 1. Multiplier for width/height that makes it easier to specify higher-DPI sizes in <img srcset>. *)
+        (** Device Pixel Ratio. Default 1. Multiplier for width/height that
+            makes it easier to specify higher-DPI sizes in <img srcset>. *)
     border : Request_init_cf_properties_image_border.t option;
-        (** Adds a border around the image. The border is added after resizing. Border width takes dpr into account, and can be specified either using a single width property, or individually for each side. *)
+        (** Adds a border around the image. The border is added after resizing.
+            Border width takes dpr into account, and can be specified either
+            using a single width property, or individually for each side. *)
     segment : string option;
         [@ocaml.doc
           "Image segmentation using artificial intelligence models. Sets \
            pixels not within selected segment area to transparent e.g \
            \"foreground\" sets every background pixel as transparent."]
     upscale : Request_init_cf_properties_image_upscale.t option;
-        (** Controls the algorithm used when an image needs to be enlarged. This parameter works with any fit mode that upscales, such as [contain], [cover], and [scale-up]. It has no effect when [fit=scale-down] or when the target dimensions are smaller than the source.
+        (** Controls the algorithm used when an image needs to be enlarged. This
+            parameter works with any fit mode that upscales, such as [contain],
+            [cover], and [scale-up]. It has no effect when [fit=scale-down] or
+            when the target dimensions are smaller than the source.
 
-{ul
-{- interpolate: Uses bicubic interpolation, which may reduce image quality. This is the default behavior when [upscale] is not specified.}
-{- generate: Uses AI upscaling to produce sharper, more detailed results when enlarging images.}} *)
+            - interpolate: Uses bicubic interpolation, which may reduce image
+              quality. This is the default behavior when [upscale] is not
+              specified.
+            - generate: Uses AI upscaling to produce sharper, more detailed
+              results when enlarging images. *)
     url : string;
-        (** Absolute URL of the image file to use for the drawing. It can be any of the supported file formats. For drawing of watermarks or non-rectangular overlays we recommend using PNG or WebP images. *)
+        (** Absolute URL of the image file to use for the drawing. It can be any
+            of the supported file formats. For drawing of watermarks or
+            non-rectangular overlays we recommend using PNG or WebP images. *)
     opacity : float option;
-        (** Floating-point number between 0 (transparent) and 1 (opaque). For example, opacity: 0.5 makes overlay semitransparent. *)
+        (** Floating-point number between 0 (transparent) and 1 (opaque). For
+            example, opacity: 0.5 makes overlay semitransparent. *)
     repeat : Request_init_cf_properties_image_draw_repeat.t option;
         [@ocaml.doc
           "{ul\n\
@@ -585,13 +733,18 @@ It can be used as:
            {- If set to \"y\", the overlay image will be tiled vertically only \
            (form a line).}}"]
     composite : Request_init_cf_properties_image_draw_composite.t option;
-        (** How to combine the foreground and backdrop pixels to create the result *)
+        (** How to combine the foreground and backdrop pixels to create the
+            result *)
     top : float option;
-        (** Position of the overlay image relative to a given edge. Each property is an offset in pixels. 0 aligns exactly to the edge. For example, left: 10 positions left side of the overlay 10 pixels from the left edge of the image it's drawn over. bottom: 0 aligns bottom of the overlay with bottom of the background image.
+        (** Position of the overlay image relative to a given edge. Each
+            property is an offset in pixels. 0 aligns exactly to the edge. For
+            example, left: 10 positions left side of the overlay 10 pixels from
+            the left edge of the image it's drawn over. bottom: 0 aligns bottom
+            of the overlay with bottom of the background image.
 
-Setting both left & right, or both top & bottom is an error.
+            Setting both left & right, or both top & bottom is an error.
 
-If no position is specified, the image will be centered. *)
+            If no position is specified, the image will be centered. *)
     left : float option;
     bottom : float option;
     right : float option;
@@ -621,76 +774,136 @@ module Request_init_cf_properties_image : sig
            y:0.2\\}\\} will crop each side to preserve as much as possible \
            around a point at 20% of the height of the source image."]
     zoom : float option;
-        (** Specifies how closely the image is cropped toward detected faces when combined with the gravity=face option. Accepts a valid range between 0.0 (includes as much of the background as possible) and 1.0 (crops the image as closely to the face as possible). The default is 0. *)
+        (** Specifies how closely the image is cropped toward detected faces
+            when combined with the gravity=face option. Accepts a valid range
+            between 0.0 (includes as much of the background as possible) and 1.0
+            (crops the image as closely to the face as possible). The default is
+            0. *)
     fit : Request_init_cf_properties_image_fit.t option;
-        (** Resizing mode as a string. It affects interpretation of width and height options:
+        (** Resizing mode as a string. It affects interpretation of width and
+            height options:
 
-{ul
-{- scale-down: Similar to contain, but the image is never enlarged. If the image is larger than given width or height, it will be resized. Otherwise its original size will be kept.}
-{- scale-up: Similar to contain, but the image is never shrunk. If the image is smaller than the given width or height, it will be resized. Otherwise its original size will be kept.}
-{- contain: Resizes to maximum size that fits within the given width and height. If only a single dimension is given (e.g. only width), the image will be shrunk or enlarged to exactly match that dimension. Aspect ratio is always preserved.}
-{- cover: Resizes (shrinks or enlarges) to fill the entire area of width and height. If the image has an aspect ratio different from the ratio of width and height, it will be cropped to fit.}
-{- crop: The image will be shrunk and cropped to fit within the area specified by width and height. The image will not be enlarged. For images smaller than the given dimensions it's the same as scale-down. For images larger than the given dimensions, it's the same as cover. See also trim.}
-{- pad: Resizes to the maximum size that fits within the given width and height, and then fills the remaining area with a background color (white by default). Use of this mode is not recommended, as the same effect can be more efficiently achieved with the contain mode and the CSS object-fit: contain property.}
-{- squeeze: Stretches and deforms to the width and height given, even if it breaks aspect ratio}} *)
+            - scale-down: Similar to contain, but the image is never enlarged.
+              If the image is larger than given width or height, it will be
+              resized. Otherwise its original size will be kept.
+            - scale-up: Similar to contain, but the image is never shrunk. If
+              the image is smaller than the given width or height, it will be
+              resized. Otherwise its original size will be kept.
+            - contain: Resizes to maximum size that fits within the given width
+              and height. If only a single dimension is given (e.g. only width),
+              the image will be shrunk or enlarged to exactly match that
+              dimension. Aspect ratio is always preserved.
+            - cover: Resizes (shrinks or enlarges) to fill the entire area of
+              width and height. If the image has an aspect ratio different from
+              the ratio of width and height, it will be cropped to fit.
+            - crop: The image will be shrunk and cropped to fit within the area
+              specified by width and height. The image will not be enlarged. For
+              images smaller than the given dimensions it's the same as
+              scale-down. For images larger than the given dimensions, it's the
+              same as cover. See also trim.
+            - pad: Resizes to the maximum size that fits within the given width
+              and height, and then fills the remaining area with a background
+              color (white by default). Use of this mode is not recommended, as
+              the same effect can be more efficiently achieved with the contain
+              mode and the CSS object-fit: contain property.
+            - squeeze: Stretches and deforms to the width and height given, even
+              if it breaks aspect ratio *)
     trim : Request_init_cf_properties_image_trim.t option;
-        (** Allows you to trim your image. Takes dpr into account and is performed before resizing or rotation.
+        (** Allows you to trim your image. Takes dpr into account and is
+            performed before resizing or rotation.
 
-It can be used as:
+            It can be used as:
 
-{ul
-{- left, top, right, bottom - it will specify the number of pixels to cut off each side}
-{- width, height - the width/height you'd like to end up with - can be used in combination with the properties above}
-{- border - this will automatically trim the surroundings of an image based on it's color. It consists of three properties:
+            {ul
+             {- left, top, right, bottom - it will specify the number of pixels
+                to cut off each side
+             }
+             {- width, height - the width/height you'd like to end up with - can
+                be used in combination with the properties above
+             }
+             {- border - this will automatically trim the surroundings of an
+                image based on it's color. It consists of three properties:
 
-{ul
-{- color: rgb or hex representation of the color you wish to trim (todo: verify the rgba bit)}
-{- tolerance: difference from color to treat as color}
-{- keep: the number of pixels of border to keep}}}} *)
+                - color: rgb or hex representation of the color you wish to trim
+                  (todo: verify the rgba bit)
+                - tolerance: difference from color to treat as color
+                - keep: the number of pixels of border to keep
+             }
+            } *)
     background : string option;
-        (** Background color to add underneath the image. Applies only to images with transparency (such as PNG). Accepts any CSS color (#RRGGBB, rgba(…), hsl(…), etc.) *)
+        (** Background color to add underneath the image. Applies only to images
+            with transparency (such as PNG). Accepts any CSS color (#RRGGBB,
+            rgba(…), hsl(…), etc.) *)
     flip : Request_init_cf_properties_image_flip.t option;
-        (** Flips the images horizontally, vertically, or both. Flipping is applied before rotation, so if you apply flip=h,rotate=90 then the image will be flipped horizontally, then rotated by 90 degrees. *)
+        (** Flips the images horizontally, vertically, or both. Flipping is
+            applied before rotation, so if you apply flip=h,rotate=90 then the
+            image will be flipped horizontally, then rotated by 90 degrees. *)
     rotate : float option;
-        (** Number of degrees (90, 180, 270) to rotate the image by. width and height options refer to axes after rotation. *)
+        (** Number of degrees (90, 180, 270) to rotate the image by. width and
+            height options refer to axes after rotation. *)
     sharpen : float option;
-        (** Strength of sharpening filter to apply to the image. Floating-point number between 0 (no sharpening, default) and 10 (maximum). 1.0 is a recommended value for downscaled images. *)
+        (** Strength of sharpening filter to apply to the image. Floating-point
+            number between 0 (no sharpening, default) and 10 (maximum). 1.0 is a
+            recommended value for downscaled images. *)
     blur : float option;
-        (** Radius of a blur filter (approximate gaussian). Maximum supported radius is 250. *)
+        (** Radius of a blur filter (approximate gaussian). Maximum supported
+            radius is 250. *)
     contrast : float option;
-        (** Increase contrast by a factor. A value of 1.0 equals no change, a value of 0.5 equals low contrast, and a value of 2.0 equals high contrast. 0 is ignored. *)
+        (** Increase contrast by a factor. A value of 1.0 equals no change, a
+            value of 0.5 equals low contrast, and a value of 2.0 equals high
+            contrast. 0 is ignored. *)
     brightness : float option;
-        (** Increase brightness by a factor. A value of 1.0 equals no change, a value of 0.5 equals half brightness, and a value of 2.0 equals twice as bright. 0 is ignored. *)
+        (** Increase brightness by a factor. A value of 1.0 equals no change, a
+            value of 0.5 equals half brightness, and a value of 2.0 equals twice
+            as bright. 0 is ignored. *)
     gamma : float option;
-        (** Increase exposure by a factor. A value of 1.0 equals no change, a value of 0.5 darkens the image, and a value of 2.0 lightens the image. 0 is ignored. *)
+        (** Increase exposure by a factor. A value of 1.0 equals no change, a
+            value of 0.5 darkens the image, and a value of 2.0 lightens the
+            image. 0 is ignored. *)
     saturation : float option;
-        (** Increase contrast by a factor. A value of 1.0 equals no change, a value of 0.5 equals low contrast, and a value of 2.0 equals high contrast. 0 is ignored. *)
+        (** Increase contrast by a factor. A value of 1.0 equals no change, a
+            value of 0.5 equals low contrast, and a value of 2.0 equals high
+            contrast. 0 is ignored. *)
     dpr : float option;
-        (** Device Pixel Ratio. Default 1. Multiplier for width/height that makes it easier to specify higher-DPI sizes in <img srcset>. *)
+        (** Device Pixel Ratio. Default 1. Multiplier for width/height that
+            makes it easier to specify higher-DPI sizes in <img srcset>. *)
     border : Request_init_cf_properties_image_border.t option;
-        (** Adds a border around the image. The border is added after resizing. Border width takes dpr into account, and can be specified either using a single width property, or individually for each side. *)
+        (** Adds a border around the image. The border is added after resizing.
+            Border width takes dpr into account, and can be specified either
+            using a single width property, or individually for each side. *)
     segment : string option;
         [@ocaml.doc
           "Image segmentation using artificial intelligence models. Sets \
            pixels not within selected segment area to transparent e.g \
            \"foreground\" sets every background pixel as transparent."]
     upscale : Request_init_cf_properties_image_upscale.t option;
-        (** Controls the algorithm used when an image needs to be enlarged. This parameter works with any fit mode that upscales, such as [contain], [cover], and [scale-up]. It has no effect when [fit=scale-down] or when the target dimensions are smaller than the source.
+        (** Controls the algorithm used when an image needs to be enlarged. This
+            parameter works with any fit mode that upscales, such as [contain],
+            [cover], and [scale-up]. It has no effect when [fit=scale-down] or
+            when the target dimensions are smaller than the source.
 
-{ul
-{- interpolate: Uses bicubic interpolation, which may reduce image quality. This is the default behavior when [upscale] is not specified.}
-{- generate: Uses AI upscaling to produce sharper, more detailed results when enlarging images.}} *)
+            - interpolate: Uses bicubic interpolation, which may reduce image
+              quality. This is the default behavior when [upscale] is not
+              specified.
+            - generate: Uses AI upscaling to produce sharper, more detailed
+              results when enlarging images. *)
     quality : Request_init_cf_properties_image_quality.t option;
-        (** Quality setting from 1-100 (useful values are in 60-90 range). Lower values make images look worse, but load faster. The default is 85. It applies only to JPEG and WebP images. It doesn’t have any effect on PNG. *)
+        (** Quality setting from 1-100 (useful values are in 60-90 range). Lower
+            values make images look worse, but load faster. The default is 85.
+            It applies only to JPEG and WebP images. It doesn’t have any effect
+            on PNG. *)
     format : Request_init_cf_properties_image_format.t option;
         (** Output format to generate. It can be:
 
-{ul
-{- avif: generate images in AVIF format.}
-{- webp: generate images in Google WebP format. Set quality to 100 to get the WebP-lossless format.}
-{- json: instead of generating an image, outputs information about the image, in JSON format. The JSON object will contain image size (before and after resizing), source image’s MIME type, file size, etc.}
-{- jpeg: generate images in JPEG format.}
-{- png: generate images in PNG format.}} *)
+            - avif: generate images in AVIF format.
+            - webp: generate images in Google WebP format. Set quality to 100 to
+              get the WebP-lossless format.
+            - json: instead of generating an image, outputs information about
+              the image, in JSON format. The JSON object will contain image size
+              (before and after resizing), source image’s MIME type, file size,
+              etc.
+            - jpeg: generate images in JPEG format.
+            - png: generate images in PNG format. *)
     anim : bool option;
         [@ocaml.doc
           "Whether to preserve animation frames from input files. Default is \
@@ -715,11 +928,19 @@ It can be used as:
            {- none: Discard all invisible EXIF metadata. Currently WebP and \
            PNG output formats always discard metadata.}}"]
     draw : Request_init_cf_properties_image_draw.t list option;
-        (** Overlays are drawn in the order they appear in the array (last array entry is the topmost layer). *)
+        (** Overlays are drawn in the order they appear in the array (last array
+            entry is the topmost layer). *)
     origin_auth : string option;
-        (** Fetching image from authenticated origin. Setting this property will pass authentication headers (Authorization, Cookie, etc.) through to the origin. *)
+        (** Fetching image from authenticated origin. Setting this property will
+            pass authentication headers (Authorization, Cookie, etc.) through to
+            the origin. *)
     compression : string option;
-        (** Slightly reduces latency on a cache miss by selecting a quickest-to-compress file format, at a cost of increased file size and lower image quality. It will usually override the format option and choose JPEG over WebP or AVIF. We do not recommend using this option, except in unusual circumstances like resizing uncacheable dynamically-generated images. *)
+        (** Slightly reduces latency on a cache miss by selecting a
+            quickest-to-compress file format, at a cost of increased file size
+            and lower image quality. It will usually override the format option
+            and choose JPEG over WebP or AVIF. We do not recommend using this
+            option, except in unusual circumstances like resizing uncacheable
+            dynamically-generated images. *)
   }
 
   val jsont : t Jsont.t
@@ -760,9 +981,12 @@ module Request_init_cf_properties_r2 : sig
   (** JSON codec. *)
 end
 
-(** In addition to the properties you can set in the RequestInit dict that you pass as an argument to the Request constructor, you can set certain properties of a [cf] object to control how Cloudflare features are applied to that new Request.
+(** In addition to the properties you can set in the RequestInit dict that you
+    pass as an argument to the Request constructor, you can set certain
+    properties of a [cf] object to control how Cloudflare features are applied
+    to that new Request.
 
-Note: Currently, these properties cannot be tested in the playground. *)
+    Note: Currently, these properties cannot be tested in the playground. *)
 module Request_init_cf_properties : sig
   type t = {
     cache_everything : bool option;
@@ -774,13 +998,19 @@ module Request_init_cf_properties : sig
            for both. (e.g. 'some-key')\n\n\
            Only available for Enterprise customers."]
     cache_tags : string list option;
-        (** This allows you to append additional Cache-Tag response headers to the origin response without modifications to the origin server. This will allow for greater control over the Purge by Cache Tag feature utilizing changes only in the Workers process.
+        (** This allows you to append additional Cache-Tag response headers to
+            the origin response without modifications to the origin server. This
+            will allow for greater control over the Purge by Cache Tag feature
+            utilizing changes only in the Workers process.
 
-Only available for Enterprise customers. *)
+            Only available for Enterprise customers. *)
     cache_ttl : float option;
-        (** Force response to be cached for a given number of seconds. (e.g. 300) *)
+        (** Force response to be cached for a given number of seconds. (e.g.
+            300) *)
     cache_ttl_by_status : float Cloudflare_runtime.String_map.t option;
-        (** Force response to be cached for a given number of seconds based on the Origin status code. (e.g. \{ '200-299': 86400, '404': 1, '500-599': 0 \}) *)
+        (** Force response to be cached for a given number of seconds based on
+            the Origin status code. (e.g. \{ '200-299': 86400, '404': 1,
+            '500-599': 0 \}) *)
     origin_range_requests :
       Request_init_cf_properties_origin_range_requests.t option;
         [@ocaml.doc
@@ -790,25 +1020,37 @@ Only available for Enterprise customers. *)
            {- [\"on\"]: enable origin range requests for this request.}\n\
            {- [\"off\"]: disable origin range requests for this request.}}"]
     vary : Request_init_cf_properties_vary.t option;
-        (** Controls how responses with a [Vary] header are cached for this request. *)
+        (** Controls how responses with a [Vary] header are cached for this
+            request. *)
     cache_control : string option;
-        (** Explicit Cache-Control header value to set on the response stored in cache. This gives full control over cache directives (e.g. 'public, max-age=3600, s-maxage=86400').
+        (** Explicit Cache-Control header value to set on the response stored in
+            cache. This gives full control over cache directives (e.g. 'public,
+            max-age=3600, s-maxage=86400').
 
-Cannot be used together with [cacheTtl] or the [cache] request option ([no-store]/[no-cache]), as these are mutually exclusive cache control mechanisms. Setting both will throw a TypeError.
+            Cannot be used together with [cacheTtl] or the [cache] request
+            option ([no-store]/[no-cache]), as these are mutually exclusive
+            cache control mechanisms. Setting both will throw a TypeError.
 
-Can be used together with [cacheTtlByStatus]. *)
+            Can be used together with [cacheTtlByStatus]. *)
     cache_reserve_eligible : bool option;
-        (** Whether the response should be eligible for Cache Reserve storage. *)
+        (** Whether the response should be eligible for Cache Reserve storage.
+        *)
     respect_strong_etag : bool option;
-        (** Whether to respect strong ETags (as opposed to weak ETags) from the origin. *)
+        (** Whether to respect strong ETags (as opposed to weak ETags) from the
+            origin. *)
     strip_etags : bool option;
-        (** Whether to strip ETag headers from the origin response before caching. *)
+        (** Whether to strip ETag headers from the origin response before
+            caching. *)
     strip_last_modified : bool option;
-        (** Whether to strip Last-Modified headers from the origin response before caching. *)
+        (** Whether to strip Last-Modified headers from the origin response
+            before caching. *)
     cache_deception_armor : bool option;
-        (** Whether to enable Cache Deception Armor, which protects against web cache deception attacks by verifying the Content-Type matches the URL extension. *)
+        (** Whether to enable Cache Deception Armor, which protects against web
+            cache deception attacks by verifying the Content-Type matches the
+            URL extension. *)
     cache_reserve_minimum_file_size : float option;
-        (** Minimum file size in bytes for a response to be eligible for Cache Reserve storage. *)
+        (** Minimum file size in bytes for a response to be eligible for Cache
+            Reserve storage. *)
     scrape_shield : bool option;
     apps : bool option;
     grpc_web : Request_init_cf_properties_grpc_web.t option;
@@ -828,9 +1070,17 @@ Can be used together with [cacheTtlByStatus]. *)
     polish : Request_init_cf_properties_polish.t option;
     r2 : Request_init_cf_properties_r2.t option;
     resolve_override : string option;
-        (** Redirects the request to an alternate origin server. You can use this, for example, to implement load balancing across several origins. (e.g.us-east.example.com)
+        (** Redirects the request to an alternate origin server. You can use
+            this, for example, to implement load balancing across several
+            origins. (e.g.us-east.example.com)
 
-Note - For security reasons, the hostname set in resolveOverride must be proxied on the same Cloudflare zone of the incoming request. Otherwise, the setting is ignored. CNAME hosts are allowed, so to resolve to a host under a different domain or a DNS only domain first declare a CNAME record within your own zone’s DNS mapping to the external hostname, set proxy on Cloudflare, then set resolveOverride to point to that CNAME record. *)
+            Note - For security reasons, the hostname set in resolveOverride
+            must be proxied on the same Cloudflare zone of the incoming request.
+            Otherwise, the setting is ignored. CNAME hosts are allowed, so to
+            resolve to a host under a different domain or a DNS only domain
+            first declare a CNAME record within your own zone’s DNS mapping to
+            the external hostname, set proxy on Cloudflare, then set
+            resolveOverride to point to that CNAME record. *)
   }
 
   val jsont : t Jsont.t
@@ -841,31 +1091,58 @@ end
 module Incoming_request_cf_properties_exported_authenticator_metadata : sig
   type t = {
     client_handshake : string;
-        (** The client's {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2} [HELLO] message}, encoded in hexadecimal *)
+        (** The client's
+            {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2} [HELLO]
+             message}, encoded in hexadecimal *)
     server_handshake : string;
-        (** The server's {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2} [HELLO] message}, encoded in hexadecimal *)
+        (** The server's
+            {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2} [HELLO]
+             message}, encoded in hexadecimal *)
     client_finished : string;
-        (** The client's {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.9} [FINISHED] message}, encoded in hexadecimal *)
+        (** The client's
+            {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.9} [FINISHED]
+             message}, encoded in hexadecimal *)
     server_finished : string;
-        (** The server's {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.9} [FINISHED] message}, encoded in hexadecimal *)
+        (** The server's
+            {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.9} [FINISHED]
+             message}, encoded in hexadecimal *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-module Incoming_request_cf_properties_bot_management_base : sig
+(** Results of Cloudflare's Bot Management analysis *)
+module Fetch_init_cf_2_bot_management : sig
   type t = {
     score : float;
-        (** Cloudflare’s {{:https://developers.cloudflare.com/bots/concepts/bot-score/} level of certainty} that a request comes from a bot, represented as an integer percentage between [1] (almost certainly a bot) and [99] (almost certainly human). *)
+        (** Cloudflare’s
+            {{:https://developers.cloudflare.com/bots/concepts/bot-score/} level
+             of certainty} that a request comes from a bot, represented as an
+            integer percentage between [1] (almost certainly a bot) and [99]
+            (almost certainly human). *)
     verified_bot : bool;
-        (** A boolean value that is true if the request comes from a good bot, like Google or Bing. Most customers choose to allow this traffic. For more details, see {{:https://developers.cloudflare.com/firewall/known-issues-and-faq/#how-does-firewall-rules-handle-traffic-from-known-bots} Traffic from known bots}. *)
+        (** A boolean value that is true if the request comes from a good bot,
+            like Google or Bing. Most customers choose to allow this traffic.
+            For more details, see
+            {{:https://developers.cloudflare.com/firewall/known-issues-and-faq/#how-does-firewall-rules-handle-traffic-from-known-bots}
+             Traffic from known bots}. *)
     corporate_proxy : bool;
-        (** A boolean value that is true if the request originates from a Cloudflare-verified proxy service. *)
+        (** A boolean value that is true if the request originates from a
+            Cloudflare-verified proxy service. *)
     static_resource : bool;
-        (** A boolean value that's true if the request matches {{:https://developers.cloudflare.com/bots/reference/static-resources/} file extensions} for many types of static resources. *)
+        (** A boolean value that's true if the request matches
+            {{:https://developers.cloudflare.com/bots/reference/static-resources/}
+             file extensions} for many types of static resources. *)
     detection_ids : float list;
-        (** List of IDs that correlate to the Bot Management heuristic detections made on a request (you can have multiple heuristic detections on the same request). *)
+        (** List of IDs that correlate to the Bot Management heuristic
+            detections made on a request (you can have multiple heuristic
+            detections on the same request). *)
+    ja3_hash : string;
+        (** A
+            {{:https://developers.cloudflare.com/bots/concepts/ja3-fingerprint/}
+             JA3 Fingerprint} to help profile specific SSL/TLS clients across
+            different destination IPs, Ports, and X509 certificates. *)
   }
 
   val jsont : t Jsont.t
@@ -951,13 +1228,25 @@ module Incoming_request_cf_properties_tls_client_auth : sig
            {- A value of [\"0\"] indicates the certificate has not been \
            revoked}}"]
     cert_issuer_dn : string;
-        (** The certificate issuer's {{:https://knowledge.digicert.com/generalinformation/INFO1745.html} distinguished name} *)
+        (** The certificate issuer's
+            {{:https://knowledge.digicert.com/generalinformation/INFO1745.html}
+             distinguished name} *)
     cert_subject_dn : string;
-        (** The certificate subject's {{:https://knowledge.digicert.com/generalinformation/INFO1745.html} distinguished name} *)
+        (** The certificate subject's
+            {{:https://knowledge.digicert.com/generalinformation/INFO1745.html}
+             distinguished name} *)
     cert_issuer_dnrfc2253 : string;
-        (** The certificate issuer's {{:https://knowledge.digicert.com/generalinformation/INFO1745.html} distinguished name} ({{:https://www.rfc-editor.org/rfc/rfc2253.html} RFC 2253} formatted) *)
+        (** The certificate issuer's
+            {{:https://knowledge.digicert.com/generalinformation/INFO1745.html}
+             distinguished name}
+            ({{:https://www.rfc-editor.org/rfc/rfc2253.html} RFC 2253}
+            formatted) *)
     cert_subject_dnrfc2253 : string;
-        (** The certificate subject's {{:https://knowledge.digicert.com/generalinformation/INFO1745.html} distinguished name} ({{:https://www.rfc-editor.org/rfc/rfc2253.html} RFC 2253} formatted) *)
+        (** The certificate subject's
+            {{:https://knowledge.digicert.com/generalinformation/INFO1745.html}
+             distinguished name}
+            ({{:https://www.rfc-editor.org/rfc/rfc2253.html} RFC 2253}
+            formatted) *)
     cert_issuer_dn_legacy : string;
         (** The certificate issuer's distinguished name (legacy policies) *)
     cert_subject_dn_legacy : string;
@@ -975,17 +1264,27 @@ module Incoming_request_cf_properties_tls_client_auth : sig
     cert_not_after : string;
         (** The effective expiration date of the certificate *)
     cert_rfc9440 : string;
-        (** The client leaf certificate in {{:https://www.rfc-editor.org/rfc/rfc9440} RFC 9440} format ([:base64-DER:]). Empty if no client certificate was presented or if the leaf certificate exceeded 10 KB (see [certRFC9440TooLarge]).
+        (** The client leaf certificate in
+            {{:https://www.rfc-editor.org/rfc/rfc9440} RFC 9440} format
+            ([:base64-DER:]). Empty if no client certificate was presented or if
+            the leaf certificate exceeded 10 KB (see [certRFC9440TooLarge]).
 
-Suitable for forwarding to an origin via the [Client-Cert] HTTP header. *)
+            Suitable for forwarding to an origin via the [Client-Cert] HTTP
+            header. *)
     cert_rfc9440_too_large : bool;
-        (** [true] if the leaf certificate exceeded 10 KB and was omitted from [certRFC9440]. *)
+        (** [true] if the leaf certificate exceeded 10 KB and was omitted from
+            [certRFC9440]. *)
     cert_chain_rfc9440 : string;
-        (** The intermediate certificate chain in {{:https://www.rfc-editor.org/rfc/rfc9440} RFC 9440} format as a comma-separated list. Empty if no intermediates were sent or if the chain exceeded 16 KB (see [certChainRFC9440TooLarge]).
+        (** The intermediate certificate chain in
+            {{:https://www.rfc-editor.org/rfc/rfc9440} RFC 9440} format as a
+            comma-separated list. Empty if no intermediates were sent or if the
+            chain exceeded 16 KB (see [certChainRFC9440TooLarge]).
 
-Suitable for forwarding to an origin via the [Client-Cert-Chain] HTTP header. *)
+            Suitable for forwarding to an origin via the [Client-Cert-Chain]
+            HTTP header. *)
     cert_chain_rfc9440_too_large : bool;
-        (** [true] if the intermediate chain exceeded 16 KB and was omitted from [certChainRFC9440]. *)
+        (** [true] if the intermediate chain exceeded 16 KB and was omitted from
+            [certChainRFC9440]. *)
   }
 
   val jsont : t Jsont.t
@@ -1026,8 +1325,9 @@ module Fetch_init_cf_2_tls_client_auth : sig
     | M1 of Incoming_request_cf_properties_tls_client_auth.t
     | M0 of Incoming_request_cf_properties_tls_client_auth_placeholder.t
     | Other of Jsont.json
-        (** A [certPresented] that was not known when these bindings were generated: the
-            object's members other than the common ones, [certPresented] included. *)
+        (** A [certPresented] that was not known when these bindings were
+            generated: the object's members other than the common ones,
+            [certPresented] included. *)
 
   type t = {
     cert_presented : case;  (** The member [certPresented] selects the case. *)
@@ -1049,19 +1349,26 @@ end
 module Fetch_init_cf_2 : sig
   type t = {
     asn : float option;
-        (** {{:https://www.iana.org/assignments/as-numbers/as-numbers.xhtml} ASN} of the incoming request. *)
+        (** {{:https://www.iana.org/assignments/as-numbers/as-numbers.xhtml}
+             ASN} of the incoming request. *)
     as_organization : string option;
         (** The organization which owns the ASN of the incoming request. *)
     client_accept_encoding : string option;
-        (** The original value of the [Accept-Encoding] header if Cloudflare modified it. *)
+        (** The original value of the [Accept-Encoding] header if Cloudflare
+            modified it. *)
     client_tcp_rtt : float option;
-        (** The number of milliseconds it took for the request to reach your worker. *)
+        (** The number of milliseconds it took for the request to reach your
+            worker. *)
     colo : string;
-        (** The three-letter {{:https://en.wikipedia.org/wiki/IATA_airport_code} IATA} airport code of the data center that the request hit. *)
+        (** The three-letter
+            {{:https://en.wikipedia.org/wiki/IATA_airport_code} IATA} airport
+            code of the data center that the request hit. *)
     edge_request_keep_alive_status : float;
-        (** Represents the upstream's response to a {{:https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html} TCP [keepalive] message} from cloudflare.
+        (** Represents the upstream's response to a
+            {{:https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html} TCP
+             [keepalive] message} from cloudflare.
 
-For workers with no upstream, this will always be [1]. *)
+            For workers with no upstream, this will always be [1]. *)
     http_protocol : string;  (** The HTTP Protocol the request used. *)
     request_priority : string;
         [@ocaml.doc
@@ -1080,16 +1387,26 @@ For workers with no upstream, this will always be [1]. *)
            [\"\"]."]
     tls_exported_authenticator :
       Incoming_request_cf_properties_exported_authenticator_metadata.t option;
-        (** Metadata containing the {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2} [HELLO]} and {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.9} [FINISHED]} messages from this request's TLS handshake.
+        (** Metadata containing the
+            {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.1.2} [HELLO]}
+            and
+            {{:https://www.rfc-editor.org/rfc/rfc5246#section-7.4.9} [FINISHED]}
+            messages from this request's TLS handshake.
 
-If the incoming request was served over plaintext (without TLS) this field is undefined. *)
-    bot_management : Incoming_request_cf_properties_bot_management_base.t;
+            If the incoming request was served over plaintext (without TLS) this
+            field is undefined. *)
+    bot_management : Fetch_init_cf_2_bot_management.t;
         (** Results of Cloudflare's Bot Management analysis *)
     client_trust_score : float;  (** Duplicate of [botManagement.score]. *)
     host_metadata : Jsont.json option;
-        (** Custom metadata set per-host in {{:https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/} Cloudflare for SaaS}.
+        (** Custom metadata set per-host in
+            {{:https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/}
+             Cloudflare for SaaS}.
 
-This field is only present if you have Cloudflare for SaaS enabled on your account and you have followed the {{:(https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/domain-support/custom-metadata/)} required steps to enable it}. *)
+            This field is only present if you have Cloudflare for SaaS enabled
+            on your account and you have followed the
+            {{:(https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/domain-support/custom-metadata/)}
+             required steps to enable it}. *)
     country : string option;
         [@ocaml.doc
           "The {{:https://www.iso.org/iso-3166-country-codes.html} ISO 3166-1 \
@@ -1102,18 +1419,22 @@ This field is only present if you have Cloudflare for SaaS enabled on your accou
            this property is omitted.\n\n\
            The country code [\"T1\"] is used for requests originating on TOR."]
     is_eu_country : string option;
-        (** If present, this property indicates that the request originated in the EU *)
+        (** If present, this property indicates that the request originated in
+            the EU *)
     continent : Continent_code.t option;
-        (** A two-letter code indicating the continent the request originated from. *)
+        (** A two-letter code indicating the continent the request originated
+            from. *)
     city : string option;  (** The city the request originated from *)
     postal_code : string option;  (** Postal code of the incoming request *)
     latitude : string option;  (** Latitude of the incoming request *)
     longitude : string option;  (** Longitude of the incoming request *)
     timezone : string option;  (** Timezone of the incoming request *)
     region : string option;
-        (** If known, the ISO 3166-2 name for the first level region associated with the IP address of the incoming request *)
+        (** If known, the ISO 3166-2 name for the first level region associated
+            with the IP address of the incoming request *)
     region_code : string option;
-        (** If known, the ISO 3166-2 code for the first-level region associated with the IP address of the incoming request *)
+        (** If known, the ISO 3166-2 code for the first-level region associated
+            with the IP address of the incoming request *)
     metro_code : string option;  (** Metro code (DMA) of the incoming request *)
     tls_client_auth : Fetch_init_cf_2_tls_client_auth.t;
         [@ocaml.doc
@@ -1135,9 +1456,13 @@ end
 module Fetch_init_cf : sig
   type t =
     | Request_init_cf_properties of Request_init_cf_properties.t
-        (** In addition to the properties you can set in the RequestInit dict that you pass as an argument to the Request constructor, you can set certain properties of a [cf] object to control how Cloudflare features are applied to that new Request.
+        (** In addition to the properties you can set in the RequestInit dict
+            that you pass as an argument to the Request constructor, you can set
+            certain properties of a [cf] object to control how Cloudflare
+            features are applied to that new Request.
 
-Note: Currently, these properties cannot be tested in the playground. *)
+            Note: Currently, these properties cannot be tested in the
+            playground. *)
     | Fetch_init_cf_2 of Fetch_init_cf_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -1465,7 +1790,8 @@ end
 module Screenshot_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1479,13 +1805,17 @@ module Screenshot_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1496,15 +1826,19 @@ module Screenshot_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
@@ -1592,7 +1926,8 @@ end
 module Pdf_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1606,13 +1941,17 @@ module Pdf_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1623,15 +1962,19 @@ module Pdf_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
@@ -1642,11 +1985,13 @@ module Pdf_options : sig
   (** JSON codec. *)
 end
 
-(** Common options shared by all quick actions. Exactly one of [url] or [html] must be provided. *)
+(** Common options shared by all quick actions. Exactly one of [url] or [html]
+    must be provided. *)
 module Content_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1660,13 +2005,17 @@ module Content_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1677,15 +2026,19 @@ module Content_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
@@ -1705,7 +2058,8 @@ end
 module Scrape_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1719,13 +2073,17 @@ module Scrape_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1736,15 +2094,19 @@ module Scrape_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
@@ -1759,7 +2121,8 @@ end
 module Links_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1773,13 +2136,17 @@ module Links_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1790,15 +2157,19 @@ module Links_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
@@ -1849,7 +2220,8 @@ end
 module Snapshot_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1863,13 +2235,17 @@ module Snapshot_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1880,20 +2256,26 @@ module Snapshot_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
     formats : Snapshot_format.t list option;
-        (** Which representations of the page to return. At least two distinct formats are required; request a single format from its dedicated action instead. *)
+        (** Which representations of the page to return. At least two distinct
+            formats are required; request a single format from its dedicated
+            action instead. *)
     screenshot_options : Snapshot_options_screenshot_options.t option;
   }
 
@@ -1922,11 +2304,13 @@ module Ai_text_generation_response_format : sig
   (** JSON codec. *)
 end
 
-(** Options for the [json] quick action. At least one of [prompt] or [response_format] must be provided. *)
+(** Options for the [json] quick action. At least one of [prompt] or
+    [response_format] must be provided. *)
 module Json_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1940,13 +2324,17 @@ module Json_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -1957,20 +2345,25 @@ module Json_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
     custom_ai : Json_options_custom_ai_item.t list option;
-        (** Custom AI models to try in order. Max 3. Falls back to next on error. *)
+        (** Custom AI models to try in order. Max 3. Falls back to next on
+            error. *)
     prompt : string option;
         (** Natural-language prompt describing what data to extract. *)
     response_format : Ai_text_generation_response_format.t option;
@@ -1981,11 +2374,13 @@ module Json_options : sig
   (** JSON codec. *)
 end
 
-(** Common options shared by all quick actions. Exactly one of [url] or [html] must be provided. *)
+(** Common options shared by all quick actions. Exactly one of [url] or [html]
+    must be provided. *)
 module Markdown_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -1999,13 +2394,17 @@ module Markdown_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -2016,15 +2415,19 @@ module Markdown_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
@@ -2038,7 +2441,8 @@ end
 module Accessibility_tree_options : sig
   type t = {
     add_script_tag : Screenshot_options_add_script_tag_item.t list option;
-        (** Adds [<script>] tags into the page with the desired URL or content. *)
+        (** Adds [<script>] tags into the page with the desired URL or content.
+        *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
@@ -2052,13 +2456,17 @@ module Accessibility_tree_options : sig
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
-        (** Block requests matching these regex patterns. Mutually exclusive with [allowRequestPattern]. *)
+        (** Block requests matching these regex patterns. Mutually exclusive
+            with [allowRequestPattern]. *)
     allow_request_pattern : string list option;
-        (** Only allow requests matching these regex patterns. Mutually exclusive with [rejectRequestPattern]. *)
+        (** Only allow requests matching these regex patterns. Mutually
+            exclusive with [rejectRequestPattern]. *)
     reject_resource_types : Resource_type.t list option;
-        (** Block requests of these resource types. Mutually exclusive with [allowResourceTypes]. *)
+        (** Block requests of these resource types. Mutually exclusive with
+            [allowResourceTypes]. *)
     allow_resource_types : Resource_type.t list option;
-        (** Only allow requests of these resource types. Mutually exclusive with [rejectResourceTypes]. *)
+        (** Only allow requests of these resource types. Mutually exclusive with
+            [rejectResourceTypes]. *)
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
         (** Additional HTTP headers sent with every request. *)
     set_java_script_enabled : bool option;
@@ -2069,22 +2477,30 @@ module Accessibility_tree_options : sig
     wait_for_selector : Screenshot_options_wait_for_selector.t option;
         (** Wait for a CSS selector to appear in the page before proceeding. *)
     wait_for_timeout : float option;
-        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000 *)
+        (** Wait for a fixed delay in milliseconds before proceeding. Max 120000
+        *)
     best_attempt : bool option;
-        (** When true, continue on best-effort when awaited events fail or timeout. *)
+        (** When true, continue on best-effort when awaited events fail or
+            timeout. *)
     action_timeout : float option;
-        (** Maximum duration in milliseconds for the browser action after page load. Max 120000 *)
+        (** Maximum duration in milliseconds for the browser action after page
+            load. Max 120000 *)
     cache_ttl : float option;
         (** Cache time to live in seconds (0-86400). Set to 0 to disable. *)
     browser : string option;
-        (** Render with an alternate browser backend instead of the default one. *)
+        (** Render with an alternate browser backend instead of the default one.
+        *)
     url : string option;
         [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
     html : string option;  (** Set the HTML content of the page directly. *)
     interesting_only : bool option;
-        (** When true, prune nodes that carry no semantic meaning, such as generic containers. Defaults to true, or to false when [root] is set so that the requested subtree is returned as-is. *)
+        (** When true, prune nodes that carry no semantic meaning, such as
+            generic containers. Defaults to true, or to false when [root] is set
+            so that the requested subtree is returned as-is. *)
     root : string option;
-        (** CSS selector limiting the tree to the matching element's subtree. A selector that matches nothing yields [accessibilityTree: null] with HTTP 200; a malformed selector is an error. *)
+        (** CSS selector limiting the tree to the matching element's subtree. A
+            selector that matches nothing yields [accessibilityTree: null] with
+            HTTP 200; a malformed selector is an error. *)
   }
 
   val jsont : t Jsont.t
@@ -2095,7 +2511,8 @@ end
 module Acquire_guardrails : sig
   type t = {
     allowed_domains : string list option;
-        (** Domains that the browser may access. An empty list denies all domains. *)
+        (** Domains that the browser may access. An empty list denies all
+            domains. *)
     allowed_domain_sets : string list option;
         (** Named domain sets that the browser may access. *)
   }
@@ -2112,7 +2529,8 @@ module Acquire_options : sig
     location : string option;
         (** Geoegress hint as an ISO-3166 alpha-2 country code. *)
     outbound_by_host : Jsont.json Cloudflare_runtime.String_map.t option;
-        (** Map hostnames to caller-provided Workers that handle outbound requests. *)
+        (** Map hostnames to caller-provided Workers that handle outbound
+            requests. *)
     guardrails : Acquire_guardrails.t option;
         (** Session-scoped network guardrails. *)
     targets : bool option;
@@ -2154,7 +2572,8 @@ module Connection : sig
   type t = {
     session_id : string;
     web_socket : Jsont.json;
-        (** A session-pinned Fetcher. Use its [fetch()] method for a WebSocket upgrade. *)
+        (** A session-pinned Fetcher. Use its [fetch()] method for a WebSocket
+            upgrade. *)
     targets : Dev_tools_target.t list option;
   }
 
@@ -2166,7 +2585,8 @@ end
 module Connect_options : sig
   type t = {
     target_id : string option;
-        (** Connect to a specific page target instead of the browser-level CDP endpoint. *)
+        (** Connect to a specific page target instead of the browser-level CDP
+            endpoint. *)
   }
 
   val jsont : t Jsont.t
@@ -2339,16 +2759,23 @@ end
 module Script_options : sig
   type t = {
     library : Script_library.t option;
-        (** Library whose objects are passed to the script. Omit it for raw CDP. *)
+        (** Library whose objects are passed to the script. Omit it for raw CDP.
+        *)
     timeout : float option;
-        (** Maximum run time of the script in milliseconds, not counting browser acquisition. Between 1 and 120000. *)
+        (** Maximum run time of the script in milliseconds, not counting browser
+            acquisition. Between 1 and 120000. *)
     keep_alive : float option;
-        (** How long the session stays open without activity after the run, in milliseconds. Between 10000 and 1200000. *)
+        (** How long the session stays open without activity after the run, in
+            milliseconds. Between 10000 and 1200000. *)
     lab : bool option;
-        (** Use the experimental pool, whose browsers enable Chrome features before they reach stable Chrome. *)
+        (** Use the experimental pool, whose browsers enable Chrome features
+            before they reach stable Chrome. *)
     recording : bool option;  (** Record the browser session. *)
     browser : string option;
-        (** Run the script on an alternate browser backend. Only the raw CDP client is supported, and no session is kept open afterwards. Setting [library], [keepAlive], [lab] or [recording] with it returns an HTTP 400 error response. *)
+        (** Run the script on an alternate browser backend. Only the raw CDP
+            client is supported, and no session is kept open afterwards. Setting
+            [library], [keepAlive], [lab] or [recording] with it returns an HTTP
+            400 error response. *)
   }
 
   val jsont : t Jsont.t
@@ -2359,13 +2786,19 @@ end
 module Script_session_options : sig
   type t = {
     session_id : string;
-        (** Session to run in, such as the [cf-browser-session-id] header returned by [script()]. The session keeps the launch options it was acquired with. *)
+        (** Session to run in, such as the [cf-browser-session-id] header
+            returned by [script()]. The session keeps the launch options it was
+            acquired with. *)
     target_id : string option;
-        (** Page target the script attaches to, such as the [cf-browser-target-id] header returned by [script()]. Defaults to the session's first page. *)
+        (** Page target the script attaches to, such as the
+            [cf-browser-target-id] header returned by [script()]. Defaults to
+            the session's first page. *)
     library : Script_library.t option;
-        (** Library whose objects are passed to the script. Omit it for raw CDP. *)
+        (** Library whose objects are passed to the script. Omit it for raw CDP.
+        *)
     timeout : float option;
-        (** Maximum run time of the script in milliseconds. Between 1 and 120000. *)
+        (** Maximum run time of the script in milliseconds. Between 1 and
+            120000. *)
   }
 
   val jsont : t Jsont.t
@@ -2383,220 +2816,217 @@ val devtools : t -> Devtools.t
 (** DevTools JSON methods exposed through one nested binding target. *)
 
 val fetch :
-  ?init:Fetch_init.t -> t -> Jsont.json -> Cloudflare_worker.Response.t Lwt.t
-(** Send a raw HTTP request to the Browser Run API. Used by libraries like [@cloudflare/puppeteer] to acquire and connect to a browser instance. *)
+  ?init:Fetch_init.t ->
+  t ->
+  Js_of_ocaml.Js.Unsafe.any ->
+  Cloudflare_worker.Response.t Lwt.t
+(** Send a raw HTTP request to the Browser Run API. Used by libraries like
+    [@cloudflare/puppeteer] to acquire and connect to a browser instance. *)
 
 val screenshot : t -> Screenshot_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Take a screenshot of a web page.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- Binary image data with [Content-Type: image/png], [image/jpeg], or [image/webp] (when [encoding: 'binary'], the default)}
-    {- Data URI string with [Content-Type: text/plain] (when [encoding: 'base64'])}}
-    
+(** Take a screenshot of a web page. {b Success (HTTP 200):}
+
+    - Binary image data with [Content-Type: image/png], [image/jpeg], or
+      [image/webp] (when [encoding: 'binary'], the default)
+    - Data URI string with [Content-Type: text/plain] (when
+      [encoding: 'base64'])
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['screenshot'].}}
-    @param options {ul {- Screenshot options including viewport, selectors, and image format.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['screenshot'].
+    @param options
+      - Screenshot options including viewport, selectors, and image format.
     @return A [Response] containing one of: *)
 
 val pdf : t -> Pdf_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Generate a PDF of a web page.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- Binary PDF data with [Content-Type: application/pdf]}}
-    
+(** Generate a PDF of a web page. {b Success (HTTP 200):}
+
+    - Binary PDF data with [Content-Type: application/pdf]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['pdf'].}}
-    @param options {ul {- PDF generation options including page size, margins, and headers/footers.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['pdf'].
+    @param options
+      - PDF generation options including page size, margins, and
+        headers/footers.
     @return A [Response] containing one of: *)
 
 val content : t -> Content_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Get the HTML content of a web page.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunContentSuccessResponse] JSON with [Content-Type: application/json]}}
-    
+(** Get the HTML content of a web page. {b Success (HTTP 200):}
+
+    - [BrowserRunContentSuccessResponse] JSON with
+      [Content-Type: application/json]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['content'].}}
-    @param options {ul {- Navigation and page interaction options.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['content'].
+    @param options - Navigation and page interaction options.
     @return A [Response] containing one of: *)
 
 val scrape : t -> Scrape_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Scrape elements from a web page by CSS selector.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunScrapeSuccessResponse] JSON with [Content-Type: application/json]}}
-    
+(** Scrape elements from a web page by CSS selector. {b Success (HTTP 200):}
+
+    - [BrowserRunScrapeSuccessResponse] JSON with
+      [Content-Type: application/json]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['scrape'].}}
-    @param options {ul {- Scrape options with CSS selectors for elements to extract.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['scrape'].
+    @param options - Scrape options with CSS selectors for elements to extract.
     @return A [Response] containing one of: *)
 
 val links : t -> Links_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Extract all links from a web page.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunLinksSuccessResponse] JSON with [Content-Type: application/json]}}
-    
+(** Extract all links from a web page. {b Success (HTTP 200):}
+
+    - [BrowserRunLinksSuccessResponse] JSON with
+      [Content-Type: application/json]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['links'].}}
-    @param options {ul {- Options to filter visible or internal links only.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['links'].
+    @param options - Options to filter visible or internal links only.
     @return A [Response] containing one of: *)
 
 val snapshot : t -> Snapshot_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Get several representations of a web page in one request. screenshot settings (encoding is always base64).
-    
+(** Get several representations of a web page in one request.
     {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunSnapshotSuccessResponse] JSON with [Content-Type: application/json]}}
-    
+
+    - [BrowserRunSnapshotSuccessResponse] JSON with
+      [Content-Type: application/json]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['snapshot'].}}
-    @param options {ul {- Snapshot options including the [formats] to return and}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['snapshot'].
+    @param options
+      - Snapshot options including the [formats] to return and screenshot
+        settings (encoding is always base64).
     @return A [Response] containing one of: *)
 
 val json : t -> Json_options.t -> Cloudflare_worker.Response.t Lwt.t
 (** Extract structured JSON data from a web page using AI.
-    
     {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunJsonSuccessResponse] JSON with [Content-Type: application/json]}}
-    
+
+    - [BrowserRunJsonSuccessResponse] JSON with [Content-Type: application/json]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}
-    {- HTTP 422 with code [2012] for HTML-to-markdown conversion failures}
-    {- HTTP 422/500 for AI extraction failures (may include [rawAiResponse] field)}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+    - HTTP 422 with code [2012] for HTML-to-markdown conversion failures
+    - HTTP 422/500 for AI extraction failures (may include [rawAiResponse]
+      field)
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['json'].}}
-    @param options {ul {- JSON extraction options with prompt or response_format schema.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['json'].
+    @param options
+      - JSON extraction options with prompt or response_format schema.
     @return A [Response] containing one of: *)
 
 val markdown : t -> Markdown_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Convert a web page to Markdown.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunMarkdownSuccessResponse] JSON with [Content-Type: application/json]}}
-    
+(** Convert a web page to Markdown. {b Success (HTTP 200):}
+
+    - [BrowserRunMarkdownSuccessResponse] JSON with
+      [Content-Type: application/json]
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}
-    {- HTTP 422 with code [2012] for HTML-to-markdown conversion failures}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+    - HTTP 422 with code [2012] for HTML-to-markdown conversion failures
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['markdown'].}}
-    @param options {ul {- Navigation and page interaction options.}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['markdown'].
+    @param options - Navigation and page interaction options.
     @return A [Response] containing one of: *)
 
 val accessibility_tree :
   t -> Accessibility_tree_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Get the accessibility tree of a web page. whether semantically uninteresting nodes are pruned.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunAccessibilityTreeSuccessResponse] JSON with [Content-Type: application/json]}
-    {- [result.accessibilityTree] is [null] when [root] matched no element}}
-    
+(** Get the accessibility tree of a web page. {b Success (HTTP 200):}
+
+    - [BrowserRunAccessibilityTreeSuccessResponse] JSON with
+      [Content-Type: application/json]
+    - [result.accessibilityTree] is [null] when [root] matched no element
+
     {b Error:}
-    
-    {ul
-    {- [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400, 422, 429, 500, 503)}
-    {- HTTP 422 for a malformed [root] selector}
-    {- HTTP 500 with code [2017] or [2018] when the tree could not be built}}
-    
+
+    - [BrowserRunErrorResponse] JSON with appropriate HTTP status code (400,
+      422, 429, 500, 503)
+    - HTTP 422 for a malformed [root] selector
+    - HTTP 500 with code [2017] or [2018] when the tree could not be built
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when status < 500)}}
-    
-    @param action {ul {- Must be ['accessibilityTree'].}}
-    @param options {ul {- Options to scope the tree to a subtree and to control}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds (set when
+      status < 500)
+
+    @param action - Must be ['accessibilityTree'].
+    @param options
+      - Options to scope the tree to a subtree and to control whether
+        semantically uninteresting nodes are pruned.
     @return A [Response] containing one of: *)
 
 val acquire : ?options:Acquire_options.t -> t -> Acquire_result.t Lwt.t
 (** Acquire a new browser session and return its metadata. *)
 
 val launch : ?options:Acquire_options.t -> t -> Connection.t Lwt.t
-(** Acquire a browser session and return a session-pinned WebSocket capability. *)
+(** Acquire a browser session and return a session-pinned WebSocket capability.
+*)
 
 val connect_session :
   ?options:Connect_options.t -> t -> string -> Connection.t Lwt.t
@@ -2624,53 +3054,59 @@ val close_session : t -> string -> Close_session_result.t Lwt.t
 
 val script :
   ?options:Script_options.t -> t -> string -> Cloudflare_worker.Response.t Lwt.t
-(** Run a script against a new browser session. library's objects (Playwright [{ page, context, browser }], Puppeteer [{ page, browser }]) or, without [library], a CDP client.
-    
-    {b Success (HTTP 200):}
-    
-    {ul
-    {- [BrowserRunScriptSuccessResponse] JSON with [Content-Type: application/json] when the script returns a JSON-serializable value or nothing}
-    {- The raw body and content type when the script returns binary or other non-JSON output}}
-    
+(** Run a script against a new browser session. {b Success (HTTP 200):}
+
+    - [BrowserRunScriptSuccessResponse] JSON with
+      [Content-Type: application/json] when the script returns a
+      JSON-serializable value or nothing
+    - The raw body and content type when the script returns binary or other
+      non-JSON output
+
     {b Error:}
-    
-    {ul
-    {- JSON error body with an HTTP status code (400, 404, 408, 422, 429, 500, 502, 503)}
-    {- HTTP 408 when the script exceeds [timeout]}
-    {- HTTP 422 when the script fails to compile or throws}
-    {- HTTP 502 when the script fails on the [browser: 'kitesurf'] backend}
-    {- HTTP errors are returned as a [Response], not thrown. Invalid [options] throw before any request is made.}}
-    
+
+    - JSON error body with an HTTP status code (400, 404, 408, 422, 429, 500,
+      502, 503)
+    - HTTP 408 when the script exceeds [timeout]
+    - HTTP 422 when the script fails to compile or throws
+    - HTTP 502 when the script fails on the [browser: 'kitesurf'] backend
+    - HTTP errors are returned as a [Response], not thrown. Invalid [options]
+      throw before any request is made.
+
     {b Headers} (not returned with [browser: 'kitesurf']):
-    
-    {ul
-    {- [cf-browser-session-id]: Session kept open for a later [script()] call with [sessionId]}
-    {- [cf-browser-target-id]: Page target the script ran on}
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds}}
-    
-    @param code {ul {- Source of an async function. It receives the selected}}
-    @param options {ul {- Library, timeout, session launch and backend options.}}
+
+    - [cf-browser-session-id]: Session kept open for a later [script()] call
+      with [sessionId]
+    - [cf-browser-target-id]: Page target the script ran on
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds
+
+    @param code
+      - Source of an async function. It receives the selected library's objects
+        (Playwright [{ page, context, browser }], Puppeteer [{ page, browser }])
+        or, without [library], a CDP client.
+    @param options - Library, timeout, session launch and backend options.
     @return A [Response] containing one of: *)
 
 val script_in_session :
   t -> string -> Script_session_options.t -> Cloudflare_worker.Response.t Lwt.t
-(** Run a script against an existing browser session, such as one kept open by an earlier [script()] call. timeout options. Launch options such as [keepAlive] cannot be set, because the session keeps the ones it was acquired with.
-    
-    {b Error:}
-    
-    {ul
-    {- JSON error body with an HTTP status code (400, 401, 404, 408, 410, 422, 500)}
-    {- HTTP 404 when the session or [targetId] does not exist}
-    {- HTTP 410 when the session is already closed}
-    {- HTTP errors are returned as a [Response], not thrown. Invalid [options] throw before any request is made.}}
-    
+(** Run a script against an existing browser session, such as one kept open by
+    an earlier [script()] call. {b Error:}
+
+    - JSON error body with an HTTP status code (400, 401, 404, 408, 410, 422,
+      500)
+    - HTTP 404 when the session or [targetId] does not exist
+    - HTTP 410 when the session is already closed
+    - HTTP errors are returned as a [Response], not thrown. Invalid [options]
+      throw before any request is made.
+
     {b Headers:}
-    
-    {ul
-    {- [X-Browser-Ms-Used]: Browser time consumed in milliseconds}}
-    
-    @param code {ul {- Source of an async function, as for a new session.}}
-    @param options {ul {- The session to run in, plus page target, library and}}
+
+    - [X-Browser-Ms-Used]: Browser time consumed in milliseconds
+
+    @param code - Source of an async function, as for a new session.
+    @param options
+      - The session to run in, plus page target, library and timeout options.
+        Launch options such as [keepAlive] cannot be set, because the session
+        keeps the ones it was acquired with.
     @return A [Response] with the same success bodies as a new-session run. *)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t

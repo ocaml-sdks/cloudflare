@@ -167,24 +167,6 @@ module Credentials : sig
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** JSON representation of a symmetric key for PATCH requests. *)
 module Credentials_jwt_key_oct_patch_request : sig
   type t = {
@@ -230,8 +212,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val update :
-  zone_id:Identifier_2.t ->
-  config_id:Uuid_2.t ->
+  zone_id:string ->
+  config_id:string ->
   body:Credentials_request.t ->
   unit ->
   Credentials.t Cloudflare_runtime.op
@@ -246,8 +228,8 @@ Replaces the configuration's complete key set. Symmetric keys must include their
 @param config_id Token Configuration ID *)
 
 val edit :
-  zone_id:Identifier_2.t ->
-  config_id:Uuid_2.t ->
+  zone_id:string ->
+  config_id:string ->
   body:Credentials_patch_request.t ->
   unit ->
   Credentials.t Cloudflare_runtime.op

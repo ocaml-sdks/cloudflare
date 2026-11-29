@@ -21,10 +21,11 @@ module Delete_result = struct
     Jsont.Object.map ~kind:"Delete_result" (fun message valid ->
         { message; valid })
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.message)
-    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.valid)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "valid" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -61,6 +62,6 @@ let delete ~account_or_zone ~account_or_zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Delete_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Delete_result.jsont)))
     ()

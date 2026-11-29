@@ -71,8 +71,8 @@ module Secret_object = struct
       (fun comment created id modified name scopes status store_id ->
         { comment; created; id; modified; name; scopes; status; store_id })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.comment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -83,7 +83,7 @@ module Secret_object = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "status" Secret_status.jsont ~enc:(fun (r : t) ->
         r.status)
@@ -137,13 +137,13 @@ module Create_secret_object = struct
     Jsont.Object.map ~kind:"Create_secret_object"
       (fun comment name scopes value -> { comment; name; scopes; value })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.comment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
@@ -173,15 +173,15 @@ module Patch_secret_object = struct
     Jsont.Object.map ~kind:"Patch_secret_object" (fun comment scopes value ->
         { comment; scopes; value })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.comment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -196,13 +196,13 @@ module Duplicate_secret_object = struct
     Jsont.Object.map ~kind:"Duplicate_secret_object" (fun comment name scopes ->
         { comment; name; scopes })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.comment)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -224,11 +224,11 @@ let list ~account_id ~store_id ?direction ?page ?per_page ?search ?order ?scopes
          [
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt_list "scopes"
+           Cloudflare_runtime.Query.opt_csv "scopes"
              Inheritable_scopes_item.to_string scopes;
          ])
     ~response:
@@ -268,7 +268,8 @@ let bulk_delete ~account_id ~store_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Delete_secrets_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let get ~account_id ~store_id ~secret_id () =
@@ -320,7 +321,8 @@ let delete ~account_id ~store_id ~secret_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let duplicate ~account_id ~store_id ~secret_id ~body () =

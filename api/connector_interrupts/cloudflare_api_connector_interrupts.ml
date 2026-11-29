@@ -8,8 +8,9 @@ module Connector_interrupts_result_reboot = struct
   let jsont =
     Jsont.Object.map ~kind:"Connector_interrupts_result_reboot" (fun purge ->
         { purge })
-    |> Jsont.Object.mem "purge" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.purge)
+    |> Jsont.Object.mem "purge" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.purge)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -28,22 +29,22 @@ module Connector_interrupts_result = struct
         { reboot; restart; shutdown; submitted_at; triggered_at })
     |> Jsont.Object.mem "reboot"
          (Jsont.option Connector_interrupts_result_reboot.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reboot)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reboot)
     |> Jsont.Object.mem "restart"
          (Jsont.option Connector_interrupts_result_reboot.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.restart)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.restart)
     |> Jsont.Object.mem "shutdown"
          (Jsont.option Connector_interrupts_result_reboot.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.shutdown)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.shutdown)
     |> Jsont.Object.mem "submitted_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.submitted_at)
     |> Jsont.Object.mem "triggered_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.triggered_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.triggered_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -59,16 +60,16 @@ module Connector_interrupts_create_request = struct
       (fun reboot restart shutdown -> { reboot; restart; shutdown })
     |> Jsont.Object.mem "reboot"
          (Jsont.option Connector_interrupts_result_reboot.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reboot)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reboot)
     |> Jsont.Object.mem "restart"
          (Jsont.option Connector_interrupts_result_reboot.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.restart)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.restart)
     |> Jsont.Object.mem "shutdown"
          (Jsont.option Connector_interrupts_result_reboot.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.shutdown)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.shutdown)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

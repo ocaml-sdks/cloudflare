@@ -38,8 +38,9 @@ module type S = sig
 
   val put :
     ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> string -> string -> unit Io.t
-  (** [put kv key value]. [expiration] is in seconds since the epoch,
-      [expiration_ttl] in seconds from now (at least 60). *)
+  (** [put kv key value]. [expiration] is in seconds since the epoch
+      (truncated to integer seconds), [expiration_ttl] in seconds from now
+      (at least 60). *)
 
   val delete : t -> string -> unit Io.t
   (** Deleting a key that does not exist is not an error. *)
@@ -55,7 +56,8 @@ module Make (K : S) : sig
   include S with module Io = K.Io and type t = K.t
 
   val get_json : t -> 'a Jsont.t -> string -> 'a option Io.t
-  val put_json : ?expiration:float -> ?expiration_ttl:int -> t -> 'a Jsont.t -> string -> 'a -> unit Io.t
+  val put_json :
+    ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> 'a Jsont.t -> string -> 'a -> unit Io.t
 
   val fold_keys : ?prefix:string -> t -> ('acc -> key -> 'acc Io.t) -> 'acc -> 'acc Io.t
   (** Over all the keys, following cursors. *)

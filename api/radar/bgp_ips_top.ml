@@ -35,8 +35,8 @@ module Ases_result = struct
             (Jsont.list Ases_result_asns_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.asns)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.mem "metric" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -76,7 +76,7 @@ let ases ?date ?limit ?metric ?country ?format () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "metric" Ases_metric.to_string metric;
            Cloudflare_runtime.Query.opt "country" Stdlib.Fun.id country;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;

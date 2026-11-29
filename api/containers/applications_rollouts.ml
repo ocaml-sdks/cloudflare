@@ -73,8 +73,8 @@ module User_ssh_public_key = struct
     Jsont.Object.map ~kind:"User_ssh_public_key" (fun name public_key ->
         { name; public_key })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "public_key"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.public_key)
@@ -99,8 +99,9 @@ module Observability_logs = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Observability_logs" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -110,8 +111,8 @@ module Deployment_observability = struct
   let jsont =
     Jsont.Object.map ~kind:"Deployment_observability" (fun logs -> { logs })
     |> Jsont.Object.mem "logs" (Jsont.option Observability_logs.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logs)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -148,30 +149,30 @@ module Modify_user_deployment_configuration = struct
         })
     |> Jsont.Object.mem "authorized_keys"
          (Jsont.option (Jsont.list User_ssh_public_key.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorized_keys)
     |> Jsont.Object.mem "command"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.command)
     |> Jsont.Object.mem "entrypoint"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entrypoint)
     |> Jsont.Object.mem "environment_variables"
          (Jsont.option (Jsont.list Environment_variable.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.environment_variables)
     |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.mem "instance_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.instance_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.instance_type)
     |> Jsont.Object.mem "observability"
          (Jsont.option Deployment_observability.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.observability)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.observability)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -211,16 +212,17 @@ module Containers_create_application_rollout_request = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "kind"
          (Jsont.option Containers_create_application_rollout_request_kind.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.kind)
-    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.percentage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.kind)
+    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.mem "step_percentage" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.step_percentage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.step_percentage)
     |> Jsont.Object.mem "steps"
          (Jsont.option (Jsont.list Rollout_step_request.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.mem "strategy"
          Containers_create_application_rollout_request_strategy.jsont
@@ -416,8 +418,8 @@ module Application_health = struct
          ~enc:(fun (r : t) -> r.instances)
     |> Jsont.Object.mem "summary"
          (Jsont.option Application_health_summary.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summary)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -464,17 +466,17 @@ module Application_rollout_progress_version_distribution = struct
           target_version_percentage;
         })
     |> Jsont.Object.mem "current_version_instances" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.current_version_instances)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.current_version_instances)
     |> Jsont.Object.mem "current_version_percentage" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.current_version_percentage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.current_version_percentage)
     |> Jsont.Object.mem "target_version_instances" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_version_instances)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_version_instances)
     |> Jsont.Object.mem "target_version_percentage" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_version_percentage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_version_percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -516,8 +518,8 @@ module Application_rollout_progress = struct
          ~enc:(fun (r : t) -> r.updated_instances)
     |> Jsont.Object.mem "version_distribution"
          (Jsont.option Application_rollout_progress_version_distribution.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.version_distribution)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.version_distribution)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -597,19 +599,19 @@ module Rollout_step = struct
       (fun completed_at description id reason started_at status step_size ->
         { completed_at; description; id; reason; started_at; status; step_size })
     |> Jsont.Object.mem "completed_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.completed_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.completed_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.started_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Rollout_step_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "step_size" Rollout_step_request_step_size.jsont
@@ -733,20 +735,21 @@ module Application_rollout = struct
     |> Jsont.Object.mem "last_updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.last_updated_at)
-    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.percentage)
+    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.mem "progress"
          (Jsont.option Application_rollout_progress.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.progress)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.progress)
     |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.started_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Application_rollout_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "steps"
          (Jsont.option (Jsont.list Rollout_step.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.mem "strategy" Application_rollout_strategy.jsont
          ~enc:(fun (r : t) -> r.strategy)
@@ -758,8 +761,8 @@ module Application_rollout = struct
          ~enc:(fun (r : t) -> r.target_version)
     |> Jsont.Object.mem "version_distribution"
          (Jsont.option Application_rollout_version_distribution.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.version_distribution)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.version_distribution)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

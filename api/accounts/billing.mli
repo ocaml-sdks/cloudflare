@@ -82,7 +82,7 @@ end
 (** Response of {!val-get_credits}. *)
 module Get_credits_result : sig
   type t = {
-    confirmed_balance_cents : int option;
+    confirmed_balance_cents : int64 option;
         (** The confirmed credit balance in cents.
 
 Example: [5000]. *)
@@ -90,7 +90,7 @@ Example: [5000]. *)
         (** Currency of the credit balance.
 
 Example: [USD]. *)
-    days_remaining : int option;
+    days_remaining : int64 option;
         (** Days remaining until the credits expire.
 
 Example: [180]. *)
@@ -102,7 +102,7 @@ Example: [true]. *)
         (** Whether a credit record exists for the account.
 
 Example: [true]. *)
-    original_amount_cents : int option;
+    original_amount_cents : int64 option;
         (** The original credit amount in cents.
 
 Example: [10000]. *)

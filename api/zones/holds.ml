@@ -13,14 +13,15 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result"
       (fun hold hold_after include_subdomains ->
         { hold; hold_after; include_subdomains })
-    |> Jsont.Object.mem "hold" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.hold)
+    |> Jsont.Object.mem "hold" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold)
     |> Jsont.Object.mem "hold_after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hold_after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold_after)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -35,14 +36,15 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result"
       (fun hold hold_after include_subdomains ->
         { hold; hold_after; include_subdomains })
-    |> Jsont.Object.mem "hold" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.hold)
+    |> Jsont.Object.mem "hold" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold)
     |> Jsont.Object.mem "hold_after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hold_after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold_after)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -53,11 +55,11 @@ module Edit_body = struct
     Jsont.Object.map ~kind:"Edit_body" (fun hold_after include_subdomains ->
         { hold_after; include_subdomains })
     |> Jsont.Object.mem "hold_after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hold_after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold_after)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -72,14 +74,15 @@ module Edit_result = struct
     Jsont.Object.map ~kind:"Edit_result"
       (fun hold hold_after include_subdomains ->
         { hold; hold_after; include_subdomains })
-    |> Jsont.Object.mem "hold" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.hold)
+    |> Jsont.Object.mem "hold" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold)
     |> Jsont.Object.mem "hold_after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hold_after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hold_after)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -109,8 +112,8 @@ let create ~zone_id ?include_subdomains () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_subdomains" string_of_bool
-             include_subdomains;
+           Cloudflare_runtime.Query.opt "include_subdomains"
+             Stdlib.string_of_bool include_subdomains;
          ])
     ~response:
       (Cloudflare_runtime.Json

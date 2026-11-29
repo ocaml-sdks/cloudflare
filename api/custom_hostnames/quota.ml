@@ -3,20 +3,25 @@
 [@@@warning "-30"]
 
 module Custom_hostname_quota = struct
-  type t = { allocated : int; exceeded : bool; hard_cap : int; used : int }
+  type t = {
+    allocated : int64;
+    exceeded : bool;
+    hard_cap : int64;
+    used : int64;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Custom_hostname_quota"
       (fun allocated exceeded hard_cap used ->
         { allocated; exceeded; hard_cap; used })
-    |> Jsont.Object.mem "allocated" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.allocated)
+    |> Jsont.Object.mem "allocated" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.allocated)
     |> Jsont.Object.mem "exceeded" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.exceeded)
-    |> Jsont.Object.mem "hard_cap" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.hard_cap)
-    |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
+    |> Jsont.Object.mem "hard_cap" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.hard_cap)
+    |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

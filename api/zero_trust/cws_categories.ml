@@ -26,8 +26,8 @@ module Category_name_variant = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "parent_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parent_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parent_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -50,7 +50,7 @@ module Category_name = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "variants"
          (Jsont.option (Jsont.list Category_name_variant.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variants)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -75,10 +75,12 @@ let list_apis ?cursor ?per_page ?application ?name ?variants () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "application" Stdlib.Fun.id application;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
-           Cloudflare_runtime.Query.opt "variants" string_of_bool variants;
+           Cloudflare_runtime.Query.opt "variants" Stdlib.string_of_bool
+             variants;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -92,7 +94,8 @@ let list_applications ?cursor ?per_page ?name () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
          ])
     ~response:
@@ -107,11 +110,13 @@ let list_operations ?cursor ?per_page ?application ?api ?name ?variants () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
            Cloudflare_runtime.Query.opt "application" Stdlib.Fun.id application;
            Cloudflare_runtime.Query.opt "api" Stdlib.Fun.id api;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
-           Cloudflare_runtime.Query.opt "variants" string_of_bool variants;
+           Cloudflare_runtime.Query.opt "variants" Stdlib.string_of_bool
+             variants;
          ])
     ~response:
       (Cloudflare_runtime.Json

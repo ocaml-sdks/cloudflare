@@ -92,10 +92,19 @@ function type(t) {
       if (l.kind === ts.SyntaxKind.NullKeyword) return { kw: "null" };
       if (ts.isStringLiteral(l)) return { lit: l.text };
       if (ts.isNumericLiteral(l)) return { lit: Number(l.text) };
+      if (
+        ts.isPrefixUnaryExpression(l) &&
+        l.operator === ts.SyntaxKind.MinusToken &&
+        ts.isNumericLiteral(l.operand)
+      )
+        return { lit: -Number(l.operand.text) };
       if (l.kind === ts.SyntaxKind.TrueKeyword) return { lit: true };
       if (l.kind === ts.SyntaxKind.FalseKeyword) return { lit: false };
       return { raw: t.getText() };
     }
+    case ts.SyntaxKind.TypeOperator:
+      if (t.operator === ts.SyntaxKind.ReadonlyKeyword) return type(t.type);
+      return { raw: t.getText() };
     case ts.SyntaxKind.ParenthesizedType: return type(t.type);
     case ts.SyntaxKind.UnionType: return { union: t.types.map(type) };
     case ts.SyntaxKind.IntersectionType: return { inter: t.types.map(type) };
@@ -138,10 +147,16 @@ const signature = (s) => ({
   doc: doc(s),
 });
 
+function memberName(n) {
+  if (!n) return null;
+  if (ts.isStringLiteral(n) || ts.isNumericLiteral(n) || ts.isIdentifier(n)) return n.text;
+  return n.getText();
+}
+
 function members(ms) {
   const out = [];
   for (const m of ms) {
-    const name = m.name ? m.name.getText() : null;
+    const name = memberName(m.name);
     const flags = ts.getCombinedModifierFlags(m);
     if (flags & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected) || (name && name.startsWith("#"))) continue;
     const isStatic = (ts.getCombinedModifierFlags(m) & ts.ModifierFlags.Static) !== 0;
@@ -149,9 +164,11 @@ function members(ms) {
     if (ts.isMethodSignature(m) || ts.isMethodDeclaration(m)) {
       out.push({ member: "method", name, static: isStatic, optional: !!m.questionToken, sig: signature(m) });
     } else if (ts.isPropertySignature(m) || ts.isPropertyDeclaration(m)) {
-      out.push({ member: "property", name, static: isStatic, readonly, optional: !!m.questionToken, type: type(m.type), doc: doc(m) });
+      const mtype = !m.type && checker ? inferred(checker.getTypeAtLocation(m), m) : type(m.type);
+      out.push({ member: "property", name, static: isStatic, readonly, optional: !!m.questionToken, type: mtype, doc: doc(m) });
     } else if (ts.isGetAccessor(m)) {
-      out.push({ member: "property", name, static: isStatic, readonly: true, optional: false, type: type(m.type), doc: doc(m) });
+      const mtype = !m.type && checker ? inferred(checker.getTypeAtLocation(m), m) : type(m.type);
+      out.push({ member: "property", name, static: isStatic, readonly: true, optional: false, type: mtype, doc: doc(m) });
     } else if (ts.isConstructorDeclaration(m) || ts.isConstructSignatureDeclaration(m)) {
       out.push({ member: "constructor", sig: signature(m) });
     } else if (ts.isCallSignatureDeclaration(m)) {
@@ -192,9 +209,10 @@ function visit(statements, prefix) {
       for (const d of s.declarationList.declarations)
         decls.push({ name: d.name.getText(), doc: doc(s), web: webNames.has(d.name.getText()), kind: "variable", type: type(d.type) });
     } else if (ts.isModuleDeclaration(s)) {
-      const modName = s.name.getText().replace(/^"|"$/g, "");
-      decls.push({ ...common, name: modName, kind: "module" });
-      if (s.body && ts.isModuleBlock(s.body)) visit(s.body.statements, modName);
+      const modName = s.name.getText().replace(/^['"]|['"]$/g, "");
+      const fullMod = prefix ? prefix + "." + modName : modName;
+      decls.push({ ...common, name: fullMod, kind: "module" });
+      if (s.body && ts.isModuleBlock(s.body)) visit(s.body.statements, fullMod);
     } else if (ts.isEnumDeclaration(s)) {
       decls.push({ ...common, kind: "enum", members: s.members.map((m) => m.name.getText()) });
     }

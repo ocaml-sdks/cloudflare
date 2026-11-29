@@ -46,14 +46,14 @@ module Account_usage_utilization = struct
     Jsont.Object.map ~kind:"Account_usage_utilization"
       (fun disk_mb memory_mib vcpus -> { disk_mb; memory_mib; vcpus })
     |> Jsont.Object.mem "disk_mb" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.disk_mb)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disk_mb)
     |> Jsont.Object.mem "memory_mib" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.memory_mib)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.memory_mib)
     |> Jsont.Object.mem "vcpus" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vcpus)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vcpus)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

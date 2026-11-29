@@ -49,19 +49,20 @@ module Get_result_details_0 = struct
       (fun bucket categories rank top_locations ->
         { bucket; categories; rank; top_locations })
     |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bucket)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "categories"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_result_details_0_categories_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "rank" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rank)
+    |> Jsont.Object.mem "rank" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.mem "top_locations"
          (Jsont.option
             (Jsont.list Get_result_details_0_top_locations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_locations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -147,12 +148,12 @@ let get ~domain ?limit ?ranking_type ?name ?include_top_locations ?date ?format
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "rankingType" Get_ranking_type.to_string
              ranking_type;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
-           Cloudflare_runtime.Query.opt "includeTopLocations" string_of_bool
-             include_top_locations;
+           Cloudflare_runtime.Query.opt "includeTopLocations"
+             Stdlib.string_of_bool include_top_locations;
            Cloudflare_runtime.Query.opt_list "date" Stdlib.Fun.id date;
            Cloudflare_runtime.Query.opt "format" Get_format.to_string format;
          ])

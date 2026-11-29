@@ -47,9 +47,9 @@ module Share_recipient_resource_object = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resource_id)
     |> Jsont.Object.mem "resource_version" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.resource_version)
-    |> Jsont.Object.mem "terminal" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.terminal)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resource_version)
+    |> Jsont.Object.mem "terminal" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.terminal)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -80,7 +80,7 @@ module Share_recipient_object = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "resources"
          (Jsont.option (Jsont.list Share_recipient_resource_object.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -93,11 +93,11 @@ module Share_recipient_mutation_request = struct
       (fun account_id recipient_account_id ->
         { account_id; recipient_account_id })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "recipient_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.recipient_account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recipient_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -115,10 +115,10 @@ let list ~account_id ~share_id ?include_resources ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_resources" string_of_bool
-             include_resources;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "include_resources"
+             Stdlib.string_of_bool include_resources;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -175,8 +175,8 @@ let get ~account_id ~share_id ~recipient_id ?include_resources () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_resources" string_of_bool
-             include_resources;
+           Cloudflare_runtime.Query.opt "include_resources"
+             Stdlib.string_of_bool include_resources;
          ])
     ~response:
       (Cloudflare_runtime.Json

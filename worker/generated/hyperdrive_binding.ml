@@ -9,31 +9,38 @@ let of_any x = x
 
 let connection_string t =
   (Cloudflare_js.decode ~what:"Hyperdrive.connectionString" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "connectionString")
+    (Cloudflare_js.sync ~what:"Hyperdrive.connectionString" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "connectionString"))
 
 let host t =
   (Cloudflare_js.decode ~what:"Hyperdrive.host" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "host")
+    (Cloudflare_js.sync ~what:"Hyperdrive.host" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "host"))
 
 let ip t =
   (Cloudflare_js.decode ~what:"Hyperdrive.ip" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "ip")
+    (Cloudflare_js.sync ~what:"Hyperdrive.ip" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "ip"))
 
 let port t =
   (Cloudflare_js.decode ~what:"Hyperdrive.port" Jsont.number)
-    (Js_of_ocaml.Js.Unsafe.get t "port")
+    (Cloudflare_js.sync ~what:"Hyperdrive.port" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "port"))
 
 let user t =
   (Cloudflare_js.decode ~what:"Hyperdrive.user" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "user")
+    (Cloudflare_js.sync ~what:"Hyperdrive.user" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "user"))
 
 let password t =
   (Cloudflare_js.decode ~what:"Hyperdrive.password" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "password")
+    (Cloudflare_js.sync ~what:"Hyperdrive.password" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "password"))
 
 let database t =
   (Cloudflare_js.decode ~what:"Hyperdrive.database" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "database")
+    (Cloudflare_js.sync ~what:"Hyperdrive.database" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "database"))
 
 let connect t =
   Cloudflare_socket.of_any

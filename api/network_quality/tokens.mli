@@ -11,7 +11,7 @@
 (** Request body of {!val-create}. *)
 module Token_request : sig
   type t = {
-    bytes : int;
+    bytes : int64;
         (** Customer-defined byte budget signed into the token for downstream enforcement and billing
 
 Example: [1000000000]. *)

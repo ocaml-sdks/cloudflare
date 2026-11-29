@@ -65,7 +65,7 @@ end
 (** Type of the [operation_results] member of {!Maintenance_run_record.t}. *)
 module Maintenance_run_operation : sig
   type t = {
-    duration_ms : int;
+    duration_ms : int64;
     error_code : int option;
     metrics : Jsont.json option;
     operation : Maintenance_run_operation_operation.t;
@@ -103,13 +103,13 @@ module Maintenance_run_record : sig
     completed_at : string option;
     configuration_type : Maintenance_run_record_configuration_type.t;
     customer_message : string option;
-    duration_ms : int option;
+    duration_ms : int64 option;
     operation_results : Maintenance_run_operation.t list;
     outcome : string option;
     primary_error_code : int option;
     request_id : string option;
         (** The request ID supplied when this run was queued via the manual queue endpoint, so customers can locate their manually-triggered run in this history listing. Absent for runs picked up by normal polling. *)
-    run_id : int;
+    run_id : int64;
     started_at : string;
     status : Maintenance_run_record_status.t;
   }

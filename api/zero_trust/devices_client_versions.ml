@@ -4,7 +4,7 @@
 
 module Client_version = struct
   type t = {
-    package_size : int option;
+    package_size : int64 option;
     package_url : string option;
     release_date : string;
     release_notes : string option;
@@ -15,17 +15,18 @@ module Client_version = struct
     Jsont.Object.map ~kind:"Client_version"
       (fun package_size package_url release_date release_notes version ->
         { package_size; package_url; release_date; release_notes; version })
-    |> Jsont.Object.mem "package_size" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.package_size)
+    |> Jsont.Object.mem "package_size" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.package_size)
     |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.package_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.package_url)
     |> Jsont.Object.mem "release_date"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.release_date)
     |> Jsont.Object.mem "release_notes" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.release_notes)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.release_notes)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -56,8 +57,8 @@ let list ~account_id ~target_environment ~release_track ?page ?per_page () =
          [
            [ ("target_environment", Stdlib.Fun.id target_environment) ];
            [ ("release_track", List_release_track.to_string release_track) ];
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

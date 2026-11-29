@@ -215,7 +215,7 @@ module Http_method_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -891,7 +891,7 @@ let http_method ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "normalization"
              Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
              format;
@@ -969,7 +969,7 @@ let industry ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "normalization"
              Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
              format;
@@ -1047,7 +1047,7 @@ let managed_rules ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "normalization"
              Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
              format;
@@ -1086,7 +1086,7 @@ let mitigation_product ?agg_interval ?name ?date_range ?date_start ?date_end
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt "normalization"
              Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
              format;
@@ -1127,7 +1127,7 @@ let vertical ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "normalization"
              Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
              format;

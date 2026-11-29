@@ -8,24 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Bookmarks.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [updated_at] member of {!Bookmarks.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Bookmarks : sig
   type t = {
@@ -33,7 +15,7 @@ module Bookmarks : sig
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     domain : string option;
         (** The domain of the Bookmark application.
 
@@ -48,7 +30,7 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
         (** The name of the Bookmark application.
 
 Example: [My Website]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t

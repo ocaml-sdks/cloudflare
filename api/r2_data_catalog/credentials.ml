@@ -57,7 +57,8 @@ let create ~account_id ~bucket_name ~body () =
       (Cloudflare_runtime.Json_body (Catalog_credential_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let status ~account_id ~bucket_name () =

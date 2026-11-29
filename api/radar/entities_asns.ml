@@ -29,8 +29,8 @@ module List_result_asns_item_estimated_users = struct
     Jsont.Object.map ~kind:"List_result_asns_item_estimated_users"
       (fun estimated_users -> { estimated_users })
     |> Jsont.Object.mem "estimatedUsers" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.estimated_users)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.estimated_users)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -72,13 +72,13 @@ module List_result_asns_item = struct
           website;
         })
     |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aka)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aka)
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "category"
-         (Jsont.option List_result_asns_item_category.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.category)
+         (Jsont.option List_result_asns_item_category.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.mem "countryName"
@@ -90,11 +90,11 @@ module List_result_asns_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "orgName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.org_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.org_name)
     |> Jsont.Object.mem "website" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.website)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -159,8 +159,9 @@ module Botnet_threat_feed_result_ases_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "rank" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.rank)
-    |> Jsont.Object.mem "rankChange" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rank_change)
+    |> Jsont.Object.mem "rankChange" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rank_change)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -171,8 +172,8 @@ module Botnet_threat_feed_result_meta = struct
     Jsont.Object.map ~kind:"Botnet_threat_feed_result_meta"
       (fun compare_date date total -> { compare_date; date; total })
     |> Jsont.Object.mem "compareDate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.compare_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compare_date)
     |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -240,8 +241,8 @@ module Ip_result_asn_estimated_users_locations_item = struct
       (fun estimated_users location_alpha2 location_name ->
         { estimated_users; location_alpha2; location_name })
     |> Jsont.Object.mem "estimatedUsers" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.estimated_users)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.estimated_users)
     |> Jsont.Object.mem "locationAlpha2"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.location_alpha2)
@@ -261,8 +262,8 @@ module Ip_result_asn_estimated_users = struct
     Jsont.Object.map ~kind:"Ip_result_asn_estimated_users"
       (fun estimated_users locations -> { estimated_users; locations })
     |> Jsont.Object.mem "estimatedUsers" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.estimated_users)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.estimated_users)
     |> Jsont.Object.mem "locations"
          (Cloudflare_runtime.lenient []
             (Jsont.list Ip_result_asn_estimated_users_locations_item.jsont))
@@ -285,16 +286,16 @@ module Ip_result_asn_related_item = struct
       (fun aka asn category estimated_users name ->
         { aka; asn; category; estimated_users; name })
     |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aka)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aka)
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "category"
-         (Jsont.option List_result_asns_item_category.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.category)
+         (Jsont.option List_result_asns_item_category.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "estimatedUsers" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.estimated_users)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.estimated_users)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -344,13 +345,13 @@ module Ip_result_asn = struct
           website;
         })
     |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aka)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aka)
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "category"
-         (Jsont.option List_result_asns_item_category.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.category)
+         (Jsont.option List_result_asns_item_category.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.mem "countryName"
@@ -397,16 +398,16 @@ module Get_result_asn_related_item = struct
       (fun aka asn category estimated_users name ->
         { aka; asn; category; estimated_users; name })
     |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aka)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aka)
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "category"
-         (Jsont.option List_result_asns_item_category.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.category)
+         (Jsont.option List_result_asns_item_category.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "estimatedUsers" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.estimated_users)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.estimated_users)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -459,16 +460,16 @@ module Get_result_asn = struct
           website;
         })
     |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aka)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aka)
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "category"
-         (Jsont.option List_result_asns_item_category.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.category)
+         (Jsont.option List_result_asns_item_category.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "confidenceLevel" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.confidence_level)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confidence_level)
     |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.mem "countryName"
@@ -550,10 +551,11 @@ module As_set_result_as_sets_item = struct
     |> Jsont.Object.mem "asn_cone_size" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn_cone_size)
     |> Jsont.Object.mem "hierarchical_asn" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hierarchical_asn)
-    |> Jsont.Object.mem "inferred_asn" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.inferred_asn)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hierarchical_asn)
+    |> Jsont.Object.mem "inferred_asn" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.inferred_asn)
     |> Jsont.Object.mem "irr_sources"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -561,8 +563,8 @@ module As_set_result_as_sets_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "peeringdb_asn" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.peeringdb_asn)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.peeringdb_asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -658,8 +660,8 @@ let list ?limit ?offset ?asn ?location ?order_by ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt "orderBy" List_order_by.to_string
@@ -679,8 +681,8 @@ let botnet_threat_feed ?limit ?offset ?metric ?date ?compare_date_range
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "metric"
              Botnet_threat_feed_metric.to_string metric;
            Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
@@ -716,13 +718,13 @@ let get ~asn ?include_confidence_level ?format () =
       (Stdlib.String.concat ""
          [
            "/radar/entities/asns/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "includeConfidenceLevel" string_of_bool
-             include_confidence_level;
+           Cloudflare_runtime.Query.opt "includeConfidenceLevel"
+             Stdlib.string_of_bool include_confidence_level;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
          ])
     ~response:
@@ -736,7 +738,7 @@ let as_set ~asn ?format () =
       (Stdlib.String.concat ""
          [
            "/radar/entities/asns/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
            "/as_set";
          ])
     ~query:
@@ -753,13 +755,13 @@ let rel ~asn ?asn2 ?format () =
       (Stdlib.String.concat ""
          [
            "/radar/entities/asns/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
            "/rel";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "asn2" string_of_int asn2;
+           Cloudflare_runtime.Query.opt "asn2" Stdlib.string_of_int asn2;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
          ])
     ~response:

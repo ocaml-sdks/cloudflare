@@ -8,42 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Get_result.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The ID of the service token. *)
-module Get_result_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [last_seen_at] member of {!Get_result.t}. *)
-module Get_result_last_seen_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [updated_at] member of {!Get_result.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
@@ -51,7 +15,7 @@ module Get_result : sig
         (** The Client ID for the service token. Access will check for this value in the [CF-Access-Client-ID] request header.
 
 Example: [88bf3b6d86161464f6509f7219099e57.access.example.com]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     duration : string option;
         (** The duration for how long the service token will be valid. Must be in the format [300ms] or [2h45m], or the special value [forever] for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h).
 
@@ -59,8 +23,8 @@ Example: [60m]. *)
     enabled : bool option;
         (** Whether the service token is enabled. A disabled service token cannot be used to authenticate; both its current and previous [client_secret] stop being accepted, but the token itself is preserved and can be re-enabled. A service token reported as leaked is disabled automatically and cannot be re-enabled until its secret is rotated; attempting to do so returns a 409. Defaults to enabled when omitted on create. *)
     expires_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    id : Get_result_id.t option;
-    last_seen_at : Get_result_last_seen_at.t option;
+    id : string option;
+    last_seen_at : string option;
     leak_report_url : string option;
         (** Where the leaked [client_secret] was found, if provided by the reporter. Omitted if the token has not been reported as leaked.
 
@@ -82,7 +46,7 @@ Example: [CI/CD token]. *)
           "Tags associated with the service token, as key-value pairs. On \
            update, replaces all existing tags.\n\n\
            Example: [{\"environment\":\"production\"}]."]
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     doh_jwt_duration : string option;
         (** The duration the DoH JWT is valid for. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.  Note that the maximum duration for this setting is the same as the key rotation period on the account.
 
@@ -117,7 +81,7 @@ module Update_result : sig
         (** The Client ID for the service token. Access will check for this value in the [CF-Access-Client-ID] request header.
 
 Example: [88bf3b6d86161464f6509f7219099e57.access.example.com]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     duration : string option;
         (** The duration for how long the service token will be valid. Must be in the format [300ms] or [2h45m], or the special value [forever] for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h).
 
@@ -125,8 +89,8 @@ Example: [60m]. *)
     enabled : bool option;
         (** Whether the service token is enabled. A disabled service token cannot be used to authenticate; both its current and previous [client_secret] stop being accepted, but the token itself is preserved and can be re-enabled. A service token reported as leaked is disabled automatically and cannot be re-enabled until its secret is rotated; attempting to do so returns a 409. Defaults to enabled when omitted on create. *)
     expires_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    id : Get_result_id.t option;
-    last_seen_at : Get_result_last_seen_at.t option;
+    id : string option;
+    last_seen_at : string option;
     leak_report_url : string option;
         (** Where the leaked [client_secret] was found, if provided by the reporter. Omitted if the token has not been reported as leaked.
 
@@ -148,7 +112,7 @@ Example: [CI/CD token]. *)
           "Tags associated with the service token, as key-value pairs. On \
            update, replaces all existing tags.\n\n\
            Example: [{\"environment\":\"production\"}]."]
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     doh_jwt_duration : string option;
         (** The duration the DoH JWT is valid for. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.  Note that the maximum duration for this setting is the same as the key rotation period on the account. Default expiration is 24h
 

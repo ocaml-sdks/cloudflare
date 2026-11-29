@@ -13,11 +13,11 @@ module Fallback_domain = struct
     Jsont.Object.map ~kind:"Fallback_domain"
       (fun description dns_server suffix -> { description; dns_server; suffix })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "dns_server"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dns_server)
     |> Jsont.Object.mem "suffix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.suffix)
@@ -72,7 +72,7 @@ let delete ~policy_id ~account_id ?reset_defaults () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "reset_defaults" string_of_bool
+           Cloudflare_runtime.Query.opt "reset_defaults" Stdlib.string_of_bool
              reset_defaults;
          ])
     ~response:

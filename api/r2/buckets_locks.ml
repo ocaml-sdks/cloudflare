@@ -35,29 +35,23 @@ module Bucket_lock_rule_condition = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "Age"; "Date"; "Indefinite" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Age =
-      Jsont.Object.Case.map "Age" Lock_rule_age_condition.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Age x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "Age")
+        Lock_rule_age_condition.jsont ~dec:(fun x -> Age x)
     in
     let case_Date =
-      Jsont.Object.Case.map "Date" Lock_rule_date_condition.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Date x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "Date")
+        Lock_rule_date_condition.jsont ~dec:(fun x -> Date x)
     in
     let case_Indefinite =
-      Jsont.Object.Case.map "Indefinite"
+      Jsont.Object.Case.map (Stdlib.Option.Some "Indefinite")
         (Jsont.Object.map ~kind:"Indefinite" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Indefinite)
+        ~dec:(fun () -> Indefinite)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -65,7 +59,7 @@ module Bucket_lock_rule_condition = struct
     in
     Jsont.Object.map ~kind:"Bucket_lock_rule_condition" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -103,8 +97,8 @@ module Bucket_lock_rule = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -115,7 +109,7 @@ module Bucket_lock_rule_config = struct
     Jsont.Object.map ~kind:"Bucket_lock_rule_config" (fun rules -> { rules })
     |> Jsont.Object.mem "rules"
          (Jsont.option (Jsont.list Bucket_lock_rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -151,7 +145,7 @@ module Update_body = struct
     Jsont.Object.map ~kind:"Update_body" (fun rules -> { rules })
     |> Jsont.Object.mem "rules"
          (Jsont.option (Jsont.list Bucket_lock_rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

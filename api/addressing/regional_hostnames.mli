@@ -8,19 +8,10 @@
 
 (** {1 Types} *)
 
-(** When the regional hostname was created *)
-module Regional_hostname_response_created_on : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Regional_hostname_response : sig
   type t = {
-    created_on : Regional_hostname_response_created_on.t;
+    created_on : string;
     hostname : string;
         (** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g [*.example.com]
 

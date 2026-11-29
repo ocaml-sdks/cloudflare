@@ -8,19 +8,10 @@
 
 (** {1 Types} *)
 
-(** Type of the [last_updated] member of {!Traffic_stats_traffic_stats.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [traffic_stats] member of {!Traffic_stats.t}. *)
 module Traffic_stats_traffic_stats : sig
   type t = {
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     period_seconds : int;
         (** The period in seconds these statistics were computed over
 
@@ -38,15 +29,6 @@ end
 (** Type of the [features] member of {!Discovery_operation.t}. *)
 module Traffic_stats : sig
   type t = { traffic_stats : Traffic_stats_traffic_stats.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -122,8 +104,8 @@ end
 module Discovery_operation : sig
   type t = {
     features : Traffic_stats.t option;
-    id : Uuid_2.t;
-    last_updated : Timestamp_2.t;
+    id : string;
+    last_updated : string;
     origin : Api_discovery_origin.t list;
         (** API discovery engine(s) that discovered this operation *)
     state : Api_discovery_state.t;
@@ -145,15 +127,6 @@ Example: [www.example.com]. *)
 
 Example: [GET]. *)
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -268,7 +241,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   ?host:string list ->
@@ -319,7 +292,7 @@ Returns the latest web and API operations discovered from zone traffic.
 {- [ignored] - Discovered operations that have been marked as ignored}} *)
 
 val bulk_edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:
     Api_discovery_patch_multiple_request_entry.t Cloudflare_runtime.String_map.t ->
   unit ->
@@ -334,8 +307,8 @@ Updates the state of one or more discovered web and API operations.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val get :
-  zone_id:Identifier_2.t ->
-  discovery_id:Uuid_2.t ->
+  zone_id:string ->
+  discovery_id:string ->
   unit ->
   Discovery_operation.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get a discovered web or API operation.
@@ -349,8 +322,8 @@ Returns a discovered web or API operation by discovery ID.
 @param discovery_id Discovery ID of a discovered operation *)
 
 val edit :
-  zone_id:Identifier_2.t ->
-  discovery_id:Uuid_2.t ->
+  zone_id:string ->
+  discovery_id:string ->
   body:Edit_body.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op

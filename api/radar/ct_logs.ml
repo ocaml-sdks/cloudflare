@@ -325,7 +325,7 @@ module Get_result_certificate_log = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "performance"
          (Jsont.option Get_result_certificate_log_performance.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.performance)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.performance)
     |> Jsont.Object.mem "related"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_result_certificate_log_related_item.jsont))
@@ -342,9 +342,11 @@ module Get_result_certificate_log = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.state_timestamp)
     |> Jsont.Object.mem "submittableCertCount" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.submittable_cert_count)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.submittable_cert_count)
     |> Jsont.Object.mem "submittedCertCount" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.submitted_cert_count)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.submitted_cert_count)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -367,8 +369,8 @@ let list ?limit ?offset ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
          ])
     ~response:

@@ -55,7 +55,7 @@ end
 
 val list_apis :
   ?cursor:string ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   ?application:string ->
   ?name:string ->
   ?variants:bool ->
@@ -79,7 +79,7 @@ Returns distinct active API names across every application or beneath an exact a
 
 val list_applications :
   ?cursor:string ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   ?name:string ->
   unit ->
   Category_application.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -97,7 +97,7 @@ Returns active applications and their stable keys.
 
 val list_operations :
   ?cursor:string ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   ?application:string ->
   ?api:string ->
   ?name:string ->

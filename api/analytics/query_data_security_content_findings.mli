@@ -53,7 +53,7 @@ Example: [[]]. *)
         (** Start of the query time range (inclusive). RFC3339.
 
 Example: [2024-11-01T00:00:00Z]. *)
-    n : int;  (** Maximum number of integrations to return.
+    n : int64;  (** Maximum number of integrations to return.
 
 Example: [10]. *)
     to_ : string;

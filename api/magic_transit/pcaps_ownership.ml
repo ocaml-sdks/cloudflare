@@ -48,8 +48,8 @@ module Pcaps_ownership_response = struct
     |> Jsont.Object.mem "submitted" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.submitted)
     |> Jsont.Object.mem "validated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -73,13 +73,14 @@ module Run_body_options_gateway = struct
     Jsont.Object.map ~kind:"Run_body_options_gateway"
       (fun cache_ttl id skip_cache -> { cache_ttl; id; skip_cache })
     |> Jsont.Object.mem "cacheTtl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_ttl)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_ttl)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "skipCache" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.skip_cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "skipCache" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_cache)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -94,11 +95,11 @@ module Run_body_options = struct
         { extra_headers; gateway })
     |> Jsont.Object.mem "extraHeaders"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.extra_headers)
     |> Jsont.Object.mem "gateway" (Jsont.option Run_body_options_gateway.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.gateway)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.gateway)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -116,8 +117,8 @@ module Run_body = struct
     |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.mem "options" (Jsont.option Run_body_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -176,35 +177,39 @@ module Run_model_body_text_to_image = struct
           width;
         })
     |> Jsont.Object.mem "guidance" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.guidance)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.height)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.guidance)
+    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.height)
     |> Jsont.Object.mem "image"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.mem "image_b64" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image_b64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image_b64)
     |> Jsont.Object.mem "mask"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mask)
     |> Jsont.Object.mem "negative_prompt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.negative_prompt)
-    |> Jsont.Object.mem "num_steps" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.num_steps)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.negative_prompt)
+    |> Jsont.Object.mem "num_steps" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.num_steps)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.seed)
+    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed)
     |> Jsont.Object.mem "strength" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strength)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.width)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strength)
+    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -215,8 +220,8 @@ module Run_model_body_text_to_speech = struct
     Jsont.Object.map ~kind:"Run_model_body_text_to_speech" (fun lang prompt ->
         { lang; prompt })
     |> Jsont.Object.mem "lang" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lang)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lang)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -270,11 +275,11 @@ module Run_model_body_6 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.mem "source_lang" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_lang)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_lang)
     |> Jsont.Object.mem "target_lang" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_lang)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_lang)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -297,7 +302,7 @@ module Run_model_body_10 = struct
     Jsont.Object.map ~kind:"Run_model_body_10" (fun image -> { image })
     |> Jsont.Object.mem "image"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -329,12 +334,13 @@ module Run_model_body_prompt_response_format = struct
   let jsont =
     Jsont.Object.map ~kind:"Run_model_body_prompt_response_format"
       (fun json_schema type_ -> { json_schema; type_ })
-    |> Jsont.Object.mem "json_schema" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.json_schema)
+    |> Jsont.Object.mem "json_schema" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.json_schema)
     |> Jsont.Object.mem "type"
          (Jsont.option Run_model_body_prompt_response_format_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -348,7 +354,7 @@ module Run_model_body_prompt = struct
     raw : bool option;
     repetition_penalty : float option;
     response_format : Run_model_body_prompt_response_format.t option;
-    seed : int option;
+    seed : int64 option;
     stream : bool option;
     temperature : float option;
     top_k : int option;
@@ -388,39 +394,44 @@ module Run_model_body_prompt = struct
           top_p;
         })
     |> Jsont.Object.mem "frequency_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency_penalty)
     |> Jsont.Object.mem "lora" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lora)
-    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_tokens)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lora)
+    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_tokens)
     |> Jsont.Object.mem "presence_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.presence_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.presence_penalty)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "raw" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.raw)
+    |> Jsont.Object.mem "raw" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "repetition_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.repetition_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repetition_penalty)
     |> Jsont.Object.mem "response_format"
          (Jsont.option Run_model_body_prompt_response_format.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.response_format)
-    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.seed)
-    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.stream)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.response_format)
+    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed)
+    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.mem "temperature" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.temperature)
-    |> Jsont.Object.mem "top_k" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.top_k)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.temperature)
+    |> Jsont.Object.mem "top_k" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.mem "top_p" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_p)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -445,11 +456,11 @@ module Run_model_body_messages_messages_item_content_2_item = struct
       ~kind:"Run_model_body_messages_messages_item_content_2_item"
       (fun text type_ -> { text; type_ })
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -538,7 +549,7 @@ module Run_model_body_messages_tools_item_1_parameters = struct
          ~enc:(fun (r : t) -> r.properties)
     |> Jsont.Object.mem "required"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -588,7 +599,7 @@ module Run_model_body_messages_tools_item_2_function_parameters = struct
          ~enc:(fun (r : t) -> r.properties)
     |> Jsont.Object.mem "required"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -681,7 +692,7 @@ module Run_model_body_messages = struct
     raw : bool option;
     repetition_penalty : float option;
     response_format : Run_model_body_prompt_response_format.t option;
-    seed : int option;
+    seed : int64 option;
     stream : bool option;
     temperature : float option;
     tools : Run_model_body_messages_tools_item.t list option;
@@ -724,48 +735,53 @@ module Run_model_body_messages = struct
           top_p;
         })
     |> Jsont.Object.mem "frequency_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency_penalty)
     |> Jsont.Object.mem "functions"
          (Jsont.option
             (Jsont.list Run_model_body_messages_functions_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.functions)
-    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_tokens)
+    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_tokens)
     |> Jsont.Object.mem "messages"
          (Cloudflare_runtime.lenient []
             (Jsont.list Run_model_body_messages_messages_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "presence_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.presence_penalty)
-    |> Jsont.Object.mem "raw" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.raw)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.presence_penalty)
+    |> Jsont.Object.mem "raw" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "repetition_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.repetition_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repetition_penalty)
     |> Jsont.Object.mem "response_format"
          (Jsont.option Run_model_body_prompt_response_format.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.response_format)
-    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.seed)
-    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.stream)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.response_format)
+    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed)
+    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.mem "temperature" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.temperature)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.temperature)
     |> Jsont.Object.mem "tools"
          (Jsont.option (Jsont.list Run_model_body_messages_tools_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "top_k" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.top_k)
+    |> Jsont.Object.mem "top_k" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.mem "top_p" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_p)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -776,8 +792,8 @@ module Run_model_body_translation = struct
     Jsont.Object.map ~kind:"Run_model_body_translation"
       (fun source_lang target_lang text -> { source_lang; target_lang; text })
     |> Jsont.Object.mem "source_lang" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_lang)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_lang)
     |> Jsont.Object.mem "target_lang"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.target_lang)
@@ -795,8 +811,9 @@ module Run_model_body_summarization = struct
     |> Jsont.Object.mem "input_text"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.input_text)
-    |> Jsont.Object.mem "max_length" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_length)
+    |> Jsont.Object.mem "max_length" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -866,35 +883,37 @@ module Run_model_body_16 = struct
           top_p;
         })
     |> Jsont.Object.mem "frequency_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency_penalty)
     |> Jsont.Object.mem "image" Run_model_body_16_image.jsont
          ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_tokens)
+    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_tokens)
     |> Jsont.Object.mem "presence_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.presence_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.presence_penalty)
     |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prompt)
-    |> Jsont.Object.mem "raw" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.raw)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prompt)
+    |> Jsont.Object.mem "raw" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "repetition_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.repetition_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repetition_penalty)
     |> Jsont.Object.mem "seed" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.seed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed)
     |> Jsont.Object.mem "temperature" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.temperature)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.temperature)
     |> Jsont.Object.mem "top_k" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_k)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.mem "top_p" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_p)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -942,34 +961,36 @@ module Run_model_body_17 = struct
           top_p;
         })
     |> Jsont.Object.mem "frequency_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency_penalty)
-    |> Jsont.Object.mem "ignore_eos" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ignore_eos)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency_penalty)
+    |> Jsont.Object.mem "ignore_eos" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ignore_eos)
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_tokens)
+    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_tokens)
     |> Jsont.Object.mem "presence_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.presence_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.presence_penalty)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "repetition_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.repetition_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repetition_penalty)
     |> Jsont.Object.mem "seed" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.seed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed)
     |> Jsont.Object.mem "temperature" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.temperature)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.temperature)
     |> Jsont.Object.mem "top_k" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_k)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.mem "top_p" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_p)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -999,11 +1020,11 @@ module Run_model_body_18_messages_item_content_2_item = struct
     |> Jsont.Object.mem "image_url"
          (Jsont.option
             Run_model_body_18_messages_item_content_2_item_image_url.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image_url)
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1099,37 +1120,39 @@ module Run_model_body_18 = struct
           top_p;
         })
     |> Jsont.Object.mem "frequency_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency_penalty)
-    |> Jsont.Object.mem "ignore_eos" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ignore_eos)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency_penalty)
+    |> Jsont.Object.mem "ignore_eos" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ignore_eos)
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max_tokens)
+    |> Jsont.Object.mem "max_tokens" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_tokens)
     |> Jsont.Object.mem "messages"
          (Cloudflare_runtime.lenient []
             (Jsont.list Run_model_body_18_messages_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "presence_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.presence_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.presence_penalty)
     |> Jsont.Object.mem "repetition_penalty" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.repetition_penalty)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repetition_penalty)
     |> Jsont.Object.mem "seed" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.seed)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed)
     |> Jsont.Object.mem "temperature" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.temperature)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.temperature)
     |> Jsont.Object.mem "top_k" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_k)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.mem "top_p" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.top_p)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1140,11 +1163,11 @@ module Run_model_body_multimodal_embeddings = struct
     Jsont.Object.map ~kind:"Run_model_body_multimodal_embeddings"
       (fun image text -> { image; text })
     |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.mem "text"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1395,11 +1418,11 @@ module Run_model_response_result_text_classification_item = struct
     Jsont.Object.map ~kind:"Run_model_response_result_text_classification_item"
       (fun label score -> { label; score })
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1410,8 +1433,8 @@ module Run_model_response_result_3 = struct
     Jsont.Object.map ~kind:"Run_model_response_result_3" (fun audio ->
         { audio })
     |> Jsont.Object.mem "audio" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.audio)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1423,11 +1446,11 @@ module Run_model_response_result_text_embeddings = struct
       (fun data shape -> { data; shape })
     |> Jsont.Object.mem "data"
          (Jsont.option (Jsont.list (Jsont.list Jsont.number)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "shape"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shape)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1441,14 +1464,14 @@ struct
       ~kind:"Run_model_response_result_automatic_speech_recognition_words_item"
       (fun end_ start word -> { end_; start; word })
     |> Jsont.Object.mem "end" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.end_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "start" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.start)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.mem "word" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.word)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.word)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1469,17 +1492,17 @@ module Run_model_response_result_automatic_speech_recognition = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "vtt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vtt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vtt)
     |> Jsont.Object.mem "word_count" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.word_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.word_count)
     |> Jsont.Object.mem "words"
          (Jsont.option
             (Jsont.list
                Run_model_response_result_automatic_speech_recognition_words_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.words)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1491,11 +1514,11 @@ module Run_model_response_result_image_classification_item = struct
     Jsont.Object.map ~kind:"Run_model_response_result_image_classification_item"
       (fun label score -> { label; score })
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1511,17 +1534,17 @@ module Run_model_response_result_object_detection_item_box = struct
     Jsont.Object.map ~kind:"Run_model_response_result_object_detection_item_box"
       (fun xmax xmin ymax ymin -> { xmax; xmin; ymax; ymin })
     |> Jsont.Object.mem "xmax" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.xmax)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xmax)
     |> Jsont.Object.mem "xmin" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.xmin)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xmin)
     |> Jsont.Object.mem "ymax" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ymax)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ymax)
     |> Jsont.Object.mem "ymin" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ymin)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ymin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1537,14 +1560,14 @@ module Run_model_response_result_object_detection_item = struct
       (fun box label score -> { box; label; score })
     |> Jsont.Object.mem "box"
          (Jsont.option Run_model_response_result_object_detection_item_box.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.box)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.box)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.label)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1554,11 +1577,12 @@ module Run_model_response_result_9_tool_calls_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Run_model_response_result_9_tool_calls_item"
       (fun arguments name -> { arguments; name })
-    |> Jsont.Object.mem "arguments" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.arguments)
+    |> Jsont.Object.mem "arguments" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.arguments)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1574,14 +1598,14 @@ module Run_model_response_result_9_usage = struct
       (fun completion_tokens prompt_tokens total_tokens ->
         { completion_tokens; prompt_tokens; total_tokens })
     |> Jsont.Object.mem "completion_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.completion_tokens)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.completion_tokens)
     |> Jsont.Object.mem "prompt_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prompt_tokens)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prompt_tokens)
     |> Jsont.Object.mem "total_tokens" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.total_tokens)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.total_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1600,12 +1624,12 @@ module Run_model_response_result_9 = struct
     |> Jsont.Object.mem "tool_calls"
          (Jsont.option
             (Jsont.list Run_model_response_result_9_tool_calls_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tool_calls)
     |> Jsont.Object.mem "usage"
          (Jsont.option Run_model_response_result_9_usage.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.usage)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1616,8 +1640,8 @@ module Run_model_response_result_translation = struct
     Jsont.Object.map ~kind:"Run_model_response_result_translation"
       (fun translated_text -> { translated_text })
     |> Jsont.Object.mem "translated_text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.translated_text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.translated_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1628,8 +1652,8 @@ module Run_model_response_result_summarization = struct
     Jsont.Object.map ~kind:"Run_model_response_result_summarization"
       (fun summary -> { summary })
     |> Jsont.Object.mem "summary" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summary)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1640,8 +1664,8 @@ module Run_model_response_result_image_to_text = struct
     Jsont.Object.map ~kind:"Run_model_response_result_image_to_text"
       (fun description -> { description })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1652,8 +1676,8 @@ module Run_model_response_result_image_text_to_text = struct
     Jsont.Object.map ~kind:"Run_model_response_result_image_text_to_text"
       (fun description -> { description })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1665,11 +1689,11 @@ module Run_model_response_result_multimodal_embeddings = struct
       (fun data shape -> { data; shape })
     |> Jsont.Object.mem "data"
          (Jsont.option (Jsont.list (Jsont.list Jsont.number)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "shape"
          (Jsont.option (Jsont.list Jsont.number))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shape)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1814,8 +1838,8 @@ module Run_model_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Run_model_response" (fun result -> { result })
     |> Jsont.Object.mem "result" (Jsont.option Run_model_response_result.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.result)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1892,15 +1916,16 @@ module Websearch_body = struct
       (fun byok_alias limit options provider query ->
         { byok_alias; limit; options; provider; query })
     |> Jsont.Object.mem "byokAlias" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.byok_alias)
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.byok_alias)
+    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "options" Websearch_body_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.mem "provider" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.provider)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.provider)
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1921,17 +1946,17 @@ module Websearch_response_items_item = struct
       (fun description favicon_url image_url last_modified_date title url ->
         { description; favicon_url; image_url; last_modified_date; title; url })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "faviconUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.favicon_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.favicon_url)
     |> Jsont.Object.mem "imageUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image_url)
     |> Jsont.Object.mem "lastModifiedDate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_modified_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_modified_date)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)

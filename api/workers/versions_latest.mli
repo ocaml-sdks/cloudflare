@@ -358,15 +358,6 @@ end
 [@@ocaml.doc
   "Members specific to [type = \"dispatch_namespace\"] in {!Binding_item.t}."]
 
-(** Namespace identifier tag. *)
-module Binding_kind_durable_object_namespace_namespace_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 module Binding_kind_durable_object_namespace : sig
   type t = {
     class_name : string option;
@@ -385,7 +376,7 @@ Example: [production]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
-    namespace_id : Binding_kind_durable_object_namespace_namespace_id.t option;
+    namespace_id : string option;
     script_name : string option;
         (** The script where the Durable Object is defined, if it is external to this Worker.
 

@@ -22,7 +22,7 @@ module Member_policy_scope = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "subset_of"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subset_of)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -38,8 +38,8 @@ module Member_policy = struct
     Jsont.Object.map ~kind:"Member_policy" (fun id roles scopes ->
         { id; roles; scopes })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "roles"
          (Cloudflare_runtime.lenient [] (Jsont.list Member_policy_role.jsont))
          ~dec_absent:[]
@@ -123,7 +123,7 @@ module Member = struct
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list Member_policy.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.mem "status" Member_status.jsont ~enc:(fun (r : t) ->
         r.status)
@@ -206,7 +206,7 @@ module Batch_create_members_request = struct
         { members })
     |> Jsont.Object.mem "members"
          (Jsont.option (Jsont.list Create_single_member.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -234,7 +234,8 @@ let list ~organization_id ?status ?user_email ?user_email_contains
            Cloudflare_runtime.Query.opt "user.email.endsWith" Stdlib.Fun.id
              user_email_ends_with;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Member.jsont))

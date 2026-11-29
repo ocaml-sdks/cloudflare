@@ -15,8 +15,8 @@
 val get :
   account_id:string ->
   app_id:string ->
-  ?start_time:int ->
-  ?end_time:int ->
+  ?start_time:int64 ->
+  ?end_time:int64 ->
   ?filters:string ->
   unit ->
   unit Cloudflare_runtime.op

@@ -50,8 +50,8 @@ let list ~account_id ~finding_type_id ?integration_id ?cursor ?page ?per_page ()
            Cloudflare_runtime.Query.opt "integration_id" Stdlib.Fun.id
              integration_id;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

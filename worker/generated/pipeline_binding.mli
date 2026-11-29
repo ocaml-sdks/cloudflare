@@ -12,7 +12,7 @@ val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
 val send : t -> Jsont.json list -> unit Lwt.t
 (** The Pipeline interface represents the type of a binding to a Pipeline
-    
+
     @param records The records to send to the pipeline *)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t

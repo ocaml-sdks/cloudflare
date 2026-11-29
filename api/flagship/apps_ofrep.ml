@@ -16,7 +16,7 @@ module Ofrep_evaluation_request = struct
         { context })
     |> Jsont.Object.mem "context"
          (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -102,16 +102,16 @@ module Ofrep_evaluation_success = struct
          (Jsont.option
             (Jsont.Object.as_string_map
                Ofrep_evaluation_success_metadata_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "reason" Ofrep_evaluation_success_reason.jsont
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "value" (Jsont.option Json_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.mem "variant" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.variant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -164,11 +164,11 @@ module Ofrep_evaluation_failure = struct
     |> Jsont.Object.mem "errorCode" Ofrep_evaluation_failure_error_code.jsont
          ~enc:(fun (r : t) -> r.error_code)
     |> Jsont.Object.mem "errorDetails" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_details)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_details)
     |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

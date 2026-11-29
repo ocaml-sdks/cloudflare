@@ -92,14 +92,15 @@ module Summarization_config = struct
         { summary_type; text_format; word_limit })
     |> Jsont.Object.mem "summary_type"
          (Jsont.option Summarization_config_summary_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summary_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summary_type)
     |> Jsont.Object.mem "text_format"
          (Jsont.option Summarization_config_text_format.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.text_format)
-    |> Jsont.Object.mem "word_limit" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.word_limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text_format)
+    |> Jsont.Object.mem "word_limit" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.word_limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -161,15 +162,15 @@ module Transcription_config = struct
         { keywords; language; profanity_filter })
     |> Jsont.Object.mem "keywords"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keywords)
     |> Jsont.Object.mem "language"
          (Jsont.option Transcription_config_language.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.language)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.language)
     |> Jsont.Object.mem "profanity_filter" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.profanity_filter)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.profanity_filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -184,12 +185,12 @@ module Ai_config = struct
         { summarization; transcription })
     |> Jsont.Object.mem "summarization"
          (Jsont.option Summarization_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summarization)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summarization)
     |> Jsont.Object.mem "transcription"
          (Jsont.option Transcription_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.transcription)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.transcription)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -226,13 +227,14 @@ module Audio_config = struct
     Jsont.Object.map ~kind:"Audio_config" (fun channel codec export_file ->
         { channel; codec; export_file })
     |> Jsont.Object.mem "channel" (Jsont.option Audio_config_channel.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.channel)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.channel)
     |> Jsont.Object.mem "codec" (Jsont.option Audio_config_codec.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.codec)
-    |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.export_file)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.codec)
+    |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.export_file)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -242,8 +244,8 @@ module Livestreaming_config = struct
   let jsont =
     Jsont.Object.map ~kind:"Livestreaming_config" (fun rtmp_url -> { rtmp_url })
     |> Jsont.Object.mem "rtmp_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rtmp_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rtmp_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -263,8 +265,9 @@ module Storage_config_1 = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Storage_config_1" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -284,8 +287,9 @@ module Storage_config_2 = struct
         r.access_key)
     |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -302,8 +306,9 @@ module Storage_config_3 = struct
     |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
         r.access_key)
     |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -320,27 +325,21 @@ module Storage_config_4 = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"auth_method" in
     let known = [ "KEY"; "PASSWORD" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_KEY =
-      Jsont.Object.Case.map "KEY"
+      Jsont.Object.Case.map (Stdlib.Option.Some "KEY")
         (Jsont.Object.map ~kind:"KEY" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          KEY)
+        ~dec:(fun () -> KEY)
     in
     let case_PASSWORD =
-      Jsont.Object.Case.map "PASSWORD"
+      Jsont.Object.Case.map (Stdlib.Option.Some "PASSWORD")
         (Jsont.Object.map ~kind:"PASSWORD" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          PASSWORD)
+        ~dec:(fun () -> PASSWORD)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -352,10 +351,11 @@ module Storage_config_4 = struct
     |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
         r.access_key)
     |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.case_mem "auth_method"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.auth_method)
          ~enc_case:(function
@@ -375,8 +375,8 @@ module Storage_config_5 = struct
   let jsont =
     Jsont.Object.map ~kind:"Storage_config_5" (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -484,10 +484,12 @@ module Video_config_watermark_size = struct
   let jsont =
     Jsont.Object.map ~kind:"Video_config_watermark_size" (fun height width ->
         { height; width })
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.width)
+    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.height)
+    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -503,14 +505,14 @@ module Video_config_watermark = struct
         { position; size; url })
     |> Jsont.Object.mem "position"
          (Jsont.option Video_config_watermark_position.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.position)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "size" (Jsont.option Video_config_watermark_size.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -528,17 +530,20 @@ module Video_config = struct
       (fun codec export_file height watermark width ->
         { codec; export_file; height; watermark; width })
     |> Jsont.Object.mem "codec" (Jsont.option Video_config_codec.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.codec)
-    |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.export_file)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.height)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.codec)
+    |> Jsont.Object.mem "export_file" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.export_file)
+    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.height)
     |> Jsont.Object.mem "watermark" (Jsont.option Video_config_watermark.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.watermark)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.width)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.watermark)
+    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -574,28 +579,28 @@ module Recording_config = struct
           video_config;
         })
     |> Jsont.Object.mem "audio_config" (Jsont.option Audio_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.audio_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.audio_config)
     |> Jsont.Object.mem "file_name_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_name_prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_name_prefix)
     |> Jsont.Object.mem "live_streaming_config"
          (Jsont.option Livestreaming_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.live_streaming_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.live_streaming_config)
     |> Jsont.Object.mem "max_seconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_seconds)
     |> Jsont.Object.mem "realtimekit_bucket_config"
          (Jsont.option Realtimekit_bucket_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.realtimekit_bucket_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.realtimekit_bucket_config)
     |> Jsont.Object.mem "storage_config" (Jsont.option Storage_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.storage_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.storage_config)
     |> Jsont.Object.mem "video_config" (Jsont.option Video_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.video_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.video_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -640,35 +645,36 @@ module Create_body = struct
           transcribe_on_end;
         })
     |> Jsont.Object.mem "ai_config" (Jsont.option Ai_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_config)
-    |> Jsont.Object.mem "enable_sip" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enable_sip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_config)
+    |> Jsont.Object.mem "enable_sip" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_sip)
     |> Jsont.Object.mem "live_stream_on_start" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.live_stream_on_start)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.live_stream_on_start)
     |> Jsont.Object.mem "persist_chat" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.persist_chat)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.persist_chat)
     |> Jsont.Object.mem "record_on_start" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.record_on_start)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.record_on_start)
     |> Jsont.Object.mem "recording_config" (Jsont.option Recording_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.recording_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recording_config)
     |> Jsont.Object.mem "session_keep_alive_time_in_secs"
          (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_keep_alive_time_in_secs)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_keep_alive_time_in_secs)
     |> Jsont.Object.mem "summarize_on_end" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summarize_on_end)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summarize_on_end)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.title)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "transcribe_on_end" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.transcribe_on_end)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.transcribe_on_end)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -734,38 +740,39 @@ module Edit_body = struct
           transcribe_on_end;
         })
     |> Jsont.Object.mem "ai_config" (Jsont.option Ai_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_config)
-    |> Jsont.Object.mem "enable_sip" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enable_sip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_config)
+    |> Jsont.Object.mem "enable_sip" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_sip)
     |> Jsont.Object.mem "live_stream_on_start" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.live_stream_on_start)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.live_stream_on_start)
     |> Jsont.Object.mem "persist_chat" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.persist_chat)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.persist_chat)
     |> Jsont.Object.mem "record_on_start" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.record_on_start)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.record_on_start)
     |> Jsont.Object.mem "recording_config" (Jsont.option Recording_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.recording_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recording_config)
     |> Jsont.Object.mem "session_keep_alive_time_in_secs"
          (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_keep_alive_time_in_secs)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_keep_alive_time_in_secs)
     |> Jsont.Object.mem "status" (Jsont.option Edit_body_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "summarize_on_end" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summarize_on_end)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summarize_on_end)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.title)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "transcribe_on_end" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.transcribe_on_end)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.transcribe_on_end)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -13,9 +13,9 @@ module Ppu_usage_stats_buyer : sig
   type t = {
     operator_id : string;  (** Stable identifier for the buyer. *)
     operator_name : string;
-    total_price_usd_microcents : int;
+    total_price_usd_microcents : int64;
         (** Full gross value attributed to this buyer over the resolved range before the publisher revenue share. *)
-    usage_count : int;
+    usage_count : int64;
         (** Number of reported usage events attributed to this buyer over the resolved range. *)
   }
 
@@ -31,9 +31,9 @@ module Ppu_usage_stats_data_point : sig
     operator_name : string;
     period_start : string;
         (** Inclusive start of the UTC hour or day represented by this data point. *)
-    total_price_usd_microcents : int;
+    total_price_usd_microcents : int64;
         (** Full gross value of this data point in USD microcents before the publisher revenue share. *)
-    usage_count : int;
+    usage_count : int64;
   }
 
   val jsont : t Jsont.t
@@ -60,9 +60,9 @@ end
 (** Type of the [totals] member of {!Ppu_usage_stats.t}. *)
 module Ppu_usage_stats_totals : sig
   type t = {
-    total_price_usd_microcents : int;
+    total_price_usd_microcents : int64;
         (** Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents. *)
-    usage_count : int;
+    usage_count : int64;
         (** Number of reported usage events in the selected window. *)
   }
 

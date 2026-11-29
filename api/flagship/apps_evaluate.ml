@@ -86,13 +86,13 @@ module Evaluation_result = struct
     |> Jsont.Object.mem "metadata"
          (Jsont.option
             (Jsont.Object.as_string_map Evaluation_result_metadata_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "reason" Evaluation_result_reason.jsont
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "value" (Jsont.option Json_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.mem "variant" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

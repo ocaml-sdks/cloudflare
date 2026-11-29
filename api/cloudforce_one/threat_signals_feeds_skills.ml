@@ -60,8 +60,8 @@ module Get_result_skills_item = struct
           type_;
           updated_at;
         })
-    |> Jsont.Object.mem "config" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.config)
+    |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
@@ -72,7 +72,7 @@ module Get_result_skills_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.output_schema)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "source" Get_result_skills_item_source.jsont

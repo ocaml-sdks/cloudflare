@@ -13,10 +13,10 @@ module Get_account_limit_response = struct
       (fun build_minutes_refresh_on has_reached_build_minutes_limit ->
         { build_minutes_refresh_on; has_reached_build_minutes_limit })
     |> Jsont.Object.mem "build_minutes_refresh_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.build_minutes_refresh_on)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.build_minutes_refresh_on)
     |> Jsont.Object.mem "has_reached_build_minutes_limit"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.has_reached_build_minutes_limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

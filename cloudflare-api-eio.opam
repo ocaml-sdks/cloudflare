@@ -13,10 +13,13 @@ depends: [
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
   "eio" {>= "1.0"}
+  "cohttp" {>= "6.0"}
   "cohttp-eio" {>= "6.0"}
+  "tls" {>= "2.0"}
   "tls-eio" {>= "2.0"}
   "ca-certs" {>= "1.0"}
   "mirage-crypto-rng" {>= "2.0"}
+  "cstruct"
   "x509"
   "domain-name"
   "uri"

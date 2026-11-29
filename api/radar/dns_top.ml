@@ -179,7 +179,7 @@ module Ases_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -282,8 +282,8 @@ module Ases_result_meta = struct
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         (Jsont.option Ases_result_meta_confidence_info.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.confidence_info)
+         (Jsont.option Ases_result_meta_confidence_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
             (Jsont.list Ases_result_meta_date_range_item.jsont))
@@ -881,7 +881,7 @@ let ases ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -892,8 +892,10 @@ let ases ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "domain" Stdlib.Fun.id domain;
-           Cloudflare_runtime.Query.opt_list "cacheHit" string_of_bool cache_hit;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "cacheHit" Stdlib.string_of_bool
+             cache_hit;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt_list "protocol"
              Ases_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
@@ -906,14 +908,14 @@ let ases ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
              dnssec;
            Cloudflare_runtime.Query.opt_list "dnssecAware"
              Ases_dnssec_aware_item.to_string dnssec_aware;
-           Cloudflare_runtime.Query.opt_list "dnssecE2e" string_of_bool
+           Cloudflare_runtime.Query.opt_list "dnssecE2e" Stdlib.string_of_bool
              dnssec_e2e;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Ases_as_category_item.to_string as_category;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Ases_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt_list "matchingAnswer" string_of_bool
-             matching_answer;
+           Cloudflare_runtime.Query.opt_list "matchingAnswer"
+             Stdlib.string_of_bool matching_answer;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])
     ~response:
@@ -930,7 +932,7 @@ let locations ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -941,8 +943,10 @@ let locations ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "domain" Stdlib.Fun.id domain;
-           Cloudflare_runtime.Query.opt_list "cacheHit" string_of_bool cache_hit;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "cacheHit" Stdlib.string_of_bool
+             cache_hit;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt_list "protocol"
              Ases_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
@@ -955,14 +959,14 @@ let locations ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
              dnssec;
            Cloudflare_runtime.Query.opt_list "dnssecAware"
              Ases_dnssec_aware_item.to_string dnssec_aware;
-           Cloudflare_runtime.Query.opt_list "dnssecE2e" string_of_bool
+           Cloudflare_runtime.Query.opt_list "dnssecE2e" Stdlib.string_of_bool
              dnssec_e2e;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Ases_as_category_item.to_string as_category;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Ases_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt_list "matchingAnswer" string_of_bool
-             matching_answer;
+           Cloudflare_runtime.Query.opt_list "matchingAnswer"
+             Stdlib.string_of_bool matching_answer;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])

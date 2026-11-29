@@ -8,43 +8,16 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Schema_hosts.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Schema_hosts_schema_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Schema_hosts : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     hosts : string list;  (** Hosts serving the schema, e.g zone.host.com *)
     name : string;  (** Name of the schema
 
 Example: [petstore schema]. *)
-    schema_id : Schema_hosts_schema_id.t;
+    schema_id : string;
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -55,7 +28,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->

@@ -33,7 +33,7 @@ module Monetization_eligibility_result = struct
       (fun reasons status -> { reasons; status })
     |> Jsont.Object.mem "reasons"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reasons)
     |> Jsont.Object.mem "status" Monetization_eligibility_result_status.jsont
          ~enc:(fun (r : t) -> r.status)

@@ -11,7 +11,7 @@
 (** Response of {!val-get_configuration}. *)
 module Ppu_operator_configuration_result : sig
   type t = {
-    default_price_usd_microcents : int;
+    default_price_usd_microcents : int64;
         (** Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999. *)
     enabled : bool;
     name : string;
@@ -26,7 +26,7 @@ end
 (** Request body of {!val-set_configuration}. *)
 module Ppu_operator_configuration : sig
   type t = {
-    default_price_usd_microcents : int;
+    default_price_usd_microcents : int64;
         (** Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999. *)
     enabled : bool;
     name : string;
@@ -39,7 +39,7 @@ end
 (** Request body of {!val-update_configuration}. *)
 module Ppu_operator_configuration_update : sig
   type t = {
-    default_price_usd_microcents : int option;
+    default_price_usd_microcents : int64 option;
         (** Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999. *)
     enabled : bool option;
     name : string option;

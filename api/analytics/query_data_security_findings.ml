@@ -109,8 +109,8 @@ module Data_security_findings_timeseries_result = struct
     Jsont.Object.map ~kind:"Data_security_findings_timeseries_result"
       (fun resolution slots -> { resolution; slots })
     |> Jsont.Object.mem "resolution" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resolution)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resolution)
     |> Jsont.Object.mem "slots"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]

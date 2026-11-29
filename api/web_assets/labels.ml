@@ -2,12 +2,6 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Label_source = struct
   type t = User | Managed | Other of string
 
@@ -27,9 +21,9 @@ end
 
 module Full_label = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
     name : string;
     source : Label_source.t;
@@ -56,28 +50,24 @@ module Full_label = struct
           source;
           mapped_resources;
         })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.mem "mapped_resources" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mapped_resources)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mapped_resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module List_order = struct
@@ -126,22 +116,21 @@ let list ~zone_id ?page ?per_page ?order ?direction ?source ?filter
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "source" Label_source.to_string source;
            Cloudflare_runtime.Query.opt "filter" Stdlib.Fun.id filter;
            Cloudflare_runtime.Query.opt "with_mapped_resource_counts"
-             string_of_bool with_mapped_resource_counts;
+             Stdlib.string_of_bool with_mapped_resource_counts;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Full_label.jsont))

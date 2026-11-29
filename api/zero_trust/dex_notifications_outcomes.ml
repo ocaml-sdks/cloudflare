@@ -24,7 +24,7 @@ end
 
 module Notification_outcome = struct
   type t = {
-    duration_ms : int;
+    duration_ms : int64;
     registration_id : string;
     status : Notification_outcome_status.t;
     timestamp : string;
@@ -34,8 +34,9 @@ module Notification_outcome = struct
     Jsont.Object.map ~kind:"Notification_outcome"
       (fun duration_ms registration_id status timestamp ->
         { duration_ms; registration_id; status; timestamp })
-    |> Jsont.Object.mem "duration_ms" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration_ms)
+    |> Jsont.Object.mem "duration_ms"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.duration_ms)
     |> Jsont.Object.mem "registration_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.registration_id)
@@ -92,7 +93,7 @@ let list ~account_id ~notification_id ?per_page ?cursor ?outcome () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "outcome" List_outcome.to_string outcome;
          ])

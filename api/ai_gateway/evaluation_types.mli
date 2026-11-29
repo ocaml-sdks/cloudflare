@@ -48,7 +48,7 @@ end
 
 val list :
   account_id:string ->
-  ?page:int ->
+  ?page:int64 ->
   ?per_page:int ->
   ?order_by:string ->
   ?order_by_direction:List_order_by_direction.t ->

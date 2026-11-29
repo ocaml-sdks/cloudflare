@@ -47,7 +47,7 @@ let get ~account_id ~app_id ~peer_id ?filters ?include_peer_events () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "filters" Get_filters.to_string filters;
-           Cloudflare_runtime.Query.opt "include_peer_events" string_of_bool
-             include_peer_events;
+           Cloudflare_runtime.Query.opt "include_peer_events"
+             Stdlib.string_of_bool include_peer_events;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

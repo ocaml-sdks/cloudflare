@@ -8,28 +8,10 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Public_schema.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Public_schema_schema_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A schema used in schema validation *)
 module Public_schema : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     kind : string;  (** The kind of the schema
 
 Example: [openapi_v3]. *)
@@ -37,7 +19,7 @@ Example: [openapi_v3]. *)
         (** A human-readable name for the schema
 
 Example: [petstore schema]. *)
-    schema_id : Public_schema_schema_id.t;
+    schema_id : string;
     source : string;
         (** The raw schema, e.g., the OpenAPI schema, either as JSON or YAML
 
@@ -45,15 +27,6 @@ Example: [<schema file contents>]. *)
     validation_enabled : bool option;
         (** An indicator if this schema is enabled *)
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -80,15 +53,6 @@ Example: [<schema file contents>]. *)
   (** JSON codec. *)
 end
 
-(** UUID. *)
-module Get_schema_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Request body of {!val-set_validation}. *)
 module Set_validation_body : sig
   type t = {
@@ -105,7 +69,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   ?omit_source:bool ->
@@ -129,7 +93,7 @@ Lists all OpenAPI schemas uploaded to API Security.
 @param validation_enabled Filter for enabled schemas *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Create_body.t ->
   unit ->
   Public_schema.t Cloudflare_runtime.op
@@ -142,8 +106,8 @@ Uploads an OpenAPI schema that defines expected request formats for API operatio
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val get :
-  zone_id:Identifier_2.t ->
-  schema_id:Get_schema_id.t ->
+  zone_id:string ->
+  schema_id:string ->
   ?omit_source:bool ->
   unit ->
   Public_schema.t Cloudflare_runtime.op
@@ -160,8 +124,8 @@ Gets the contents and metadata of a specific OpenAPI schema uploaded to API Secu
 @param omit_source Omit the source-files of schemas and only retrieve their meta-data. *)
 
 val set_validation :
-  zone_id:Identifier_2.t ->
-  schema_id:Get_schema_id.t ->
+  zone_id:string ->
+  schema_id:string ->
   body:Set_validation_body.t ->
   unit ->
   Public_schema.t Cloudflare_runtime.op
@@ -176,8 +140,8 @@ Enables or disables validation for an uploaded OpenAPI schema without changing t
 @param schema_id The unique identifier of the schema *)
 
 val delete :
-  zone_id:Identifier_2.t ->
-  schema_id:Get_schema_id.t ->
+  zone_id:string ->
+  schema_id:string ->
   unit ->
   Jsont.json option Cloudflare_runtime.op
 (** Delete a schema.

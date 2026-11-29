@@ -2,18 +2,9 @@
 
 [@@@warning "-30"]
 
-module Managed_transforms_managed_request_headers_item_conflicts_with_item =
-struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Managed_transforms_managed_request_headers_item = struct
   type t = {
-    conflicts_with :
-      Managed_transforms_managed_request_headers_item_conflicts_with_item.t list
-      option;
+    conflicts_with : string list option;
     enabled : bool;
     has_conflict : bool;
     id : string;
@@ -24,11 +15,8 @@ module Managed_transforms_managed_request_headers_item = struct
       (fun conflicts_with enabled has_conflict id ->
         { conflicts_with; enabled; has_conflict; id })
     |> Jsont.Object.mem "conflicts_with"
-         (Jsont.option
-            (Jsont.list
-               Managed_transforms_managed_request_headers_item_conflicts_with_item
-               .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.conflicts_with)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -42,9 +30,7 @@ end
 
 module Managed_transforms_managed_response_headers_item = struct
   type t = {
-    conflicts_with :
-      Managed_transforms_managed_request_headers_item_conflicts_with_item.t list
-      option;
+    conflicts_with : string list option;
     enabled : bool;
     has_conflict : bool;
     id : string;
@@ -55,11 +41,8 @@ module Managed_transforms_managed_response_headers_item = struct
       (fun conflicts_with enabled has_conflict id ->
         { conflicts_with; enabled; has_conflict; id })
     |> Jsont.Object.mem "conflicts_with"
-         (Jsont.option
-            (Jsont.list
-               Managed_transforms_managed_request_headers_item_conflicts_with_item
-               .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.conflicts_with)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -111,12 +94,12 @@ module Managed_transforms_patch = struct
     |> Jsont.Object.mem "managed_request_headers"
          (Jsont.option
             (Jsont.list Managed_transforms_managed_request_headers_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed_request_headers)
     |> Jsont.Object.mem "managed_response_headers"
          (Jsont.option
             (Jsont.list Managed_transforms_managed_response_headers_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed_response_headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

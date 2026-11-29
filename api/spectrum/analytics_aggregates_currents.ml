@@ -2,15 +2,9 @@
 
 [@@@warning "-30"]
 
-module Get_result_item_app_id = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Get_result_item = struct
   type t = {
-    app_id : Get_result_item_app_id.t;
+    app_id : string;
     bytes_egress : float;
     bytes_ingress : float;
     connections : float;
@@ -21,8 +15,8 @@ module Get_result_item = struct
     Jsont.Object.map ~kind:"Get_result_item"
       (fun app_id bytes_egress bytes_ingress connections duration_avg ->
         { app_id; bytes_egress; bytes_ingress; connections; duration_avg })
-    |> Jsont.Object.mem "appID" Get_result_item_app_id.jsont
-         ~enc:(fun (r : t) -> r.app_id)
+    |> Jsont.Object.mem "appID" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.app_id)
     |> Jsont.Object.mem "bytesEgress"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.bytes_egress)

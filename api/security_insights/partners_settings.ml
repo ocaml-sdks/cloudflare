@@ -37,8 +37,8 @@ module Get_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "resolution_status"
          (Jsont.option Get_result_resolution_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resolution_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resolution_status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

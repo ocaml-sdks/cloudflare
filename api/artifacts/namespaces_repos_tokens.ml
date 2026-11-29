@@ -97,8 +97,8 @@ let list ~account_id ~namespace ~name ?state ?page ?per_page () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "state" List_state.to_string state;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))

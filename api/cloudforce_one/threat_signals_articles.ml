@@ -166,7 +166,7 @@ module List_result_articles_item_tags_item = struct
          List_result_articles_item_tags_item_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.category_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -233,11 +233,12 @@ module List_result_articles_item = struct
           title;
         })
     |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.event_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.feed_display_name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.feed_display_name)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "fetched_at"
@@ -245,32 +246,33 @@ module List_result_articles_item = struct
          ~enc:(fun (r : t) -> r.fetched_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.link)
+    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.mem "published_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.published_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published_at)
     |> Jsont.Object.mem "read" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.read)
-    |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.read_at)
+    |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_at)
     |> Jsont.Object.mem "relevance"
          (Jsont.option List_result_articles_item_relevance.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.relevance)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.relevance)
     |> Jsont.Object.mem "relevance_coverage"
          (Jsont.option List_result_articles_item_relevance_coverage.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.relevance_coverage)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.relevance_coverage)
     |> Jsont.Object.mem "severity"
          (Jsont.option List_result_articles_item_severity.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "summary" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.summary)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
+    |> Jsont.Object.mem "summary" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient []
             (Jsont.list List_result_articles_item_tags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -295,9 +297,9 @@ module List_result = struct
     |> Jsont.Object.mem "has_more" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
     |> Jsont.Object.mem "next_cursor" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.next_cursor)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.next_cursor)
     |> Jsont.Object.mem "total_count" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.total_count)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "total_count_is_exact"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.total_count_is_exact)
@@ -782,12 +784,13 @@ module Get_result = struct
           title;
         })
     |> Jsont.Object.mem "bullet_points"
-         (Jsont.option Get_result_bullet_points.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.bullet_points)
+         (Jsont.option Get_result_bullet_points.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bullet_points)
     |> Jsont.Object.mem "content_r2_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.content_r2_key)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_r2_key)
     |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.feed_display_name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.feed_display_name)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "fetched_at"
@@ -798,45 +801,46 @@ module Get_result = struct
     |> Jsont.Object.mem "indicator_extraction_status"
          Get_result_indicator_extraction_status.jsont ~enc:(fun (r : t) ->
            r.indicator_extraction_status)
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "published_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.published_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published_at)
     |> Jsont.Object.mem "read" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.read)
-    |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.read_at)
+    |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_at)
     |> Jsont.Object.mem "relevance"
          (Jsont.option List_result_articles_item_relevance.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.relevance)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.relevance)
     |> Jsont.Object.mem "relevance_coverage"
          (Jsont.option List_result_articles_item_relevance_coverage.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.relevance_coverage)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.relevance_coverage)
     |> Jsont.Object.mem "severity"
          (Jsont.option List_result_articles_item_severity.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.severity)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "skill_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skill_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skill_version)
     |> Jsont.Object.mem "source_count"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.source_count)
-    |> Jsont.Object.mem "summary" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.summary)
+    |> Jsont.Object.mem "summary" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.mem "summary_r2_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.summary_r2_key)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.summary_r2_key)
     |> Jsont.Object.mem "tag_skill_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag_skill_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag_skill_version)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient []
             (Jsont.list List_result_articles_item_tags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -921,12 +925,13 @@ module Mark_read_result = struct
           title;
         })
     |> Jsont.Object.mem "bullet_points"
-         (Jsont.option Get_result_bullet_points.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.bullet_points)
+         (Jsont.option Get_result_bullet_points.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.bullet_points)
     |> Jsont.Object.mem "content_r2_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.content_r2_key)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content_r2_key)
     |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.feed_display_name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.feed_display_name)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "fetched_at"
@@ -937,39 +942,39 @@ module Mark_read_result = struct
     |> Jsont.Object.mem "indicator_extraction_status"
          Get_result_indicator_extraction_status.jsont ~enc:(fun (r : t) ->
            r.indicator_extraction_status)
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.link)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "published_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.published_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published_at)
     |> Jsont.Object.mem "read" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.read)
-    |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.read_at)
+    |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_at)
     |> Jsont.Object.mem "severity"
          (Jsont.option List_result_articles_item_severity.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.severity)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "skill_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skill_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skill_version)
     |> Jsont.Object.mem "source_count"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.source_count)
-    |> Jsont.Object.mem "summary" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.summary)
+    |> Jsont.Object.mem "summary" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.mem "summary_r2_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.summary_r2_key)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.summary_r2_key)
     |> Jsont.Object.mem "tag_skill_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag_skill_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag_skill_version)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient []
             (Jsont.list List_result_articles_item_tags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1100,8 +1105,8 @@ module Reprocess_result = struct
     |> Jsont.Object.mem "article_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.article_id)
-    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.event_id)
+    |> Jsont.Object.mem "event_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.mem "outcome" Reprocess_result_outcome.jsont
          ~enc:(fun (r : t) -> r.outcome)
     |> Jsont.Object.mem "pending_retry"
@@ -1132,18 +1137,18 @@ let list ~account_id ?cursor ?per_page ?feed_id ?article_id ?read ?tag_id
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt_list "feed_id" Stdlib.Fun.id feed_id;
            Cloudflare_runtime.Query.opt_list "article_id" Stdlib.Fun.id
              article_id;
-           Cloudflare_runtime.Query.opt "read" string_of_bool read;
+           Cloudflare_runtime.Query.opt "read" Stdlib.string_of_bool read;
            Cloudflare_runtime.Query.opt_list "tag_id" Stdlib.Fun.id tag_id;
            Cloudflare_runtime.Query.opt_list "tag_category_id" Stdlib.Fun.id
              tag_category_id;
            Cloudflare_runtime.Query.opt "tag" Stdlib.Fun.id tag;
            Cloudflare_runtime.Query.opt "tag_category" Stdlib.Fun.id
              tag_category;
-           Cloudflare_runtime.Query.opt "include_total" string_of_bool
+           Cloudflare_runtime.Query.opt "include_total" Stdlib.string_of_bool
              include_total;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "published_after" Stdlib.Fun.id
@@ -1206,7 +1211,7 @@ let aggregate_relevance ~account_id ?published_after ?published_before ?read ()
              published_after;
            Cloudflare_runtime.Query.opt "published_before" Stdlib.Fun.id
              published_before;
-           Cloudflare_runtime.Query.opt "read" string_of_bool read;
+           Cloudflare_runtime.Query.opt "read" Stdlib.string_of_bool read;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1230,7 +1235,7 @@ let aggregate_severity ~account_id ?published_after ?published_before ?read
              published_after;
            Cloudflare_runtime.Query.opt "published_before" Stdlib.Fun.id
              published_before;
-           Cloudflare_runtime.Query.opt "read" string_of_bool read;
+           Cloudflare_runtime.Query.opt "read" Stdlib.string_of_bool read;
            Cloudflare_runtime.Query.opt "pir_id" Stdlib.Fun.id pir_id;
            Cloudflare_runtime.Query.opt "min_relevance"
              Aggregate_severity_min_relevance.to_string min_relevance;

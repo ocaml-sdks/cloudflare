@@ -44,15 +44,15 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body" (fun frequency ips ports ->
         { frequency; ips; ports })
     |> Jsont.Object.mem "frequency" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency)
     |> Jsont.Object.mem "ips"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ips)
     |> Jsont.Object.mem "ports"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -68,15 +68,15 @@ module Edit_body = struct
     Jsont.Object.map ~kind:"Edit_body" (fun frequency ips ports ->
         { frequency; ips; ports })
     |> Jsont.Object.mem "frequency" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.frequency)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.frequency)
     |> Jsont.Object.mem "ips"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ips)
     |> Jsont.Object.mem "ports"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

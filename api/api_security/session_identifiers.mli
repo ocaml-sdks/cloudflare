@@ -79,21 +79,12 @@ module Configuration : sig
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?normalize:bool ->
   unit ->
   Configuration.t Cloudflare_runtime.op
@@ -108,7 +99,7 @@ Returns the authentication identifier characteristics configured for the zone. H
 @param normalize Ensures that the configuration is written or retrieved in normalized fashion *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?normalize:bool ->
   body:Configuration.t ->
   unit ->

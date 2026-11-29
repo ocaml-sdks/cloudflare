@@ -11,7 +11,7 @@
 (** Type of the [concurrency] member of {!List_item.t}. *)
 module List_item_concurrency : sig
   type t = {
-    limit : int option;
+    limit : int64 option;
         (** Maximum number of instances of this workflow that can run concurrently. Additional instances are queued and started as running instances complete. Must not exceed the account concurrency limit. *)
   }
 
@@ -22,9 +22,9 @@ end
 (** Type of the [default_retention] member of {!List_item.t}. *)
 module List_item_default_retention : sig
   type t = {
-    error_retention : int option;
+    error_retention : int64 option;
         (** Default error retention in milliseconds. *)
-    success_retention : int option;
+    success_retention : int64 option;
         (** Default success retention in milliseconds. *)
   }
 
@@ -51,7 +51,7 @@ end
 
 (** Type of the [limits] member of {!List_item.t}. *)
 module List_item_limits : sig
-  type t = { steps : int option }
+  type t = { steps : int64 option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

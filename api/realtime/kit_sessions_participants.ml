@@ -66,12 +66,12 @@ let list ~account_id ~app_id ~session_id ?search ?page_no ?per_page ?sort_order
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "page_no" Cloudflare_runtime.Query.float
              page_no;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "sort_order" List_sort_order.to_string
              sort_order;
            Cloudflare_runtime.Query.opt "sort_by" List_sort_by.to_string sort_by;
-           Cloudflare_runtime.Query.opt "include_peer_events" string_of_bool
-             include_peer_events;
+           Cloudflare_runtime.Query.opt "include_peer_events"
+             Stdlib.string_of_bool include_peer_events;
            Cloudflare_runtime.Query.opt "view" List_view.to_string view;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
@@ -94,7 +94,7 @@ let get ~account_id ~app_id ~participant_id ~session_id ?include_peer_events ()
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_peer_events" string_of_bool
-             include_peer_events;
+           Cloudflare_runtime.Query.opt "include_peer_events"
+             Stdlib.string_of_bool include_peer_events;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

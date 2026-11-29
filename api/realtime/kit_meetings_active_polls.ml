@@ -14,10 +14,12 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body"
       (fun anonymous hide_votes options question ->
         { anonymous; hide_votes; options; question })
-    |> Jsont.Object.mem "anonymous" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.anonymous)
-    |> Jsont.Object.mem "hide_votes" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.hide_votes)
+    |> Jsont.Object.mem "anonymous" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.anonymous)
+    |> Jsont.Object.mem "hide_votes" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hide_votes)
     |> Jsont.Object.mem "options"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]

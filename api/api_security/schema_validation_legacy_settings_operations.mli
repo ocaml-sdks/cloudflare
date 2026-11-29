@@ -51,24 +51,6 @@ Example: [block]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Old_operation_schema_validation_settings : sig
   type t = {
@@ -82,7 +64,7 @@ module Old_operation_schema_validation_settings : sig
 {- [null] indicates that no operation level mitigation is in place, see Zone Level Schema Validation Settings for mitigation action that will be applied}}
 
 Example: [block]. *)
-    operation_id : Uuid_2.t option;
+    operation_id : string option;
   }
 
   val jsont : t Jsont.t
@@ -113,7 +95,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val bulk_edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:
     Old_operation_schema_validation_settings_multiple_request_entry.t
     Cloudflare_runtime.String_map.t ->
@@ -132,7 +114,7 @@ Updates multiple operation-level schema validation settings on the zone. Depreca
 @deprecated *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   unit ->
   Old_operation_schema_validation_settings.t Cloudflare_runtime.op
@@ -149,7 +131,7 @@ Retrieves operation-level schema validation settings on the zone. Deprecated; us
 @param operation_id Identifier for the operation *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   body:Old_operation_schema_validation_settings_modify_request.t ->
   unit ->

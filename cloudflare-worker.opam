@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)"
 description:
-  "Handlers (fetch, scheduled, queue), requests and responses, streams, the Cache API, WebSockets, Durable Objects (calling them and implementing them in OCaml), Workflows (written in OCaml), HTMLRewriter, TCP sockets, RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine, rate limiting, Vectorize, Hyperdrive, Workflows and Secrets Store, and worker-bundle, which turns compiled OCaml into a Worker."
+  "Handlers (fetch, scheduled, queue, email, tail), requests and responses, streams, the Cache API, WebSockets, Durable Objects (calling them and implementing them in OCaml), Workflows (written in OCaml), Containers, HTMLRewriter, TCP sockets, RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine, rate limiting, and 19 generated runtime bindings (Vectorize, Hyperdrive, Workflows, Secrets Store, Images, Browser Rendering, AI Search, Stream, ...), optional direct-style Eio support (cloudflare-worker.eio*), and worker-bundle, which turns compiled OCaml into a Worker."
 maintainer: ["Jérôme Vouillon"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -11,16 +11,19 @@ bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
+  "cloudflare-api" {= version}
+  "cloudflare-api-lwt" {= version}
   "cloudflare-services" {= version}
   "cloudflare-api-lwt-js" {= version}
   "js_of_ocaml" {>= "6.4.0"}
   "js_of_ocaml-ppx" {>= "6.4.0"}
   "js_of_ocaml-lwt" {>= "6.4.0"}
   "jsont" {>= "0.4.0"}
+  "bytesrw" {>= "0.1"}
   "lwt" {>= "5.7"}
   "odoc" {with-doc}
 ]
-depopts: ["js_of_ocaml-eio"]
+depopts: ["js_of_ocaml-eio" "eio" "eio_js_backend" "cstruct"]
 build: [
   ["dune" "subst"] {dev}
   [

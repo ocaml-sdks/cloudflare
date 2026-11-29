@@ -603,7 +603,7 @@ end
 
 val list :
   account_id:string ->
-  ?page:int ->
+  ?page:int64 ->
   ?per_page:int ->
   ?search:string ->
   unit ->

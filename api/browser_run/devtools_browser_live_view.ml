@@ -45,17 +45,17 @@ module Create_body = struct
       (fun expires_in_ms guardrails mode target_id ->
         { expires_in_ms; guardrails; mode; target_id })
     |> Jsont.Object.mem "expiresInMs" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expires_in_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_in_ms)
     |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.guardrails)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "mode" (Jsont.option Create_body_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.target_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -101,8 +101,8 @@ module Create_response_options = struct
         { guardrails; mode })
     |> Jsont.Object.mem "guardrails"
          (Jsont.option Create_response_options_guardrails.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.guardrails)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "mode" Create_response_options_mode.jsont
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

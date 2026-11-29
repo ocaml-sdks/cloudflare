@@ -34,7 +34,7 @@ module Enabled_publisher : sig
         (** Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires *)
     license_status : Enabled_publisher_license_status.t;
         (** Whether the selected accepted offer is currently active or retained after expiration *)
-    price_usd_microcents : int;
+    price_usd_microcents : int64;
         (** Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price. *)
     publisher_id : string;
         (** Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id. *)

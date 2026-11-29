@@ -159,22 +159,23 @@ module Mnm_rule_create = struct
           zscore_target;
         })
     |> Jsont.Object.mem "automatic_advertisement" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.automatic_advertisement)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.automatic_advertisement)
     |> Jsont.Object.mem "bandwidth_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bandwidth_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bandwidth_threshold)
     |> Jsont.Object.mem "duration" (Jsont.option Mnm_rule_duration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "packet_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.packet_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.packet_threshold)
     |> Jsont.Object.mem "prefix_match"
          (Jsont.option Mnm_rule_prefix_match.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix_match)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix_match)
     |> Jsont.Object.mem "prefixes"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -182,12 +183,12 @@ module Mnm_rule_create = struct
     |> Jsont.Object.mem "type" Mnm_rule_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "zscore_sensitivity"
          (Jsont.option Mnm_rule_zscore_sensitivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zscore_sensitivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zscore_sensitivity)
     |> Jsont.Object.mem "zscore_target"
          (Jsont.option Mnm_rule_zscore_target.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zscore_target)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zscore_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -235,24 +236,25 @@ module Mnm_rule = struct
           zscore_target;
         })
     |> Jsont.Object.mem "automatic_advertisement" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.automatic_advertisement)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.automatic_advertisement)
     |> Jsont.Object.mem "bandwidth_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bandwidth_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bandwidth_threshold)
     |> Jsont.Object.mem "duration" (Jsont.option Mnm_rule_duration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "packet_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.packet_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.packet_threshold)
     |> Jsont.Object.mem "prefix_match"
          (Jsont.option Mnm_rule_prefix_match.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix_match)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix_match)
     |> Jsont.Object.mem "prefixes"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -260,12 +262,12 @@ module Mnm_rule = struct
     |> Jsont.Object.mem "type" Mnm_rule_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "zscore_sensitivity"
          (Jsont.option Mnm_rule_zscore_sensitivity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zscore_sensitivity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zscore_sensitivity)
     |> Jsont.Object.mem "zscore_target"
          (Jsont.option Mnm_rule_zscore_target.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zscore_target)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zscore_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

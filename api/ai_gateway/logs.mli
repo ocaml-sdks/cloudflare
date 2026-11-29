@@ -288,7 +288,7 @@ val list :
   account_id:string ->
   gateway_id:string ->
   ?search:string ->
-  ?page:int ->
+  ?page:int64 ->
   ?per_page:int ->
   ?order_by:List_order_by.t ->
   ?order_by_direction:List_order_by_direction.t ->

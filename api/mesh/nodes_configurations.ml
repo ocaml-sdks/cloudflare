@@ -37,7 +37,7 @@ module Mesh_local_config = struct
          ~enc:(fun (r : t) -> r.vips)
     |> Jsont.Object.mem "vips_previous"
          (Jsont.option (Jsont.list Mesh_vip_entry.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vips_previous)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -119,8 +119,8 @@ module Mesh_configuration_response = struct
         })
     |> Jsont.Object.mem "config"
          (Jsont.option Mesh_configuration_response_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "configuration_version"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.configuration_version)
@@ -132,8 +132,8 @@ module Mesh_configuration_response = struct
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -185,8 +185,8 @@ module Mesh_configuration_request_body = struct
       (fun config ha_mode -> { config; ha_mode })
     |> Jsont.Object.mem "config"
          (Jsont.option Mesh_configuration_request_body_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
         r.ha_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

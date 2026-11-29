@@ -16,18 +16,9 @@ module Bulk_post_labels_on_operation_request_managed : sig
   (** JSON codec. *)
 end
 
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [include] member of {!Operation_id_selector.t}. *)
 module Operation_id_selector_include : sig
-  type t = { operation_ids : Uuid_2.t list }
+  type t = { operation_ids : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -85,15 +76,6 @@ module Method : sig
   (** JSON codec. *)
 end
 
-(** Type of the [created_at] member of {!Label.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {ul
 {- [user] - label is owned by the user}
 {- [managed] - label is owned by cloudflare}} *)
@@ -116,12 +98,12 @@ end
 (** Type of the [labels] member of {!Operation_with_labels_only.t}. *)
 module Label : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -151,19 +133,10 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     labels : Label.t list option;
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -273,7 +246,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val bulk_create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Bulk_post_labels_on_operation_request.t ->
   unit ->
   Operation_with_labels_only.t list Cloudflare_runtime.op
@@ -286,7 +259,7 @@ Attaches labels to multiple web or API operations in one request.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val bulk_update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Bulk_put_labels_on_operation_request.t ->
   unit ->
   Operation_with_labels_only.t list Cloudflare_runtime.op
@@ -299,7 +272,7 @@ Replaces the complete label sets on multiple web or API operations in one reques
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val bulk_delete :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Bulk_delete_labels_on_operation_request.t ->
   unit ->
   Operation_with_labels_only.t list Cloudflare_runtime.op
@@ -312,7 +285,7 @@ Removes labels from multiple web or API operations in one request.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   body:Post_labels_on_operation_request.t ->
   unit ->
@@ -328,7 +301,7 @@ Attaches one or more labels to a web or API operation.
 @param operation_id Identifier for the operation *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   body:Put_labels_on_operation_request.t ->
   unit ->
@@ -344,7 +317,7 @@ Replaces the complete label set on a web or API operation.
 @param operation_id Identifier for the operation *)
 
 val delete :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   body:Delete_labels_on_operation_request.t ->
   unit ->

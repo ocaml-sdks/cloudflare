@@ -30,24 +30,28 @@ let count_by_type records =
   List.sort compare (List.of_seq (Hashtbl.to_seq counts))
 
 let () =
-  Eio_main.run @@ fun env ->
-  let conn =
-    Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
-      ()
-  in
-  let client = C.from_env ~user_agent:"zone-report/1.0" conn in
-  let zones = C.all client (Cloudflare_api_zones.list ()) in
-  let reports =
-    Eio.Fiber.List.map
-      (fun (zone : Cloudflare_api_zones.Zone.t) ->
-        let records = C.all client (Records.list ~zone_id:zone.id ()) in
-        (zone.name, List.length records, count_by_type records))
-      zones
-  in
-  List.iter
-    (fun (name, n, counts) ->
-      Printf.printf "%s: %d record%s (%s)\n" name n
-        (if n = 1 then "" else "s")
-        (String.concat ", "
-           (List.map (fun (t, c) -> Printf.sprintf "%s %d" t c) counts)))
-    reports
+  try
+    Eio_main.run @@ fun env ->
+    let conn =
+      Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+        ()
+    in
+    let client = C.from_env ~user_agent:"zone-report/1.0" conn in
+    let zones = C.all client (Cloudflare_api_zones.list ()) in
+    let reports =
+      Eio.Fiber.List.map ~max_fibers:8
+        (fun (zone : Cloudflare_api_zones.Zone.t) ->
+          let records = C.all client (Records.list ~zone_id:zone.id ()) in
+          (zone.name, List.length records, count_by_type records))
+        zones
+    in
+    List.iter
+      (fun (name, n, counts) ->
+        Printf.printf "%s: %d record%s (%s)\n" name n
+          (if n = 1 then "" else "s")
+          (String.concat ", "
+             (List.map (fun (t, c) -> Printf.sprintf "%s %d" t c) counts)))
+      reports
+  with Cloudflare_runtime.Error e ->
+    Format.eprintf "zone_report: %a@." Cloudflare_runtime.pp_error e;
+    exit 1

@@ -8,11 +8,12 @@ module By_class_result_item = struct
   let jsont =
     Jsont.Object.map ~kind:"By_class_result_item" (fun count value ->
         { count; value })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -130,7 +131,8 @@ let by_class ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "dismissed" string_of_bool dismissed;
+           Cloudflare_runtime.Query.opt "dismissed" Stdlib.string_of_bool
+             dismissed;
            Cloudflare_runtime.Query.opt_list "issue_class" Stdlib.Fun.id
              issue_class;
            Cloudflare_runtime.Query.opt_list "issue_type" Issue_type.to_string
@@ -192,7 +194,8 @@ let by_severity ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "dismissed" string_of_bool dismissed;
+           Cloudflare_runtime.Query.opt "dismissed" Stdlib.string_of_bool
+             dismissed;
            Cloudflare_runtime.Query.opt_list "issue_class" Stdlib.Fun.id
              issue_class;
            Cloudflare_runtime.Query.opt_list "issue_type" Issue_type.to_string
@@ -236,7 +239,8 @@ let by_type ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "dismissed" string_of_bool dismissed;
+           Cloudflare_runtime.Query.opt "dismissed" Stdlib.string_of_bool
+             dismissed;
            Cloudflare_runtime.Query.opt_list "issue_class" Stdlib.Fun.id
              issue_class;
            Cloudflare_runtime.Query.opt_list "issue_type" Issue_type.to_string

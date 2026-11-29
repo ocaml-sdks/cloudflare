@@ -42,14 +42,14 @@ module Test_stat_pct_over_time = struct
     Jsont.Object.map ~kind:"Test_stat_pct_over_time" (fun avg max min slots ->
         { avg; max; min; slots })
     |> Jsont.Object.mem "avg" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.avg)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.avg)
     |> Jsont.Object.mem "max" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max)
     |> Jsont.Object.mem "min" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min)
     |> Jsont.Object.mem "slots"
          (Cloudflare_runtime.lenient []
             (Jsont.list Test_stat_pct_over_time_slots_item.jsont))
@@ -82,12 +82,15 @@ module Test_stat_over_time = struct
   let jsont =
     Jsont.Object.map ~kind:"Test_stat_over_time" (fun avg max min slots ->
         { avg; max; min; slots })
-    |> Jsont.Object.mem "avg" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.avg)
-    |> Jsont.Object.mem "max" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.max)
-    |> Jsont.Object.mem "min" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.min)
+    |> Jsont.Object.mem "avg" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.avg)
+    |> Jsont.Object.mem "max" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max)
+    |> Jsont.Object.mem "min" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min)
     |> Jsont.Object.mem "slots"
          (Cloudflare_runtime.lenient []
             (Jsont.list Test_stat_over_time_slots_item.jsont))
@@ -227,19 +230,20 @@ module Traceroute_details_response = struct
     |> Jsont.Object.mem "target_policies"
          (Jsont.option
             (Jsont.list Traceroute_details_response_target_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_policies)
-    |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.targeted)
+    |> Jsont.Object.mem "targeted" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.targeted)
     |> Jsont.Object.mem "tracerouteStats"
          (Jsont.option Traceroute_details_response_traceroute_stats.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.traceroute_stats)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.traceroute_stats)
     |> Jsont.Object.mem "tracerouteStatsByColo"
          (Jsont.option
             (Jsont.list
                Traceroute_details_response_traceroute_stats_by_colo_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traceroute_stats_by_colo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

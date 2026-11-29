@@ -107,7 +107,7 @@ end
 val list :
   account_id:string ->
   ?cursor:string ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   ?order:List_order.t ->
   ?direction:List_direction.t ->
   ?name:string ->

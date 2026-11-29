@@ -25,7 +25,7 @@ module Environment : sig
     name : string;
     position : Environment_position.t;
     ref : string;
-    version : int option;
+    version : int64 option;
   }
 
   val jsont : t Jsont.t

@@ -14,5 +14,6 @@ module type S = sig
 end
 
 let unquote s =
+  let s = if String.length s >= 2 && (s.[0] = 'W' || s.[0] = 'w') && s.[1] = '/' then String.sub s 2 (String.length s - 2) else s in
   let n = String.length s in
   if n >= 2 && s.[0] = '"' && s.[n - 1] = '"' then String.sub s 1 (n - 2) else s

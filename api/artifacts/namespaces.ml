@@ -29,7 +29,7 @@ module List_item = struct
     created_at : string;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
-    repo_count : int;
+    repo_count : int64;
     updated_at : string;
   }
 
@@ -44,8 +44,8 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.repo_count)
+    |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.repo_count)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
@@ -85,8 +85,8 @@ module Create_body = struct
         { jurisdiction; namespace })
     |> Jsont.Object.mem "jurisdiction"
          (Jsont.option Create_body_jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -97,7 +97,7 @@ module Create_result = struct
     created_at : string;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
-    repo_count : int;
+    repo_count : int64;
     updated_at : string;
   }
 
@@ -112,8 +112,8 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.repo_count)
+    |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.repo_count)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
@@ -132,7 +132,7 @@ let list ~account_id ?limit ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:

@@ -65,7 +65,7 @@ module Get_result_triggers_item = struct
          (Jsont.option
             (Jsont.Object.as_string_map
                Get_result_triggers_item_filter_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "targets"
          (Cloudflare_runtime.lenient []
@@ -95,12 +95,12 @@ module Get_result = struct
 end
 
 module Delete_result = struct
-  type t = { deleted : int }
+  type t = { deleted : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
-    |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

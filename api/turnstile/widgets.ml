@@ -162,8 +162,8 @@ module Widget_list = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployed_via" (Jsont.option Deployed_via.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deployed_via)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deployed_via)
     |> Jsont.Object.mem "domains"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -173,8 +173,8 @@ module Widget_list = struct
          ~enc:(fun (r : t) -> r.ephemeral_id)
     |> Jsont.Object.mem "last_modified_via"
          (Jsont.option Last_modified_via.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_modified_via)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_modified_via)
     |> Jsont.Object.mem "mode" Widget_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -257,26 +257,27 @@ module Create_body = struct
           region;
         })
     |> Jsont.Object.mem "bot_fight_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bot_fight_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bot_fight_mode)
     |> Jsont.Object.mem "clearance_level" (Jsont.option Clearance_level.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.clearance_level)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.clearance_level)
     |> Jsont.Object.mem "domains"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "ephemeral_id" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ephemeral_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ephemeral_id)
     |> Jsont.Object.mem "mode" Widget_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "offlabel" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.offlabel)
+    |> Jsont.Object.mem "offlabel" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.offlabel)
     |> Jsont.Object.mem "region" (Jsont.option Region.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.region)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -341,8 +342,8 @@ module Widget_detail = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployed_via" (Jsont.option Deployed_via.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deployed_via)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deployed_via)
     |> Jsont.Object.mem "domains"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -352,8 +353,8 @@ module Widget_detail = struct
          ~enc:(fun (r : t) -> r.ephemeral_id)
     |> Jsont.Object.mem "last_modified_via"
          (Jsont.option Last_modified_via.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_modified_via)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_modified_via)
     |> Jsont.Object.mem "mode" Widget_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -402,23 +403,24 @@ module Update_body = struct
           offlabel;
         })
     |> Jsont.Object.mem "bot_fight_mode" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bot_fight_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bot_fight_mode)
     |> Jsont.Object.mem "clearance_level" (Jsont.option Clearance_level.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.clearance_level)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.clearance_level)
     |> Jsont.Object.mem "domains"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "ephemeral_id" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ephemeral_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ephemeral_id)
     |> Jsont.Object.mem "mode" Widget_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "offlabel" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.offlabel)
+    |> Jsont.Object.mem "offlabel" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.offlabel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -429,8 +431,8 @@ module Rotate_secret_body = struct
     Jsont.Object.map ~kind:"Rotate_secret_body" (fun invalidate_immediately ->
         { invalidate_immediately })
     |> Jsont.Object.mem "invalidate_immediately" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.invalidate_immediately)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.invalidate_immediately)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -108,21 +108,21 @@ module List_item = struct
     |> Jsont.Object.mem "created_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "ended_on" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.ended_on)
+    |> Jsont.Object.mem "ended_on" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ended_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "started_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.started_on)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.started_on)
     |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "trigger_source"
          (Jsont.option List_item_trigger_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.trigger_source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.trigger_source)
     |> Jsont.Object.mem "version_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
@@ -201,12 +201,12 @@ module Create_body_instance_retention = struct
         { error_retention; success_retention })
     |> Jsont.Object.mem "error_retention"
          (Jsont.option Create_body_instance_retention_error_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_retention)
     |> Jsont.Object.mem "success_retention"
          (Jsont.option Create_body_instance_retention_success_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.success_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -271,19 +271,19 @@ module Create_body = struct
       (fun instance_id instance_retention location_hint params ->
         { instance_id; instance_retention; location_hint; params })
     |> Jsont.Object.mem "instance_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.instance_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.instance_id)
     |> Jsont.Object.mem "instance_retention"
          (Jsont.option Create_body_instance_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.instance_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.instance_retention)
     |> Jsont.Object.mem "location_hint"
          (Jsont.option Create_body_location_hint.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.location_hint)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.location_hint)
     |> Jsont.Object.mem "params" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.params)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -306,8 +306,8 @@ module Create_result = struct
         r.status)
     |> Jsont.Object.mem "trigger_source"
          (Jsont.option List_item_trigger_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.trigger_source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.trigger_source)
     |> Jsont.Object.mem "version_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
@@ -380,7 +380,7 @@ module Get_result_rollback = struct
     Jsont.Object.map ~kind:"Get_result_rollback" (fun error outcome ->
         { error; outcome })
     |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "outcome" Get_result_rollback_outcome.jsont
          ~enc:(fun (r : t) -> r.outcome)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -411,14 +411,14 @@ module Get_result_steps_item_1_attempts_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Get_result_steps_item_1_attempts_item"
       (fun end_ error start success -> { end_; error; start; success })
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.end_)
+    |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -477,8 +477,8 @@ module Get_result_steps_item_1_config_retries = struct
       (fun backoff delay limit -> { backoff; delay; limit })
     |> Jsont.Object.mem "backoff"
          (Jsont.option Get_result_steps_item_1_config_retries_backoff.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.backoff)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.backoff)
     |> Jsont.Object.mem "delay"
          Get_result_steps_item_1_config_retries_delay.jsont ~enc:(fun (r : t) ->
            r.delay)
@@ -523,8 +523,8 @@ module Get_result_steps_item_1_config = struct
     |> Jsont.Object.mem "retries" Get_result_steps_item_1_config_retries.jsont
          ~enc:(fun (r : t) -> r.retries)
     |> Jsont.Object.mem "sensitive" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sensitive)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sensitive)
     |> Jsont.Object.mem "timeout" Get_result_steps_item_1_config_timeout.jsont
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -571,16 +571,16 @@ module Get_result_steps_item_1 = struct
          ~enc:(fun (r : t) -> r.attempts)
     |> Jsont.Object.mem "config" Get_result_steps_item_1_config.jsont
          ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.end_)
+    |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "output" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.output)
+    |> Jsont.Object.mem "output" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output)
     |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.mem "type" Get_result_steps_item_1_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -603,7 +603,7 @@ module Get_result_steps_item_2 = struct
     |> Jsont.Object.mem "end" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "finished" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.finished)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -656,20 +656,20 @@ module Get_result_steps_item_4 = struct
       (fun end_ error event_type finished name output start type_ ->
         { end_; error; event_type; finished; name; output; start; type_ })
     |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.end_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "event_type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "finished" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.finished)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "output" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.output)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.output)
     |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -777,7 +777,7 @@ module Get_result = struct
     schedule : Get_result_schedule.t option;
     start : string option;
     status : List_item_status.t;
-    step_count : int;
+    step_count : int64;
     steps : Get_result_steps_item.t list;
     success : bool option;
     trigger : Get_result_trigger.t;
@@ -818,33 +818,33 @@ module Get_result = struct
           trigger;
           version_id;
         })
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.end_)
+    |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "error" (Jsont.option Get_result_error.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "output" Get_result_output.jsont ~enc:(fun (r : t) ->
         r.output)
     |> Jsont.Object.mem "params" Jsont.json ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.mem "queued" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.queued)
     |> Jsont.Object.mem "rollback" (Jsont.option Get_result_rollback.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.rollback)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rollback)
     |> Jsont.Object.mem "schedule" (Jsont.option Get_result_schedule.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.schedule)
-    |> Jsont.Object.mem "start" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.start)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.schedule)
+    |> Jsont.Object.mem "start" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
         r.status)
-    |> Jsont.Object.mem "step_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.step_count)
+    |> Jsont.Object.mem "step_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.step_count)
     |> Jsont.Object.mem "steps"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_result_steps_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.mem "trigger" Get_result_trigger.jsont ~enc:(fun (r : t) ->
         r.trigger)
     |> Jsont.Object.mem "versionId" (Cloudflare_runtime.lenient "" Jsont.string)

@@ -60,8 +60,9 @@ module Create_body_elements_item_Conditional_properties = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body_elements_item_Conditional_properties"
       (fun conditions -> { conditions })
-    |> Jsont.Object.mem "conditions" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.conditions)
+    |> Jsont.Object.mem "conditions" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.conditions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -258,47 +259,34 @@ module Create_body_elements_item = struct
     let known =
       [ "start"; "conditional"; "percentage"; "rate"; "model"; "end" ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Start =
-      Jsont.Object.Case.map "start" Create_body_elements_item_Start.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Start x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "start")
+        Create_body_elements_item_Start.jsont ~dec:(fun x -> Start x)
     in
     let case_Conditional =
-      Jsont.Object.Case.map "conditional"
+      Jsont.Object.Case.map (Stdlib.Option.Some "conditional")
         Create_body_elements_item_Conditional.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Conditional x)
     in
     let case_Percentage =
-      Jsont.Object.Case.map "percentage"
-        Create_body_elements_item_Percentage.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Percentage x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "percentage")
+        Create_body_elements_item_Percentage.jsont ~dec:(fun x -> Percentage x)
     in
     let case_Rate =
-      Jsont.Object.Case.map "rate" Create_body_elements_item_Rate.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Rate x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "rate")
+        Create_body_elements_item_Rate.jsont ~dec:(fun x -> Rate x)
     in
     let case_Model =
-      Jsont.Object.Case.map "model" Create_body_elements_item_Model.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Model x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "model")
+        Create_body_elements_item_Model.jsont ~dec:(fun x -> Model x)
     in
     let case_End =
-      Jsont.Object.Case.map "end" Create_body_elements_item_End.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          End x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "end")
+        Create_body_elements_item_End.jsont ~dec:(fun x -> End x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -309,7 +297,7 @@ module Create_body_elements_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -401,8 +389,9 @@ module Create_result_version = struct
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "data" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "is_valid" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.is_valid)
+    |> Jsont.Object.mem "is_valid" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_valid)
     |> Jsont.Object.mem "version_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
@@ -519,8 +508,8 @@ let list ~account_id ~gateway_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 

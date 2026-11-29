@@ -13,7 +13,7 @@ module List_item : sig
   type t = {
     created_on : string;
     id : string;  (** Stable identifier of the concurrency key. *)
-    limit : int;
+    limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
@@ -26,7 +26,7 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    limit : int;
+    limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
@@ -41,7 +41,7 @@ module Create_result : sig
   type t = {
     created_on : string;
     id : string;  (** Stable identifier of the concurrency key. *)
-    limit : int;
+    limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
@@ -64,7 +64,7 @@ module Get_result : sig
   type t = {
     created_on : string;
     id : string;  (** Stable identifier of the concurrency key. *)
-    limit : int;
+    limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
@@ -79,7 +79,7 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    limit : int;
+    limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
   }
 

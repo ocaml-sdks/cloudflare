@@ -12,7 +12,7 @@
 module Ppu_agreement : sig
   type t = {
     created_at : string;
-    price_usd_microcents : int option;
+    price_usd_microcents : int64 option;
         (** Offered price per use in USD microcents, or null when no price is agreed yet. *)
     publisher_id : string;
         (** Identifier of the publisher the offer is made to. *)
@@ -35,7 +35,7 @@ end
 (** Request body of {!val-create}. *)
 module Ppu_agreement_request : sig
   type t = {
-    price_usd_microcents : int option;
+    price_usd_microcents : int64 option;
         (** Offered price per use in USD microcents. Omit it or send null when no price is agreed yet. *)
     publisher_id : string;
         (** Identifier of the publisher the offer is made to. *)

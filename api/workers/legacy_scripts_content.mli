@@ -510,8 +510,16 @@ end
 
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module Script_response_placement_mode : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Smart
+    | Targeted
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -519,8 +527,17 @@ end
 
 (** Status of {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
 module Script_response_placement_status : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | SUCCESS
+    | UNSUPPORTED_APPLICATION
+    | INSUFFICIENT_INVOCATIONS
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)

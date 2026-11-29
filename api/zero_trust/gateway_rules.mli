@@ -40,15 +40,6 @@ module Action : sig
   (** JSON codec. *)
 end
 
-(** Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expires_at time. *)
-module Expiration_expires_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's [schedule] configuration, if any. This does not apply to HTTP or network policies. Settable only for [dns] rules. *)
 module Expiration : sig
   type t = {
@@ -60,7 +51,7 @@ Example: [10]. *)
         (** Indicates whether the policy is expired.
 
 Example: [false]. *)
-    expires_at : Expiration_expires_at.t;
+    expires_at : string;
   }
 
   val jsont : t Jsont.t

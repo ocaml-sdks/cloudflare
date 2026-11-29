@@ -11,7 +11,7 @@
 (** Response of {!val-get}. *)
 module Custom_hostname_quota : sig
   type t = {
-    allocated : int;
+    allocated : int64;
         (** The allocated custom hostname quota.
 
 Example: [100]. *)
@@ -19,11 +19,11 @@ Example: [100]. *)
         (** Whether the current usage has exceeded the allocated quota.
 
 Example: [false]. *)
-    hard_cap : int;
+    hard_cap : int64;
         (** The maximum number of custom hostnames allowed before create requests are rejected.
 
 Example: [200]. *)
-    used : int;
+    used : int64;
         (** The number of custom hostnames currently in use.
 
 Example: [50]. *)

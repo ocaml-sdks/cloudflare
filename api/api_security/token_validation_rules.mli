@@ -25,28 +25,10 @@ module Action : sig
   (** JSON codec. *)
 end
 
-(** Type of the [created_at] member of {!Rule.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [exclude] member of {!Selector.t}. *)
 module Selector_exclude : sig
   type t = {
-    operation_ids : Uuid_2.t list option;
+    operation_ids : string list option;
         [@ocaml.doc
           "Excluded operation IDs.\n\n\
            Example: \
@@ -92,7 +74,7 @@ module Rule : sig
         (** Action to take on requests that match operations included in [selector] and fail [expression].
 
 Example: [log]. *)
-    created_at : Timestamp_2.t option;
+    created_at : string option;
     description : string;
         (** A human-readable description that gives more details than [title].
 
@@ -109,8 +91,8 @@ Example: [true]. *)
            Cloudflare Docs}.\n\n\
            Example: [is_jwt_valid(\"52973293-cb04-4a97-8f55-e7d2ad1107dd\") or \
            is_jwt_valid(\"46eab8d1-6376-45e3-968f-2c649d77d423\")]."]
-    id : Uuid_2.t option;
-    last_updated : Timestamp_2.t option;
+    id : string option;
+    last_updated : string option;
     selector : Selector.t;
         (** Select operations covered by this rule.
 
@@ -120,15 +102,6 @@ For details on selectors, see the {{:https://developers.cloudflare.com/api-shiel
 
 Example: [Example Token Validation Rule]. *)
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -319,12 +292,12 @@ Example: [/api/v1/users/{var1}]. *)
         (** RFC3986-compliant host.
 
 Example: [www.example.com]. *)
-    last_updated : Timestamp_2.t option;
+    last_updated : string option;
     method_ : Method.t option;
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    operation_id : Uuid_2.t option;
+    operation_id : string option;
     state : Selector_operation_state.t option;
         (** Details how [selector] interacted with an operation:
 
@@ -412,14 +385,14 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?per_page:int ->
   ?page:int ->
-  ?token_configuration:Uuid_2.t list ->
+  ?token_configuration:string list ->
   ?action:Action.t ->
   ?enabled:bool ->
-  ?id:Uuid_2.t ->
-  ?rule_id:Uuid_2.t ->
+  ?id:string ->
+  ?rule_id:string ->
   ?host:string ->
   ?hostname:string ->
   unit ->
@@ -451,7 +424,7 @@ Lists token validation rules for the zone, with filters for configuration, actio
 @param hostname Select rules with this host in [include]. *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Create_single_rule_request.t ->
   unit ->
   Rule.t Cloudflare_runtime.op
@@ -464,7 +437,7 @@ Creates a token validation rule for the zone.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val bulk_create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Create_single_rule_request.t list ->
   unit ->
   Rule.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -477,7 +450,7 @@ Creates multiple token validation rules for the zone in one request.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val bulk_edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Bulk_edit_body_item.t list ->
   unit ->
   Rule.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -490,7 +463,7 @@ Updates and reorders multiple token validation rules in one request, then return
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val preview :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?per_page:int ->
   ?page:int ->
   ?state:Selector_operation_state.t list ->
@@ -522,10 +495,7 @@ Returns zone operations annotated as included or excluded to preview the rule's 
 @param endpoint Filter operations by endpoint. Allows substring matching. *)
 
 val get :
-  zone_id:Identifier_2.t ->
-  rule_id:Uuid_2.t ->
-  unit ->
-  Rule.t Cloudflare_runtime.op
+  zone_id:string -> rule_id:string -> unit -> Rule.t Cloudflare_runtime.op
 (** Get a token validation rule.
 
 Returns a token validation rule by ID.
@@ -537,8 +507,8 @@ Returns a token validation rule by ID.
 @param rule_id Token Validation Rule ID *)
 
 val edit :
-  zone_id:Identifier_2.t ->
-  rule_id:Uuid_2.t ->
+  zone_id:string ->
+  rule_id:string ->
   body:Edit_single_rule_request.t ->
   unit ->
   Rule.t Cloudflare_runtime.op
@@ -553,10 +523,7 @@ Updates only the supplied fields on a token validation rule.
 @param rule_id Token Validation Rule ID *)
 
 val delete :
-  zone_id:Identifier_2.t ->
-  rule_id:Uuid_2.t ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  zone_id:string -> rule_id:string -> unit -> Jsont.json Cloudflare_runtime.op
 (** Delete a token validation rule.
 
 Deletes a token validation rule from the zone.

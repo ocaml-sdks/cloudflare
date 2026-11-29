@@ -38,8 +38,8 @@ module Risk_event = struct
       (fun event_details id name points risk_level timestamp ->
         { event_details; id; name; points; risk_level; timestamp })
     |> Jsont.Object.mem "event_details" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.event_details)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_details)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -162,15 +162,15 @@ module Risk_event_clusters = struct
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.mem "last_reset_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.last_reset_time)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_reset_time)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "range_event_count"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.range_event_count)
     |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.risk_level)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -191,8 +191,8 @@ let list ~account_id ~user_id ?timestamp_between ?time_zone ?page ?per_page () =
            Cloudflare_runtime.Query.opt "timestamp.between" Stdlib.Fun.id
              timestamp_between;
            Cloudflare_runtime.Query.opt "time_zone" Stdlib.Fun.id time_zone;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

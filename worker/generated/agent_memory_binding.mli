@@ -44,7 +44,8 @@ end
 module Incoming_memory : sig
   type t = {
     content : string;
-        (** Raw memory content. The service classifies and summarizes automatically. *)
+        (** Raw memory content. The service classifies and summarizes
+            automatically. *)
     session_id : string option;
         (** Optional session identifier to associate with this memory. *)
   }
@@ -57,7 +58,8 @@ end
 module Ingest_options : sig
   type t = {
     session_id : string option;
-        (** Session identifier to associate with memories created during ingestion. *)
+        (** Session identifier to associate with memories created during
+            ingestion. *)
   }
 
   val jsont : t Jsont.t
@@ -149,7 +151,8 @@ module Scored_candidate : sig
     session_id : string option;
         (** Session that created this candidate, when known. *)
     score : float;
-        (** Relevance score (higher is better). Comparable only within a single query. *)
+        (** Relevance score (higher is better). Comparable only within a single
+            query. *)
   }
 
   val jsont : t Jsont.t
@@ -172,7 +175,9 @@ end
 
 (** Options for the list() method.
 
-[cursor] is the opaque continuation token returned by the previous page; pass it back unchanged to fetch the next page. [sessionId] and [type] are exact-match filters; combining them is allowed. *)
+    [cursor] is the opaque continuation token returned by the previous page;
+    pass it back unchanged to fetch the next page. [sessionId] and [type] are
+    exact-match filters; combining them is allowed. *)
 module List_memories_options : sig
   type t = {
     limit : float option;
@@ -186,7 +191,8 @@ module List_memories_options : sig
   (** JSON codec. *)
 end
 
-(** Single entry in a list() response. Same shape as Memory minus full content. *)
+(** Single entry in a list() response. Same shape as Memory minus full content.
+*)
 module Memory_list_entry : sig
   type t = {
     id : string;  (** Memory ID. *)
@@ -206,7 +212,8 @@ module List_memories_result : sig
   type t = {
     memories : Memory_list_entry.t list;
     cursor : string option;
-        (** Continuation cursor; absent when this page exhausted the result set. *)
+        (** Continuation cursor; absent when this page exhausted the result set.
+        *)
   }
 
   val jsont : t Jsont.t
@@ -222,55 +229,61 @@ module Profile : sig
 
   val get : t -> string -> Memory.t Lwt.t
   (** Retrieve a memory by ID.
-      
-      @param memory_id {ul {- ULID of the memory to retrieve.}} *)
+
+      @param memory_id - ULID of the memory to retrieve. *)
 
   val delete : t -> string -> Memory.t Lwt.t
   (** Delete a memory by ID.
-      
-      Removes the memory and any source messages linked by the memory's source message IDs.
-      
-      @param memory_id {ul {- ULID of the memory to delete.}} *)
+
+      Removes the memory and any source messages linked by the memory's source
+      message IDs.
+
+      @param memory_id - ULID of the memory to delete. *)
 
   val remember : t -> Incoming_memory.t -> Memory.t Lwt.t
-  (** Store a memory in this profile. The content is automatically classified, summarized, and indexed.
-      
-      @param memory {ul {- Raw memory content to persist.}} *)
+  (** Store a memory in this profile. The content is automatically classified,
+      summarized, and indexed.
+
+      @param memory - Raw memory content to persist. *)
 
   val ingest :
     ?options:Ingest_options.t -> t -> Js_of_ocaml.Js.Unsafe.any -> unit Lwt.t
   (** Extract memories from a conversation.
-      
-      @param messages {ul {- Conversation messages to extract memories from.}}
-      @param options {ul {- Optional ingest options.}} *)
+
+      @param messages - Conversation messages to extract memories from.
+      @param options - Optional ingest options. *)
 
   val get_summary :
     ?options:Get_summary_options.t -> t -> Get_summary_response.t Lwt.t
   (** Get a profile summary.
-      
-      @param options {ul {- Optional getSummary options.}} *)
+
+      @param options - Optional getSummary options. *)
 
   val recall : ?options:Recall_options.t -> t -> string -> Recall_result.t Lwt.t
   (** Recall memories in this profile.
-      
-      @param query {ul {- Recall query matched against memory content and keywords.}}
-      @param options {ul {- Optional recall parameters.}}
-      @return Matching memories with relevance scores and a synthesized answer. *)
+
+      @param query - Recall query matched against memory content and keywords.
+      @param options - Optional recall parameters.
+      @return Matching memories with relevance scores and a synthesized answer.
+  *)
 
   val list :
     ?options:List_memories_options.t -> t -> List_memories_result.t Lwt.t
   (** List active memories in this profile.
-      
-      Returns a paginated, filterable view of stored memories. Superseded versions are excluded. Use the returned [cursor] (when present) to fetch the next page.
-      
-      @param options {ul {- Optional pagination and filter options.}} *)
+
+      Returns a paginated, filterable view of stored memories. Superseded
+      versions are excluded. Use the returned [cursor] (when present) to fetch
+      the next page.
+
+      @param options - Optional pagination and filter options. *)
 
   val delete_session : t -> string -> unit Lwt.t
-  (** Soft-delete every memory and message in this profile that is tagged with [sessionId].
-      
+  (** Soft-delete every memory and message in this profile that is tagged with
+      [sessionId].
+
       Idempotent: deleting a sessionId that has no rows is a no-op.
-      
-      @param session_id {ul {- Session to delete.}} *)
+
+      @param session_id - Session to delete. *)
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
@@ -283,15 +296,17 @@ val to_any : t -> Js_of_ocaml.Js.Unsafe.any
 val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
 val get_profile : t -> string -> Profile.t Lwt.t
-(** Get a memory profile by name. Profiles are isolated by namespace and addressed by a compound key (namespaceId:profileName).
-    
-    @param profile_name {ul {- Profile name (validated against naming rules).}}
+(** Get a memory profile by name. Profiles are isolated by namespace and
+    addressed by a compound key (namespaceId:profileName).
+
+    @param profile_name - Profile name (validated against naming rules).
     @return RPC target for interacting with the profile. *)
 
 val delete_profile : t -> string -> unit Lwt.t
-(** Soft-delete a profile and schedule deferred purge. Marks all memories and messages as deleted.
-    
-    @param profile_name {ul {- Name of the profile to delete.}} *)
+(** Soft-delete a profile and schedule deferred purge. Marks all memories and
+    messages as deleted.
+
+    @param profile_name - Name of the profile to delete. *)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 (** [of_env env name]: the binding [name] of the Worker's environment. *)

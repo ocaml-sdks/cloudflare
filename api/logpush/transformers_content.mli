@@ -28,7 +28,7 @@ end
 val get :
   account_id:string ->
   transformer_id:int ->
-  ?version_id:int ->
+  ?version_id:int64 ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get transformer content.

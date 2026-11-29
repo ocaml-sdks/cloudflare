@@ -14,8 +14,9 @@ let () =
   match Sys.argv with
   | [| _; package; file |] ->
       let link dest =
-        let base = Filename.remove_extension (Filename.basename dest) in
-        if Filename.check_suffix dest ".md" then
+        let path = match String.index_opt dest '#' with Some i -> String.sub dest 0 i | None -> dest in
+        let base = Filename.remove_extension (Filename.basename path) in
+        if Filename.check_suffix path ".md" then
           Option.map
             (fun (pkg, page) -> if pkg = package then "page-" ^ page else Printf.sprintf "/%s/page-%s" pkg page)
             (List.assoc_opt base pages)

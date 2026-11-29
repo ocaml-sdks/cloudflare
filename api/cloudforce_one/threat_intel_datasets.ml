@@ -44,8 +44,8 @@ module List_response_item = struct
           uuid;
         })
     |> Jsont.Object.mem "deletedAt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deleted_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "indicatorWriteMode"
          List_response_item_indicator_write_mode.jsont ~enc:(fun (r : t) ->
            r.indicator_write_mode)
@@ -446,7 +446,7 @@ let list ~account_id ?include_deleted () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "includeDeleted" string_of_bool
+           Cloudflare_runtime.Query.opt "includeDeleted" Stdlib.string_of_bool
              include_deleted;
          ])
     ~response:(Cloudflare_runtime.Json (Jsont.list List_response_item.jsont))

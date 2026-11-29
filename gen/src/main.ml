@@ -136,12 +136,14 @@ let tree spec outdir =
                (fun (_, rest, _, _) -> if is_prefix prefix rest then Some (List.nth rest (List.length prefix)) else None)
                flat)
         in
-        let taken = match group_at prefix with Some (_, _, _, entries) -> entries | None -> [] in
+        let taken = ref (match group_at prefix with Some (_, _, _, entries) -> entries | None -> []) in
         String.concat ""
           (List.map
              (fun c ->
-               let name = String.capitalize_ascii (value_name c) in
-               let name = if List.mem name taken then name ^ "_api" else name in
+               let base = String.capitalize_ascii (value_name c) in
+               let base = if List.mem base !taken then base ^ "_api" else base in
+               let name = uniq !taken base in
+               taken := name :: !taken;
                let path = prefix @ [ c ] in
                match group_at path with
                | Some (g, _, m, _) ->
@@ -196,8 +198,10 @@ let tree spec outdir =
    _zone): existing functions keep their names. *)
 let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
   let open Cfgen.Normalise in
-  let file = Option.value ~default:"gen/groups.json" (Sys.getenv_opt "CFGEN_GROUPS") in
-  if not (Sys.file_exists file) then spec
+  let env_file = Sys.getenv_opt "CFGEN_GROUPS" in
+  let file = Option.value ~default:"gen/groups.json" env_file in
+  if not (Sys.file_exists file) then
+    if Option.is_some env_file then failwith ("groups file not found: " ^ file) else spec
   else
     let table =
       match member "groups" (Yojson.Safe.from_file file) with

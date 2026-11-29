@@ -124,7 +124,9 @@ end
 
 (** Classification of a Git tree entry derived from its mode.
 
-[tree] is a directory, [blob] is a regular file, [symlink] is a symbolic link, [gitlink] is a submodule reference, and [exec] is an executable file. *)
+    [tree] is a directory, [blob] is a regular file, [symlink] is a symbolic
+    link, [gitlink] is a submodule reference, and [exec] is an executable file.
+*)
 module Tree_entry_type : sig
   type t =
     | Tree
@@ -149,7 +151,8 @@ module Tree_entry : sig
   type t = {
     name : string;  (** Name relative to the tree being read. *)
     mode : string;
-        (** Canonical Git mode, such as [100644] for a file or [40000] for a tree. *)
+        (** Canonical Git mode, such as [100644] for a file or [40000] for a
+            tree. *)
     hash : string;  (** Lowercase, 40-character SHA-1 object ID. *)
     type_ : Tree_entry_type.t;  (** Classification derived from [mode]. *)
   }
@@ -180,7 +183,8 @@ module Commit_metadata_committer : sig
   (** JSON codec. *)
 end
 
-(** Decoded metadata returned by [ArtifactsRepo.readCommit] and [ArtifactsRepo.log]. *)
+(** Decoded metadata returned by [ArtifactsRepo.readCommit] and
+    [ArtifactsRepo.log]. *)
 module Commit_metadata : sig
   type t = {
     hash : string;  (** Lowercase, 40-character SHA-1 commit ID. *)
@@ -337,65 +341,75 @@ module Repo : sig
     ?ttl:float ->
     t ->
     Create_token_result.t Lwt.t
-  (** Create an access token for this repo.
-      
-      @param scope Token scope: "write" (default) or "read".
-      @param ttl Time-to-live in seconds (default 86400, min 60, max 31536000). *)
+  [@@ocaml.doc
+    "Create an access token for this repo.\n\n\
+     @param scope Token scope: \"write\" (default) or \"read\".\n\
+     @param ttl Time-to-live in seconds (default 86400, min 60, max 31536000)."]
 
   val list_tokens : t -> Token_list_result.t Lwt.t
   (** List tokens for this repo (metadata only, no plaintext). *)
 
   val revoke_token : t -> string -> bool Lwt.t
   (** Revoke a token by plaintext or ID.
-      
+
       @param token_or_id Plaintext token or token ID.
       @return true if revoked, false if not found. *)
 
   val info : t -> Repo_info.t Lwt.t
-  (** Retrieve current repository metadata. Each call performs a fresh lookup. an unexpected lookup failure.
-      
+  (** Retrieve current repository metadata. Each call performs a fresh lookup.
+
       @return Current public repository metadata. *)
 
-  val read_blob : t -> string -> Js_of_ocaml.Js.Unsafe.any Lwt.t
-  (** Read the raw bytes of a Git blob by object ID. cannot be buffered safely, or [INTERNAL_ERROR] on an unexpected read failure.
-      
+  val read_blob : t -> string -> Js_of_ocaml.Js.Unsafe.any option Lwt.t
+  (** Read the raw bytes of a Git blob by object ID.
+
       @param hash Lowercase, 40-character SHA-1 object ID.
-      @return An untyped [Blob], or [null] if the object is missing or is not a Git blob. *)
+      @return
+        An untyped [Blob], or [null] if the object is missing or is not a Git
+        blob. *)
 
   val read_tree : t -> string -> Tree_entry.t list option Lwt.t
-  (** Read the immediate children of a Git tree by object ID. object is not a valid tree or the read fails unexpectedly.
-      
+  (** Read the immediate children of a Git tree by object ID.
+
       @param hash Lowercase, 40-character SHA-1 tree ID.
       @return Tree entries, or [null] if the object is missing. *)
 
   val read_commit : t -> string -> Commit_metadata.t option Lwt.t
-  (** Decode a Git commit by object ID. object is not a valid commit or the read fails unexpectedly.
-      
+  (** Decode a Git commit by object ID.
+
       @param hash Lowercase, 40-character SHA-1 commit ID.
       @return Commit metadata, or [null] if the object is missing. *)
 
-  val read_file : t -> Read_file_args.t -> Js_of_ocaml.Js.Unsafe.any Lwt.t
-  (** Resolve a file from a branch, tag, or commit ID and return its bytes with a browser-safe content type in [Blob.type]. file cannot be buffered safely, or [INTERNAL_ERROR] on an unexpected read failure.
-      
+  val read_file :
+    t -> Read_file_args.t -> Js_of_ocaml.Js.Unsafe.any option Lwt.t
+  (** Resolve a file from a branch, tag, or commit ID and return its bytes with
+      a browser-safe content type in [Blob.type].
+
       @param args File lookup options.
       @param args_ref Branch, tag, or commit ID to resolve.
       @param args_path Non-empty repository-relative path.
-      @return A MIME-typed [Blob], or [null] if the ref or path cannot resolve to a file. *)
+      @return
+        A MIME-typed [Blob], or [null] if the ref or path cannot resolve to a
+        file. *)
 
   val log : ?opts:Log_opts.t -> t -> Commit_metadata.t list Lwt.t
   (** List commits along the first-parent chain, newest first.
-      
+
       @param opts History options. All fields are optional.
       @param opts_ref Branch, tag, or commit ID; defaults to [HEAD].
-      @param opts_limit Maximum results; defaults to [50] and is capped at [1000].
+      @param opts_limit
+        Maximum results; defaults to [50] and is capped at [1000].
       @param opts_offset Number of matching commits to skip; defaults to [0].
-      @return Commit metadata, or an empty array if the ref cannot be resolved. *)
+      @return Commit metadata, or an empty array if the ref cannot be resolved.
+  *)
 
   val fork : ?opts:Fork_opts.t -> t -> string -> Create_repo_result.t Lwt.t
   (** Fork this repo to a new repo.
-      
+
       @param name Target repository name.
-      @param opts Optional: description, readOnly flag, defaultBranchOnly (default true). *)
+      @param opts
+        Optional: description, readOnly flag, defaultBranchOnly (default true).
+  *)
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
@@ -409,31 +423,32 @@ val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
 val create : ?opts:Create_opts.t -> t -> string -> Create_repo_result.t Lwt.t
 (** Create a new repository with an initial access token.
-    
+
     @param name Repository name (alphanumeric, dots, hyphens, underscores).
     @param opts Optional: readOnly flag, description, default branch name.
     @return Repo metadata with initial token. *)
 
 val get : t -> string -> Repo.t Lwt.t
 (** Get a handle to an existing repository.
-    
+
     @param name Repository name.
     @return Repo handle. *)
 
 val import : t -> Import_params.t -> Create_repo_result.t Lwt.t
 (** Import a repository from an external git remote.
-    
-    @param params Source URL and optional branch/depth, plus target name and options.
+
+    @param params
+      Source URL and optional branch/depth, plus target name and options.
     @return Repo metadata with initial token. *)
 
 val list : ?opts:List_opts.t -> t -> Repo_list_result.t Lwt.t
 (** List repositories with cursor-based pagination.
-    
+
     @param opts Optional: limit (1–200, default 50), cursor for next page. *)
 
 val delete : t -> string -> bool Lwt.t
 (** Delete a repository and all associated tokens.
-    
+
     @param name Repository name.
     @return true if deleted, false if not found. *)
 

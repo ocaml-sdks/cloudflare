@@ -37,7 +37,7 @@ end
 (** Step to restart from. *)
 module Edit_body_Restart_from : sig
   type t = {
-    count : int option;
+    count : int64 option;
     name : string;
     type_ : Edit_body_Restart_from_type.t option;
   }

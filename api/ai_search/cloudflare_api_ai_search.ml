@@ -123,14 +123,15 @@ module List_item_indexing_options = struct
       (fun file_summary keyword_tokenizer use_ocr ->
         { file_summary; keyword_tokenizer; use_ocr })
     |> Jsont.Object.mem "file_summary" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_summary)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_summary)
     |> Jsont.Object.mem "keyword_tokenizer"
          (Jsont.option List_item_indexing_options_keyword_tokenizer.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.keyword_tokenizer)
-    |> Jsont.Object.mem "use_ocr" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.use_ocr)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyword_tokenizer)
+    |> Jsont.Object.mem "use_ocr" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.use_ocr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -180,15 +181,15 @@ module List_item_metadata = struct
           worker_domain;
         })
     |> Jsont.Object.mem "created_from_aisearch_wizard" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_from_aisearch_wizard)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_from_aisearch_wizard)
     |> Jsont.Object.mem "created_from_emdash_plugin"
          (Jsont.option List_item_metadata_created_from_emdash_plugin.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_from_emdash_plugin)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_from_emdash_plugin)
     |> Jsont.Object.mem "worker_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.worker_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.worker_domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -199,8 +200,9 @@ module List_item_public_endpoint_params_chat_completions_endpoint = struct
     Jsont.Object.map
       ~kind:"List_item_public_endpoint_params_chat_completions_endpoint"
       (fun disabled -> { disabled })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.disabled)
+    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -211,10 +213,11 @@ module List_item_public_endpoint_params_mcp = struct
     Jsont.Object.map ~kind:"List_item_public_endpoint_params_mcp"
       (fun description disabled -> { description; disabled })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.disabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -246,15 +249,17 @@ module List_item_public_endpoint_params_rate_limit = struct
   let jsont =
     Jsont.Object.map ~kind:"List_item_public_endpoint_params_rate_limit"
       (fun period_ms requests technique -> { period_ms; requests; technique })
-    |> Jsont.Object.mem "period_ms" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.period_ms)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "period_ms" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.period_ms)
+    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.mem "technique"
          (Jsont.option
             List_item_public_endpoint_params_rate_limit_technique.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.technique)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -296,35 +301,36 @@ module List_item_public_endpoint_params = struct
         })
     |> Jsont.Object.mem "authorized_hosts"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorized_hosts)
     |> Jsont.Object.mem "chat_completions_endpoint"
          (Jsont.option
             List_item_public_endpoint_params_chat_completions_endpoint.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chat_completions_endpoint)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chat_completions_endpoint)
     |> Jsont.Object.mem "custom_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_domains)
     |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_domain_enabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_domain_enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "mcp"
          (Jsont.option List_item_public_endpoint_params_mcp.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mcp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mcp)
     |> Jsont.Object.mem "rate_limit"
          (Jsont.option List_item_public_endpoint_params_rate_limit.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rate_limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rate_limit)
     |> Jsont.Object.mem "search_endpoint"
          (Jsont.option
             List_item_public_endpoint_params_chat_completions_endpoint.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search_endpoint)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -384,12 +390,12 @@ module List_item_retrieval_options_boost_by_item = struct
       (fun data_type direction field -> { data_type; direction; field })
     |> Jsont.Object.mem "dataType"
          (Jsont.option List_item_retrieval_options_boost_by_item_data_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.data_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data_type)
     |> Jsont.Object.mem "direction"
          (Jsont.option List_item_retrieval_options_boost_by_item_direction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.direction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.direction)
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -418,12 +424,12 @@ module List_item_retrieval_options = struct
     |> Jsont.Object.mem "boost_by"
          (Jsont.option
             (Jsont.list List_item_retrieval_options_boost_by_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option List_item_retrieval_options_keyword_match_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.keyword_match_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -434,11 +440,11 @@ module List_item_source_params_d1 = struct
     Jsont.Object.map ~kind:"List_item_source_params_d1" (fun query template ->
         { query; template })
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "template" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.template)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.template)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -488,25 +494,25 @@ module List_item_source_params_web_crawler_discover_options = struct
           source;
         })
     |> Jsont.Object.mem "depth" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.depth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.depth)
     |> Jsont.Object.mem "include_external_links" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_external_links)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_external_links)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "max_age" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_age)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_age)
     |> Jsont.Object.mem "source"
          (Jsont.option
             List_item_source_params_web_crawler_discover_options_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -594,29 +600,30 @@ module List_item_source_params_web_crawler_parse_options = struct
     |> Jsont.Object.mem "browser_rendering_wait_until"
          (Jsont.option
             List_item_source_params_web_crawler_parse_options_browser_rendering_wait_until
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.browser_rendering_wait_until)
     |> Jsont.Object.mem "content_selector"
          (Jsont.option
             (Jsont.list
                List_item_source_params_web_crawler_parse_options_content_selector_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_selector)
     |> Jsont.Object.mem "include_headers"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_headers)
     |> Jsont.Object.mem "include_images" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_images)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_images)
     |> Jsont.Object.mem "specific_sitemaps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.specific_sitemaps)
     |> Jsont.Object.mem "use_browser_rendering" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.use_browser_rendering)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.use_browser_rendering)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -653,16 +660,16 @@ module List_item_source_params_web_crawler = struct
     |> Jsont.Object.mem "discover_options"
          (Jsont.option
             List_item_source_params_web_crawler_discover_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.discover_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.discover_options)
     |> Jsont.Object.mem "parse_options"
          (Jsont.option List_item_source_params_web_crawler_parse_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parse_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parse_options)
     |> Jsont.Object.mem "parse_type"
          (Jsont.option List_item_source_params_web_crawler_parse_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parse_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parse_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -688,26 +695,26 @@ module List_item_source_params = struct
           web_crawler;
         })
     |> Jsont.Object.mem "d1" (Jsont.option List_item_source_params_d1.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.d1)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.d1)
     |> Jsont.Object.mem "exclude_items"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_items)
     |> Jsont.Object.mem "include_items"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_items)
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.mem "r2_jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.r2_jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.r2_jurisdiction)
     |> Jsont.Object.mem "web_crawler"
          (Jsont.option List_item_source_params_web_crawler.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.web_crawler)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.web_crawler)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -876,33 +883,33 @@ module List_item = struct
           type_;
         })
     |> Jsont.Object.mem "ai_gateway_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.ai_gateway_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ai_gateway_id)
     |> Jsont.Object.mem "ai_search_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.ai_search_model)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ai_search_model)
     |> Jsont.Object.mem "cache" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "cache_threshold"
-         (Jsont.option List_item_cache_threshold.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.cache_threshold)
+         (Jsont.option List_item_cache_threshold.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cache_threshold)
     |> Jsont.Object.mem "cache_ttl" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.cache_ttl)
     |> Jsont.Object.mem "chunk" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.chunk)
     |> Jsont.Object.mem "chunk_overlap" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.chunk_overlap)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.chunk_overlap)
     |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.chunk_size)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.chunk_size)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.created_by)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option (Jsont.list List_item_custom_metadata_item.jsont))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "embedding_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.embedding_model)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.embedding_model)
     |> Jsont.Object.mem "enable" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enable)
     |> Jsont.Object.mem "engine_version"
@@ -918,70 +925,75 @@ module List_item = struct
     |> Jsont.Object.mem "index_method" List_item_index_method.jsont
          ~enc:(fun (r : t) -> r.index_method)
     |> Jsont.Object.mem "indexing_options"
-         (Jsont.option List_item_indexing_options.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.indexing_options)
+         (Jsont.option List_item_indexing_options.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.indexing_options)
     |> Jsont.Object.mem "last_activity" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.last_activity)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_activity)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "metadata" (Jsont.option List_item_metadata.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "modified_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.modified_by)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.modified_by)
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.mem "paused" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.mem "public_endpoint_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.public_endpoint_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.public_endpoint_id)
     |> Jsont.Object.mem "public_endpoint_params"
-         (Jsont.option List_item_public_endpoint_params.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.public_endpoint_params)
+         (Jsont.option List_item_public_endpoint_params.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.public_endpoint_params)
     |> Jsont.Object.mem "reranking"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "reranking_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.reranking_model)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reranking_model)
     |> Jsont.Object.mem "retrieval_options"
-         (Jsont.option List_item_retrieval_options.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.retrieval_options)
+         (Jsont.option List_item_retrieval_options.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.retrieval_options)
     |> Jsont.Object.mem "rewrite_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.rewrite_model)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rewrite_model)
     |> Jsont.Object.mem "rewrite_query"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.rewrite_query)
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.score_threshold)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.source)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score_threshold)
+    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
-         (Jsont.option List_item_source_params.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.source_params)
+         (Jsont.option List_item_source_params.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source_params)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "summarization"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.summarization)
     |> Jsont.Object.mem "summarization_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.summarization_model)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.summarization_model)
     |> Jsont.Object.mem "sync_interval"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sync_interval)
     |> Jsont.Object.mem "system_prompt_ai_search" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.system_prompt_ai_search)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.system_prompt_ai_search)
     |> Jsont.Object.mem "system_prompt_index_summarization"
-         (Jsont.option Jsont.string) ~dec_absent:None ~enc:(fun (r : t) ->
-           r.system_prompt_index_summarization)
+         (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.system_prompt_index_summarization)
     |> Jsont.Object.mem "system_prompt_rewrite_query"
-         (Jsont.option Jsont.string) ~dec_absent:None ~enc:(fun (r : t) ->
-           r.system_prompt_rewrite_query)
-    |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.token_id)
+         (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.system_prompt_rewrite_query)
+    |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.token_id)
     |> Jsont.Object.mem "type" (Jsont.option List_item_type.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1095,14 +1107,15 @@ module Create_body_indexing_options = struct
       (fun file_summary keyword_tokenizer use_ocr ->
         { file_summary; keyword_tokenizer; use_ocr })
     |> Jsont.Object.mem "file_summary" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_summary)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_summary)
     |> Jsont.Object.mem "keyword_tokenizer"
          (Jsont.option Create_body_indexing_options_keyword_tokenizer.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.keyword_tokenizer)
-    |> Jsont.Object.mem "use_ocr" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.use_ocr)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyword_tokenizer)
+    |> Jsont.Object.mem "use_ocr" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.use_ocr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1124,15 +1137,15 @@ module Create_body_metadata = struct
           worker_domain;
         })
     |> Jsont.Object.mem "created_from_aisearch_wizard" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_from_aisearch_wizard)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_from_aisearch_wizard)
     |> Jsont.Object.mem "created_from_emdash_plugin"
          (Jsont.option List_item_metadata_created_from_emdash_plugin.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_from_emdash_plugin)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_from_emdash_plugin)
     |> Jsont.Object.mem "worker_domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.worker_domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.worker_domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1143,8 +1156,9 @@ module Create_body_public_endpoint_params_chat_completions_endpoint = struct
     Jsont.Object.map
       ~kind:"Create_body_public_endpoint_params_chat_completions_endpoint"
       (fun disabled -> { disabled })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.disabled)
+    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1155,10 +1169,11 @@ module Create_body_public_endpoint_params_mcp = struct
     Jsont.Object.map ~kind:"Create_body_public_endpoint_params_mcp"
       (fun description disabled -> { description; disabled })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.disabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1172,15 +1187,17 @@ module Create_body_public_endpoint_params_rate_limit = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body_public_endpoint_params_rate_limit"
       (fun period_ms requests technique -> { period_ms; requests; technique })
-    |> Jsont.Object.mem "period_ms" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.period_ms)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "period_ms" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.period_ms)
+    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.mem "technique"
          (Jsont.option
             List_item_public_endpoint_params_rate_limit_technique.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.technique)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1190,8 +1207,9 @@ module Create_body_public_endpoint_params_search_endpoint = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body_public_endpoint_params_search_endpoint"
       (fun disabled -> { disabled })
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.disabled)
+    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1233,34 +1251,35 @@ module Create_body_public_endpoint_params = struct
         })
     |> Jsont.Object.mem "authorized_hosts"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorized_hosts)
     |> Jsont.Object.mem "chat_completions_endpoint"
          (Jsont.option
             Create_body_public_endpoint_params_chat_completions_endpoint.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chat_completions_endpoint)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chat_completions_endpoint)
     |> Jsont.Object.mem "custom_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_domains)
     |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_domain_enabled)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_domain_enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "mcp"
          (Jsont.option Create_body_public_endpoint_params_mcp.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mcp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mcp)
     |> Jsont.Object.mem "rate_limit"
          (Jsont.option Create_body_public_endpoint_params_rate_limit.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rate_limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rate_limit)
     |> Jsont.Object.mem "search_endpoint"
          (Jsont.option Create_body_public_endpoint_params_search_endpoint.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search_endpoint)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1298,8 +1317,8 @@ module Create_body_retrieval_options_boost_by_item = struct
     |> Jsont.Object.mem "direction"
          (Jsont.option
             Create_body_retrieval_options_boost_by_item_direction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.direction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.direction)
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1329,12 +1348,12 @@ module Create_body_retrieval_options = struct
     |> Jsont.Object.mem "boost_by"
          (Jsont.option
             (Jsont.list Create_body_retrieval_options_boost_by_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option Create_body_retrieval_options_keyword_match_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.keyword_match_mode)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1373,8 +1392,8 @@ module Create_body_source_params_d1 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "template"
          (Jsont.option Create_body_source_params_d1_template.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.template)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.template)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1424,25 +1443,25 @@ module Create_body_source_params_web_crawler_discover_options = struct
           source;
         })
     |> Jsont.Object.mem "depth" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.depth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.depth)
     |> Jsont.Object.mem "include_external_links" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_external_links)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_external_links)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_subdomains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "max_age" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_age)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_age)
     |> Jsont.Object.mem "source"
          (Jsont.option
             Create_body_source_params_web_crawler_discover_options_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1531,29 +1550,30 @@ module Create_body_source_params_web_crawler_parse_options = struct
     |> Jsont.Object.mem "browser_rendering_wait_until"
          (Jsont.option
             Create_body_source_params_web_crawler_parse_options_browser_rendering_wait_until
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.browser_rendering_wait_until)
     |> Jsont.Object.mem "content_selector"
          (Jsont.option
             (Jsont.list
                Create_body_source_params_web_crawler_parse_options_content_selector_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_selector)
     |> Jsont.Object.mem "include_headers"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_headers)
     |> Jsont.Object.mem "include_images" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.include_images)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.include_images)
     |> Jsont.Object.mem "specific_sitemaps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.specific_sitemaps)
     |> Jsont.Object.mem "use_browser_rendering" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.use_browser_rendering)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.use_browser_rendering)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1591,16 +1611,16 @@ module Create_body_source_params_web_crawler = struct
     |> Jsont.Object.mem "discover_options"
          (Jsont.option
             Create_body_source_params_web_crawler_discover_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.discover_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.discover_options)
     |> Jsont.Object.mem "parse_options"
          (Jsont.option Create_body_source_params_web_crawler_parse_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parse_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parse_options)
     |> Jsont.Object.mem "parse_type"
          (Jsont.option Create_body_source_params_web_crawler_parse_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parse_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parse_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1626,26 +1646,26 @@ module Create_body_source_params = struct
           web_crawler;
         })
     |> Jsont.Object.mem "d1" (Jsont.option Create_body_source_params_d1.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.d1)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.d1)
     |> Jsont.Object.mem "exclude_items"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_items)
     |> Jsont.Object.mem "include_items"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_items)
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.mem "r2_jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.r2_jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.r2_jurisdiction)
     |> Jsont.Object.mem "web_crawler"
          (Jsont.option Create_body_source_params_web_crawler.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.web_crawler)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.web_crawler)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1767,95 +1787,99 @@ module Create_body = struct
           type_;
         })
     |> Jsont.Object.mem "ai_gateway_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_gateway_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_gateway_id)
     |> Jsont.Object.mem "ai_search_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_search_model)
-    |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_search_model)
+    |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "cache_threshold"
          (Jsont.option Create_body_cache_threshold.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_threshold)
     |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_ttl)
-    |> Jsont.Object.mem "chunk" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.chunk)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_ttl)
+    |> Jsont.Object.mem "chunk" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk)
     |> Jsont.Object.mem "chunk_overlap" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chunk_overlap)
-    |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.chunk_size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk_overlap)
+    |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk_size)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option (Jsont.list Create_body_custom_metadata_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "embedding_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.embedding_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.embedding_model)
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option Create_body_fusion_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fusion_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "hybrid_search_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hybrid_search_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hybrid_search_enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "index_method"
          (Jsont.option Create_body_index_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.index_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.index_method)
     |> Jsont.Object.mem "indexing_options"
          (Jsont.option Create_body_indexing_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indexing_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indexing_options)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "metadata" (Jsont.option Create_body_metadata.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "public_endpoint_params"
          (Jsont.option Create_body_public_endpoint_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_endpoint_params)
-    |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.reranking)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_endpoint_params)
+    |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "reranking_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking_model)
     |> Jsont.Object.mem "retrieval_options"
          (Jsont.option Create_body_retrieval_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval_options)
     |> Jsont.Object.mem "rewrite_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_model)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_query)
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score_threshold)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
          (Jsont.option Create_body_source_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_params)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_params)
     |> Jsont.Object.mem "sync_interval" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sync_interval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sync_interval)
     |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.token_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.token_id)
     |> Jsont.Object.mem "type" (Jsont.option Create_body_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1987,124 +2011,129 @@ module Create_result = struct
           type_;
         })
     |> Jsont.Object.mem "ai_gateway_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_gateway_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_gateway_id)
     |> Jsont.Object.mem "ai_search_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_search_model)
-    |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_search_model)
+    |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "cache_threshold"
          (Jsont.option Create_body_cache_threshold.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_threshold)
     |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_ttl)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_ttl)
     |> Jsont.Object.mem "chunk_overlap" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chunk_overlap)
-    |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.chunk_size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk_overlap)
+    |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk_size)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_by)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option (Jsont.list Create_body_custom_metadata_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "embedding_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.embedding_model)
-    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enable)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.embedding_model)
+    |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable)
     |> Jsont.Object.mem "engine_version" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.engine_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.engine_version)
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option Create_body_fusion_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fusion_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "hybrid_search_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hybrid_search_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hybrid_search_enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "index_method"
          (Jsont.option Create_body_index_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.index_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.index_method)
     |> Jsont.Object.mem "indexing_options"
          (Jsont.option Create_body_indexing_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indexing_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indexing_options)
     |> Jsont.Object.mem "last_activity" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_activity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_activity)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "metadata" (Jsont.option Create_body_metadata.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "modified_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.modified_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified_by)
     |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.namespace)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace)
+    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.mem "public_endpoint_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_endpoint_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_endpoint_id)
     |> Jsont.Object.mem "public_endpoint_params"
          (Jsont.option Create_body_public_endpoint_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_endpoint_params)
-    |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.reranking)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_endpoint_params)
+    |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "reranking_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking_model)
     |> Jsont.Object.mem "retrieval_options"
          (Jsont.option Create_body_retrieval_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval_options)
     |> Jsont.Object.mem "rewrite_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_model)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_query)
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score_threshold)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
          (Jsont.option Create_body_source_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_params)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_params)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "sync_interval" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sync_interval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sync_interval)
     |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.token_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.token_id)
     |> Jsont.Object.mem "type" (Jsont.option Create_body_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2140,12 +2169,12 @@ module Update_body_source_params_d1 = struct
     Jsont.Object.map ~kind:"Update_body_source_params_d1" (fun query template ->
         { query; template })
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "template"
          (Jsont.option Update_body_source_params_d1_template.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.template)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.template)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2171,26 +2200,26 @@ module Update_body_source_params = struct
           web_crawler;
         })
     |> Jsont.Object.mem "d1" (Jsont.option Update_body_source_params_d1.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.d1)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.d1)
     |> Jsont.Object.mem "exclude_items"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_items)
     |> Jsont.Object.mem "include_items"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_items)
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.mem "r2_jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.r2_jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.r2_jurisdiction)
     |> Jsont.Object.mem "web_crawler"
          (Jsont.option Create_body_source_params_web_crawler.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.web_crawler)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.web_crawler)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2301,106 +2330,111 @@ module Update_body = struct
           token_id;
         })
     |> Jsont.Object.mem "ai_gateway_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_gateway_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_gateway_id)
     |> Jsont.Object.mem "ai_search_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_search_model)
-    |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_search_model)
+    |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "cache_threshold"
          (Jsont.option Create_body_cache_threshold.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_threshold)
     |> Jsont.Object.mem "cache_ttl" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_ttl)
-    |> Jsont.Object.mem "chunk" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.chunk)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_ttl)
+    |> Jsont.Object.mem "chunk" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk)
     |> Jsont.Object.mem "chunk_overlap" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.chunk_overlap)
-    |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.chunk_size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk_overlap)
+    |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.chunk_size)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option (Jsont.list Create_body_custom_metadata_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "embedding_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.embedding_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.embedding_model)
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option Create_body_fusion_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fusion_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "index_method"
          (Jsont.option Create_body_index_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.index_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.index_method)
     |> Jsont.Object.mem "indexing_options"
          (Jsont.option Create_body_indexing_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.indexing_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.indexing_options)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "metadata" (Jsont.option Create_body_metadata.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata)
-    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.paused)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "paused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.mem "public_endpoint_params"
          (Jsont.option Create_body_public_endpoint_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_endpoint_params)
-    |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.reranking)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_endpoint_params)
+    |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "reranking_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking_model)
     |> Jsont.Object.mem "retrieval_options"
          (Jsont.option Create_body_retrieval_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval_options)
     |> Jsont.Object.mem "rewrite_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_model)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_query)
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.score_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.score_threshold)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
          (Jsont.option Update_body_source_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_params)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_params)
     |> Jsont.Object.mem "summarization" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summarization)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summarization)
     |> Jsont.Object.mem "summarization_model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.summarization_model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.summarization_model)
     |> Jsont.Object.mem "sync_interval" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sync_interval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sync_interval)
     |> Jsont.Object.mem "system_prompt_ai_search" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.system_prompt_ai_search)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.system_prompt_ai_search)
     |> Jsont.Object.mem "system_prompt_index_summarization"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.system_prompt_index_summarization)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.system_prompt_index_summarization)
     |> Jsont.Object.mem "system_prompt_rewrite_query"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.system_prompt_rewrite_query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.system_prompt_rewrite_query)
     |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.token_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.token_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2445,10 +2479,11 @@ module Chat_completions_body_ai_search_options_cache = struct
     |> Jsont.Object.mem "cache_threshold"
          (Jsont.option
             Chat_completions_body_ai_search_options_cache_cache_threshold.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache_threshold)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache_threshold)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2494,14 +2529,15 @@ module Chat_completions_body_ai_search_options_query_rewrite = struct
     Jsont.Object.map
       ~kind:"Chat_completions_body_ai_search_options_query_rewrite"
       (fun enabled model rewrite_prompt -> { enabled; model; rewrite_prompt })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.mem "rewrite_prompt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rewrite_prompt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rewrite_prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2515,14 +2551,15 @@ module Chat_completions_body_ai_search_options_reranking = struct
   let jsont =
     Jsont.Object.map ~kind:"Chat_completions_body_ai_search_options_reranking"
       (fun enabled match_threshold model -> { enabled; match_threshold; model })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "match_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_threshold)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2567,7 +2604,8 @@ module Chat_completions_body_ai_search_options_retrieval_boost_by_item = struct
     |> Jsont.Object.mem "direction"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.direction)
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
@@ -2656,36 +2694,39 @@ module Chat_completions_body_ai_search_options_retrieval = struct
             (Jsont.list
                Chat_completions_body_ai_search_options_retrieval_boost_by_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "context_expansion" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.context_expansion)
-    |> Jsont.Object.mem "filters" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.filters)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context_expansion)
+    |> Jsont.Object.mem "filters" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option List_item_fusion_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fusion_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_keyword_match_mode
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.mem "match_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_threshold)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "retrieval_type"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_retrieval_type
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.mem "return_on_failure" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.return_on_failure)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.return_on_failure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2708,28 +2749,28 @@ module Chat_completions_body_ai_search_options = struct
         { cache; custom_metadata; query_rewrite; reranking; retrieval })
     |> Jsont.Object.mem "cache"
          (Jsont.option Chat_completions_body_ai_search_options_cache.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
                Chat_completions_body_ai_search_options_custom_metadata_value
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "query_rewrite"
          (Jsont.option
             Chat_completions_body_ai_search_options_query_rewrite.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query_rewrite)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_rewrite)
     |> Jsont.Object.mem "reranking"
          (Jsont.option Chat_completions_body_ai_search_options_reranking.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "retrieval"
          (Jsont.option Chat_completions_body_ai_search_options_retrieval.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2787,11 +2828,11 @@ module Chat_completions_body_messages_item_content_2_item_File_file = struct
       ~kind:"Chat_completions_body_messages_item_content_2_item_File_file"
       (fun file_data file_id filename -> { file_data; file_id; filename })
     |> Jsont.Object.mem "file_data" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_data)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_data)
     |> Jsont.Object.mem "file_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_id)
     |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2825,32 +2866,24 @@ module Chat_completions_body_messages_item_content_2_item = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "text"; "image_url"; "file" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Text =
-      Jsont.Object.Case.map "text"
+      Jsont.Object.Case.map (Stdlib.Option.Some "text")
         Chat_completions_body_messages_item_content_2_item_Text.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Text x)
+        ~dec:(fun x -> Text x)
     in
     let case_Image_url =
-      Jsont.Object.Case.map "image_url"
+      Jsont.Object.Case.map (Stdlib.Option.Some "image_url")
         Chat_completions_body_messages_item_content_2_item_Image_url.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Image_url x)
+        ~dec:(fun x -> Image_url x)
     in
     let case_File =
-      Jsont.Object.Case.map "file"
+      Jsont.Object.Case.map (Stdlib.Option.Some "file")
         Chat_completions_body_messages_item_content_2_item_File.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          File x)
+        ~dec:(fun x -> File x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -2859,7 +2892,7 @@ module Chat_completions_body_messages_item_content_2_item = struct
     Jsont.Object.map ~kind:"Chat_completions_body_messages_item_content_2_item"
       (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -2968,18 +3001,19 @@ module Chat_completions_body = struct
         { ai_search_options; messages; model; stream })
     |> Jsont.Object.mem "ai_search_options"
          (Jsont.option Chat_completions_body_ai_search_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_search_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_search_options)
     |> Jsont.Object.mem "messages"
          (Cloudflare_runtime.lenient []
             (Jsont.list Chat_completions_body_messages_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.model)
-    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.stream)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.model)
+    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3009,8 +3043,9 @@ module Chat_completions_response_choices_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Chat_completions_response_choices_item"
       (fun index message -> { index; message })
-    |> Jsont.Object.mem "index" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.index)
+    |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.index)
     |> Jsont.Object.mem "message"
          Chat_completions_response_choices_item_message.jsont
          ~enc:(fun (r : t) -> r.message)
@@ -3029,11 +3064,12 @@ module Chat_completions_response_chunks_item_item = struct
       (fun key metadata timestamp -> { key; metadata; timestamp })
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3085,23 +3121,24 @@ module Chat_completions_response_chunks_item_scoring_details = struct
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option
             Chat_completions_response_chunks_item_scoring_details_fusion_method
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_rank" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.keyword_rank)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyword_rank)
     |> Jsont.Object.mem "keyword_score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.keyword_score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyword_score)
     |> Jsont.Object.mem "reranking_score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking_score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking_score)
     |> Jsont.Object.mem "vector_rank" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vector_rank)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vector_rank)
     |> Jsont.Object.mem "vector_score" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vector_score)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vector_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3159,25 +3196,26 @@ module Chat_completions_response_chunks_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "item"
          (Jsont.option Chat_completions_response_chunks_item_item.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.item)
-    |> Jsont.Object.mem "media_end_ms" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.media_end_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.item)
+    |> Jsont.Object.mem "media_end_ms" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_end_ms)
     |> Jsont.Object.mem "media_start_ms" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.media_start_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_start_ms)
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.mem "scoring_details"
          (Jsont.option
             Chat_completions_response_chunks_item_scoring_details.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scoring_details)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scoring_details)
     |> Jsont.Object.mem "source_media_type"
          (Jsont.option
             Chat_completions_response_chunks_item_source_media_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_media_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_media_type)
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -3209,14 +3247,14 @@ module Chat_completions_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.chunks)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.object_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3233,15 +3271,15 @@ module Search_body = struct
         { ai_search_options; messages; query })
     |> Jsont.Object.mem "ai_search_options"
          (Jsont.option Chat_completions_body_ai_search_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ai_search_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_search_options)
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Chat_completions_body_messages_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3284,8 +3322,8 @@ module Search_result = struct
     |> Jsont.Object.mem "query_kind" Search_result_query_kind.jsont
          ~enc:(fun (r : t) -> r.query_kind)
     |> Jsont.Object.mem "search_query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search_query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3334,12 +3372,12 @@ module Stats_result_engine = struct
     Jsont.Object.map ~kind:"Stats_result_engine" (fun r2 vectorize ->
         { r2; vectorize })
     |> Jsont.Object.mem "r2" (Jsont.option Stats_result_engine_r2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.r2)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.r2)
     |> Jsont.Object.mem "vectorize"
          (Jsont.option Stats_result_engine_vectorize.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vectorize)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vectorize)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3386,32 +3424,39 @@ module Stats_result = struct
           running;
           skipped;
         })
-    |> Jsont.Object.mem "completed" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.completed)
-    |> Jsont.Object.mem "degraded" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.degraded)
+    |> Jsont.Object.mem "completed" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.completed)
+    |> Jsont.Object.mem "degraded" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.degraded)
     |> Jsont.Object.mem "engine" (Jsont.option Stats_result_engine.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.engine)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.engine)
+    |> Jsont.Object.mem "error" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "file_embed_errors" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.file_embed_errors)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.file_embed_errors)
     |> Jsont.Object.mem "index_source_errors" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.index_source_errors)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.index_source_errors)
     |> Jsont.Object.mem "last_activity" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_activity)
-    |> Jsont.Object.mem "outdated" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.outdated)
-    |> Jsont.Object.mem "queued" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.queued)
-    |> Jsont.Object.mem "running" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.running)
-    |> Jsont.Object.mem "skipped" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.skipped)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_activity)
+    |> Jsont.Object.mem "outdated" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.outdated)
+    |> Jsont.Object.mem "queued" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.queued)
+    |> Jsont.Object.mem "running" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.running)
+    |> Jsont.Object.mem "skipped" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skipped)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3474,36 +3519,39 @@ module Multi_chat_completions_body_ai_search_options_retrieval = struct
             (Jsont.list
                Chat_completions_body_ai_search_options_retrieval_boost_by_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "context_expansion" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.context_expansion)
-    |> Jsont.Object.mem "filters" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.filters)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context_expansion)
+    |> Jsont.Object.mem "filters" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option List_item_fusion_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fusion_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_keyword_match_mode
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.mem "match_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_threshold)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "retrieval_type"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_retrieval_type
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.mem "return_on_failure" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.return_on_failure)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.return_on_failure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3535,14 +3583,14 @@ module Multi_chat_completions_body_ai_search_options = struct
         })
     |> Jsont.Object.mem "cache"
          (Jsont.option Chat_completions_body_ai_search_options_cache.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
                Chat_completions_body_ai_search_options_custom_metadata_value
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "instance_ids"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -3551,17 +3599,17 @@ module Multi_chat_completions_body_ai_search_options = struct
     |> Jsont.Object.mem "query_rewrite"
          (Jsont.option
             Chat_completions_body_ai_search_options_query_rewrite.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query_rewrite)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_rewrite)
     |> Jsont.Object.mem "reranking"
          (Jsont.option Chat_completions_body_ai_search_options_reranking.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "retrieval"
          (Jsont.option
             Multi_chat_completions_body_ai_search_options_retrieval.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3586,10 +3634,11 @@ module Multi_chat_completions_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.model)
-    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.stream)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.model)
+    |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3642,25 +3691,26 @@ module Multi_chat_completions_response_chunks_item = struct
          ~enc:(fun (r : t) -> r.instance_id)
     |> Jsont.Object.mem "item"
          (Jsont.option Chat_completions_response_chunks_item_item.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.item)
-    |> Jsont.Object.mem "media_end_ms" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.media_end_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.item)
+    |> Jsont.Object.mem "media_end_ms" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_end_ms)
     |> Jsont.Object.mem "media_start_ms" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.media_start_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.media_start_ms)
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.mem "scoring_details"
          (Jsont.option
             Chat_completions_response_chunks_item_scoring_details.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scoring_details)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scoring_details)
     |> Jsont.Object.mem "source_media_type"
          (Jsont.option
             Chat_completions_response_chunks_item_source_media_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_media_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_media_type)
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -3709,17 +3759,17 @@ module Multi_chat_completions_response = struct
     |> Jsont.Object.mem "errors"
          (Jsont.option
             (Jsont.list Multi_chat_completions_response_errors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.model)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.mem "object" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.object_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3770,36 +3820,39 @@ module Multi_search_body_ai_search_options_retrieval = struct
             (Jsont.list
                Chat_completions_body_ai_search_options_retrieval_boost_by_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "context_expansion" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.context_expansion)
-    |> Jsont.Object.mem "filters" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.filters)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context_expansion)
+    |> Jsont.Object.mem "filters" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option List_item_fusion_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fusion_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_keyword_match_mode
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.mem "match_threshold" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.match_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_threshold)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_num_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "retrieval_type"
          (Jsont.option
             Chat_completions_body_ai_search_options_retrieval_retrieval_type
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.mem "return_on_failure" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.return_on_failure)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.return_on_failure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3831,14 +3884,14 @@ module Multi_search_body_ai_search_options = struct
         })
     |> Jsont.Object.mem "cache"
          (Jsont.option Chat_completions_body_ai_search_options_cache.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cache)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
                Chat_completions_body_ai_search_options_custom_metadata_value
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "instance_ids"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -3847,16 +3900,16 @@ module Multi_search_body_ai_search_options = struct
     |> Jsont.Object.mem "query_rewrite"
          (Jsont.option
             Chat_completions_body_ai_search_options_query_rewrite.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query_rewrite)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_rewrite)
     |> Jsont.Object.mem "reranking"
          (Jsont.option Chat_completions_body_ai_search_options_reranking.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reranking)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "retrieval"
          (Jsont.option Multi_search_body_ai_search_options_retrieval.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retrieval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3876,11 +3929,11 @@ module Multi_search_body = struct
            r.ai_search_options)
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Chat_completions_body_messages_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3904,13 +3957,13 @@ module Multi_search_result = struct
     |> Jsont.Object.mem "errors"
          (Jsont.option
             (Jsont.list Multi_chat_completions_response_errors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "query_kind" Search_result_query_kind.jsont
          ~enc:(fun (r : t) -> r.query_kind)
     |> Jsont.Object.mem "search_query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.search_query)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3927,8 +3980,8 @@ let list_account ~account_id ?page ?per_page ?search ?hostname ?namespace
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
            Cloudflare_runtime.Query.opt "namespace" Stdlib.Fun.id namespace;
@@ -4063,8 +4116,8 @@ let list_account_2 ~account_id ~namespace ?page ?per_page ?search ?hostname
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
            Cloudflare_runtime.Query.opt "order_by" Stdlib.Fun.id order_by;

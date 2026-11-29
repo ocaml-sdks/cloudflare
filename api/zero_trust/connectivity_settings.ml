@@ -13,11 +13,11 @@ module Get_result = struct
       (fun icmp_proxy_enabled offramp_warp_enabled ->
         { icmp_proxy_enabled; offramp_warp_enabled })
     |> Jsont.Object.mem "icmp_proxy_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.icmp_proxy_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.icmp_proxy_enabled)
     |> Jsont.Object.mem "offramp_warp_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.offramp_warp_enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.offramp_warp_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

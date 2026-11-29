@@ -63,7 +63,7 @@ module List_result_item = struct
     |> Jsont.Object.mem "modified_at" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.ssl_hostname_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ssl_hostname_id)
     |> Jsont.Object.mem "status" List_result_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -104,8 +104,8 @@ module Create_body = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "minTLS" (Jsont.option Create_body_min_tls.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_tls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_tls)
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -203,7 +203,7 @@ module Get_result = struct
     |> Jsont.Object.mem "modified_at" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.ssl_hostname_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ssl_hostname_id)
     |> Jsont.Object.mem "status" List_result_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -223,8 +223,8 @@ let list ~account_id ~gateway_id ?page ?per_page ?status ?search () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.Int64.to_string page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "status"
              List_result_item_status.to_string status;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;

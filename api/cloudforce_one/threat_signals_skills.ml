@@ -60,8 +60,8 @@ module List_result_skills_item = struct
           type_;
           updated_at;
         })
-    |> Jsont.Object.mem "config" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.config)
+    |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
@@ -72,7 +72,7 @@ module List_result_skills_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.output_schema)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "source" List_result_skills_item_source.jsont
@@ -155,8 +155,8 @@ module Create_body = struct
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "type" (Jsont.option Create_body_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -200,8 +200,8 @@ module Create_result = struct
           type_;
           updated_at;
         })
-    |> Jsont.Object.mem "config" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.config)
+    |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
@@ -212,7 +212,7 @@ module Create_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.output_schema)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "source" List_result_skills_item_source.jsont
@@ -239,19 +239,20 @@ module Update_body = struct
       (fun config is_active name output_schema prompt ->
         { config; is_active; name; output_schema; prompt })
     |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.config)
-    |> Jsont.Object.mem "is_active" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.is_active)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config)
+    |> Jsont.Object.mem "is_active" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_active)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "output_schema" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.output_schema)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.prompt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -267,8 +268,8 @@ let list ~account_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -29,7 +29,7 @@ end
 (** Type of the [outcomes] member of {!Get_notification_outcomes_response.t}. *)
 module Notification_outcome : sig
   type t = {
-    duration_ms : int;
+    duration_ms : int64;
         (** Active notification duration in milliseconds. Expired outcomes report zero. *)
     registration_id : string;
         (** Registration ID of the device that produced the outcome. *)

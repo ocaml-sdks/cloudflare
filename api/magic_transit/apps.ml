@@ -2,19 +2,13 @@
 
 [@@@warning "-30"]
 
-module App_subnets_item = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Account_app = struct
   type t = {
     account_app_id : string;
     hostnames : string list option;
-    ip_subnets : App_subnets_item.t list option;
+    ip_subnets : string list option;
     name : string option;
-    source_subnets : App_subnets_item.t list option;
+    source_subnets : string list option;
     type_ : string option;
   }
 
@@ -27,32 +21,32 @@ module Account_app = struct
          ~enc:(fun (r : t) -> r.account_app_id)
     |> Jsont.Object.mem "hostnames"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostnames)
     |> Jsont.Object.mem "ip_subnets"
-         (Jsont.option (Jsont.list App_subnets_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_subnets)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "source_subnets"
-         (Jsont.option (Jsont.list App_subnets_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_subnets)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Managed_app = struct
   type t = {
     hostnames : string list option;
-    ip_subnets : App_subnets_item.t list option;
+    ip_subnets : string list option;
     managed_app_id : string;
     name : string option;
-    source_subnets : App_subnets_item.t list option;
+    source_subnets : string list option;
     type_ : string option;
   }
 
@@ -62,25 +56,25 @@ module Managed_app = struct
         { hostnames; ip_subnets; managed_app_id; name; source_subnets; type_ })
     |> Jsont.Object.mem "hostnames"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostnames)
     |> Jsont.Object.mem "ip_subnets"
-         (Jsont.option (Jsont.list App_subnets_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_subnets)
     |> Jsont.Object.mem "managed_app_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.managed_app_id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "source_subnets"
-         (Jsont.option (Jsont.list App_subnets_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_subnets)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

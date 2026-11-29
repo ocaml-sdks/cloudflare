@@ -42,31 +42,13 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 end
 
-(** Start of time interval to query, defaults to [until] - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. *)
-module Since : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. *)
-module Until : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val get :
-  ?since:Since.t ->
-  ?until:Until.t ->
+  ?since:string ->
+  ?until:string ->
   ?cdn_traffic:bool ->
   unit ->
   Zone_report.t Cloudflare_runtime.page Cloudflare_runtime.op

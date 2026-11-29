@@ -35,15 +35,8 @@ module Make (R : Rt.RUNNER) = struct
           (run_opt t (metadata_op t key))
 
   (* With metadata, the value is sent as multipart/form-data. *)
-  let multipart ~value ~metadata =
-    let boundary = "cfgen-" ^ Digest.to_hex (Digest.string (value ^ metadata)) in
-    let part name content =
-      Printf.sprintf "--%s\r\nContent-Disposition: form-data; name=%S\r\n\r\n%s\r\n" boundary name content
-    in
-    ( "multipart/form-data; boundary=" ^ boundary,
-      part "value" value ^ part "metadata" metadata ^ "--" ^ boundary ^ "--\r\n" )
-
   let put_op ?expiration ?expiration_ttl ?metadata t key value =
+    let expiration = Option.map Float.floor expiration in
     let op =
       Keys.put ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ?expiration
         ?expiration_ttl:(Option.map float expiration_ttl) ~body:value ()
@@ -51,11 +44,17 @@ module Make (R : Rt.RUNNER) = struct
     match metadata with
     | None -> op
     | Some m ->
-        let content_type, data = multipart ~value ~metadata:(Cloudflare_kv.json_to_string m) in
-        { op with body = Some (Rt.Raw_body { content_type; data }) }
+        {
+          op with
+          body =
+            Some
+              (Rt.Multipart_body
+                 [ Rt.Multipart.text "value" value; Rt.Multipart.text "metadata" (Cloudflare_kv.json_to_string m) ]);
+        }
 
   let put ?expiration ?expiration_ttl ?metadata t key value =
-    Io.map ignore (run t (put_op ?expiration ?expiration_ttl ?metadata t key value))
+    let* op = guard (fun () -> put_op ?expiration ?expiration_ttl ?metadata t key value) in
+    Io.map ignore (run t op)
 
   let delete_op t key = Keys.delete ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ()
   let delete t key = Io.map ignore (run t (delete_op t key))

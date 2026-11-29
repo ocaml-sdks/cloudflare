@@ -2,7 +2,7 @@
 
 KV, R2, D1, Queues and Workers AI, over Worker bindings or the REST API.
 
-Each signature has an implementation over Worker bindings ([Cloudflare_worker.Kv], ..., in [cloudflare-worker]) and one over the REST API, with the same module names for every I/O library: [Cloudflare_services_lwt.Kv] ([cloudflare-services-lwt], which works anywhere [Cloudflare_lwt] does), [Cloudflare_services_eio.Kv] and [Cloudflare_services_async.Kv] (see {{:#eio-and-async} Eio and Async}). Code written against the signature, and its [Io] submodule (the implementation's I/O library), runs with any of them; code that uses Lwt directly constrains it ([S with type 'a Io.t = 'a Lwt.t]). Each signature covers what both ways support.
+Each signature has an implementation over Worker bindings ([Cloudflare_worker.Kv], ..., in [cloudflare-worker]) and one over the REST API, with the same module names for every I/O library: [Cloudflare_services_lwt.Kv] ([cloudflare-services-lwt], which works anywhere [Cloudflare_lwt] does), [Cloudflare_services_eio.Kv] and [Cloudflare_services_async.Kv] (see {{!page-rest_api} Eio and Async}). Code written against the signature, and its [Io] submodule (the implementation's I/O library), runs with any of them; code that uses Lwt directly constrains it ([S with type 'a Io.t = 'a Lwt.t]). Each signature covers what both ways support.
 
 {ul
 {- {b KV} ([Cloudflare_kv.S]): [get], [get_with_metadata], [put], [delete] and [list], plus [get_json], [put_json] and [fold_keys] from [Make].
@@ -54,4 +54,4 @@ Cloudflare_lwt.Client.run ~retry:Cloudflare_lwt.no_retry (Cloudflare_services_lw
 
 The signatures are [Cloudflare_services_rest.Kv.S] and the others, shared by every instance; [test/test_service_ops] pins the requests.
 
-[checks/{kv,r2,d1,ai}_check/check.ml] is one scenario per service, run through each implementation and in each environment (see {{!page-checks} Checks}).
+[checks/{kv,r2,d1,queue,ai}_check/check.ml] is one scenario per service, run through each implementation and in each environment (see {{!page-checks} Checks}).

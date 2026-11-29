@@ -32,24 +32,6 @@ module Method : sig
   (** JSON codec. *)
 end
 
-(** Type of the [last_updated] member of {!Operation.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [thresholds] member of {!Operation_feature_thresholds.t}. *)
 module Operation_feature_thresholds_thresholds : sig
   type t = {
@@ -220,7 +202,7 @@ end
 module Operation_feature_schema_info_schema_info_active_schema : sig
   type t = {
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    id : Uuid_2.t option;
+    id : string option;
     name : string option;
         (** Schema file name.
 
@@ -304,19 +286,10 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     features : Operation_features.t option;
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -397,18 +370,9 @@ Example: [GET]. *)
   (** JSON codec. *)
 end
 
-(** The ID of the operation *)
-module Object_with_operation_id_operation_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Request body of {!val-bulk_delete}. *)
 module Object_with_operation_id : sig
-  type t = { operation_id : Object_with_operation_id_operation_id.t }
+  type t = { operation_id : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -454,8 +418,8 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     features : Operation_features.t option;
     schemas : Operation_schemas.t option;
         (** OpenAPI JSON schemas for an operation, including both user-uploaded and Cloudflare-learned schemas. *)
@@ -470,7 +434,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   ?order:List_order.t ->
@@ -506,7 +470,7 @@ Lists web and API operations tracked for the zone, including each operation's me
 @param feature Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. *)
 
 val bulk_create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Basic_operation.t list ->
   unit ->
   Operation.t list Cloudflare_runtime.op
@@ -519,7 +483,7 @@ Creates one or more web or API operations. Hosts, methods, and paths are normali
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val bulk_delete :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Object_with_operation_id.t list ->
   unit ->
   unit Cloudflare_runtime.op
@@ -532,7 +496,7 @@ Deletes multiple web or API operations from endpoint management in one request.
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Basic_operation.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -545,7 +509,7 @@ Creates one web or API operation. The host, method, and path are normalized; an 
 {b Accepted API token permissions} (at least one required){b :} Account API Gateway, Domain API Gateway. *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   operation_id:string ->
   ?feature:List_feature_item.t list ->
   ?with_schemas:bool ->
@@ -566,10 +530,7 @@ Returns a web or API operation, including its schema validation settings and req
 @param with_schemas When true, includes OpenAPI schemas (both uploaded and learned) for the operation in the response. Due to the conversion overhead, this parameter is only supported on single-operation retrieval. *)
 
 val delete :
-  zone_id:Identifier_2.t ->
-  operation_id:string ->
-  unit ->
-  unit Cloudflare_runtime.op
+  zone_id:string -> operation_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a web or API operation.
 
 Deletes a web or API operation from endpoint management so its feature configuration is no longer tracked.

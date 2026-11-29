@@ -28,22 +28,22 @@ module Request_message_list = struct
       (fun after before page per_page sort_by sort_order ->
         { after; before; page; per_page; sort_by; sort_order })
     |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.before)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.page)
     |> Jsont.Object.mem "per_page" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.per_page)
     |> Jsont.Object.mem "sort_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sort_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sort_by)
     |> Jsont.Object.mem "sort_order"
          (Jsont.option Request_message_list_sort_order.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sort_order)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sort_order)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -66,8 +66,8 @@ module Request_message_item = struct
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "is_follow_on_request"
@@ -84,8 +84,8 @@ module Request_message_edit = struct
   let jsont =
     Jsont.Object.map ~kind:"Request_message_edit" (fun content -> { content })
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.content)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -134,7 +134,7 @@ let update ~account_id ~request_id ~message_id ~body () =
            "/cloudforce-one/requests/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
            "/message/";
-           Cloudflare_runtime.path_segment (string_of_int message_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int message_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Request_message_edit.jsont, body))
     ~response:
@@ -152,6 +152,6 @@ let delete ~account_id ~request_id ~message_id () =
            "/cloudforce-one/requests/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
            "/message/";
-           Cloudflare_runtime.path_segment (string_of_int message_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int message_id);
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

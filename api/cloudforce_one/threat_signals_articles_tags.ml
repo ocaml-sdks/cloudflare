@@ -37,7 +37,7 @@ module Generate_result_tags_item = struct
     |> Jsont.Object.mem "applied_by" Generate_result_tags_item_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.category_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -90,7 +90,7 @@ module Add_result = struct
     |> Jsont.Object.mem "applied_by" Generate_result_tags_item_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.category_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)

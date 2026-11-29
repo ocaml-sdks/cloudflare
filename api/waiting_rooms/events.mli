@@ -70,7 +70,7 @@ Example: [2021-09-28T15:30:00Z]. *)
         (** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
 
 Example: [production_webinar_event]. *)
-    new_users_per_minute : int option;
+    new_users_per_minute : int64 option;
         (** If set, the event will override the waiting room's [new_users_per_minute] property while it is active. If null, the event will inherit it. This can only be set if the event's [total_active_users] property is also set. *)
     prequeue_start_time : string option;
         (** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before [event_start_time].
@@ -86,7 +86,7 @@ Example: [random]. *)
         (** If enabled, users in the prequeue will be shuffled randomly at the [event_start_time]. Requires that [prequeue_start_time] is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the [queueing_method] during the event respects ordering such as {b fifo}, or else the shuffling may be unnecessary. *)
     suspended : bool option;
         (** Suspends or allows an event. If set to [true], the event is ignored and traffic will be handled based on the waiting room configuration. *)
-    total_active_users : int option;
+    total_active_users : int64 option;
         (** If set, the event will override the waiting room's [total_active_users] property while it is active. If null, the event will inherit it. This can only be set if the event's [new_users_per_minute] property is also set. *)
     turnstile_action : Event_turnstile_action.t option;
         (** If set, the event will override the waiting room's [turnstile_action] property while it is active. If null, the event will inherit it. *)
@@ -121,7 +121,7 @@ Example: [2021-09-28T15:30:00Z]. *)
         (** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
 
 Example: [production_webinar_event]. *)
-    new_users_per_minute : int option;
+    new_users_per_minute : int64 option;
         (** If set, the event will override the waiting room's [new_users_per_minute] property while it is active. If null, the event will inherit it. This can only be set if the event's [total_active_users] property is also set. *)
     prequeue_start_time : string option;
         (** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before [event_start_time].
@@ -137,7 +137,7 @@ Example: [random]. *)
         (** If enabled, users in the prequeue will be shuffled randomly at the [event_start_time]. Requires that [prequeue_start_time] is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the [queueing_method] during the event respects ordering such as {b fifo}, or else the shuffling may be unnecessary. *)
     suspended : bool option;
         (** Suspends or allows an event. If set to [true], the event is ignored and traffic will be handled based on the waiting room configuration. *)
-    total_active_users : int option;
+    total_active_users : int64 option;
         (** If set, the event will override the waiting room's [total_active_users] property while it is active. If null, the event will inherit it. This can only be set if the event's [new_users_per_minute] property is also set. *)
     turnstile_action : Event_turnstile_action.t option;
         (** If set, the event will override the waiting room's [turnstile_action] property while it is active. If null, the event will inherit it. *)

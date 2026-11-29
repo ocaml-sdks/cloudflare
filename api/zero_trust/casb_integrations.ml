@@ -61,8 +61,8 @@ module Integration_config = struct
     Jsont.Object.map ~kind:"Integration_config" (fun gitlab -> { gitlab })
     |> Jsont.Object.mem "gitlab"
          (Jsont.option Selected_git_lab_integration_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.gitlab)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.gitlab)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -113,7 +113,7 @@ module Integration_v2_list_item = struct
          ~enc:(fun (r : t) -> r.application)
     |> Jsont.Object.mem "auth_method"
          (Jsont.option Integration_v2_list_item_auth_method.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.auth_method)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_method)
     |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
         r.config)
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -306,19 +306,19 @@ module Integration_v2_create_request = struct
          Integration_v2_create_request_application.jsont ~enc:(fun (r : t) ->
            r.application)
     |> Jsont.Object.mem "auth_method" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_method)
     |> Jsont.Object.mem "credentials" Jsont.json ~enc:(fun (r : t) ->
         r.credentials)
     |> Jsont.Object.mem "dlp_profiles"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp_profiles)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "permissions"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "use_cases"
          (Cloudflare_runtime.lenient []
@@ -334,10 +334,10 @@ module Integration_v2_detail_authorization_link = struct
   let jsont =
     Jsont.Object.map ~kind:"Integration_v2_detail_authorization_link"
       (fun components link -> { components; link })
-    |> Jsont.Object.mem "components" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.components)
-    |> Jsont.Object.mem "link" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.link)
+    |> Jsont.Object.mem "components" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.components)
+    |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -403,11 +403,12 @@ module Integration_v2_detail = struct
          ~enc:(fun (r : t) -> r.application)
     |> Jsont.Object.mem "auth_method"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.auth_method)
     |> Jsont.Object.mem "authorization_link"
          (Jsont.option Integration_v2_detail_authorization_link.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.authorization_link)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.authorization_link)
     |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
         r.config)
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -452,11 +453,11 @@ module Git_lab_integration_configuration_request = struct
       (fun group_ids project_ids -> { group_ids; project_ids })
     |> Jsont.Object.mem "group_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.group_ids)
     |> Jsont.Object.mem "project_ids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.project_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -469,8 +470,8 @@ module Update_integration_config_request = struct
         { gitlab })
     |> Jsont.Object.mem "gitlab"
          (Jsont.option Git_lab_integration_configuration_request.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.gitlab)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.gitlab)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -490,25 +491,26 @@ module Patched_update_integration_v2_request = struct
         { config; credentials; dlp_profiles; name; permissions; use_cases })
     |> Jsont.Object.mem "config"
          (Jsont.option Update_integration_config_request.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.config)
-    |> Jsont.Object.mem "credentials" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.credentials)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config)
+    |> Jsont.Object.mem "credentials" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.credentials)
     |> Jsont.Object.mem "dlp_profiles"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp_profiles)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "permissions"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "use_cases"
          (Jsont.option
             (Jsont.list Integration_v2_create_request_use_cases_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -529,10 +531,12 @@ let list ~account_id ?application ?direction ?dlp_enabled ?order ?page
            Cloudflare_runtime.Query.opt "application" Stdlib.Fun.id application;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "dlp_enabled" string_of_bool dlp_enabled;
+           Cloudflare_runtime.Query.opt "dlp_enabled" Stdlib.string_of_bool
+             dlp_enabled;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;
            Cloudflare_runtime.Query.opt "use_cases" Stdlib.Fun.id use_cases;

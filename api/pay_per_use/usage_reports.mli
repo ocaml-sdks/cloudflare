@@ -14,7 +14,7 @@ module Usage_report_created : sig
     entry_count : int;
     sha256 : string;
         (** SHA-256 checksum of the exact submitted request body *)
-    submission_id : int;
+    submission_id : int64;
         (** Monotonically increasing submission ID scoped to the participant account *)
   }
 

@@ -22,16 +22,10 @@ module Per_operation_setting_mitigation_action = struct
       ~enc:to_string Jsont.string
 end
 
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Per_operation_setting = struct
   type t = {
     mitigation_action : Per_operation_setting_mitigation_action.t;
-    operation_id : Uuid_2.t;
+    operation_id : string;
   }
 
   let jsont =
@@ -41,15 +35,10 @@ module Per_operation_setting = struct
     |> Jsont.Object.mem "mitigation_action"
          Per_operation_setting_mitigation_action.jsont ~enc:(fun (r : t) ->
            r.mitigation_action)
-    |> Jsont.Object.mem "operation_id" Uuid_2.jsont ~enc:(fun (r : t) ->
-        r.operation_id)
+    |> Jsont.Object.mem "operation_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Bulk_edit_body_value_mitigation_action = struct
@@ -82,8 +71,8 @@ module Bulk_edit_body_value = struct
         { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option Bulk_edit_body_value_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -118,8 +107,8 @@ module Per_operation_setting_change_base = struct
       (fun mitigation_action -> { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option Per_operation_setting_change_base_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -134,19 +123,20 @@ module Update_body = struct
         { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option Per_operation_setting_change_base_mitigation_action.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Delete_result = struct
-  type t = { operation_id : Uuid_2.t option }
+  type t = { operation_id : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun operation_id ->
         { operation_id })
-    |> Jsont.Object.mem "operation_id" (Jsont.option Uuid_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.operation_id)
+    |> Jsont.Object.mem "operation_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -156,15 +146,14 @@ let list ~zone_id ?page ?per_page () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings/operations";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -177,8 +166,7 @@ let bulk_edit ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings/operations";
          ])
     ~body:
@@ -197,8 +185,7 @@ let get ~zone_id ~operation_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])
@@ -213,8 +200,7 @@ let update ~zone_id ~operation_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])
@@ -230,8 +216,7 @@ let delete ~zone_id ~operation_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])

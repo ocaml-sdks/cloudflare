@@ -42,16 +42,19 @@ module Transformation_output_options_format : sig
   (** JSON codec. *)
 end
 
-(** Configuration options for Media Transformations output. Controls the format, timing, and type of the generated output. *)
+(** Configuration options for Media Transformations output. Controls the format,
+    timing, and type of the generated output. *)
 module Transformation_output_options : sig
   type t = {
     mode : Transformation_output_options_mode.t option;
         (** Output mode determining the type of media to generate *)
     audio : bool option;  (** Whether to include audio in the output *)
     time : string option;
-        (** Starting timestamp for frame extraction or start time for clips. (e.g. '2s'). *)
+        (** Starting timestamp for frame extraction or start time for clips.
+            (e.g. '2s'). *)
     duration : string option;
-        (** Duration for video clips, audio extraction, and spritesheet generation (e.g. '5s'). *)
+        (** Duration for video clips, audio extraction, and spritesheet
+            generation (e.g. '5s'). *)
     image_count : float option;  (** Number of frames in the spritesheet. *)
     format : Transformation_output_options_format.t option;
         (** Output format for the generated media. *)
@@ -79,7 +82,8 @@ module Transformation_input_options_fit : sig
   (** JSON codec. *)
 end
 
-(** Configuration options for transforming media input. Controls how the media should be resized and fitted. *)
+(** Configuration options for transforming media input. Controls how the media
+    should be resized and fitted. *)
 module Transformation_input_options : sig
   type t = {
     fit : Transformation_input_options_fit.t option;
@@ -101,18 +105,23 @@ module Result : sig
 
   val media : t -> Cloudflare_stream.t Lwt.t
   (** Returns the transformed media as a readable stream of bytes.
-      
-      @return A promise containing a readable stream with the transformed media *)
+
+      @return A promise containing a readable stream with the transformed media
+  *)
 
   val response : t -> Cloudflare_worker.Response.t Lwt.t
   (** Returns the transformed media as an HTTP response object.
-      
-      @return The transformed media as a Promise<Response>, ready to store in cache or return to users *)
+
+      @return
+        The transformed media as a Promise<Response>, ready to store in cache or
+        return to users *)
 
   val content_type : t -> string Lwt.t
   (** Returns the MIME type of the transformed media.
-      
-      @return A promise containing the content type string (e.g., 'image/jpeg', 'video/mp4') *)
+
+      @return
+        A promise containing the content type string (e.g., 'image/jpeg',
+        'video/mp4') *)
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
@@ -126,9 +135,10 @@ module Generator : sig
 
   val output : ?output:Transformation_output_options.t -> t -> Result.t
   (** Generates the final media output with specified options.
-      
-      @param output {ul {- Configuration for the output format and parameters}}
-      @return The final transformation result containing the transformed media *)
+
+      @param output - Configuration for the output format and parameters
+      @return The final transformation result containing the transformed media
+  *)
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
@@ -142,15 +152,16 @@ module Transformer : sig
 
   val transform : ?transform:Transformation_input_options.t -> t -> Generator.t
   (** Applies transformation options to the media content.
-      
-      @param transform {ul {- Configuration for how the media should be transformed}}
+
+      @param transform - Configuration for how the media should be transformed
       @return A generator for producing the transformed media output *)
 
   val output : ?output:Transformation_output_options.t -> t -> Result.t
   (** Generates the final media output with specified options.
-      
-      @param output {ul {- Configuration for the output format and parameters}}
-      @return The final transformation result containing the transformed media *)
+
+      @param output - Configuration for the output format and parameters
+      @return The final transformation result containing the transformed media
+  *)
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
@@ -164,8 +175,8 @@ val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
 val input : t -> Cloudflare_stream.t -> Transformer.t
 (** Creates a media transformer from an input stream.
-    
-    @param media {ul {- The input media bytes}}
+
+    @param media - The input media bytes
     @return A MediaTransformer instance for applying transformations *)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t

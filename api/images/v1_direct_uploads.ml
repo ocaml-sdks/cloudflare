@@ -9,8 +9,8 @@ module Image_direct_upload_request_v1 = struct
     Jsont.Object.map ~kind:"Image_direct_upload_request_v1" (fun expiry ->
         { expiry })
     |> Jsont.Object.mem "expiry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expiry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expiry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -21,11 +21,11 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result" (fun id upload_url ->
         { id; upload_url })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "uploadURL" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.upload_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.upload_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

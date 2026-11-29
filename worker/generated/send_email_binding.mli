@@ -61,8 +61,9 @@ module Attachment : sig
     | Attachment of Attachment_Attachment.t
     | Inline of Attachment_Inline.t
     | Other of Jsont.json
-        (** A [disposition] that was not known when these bindings were generated: the
-            object's members other than the common ones, [disposition] included. *)
+        (** A [disposition] that was not known when these bindings were
+            generated: the object's members other than the common ones,
+            [disposition] included. *)
 
   type t = {
     filename : string;
@@ -86,7 +87,8 @@ module Message_builder_to : sig
   (** JSON codec. *)
 end
 
-(** Fields for composing an email without constructing raw MIME, for [SendEmail.send()]. Requires at least one of [to], [cc], or [bcc]. *)
+(** Fields for composing an email without constructing raw MIME, for
+    [SendEmail.send()]. Requires at least one of [to], [cc], or [bcc]. *)
 module Message_builder : sig
   type t = {
     from : Message_builder_from.t;

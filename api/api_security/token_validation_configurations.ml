@@ -2,12 +2,6 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Credentials_jwt_key_rsa_alg = struct
   type t = RS256 | RS384 | RS512 | PS256 | PS384 | PS512 | Other of string
 
@@ -222,19 +216,13 @@ module Credentials = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Token_configuration = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     credentials : Credentials.t;
     description : string;
-    id : Uuid_2.t;
-    last_updated : Timestamp_2.t;
+    id : string;
+    last_updated : string;
     title : string;
     token_sources : string list;
     token_type : string;
@@ -262,16 +250,19 @@ module Token_configuration = struct
           token_sources;
           token_type;
         })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "credentials" Credentials.jsont ~enc:(fun (r : t) ->
         r.credentials)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" Uuid_2.jsont ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "token_sources"
@@ -282,12 +273,6 @@ module Token_configuration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.token_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Credentials_jwt_key_oct_request = struct
@@ -421,14 +406,14 @@ module Edit_body = struct
     Jsont.Object.map ~kind:"Edit_body" (fun description title token_sources ->
         { description; title; token_sources })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.title)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "token_sources"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -436,7 +421,7 @@ end
 module Edit_result = struct
   type t = {
     description : string option;
-    id : Uuid_2.t option;
+    id : string option;
     title : string option;
     token_sources : string list option;
   }
@@ -446,29 +431,29 @@ module Edit_result = struct
       (fun description id title token_sources ->
         { description; id; title; token_sources })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "id" (Jsont.option Uuid_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.title)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "token_sources"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Delete_result = struct
-  type t = { id : Uuid_2.t option }
+  type t = { id : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Uuid_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -478,15 +463,14 @@ let list ~zone_id ?page ?per_page () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -499,8 +483,7 @@ let create ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
@@ -515,11 +498,9 @@ let get ~zone_id ~config_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) config_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id config_id);
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -532,11 +513,9 @@ let edit ~zone_id ~config_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) config_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id config_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
@@ -550,11 +529,9 @@ let delete ~zone_id ~config_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/token_validation/config/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Uuid_2.jsont) config_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id config_id);
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -35,17 +35,17 @@ module Global_result_search_item_entity_1 = struct
     Jsont.Object.map ~kind:"Global_result_search_item_entity_1"
       (fun aka asn category country name ->
         { aka; asn; category; country; name })
-    |> Jsont.Object.mem "aka" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.aka)
+    |> Jsont.Object.mem "aka" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.aka)
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "category"
          (Jsont.option Global_result_search_item_entity_1_category.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -55,8 +55,8 @@ module Global_result_search_item_entity_2_parent = struct
   let jsont =
     Jsont.Object.map ~kind:"Global_result_search_item_entity_2_parent"
       (fun code name type_ -> { code; name; type_ })
-    |> Jsont.Object.mem "code" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "code" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -80,7 +80,7 @@ module Global_result_search_item_entity_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "parent"
          (Jsont.option Global_result_search_item_entity_2_parent.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.parent)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -135,8 +135,8 @@ module Global_result_search_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "entity"
          (Jsont.option Global_result_search_item_entity.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.entity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.entity)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -227,7 +227,7 @@ let global ?limit ?limit_per_group ~query ?include_ ?exclude ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "limitPerGroup"
              Cloudflare_runtime.Query.float limit_per_group;
            [ ("query", Stdlib.Fun.id query) ];

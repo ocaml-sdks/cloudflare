@@ -83,7 +83,7 @@ val get :
   account_id:string ->
   name:string ->
   type_:Get_type.t ->
-  ?attempt:int ->
+  ?attempt:int64 ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get full step output from instance.

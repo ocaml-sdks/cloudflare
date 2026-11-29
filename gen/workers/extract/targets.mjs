@@ -17,7 +17,7 @@ const env = process.argv[2];
 const text = fs.readFileSync(env, "utf8");
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = {};
-for (const m of text.matchAll(/import\("([^"]+)"\)/g)) {
+for (const m of text.matchAll(/import\(["']([^"']+)["']\)/g)) {
   const spec = m[1];
   if (spec in out || !spec.startsWith(".")) continue;
   const base = path.resolve(path.dirname(env), spec);

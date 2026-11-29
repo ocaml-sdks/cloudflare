@@ -7,11 +7,39 @@ module S = Cloudflare_services_lwt
 let auth = R.Token "TOKEN"
 let client = Cloudflare_lwt.Client.make auth
 
+let normalize_boundary ct body =
+  let prefix = "multipart/form-data; boundary=" in
+  if String.starts_with ~prefix ct then
+    let b = String.sub ct (String.length prefix) (String.length ct - String.length prefix) in
+    let ph = "cfgen-00000000000000000000000000000000" in
+    let replace s =
+      let n = String.length b and m = String.length s in
+      let buf = Buffer.create m in
+      let rec loop i =
+        if i + n <= m && String.sub s i n = b then (
+          Buffer.add_string buf ph;
+          loop (i + n))
+        else if i < m then (
+          Buffer.add_char buf s.[i];
+          loop (i + 1))
+      in
+      loop 0;
+      Buffer.contents buf
+    in
+    (replace ct, Option.map replace body)
+  else (ct, body)
+
 let show name op =
   let r = R.to_http ~auth op in
-  let ct = match List.assoc_opt "Content-Type" r.headers with Some c -> " [" ^ c ^ "]" | None -> "" in
+  let ct, body =
+    match List.assoc_opt "Content-Type" r.headers with
+    | Some c ->
+        let c, b = normalize_boundary c r.body in
+        (" [" ^ c ^ "]", b)
+    | None -> ("", r.body)
+  in
   Printf.printf "%s: %s %s%s\n" name r.meth r.url ct;
-  Option.iter (fun b -> Printf.printf "  %s\n" (String.concat "\n  " (String.split_on_char '\n' b))) r.body
+  Option.iter (fun b -> Printf.printf "  %s\n" (String.concat "\n  " (String.split_on_char '\n' b))) body
 
 let () =
   let kv = S.Kv.v ~account_id:"acc" ~namespace_id:"ns" client in

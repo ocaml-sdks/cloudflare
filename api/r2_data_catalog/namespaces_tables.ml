@@ -46,22 +46,22 @@ module Table_details = struct
           updated_at;
         })
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "identifier" Table_identifier.jsont ~enc:(fun (r : t) ->
         r.identifier)
     |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.location)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "metadata_location" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata_location)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata_location)
     |> Jsont.Object.mem "table_uuid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.table_uuid)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -79,18 +79,18 @@ module Table_list_response = struct
         { details; identifiers; next_page_token; table_uuids })
     |> Jsont.Object.mem "details"
          (Jsont.option (Jsont.list Table_details.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.details)
     |> Jsont.Object.mem "identifiers"
          (Cloudflare_runtime.lenient [] (Jsont.list Table_identifier.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.identifiers)
     |> Jsont.Object.mem "next_page_token" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.next_page_token)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "table_uuids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.table_uuids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -127,8 +127,8 @@ module Get_table_response = struct
         r.identifier)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "metadata_location" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata_location)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata_location)
     |> Jsont.Object.mem "returned_snapshots"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.returned_snapshots)
@@ -159,10 +159,11 @@ let list ~account_id ~bucket_name ~namespace ?page_token ?page_size
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
-           Cloudflare_runtime.Query.opt "return_uuids" string_of_bool
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
+           Cloudflare_runtime.Query.opt "return_uuids" Stdlib.string_of_bool
              return_uuids;
-           Cloudflare_runtime.Query.opt "return_details" string_of_bool
+           Cloudflare_runtime.Query.opt "return_details" Stdlib.string_of_bool
              return_details;
          ])
     ~response:

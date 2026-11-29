@@ -3,18 +3,24 @@
 [@@@warning "-30"]
 
 module Transformer_version = struct
-  type t = { created_at : string option; id : int option; version : int option }
+  type t = {
+    created_at : string option;
+    id : int64 option;
+    version : int option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Transformer_version" (fun created_at id version ->
         { created_at; id; version })
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -26,12 +32,12 @@ let list ~account_id ~transformer_id ?limit () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/logpush/transformers/";
-           Cloudflare_runtime.path_segment (string_of_int transformer_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int transformer_id);
            "/versions";
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "limit" string_of_int limit ])
+         [ Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[]

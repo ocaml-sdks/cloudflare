@@ -13,9 +13,9 @@ import modules from "./modules.js";
 // (require("node:fs"), reading the .wasm files from disk). Hide it while the
 // loader starts; postlude.js puts it back right after.
 const processDescriptor = Object.getOwnPropertyDescriptor(globalThis, "process");
-if (processDescriptor) delete globalThis.process;
+if (processDescriptor?.configurable) delete globalThis.process;
 export function restoreProcess() {
-  if (processDescriptor && !Object.hasOwn(globalThis, "process"))
+  if (processDescriptor?.configurable && !Object.hasOwn(globalThis, "process"))
     Object.defineProperty(globalThis, "process", processDescriptor);
 }
 
@@ -23,7 +23,12 @@ const originalFetch = globalThis.fetch;
 const originalInstantiateStreaming = WebAssembly.instantiateStreaming;
 const PRECOMPILED = Symbol("precompiled wasm module");
 
+function onUnhandledRejection(e) {
+  rejectReady(e.reason);
+}
+
 function restore() {
+  globalThis.removeEventListener?.("unhandledrejection", onUnhandledRejection);
   delete globalThis.__ocaml_init_error;
   globalThis.fetch = originalFetch;
   WebAssembly.instantiateStreaming = originalInstantiateStreaming;
@@ -51,6 +56,8 @@ WebAssembly.instantiateStreaming = async function (source, imports, options) {
       // only have JS implementations). The loader's promise is not awaited
       // by anyone, and workerd fires no unhandledrejection event during
       // startup: report the error here, or the Worker would hang.
+      restore();
+      restoreProcess();
       rejectReady(e);
       throw e;
     }
@@ -95,4 +102,4 @@ globalThis.__ocaml_init_error = (e) => {
 };
 
 // The loader's own promise is not exposed, so surface init failures here.
-globalThis.addEventListener?.("unhandledrejection", (e) => rejectReady(e.reason));
+globalThis.addEventListener?.("unhandledrejection", onUnhandledRejection);

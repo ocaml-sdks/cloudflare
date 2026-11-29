@@ -234,7 +234,7 @@ module Summary_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -702,8 +702,8 @@ let list ?limit ?offset ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
          ])
     ~response:
@@ -730,7 +730,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?limit_per_group
            Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
              date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt_list "origin"
              Summary_origin_item.to_string origin;
@@ -791,7 +791,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
            Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
              date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt_list "origin"
              Summary_origin_item.to_string origin;

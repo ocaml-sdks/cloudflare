@@ -31,27 +31,15 @@ module Old_operation_schema_validation_settings_multiple_request_entry = struct
       (fun mitigation_action -> { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option Old_operation_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Old_operation_schema_validation_settings = struct
   type t = {
     mitigation_action : Old_operation_mitigation_action.t option;
-    operation_id : Uuid_2.t option;
+    operation_id : string option;
   }
 
   let jsont =
@@ -60,11 +48,11 @@ module Old_operation_schema_validation_settings = struct
         { mitigation_action; operation_id })
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option Old_operation_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mitigation_action)
-    |> Jsont.Object.mem "operation_id" (Jsont.option Uuid_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.operation_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mitigation_action)
+    |> Jsont.Object.mem "operation_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -77,8 +65,8 @@ module Old_operation_schema_validation_settings_modify_request = struct
       (fun mitigation_action -> { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option Old_operation_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -88,8 +76,7 @@ let bulk_edit ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/schema_validation";
          ])
     ~body:
@@ -113,8 +100,7 @@ let get ~zone_id ~operation_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
            "/schema_validation";
@@ -129,8 +115,7 @@ let update ~zone_id ~operation_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
            "/schema_validation";

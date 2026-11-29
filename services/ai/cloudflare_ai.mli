@@ -1,7 +1,7 @@
 (** Workers AI, with one interface for both ways of reaching it:
     [Cloudflare_worker.Ai] (cloudflare-worker), over an AI binding inside a
-    Worker, and [Cloudflare_services_lwt.Ai] (cloudflare-services-lwt), over the
-    Cloudflare REST API, anywhere.
+    Worker, and [Cloudflare_services_lwt.Ai] / [Cloudflare_services_eio.Ai] /
+    [Cloudflare_services_async.Ai], over the Cloudflare REST API, anywhere.
 
     Each model has its own input and output schemas (see the
     {{:https://developers.cloudflare.com/workers-ai/models/} model
@@ -72,7 +72,11 @@ module Text_stream : sig
   (** [feed p bytes]: the text chunks of the events completed by [bytes].
       Events in both formats: [{"response": …}] and OpenAI's
       [{"choices": [{"delta": {"content": …}}]}]; [[DONE]] ends the
-      stream. *)
+      stream (further input is ignored). *)
+
+  val finish : parser -> string list
+  (** Flush any trailing event buffered when the stream ends without a final
+      blank line. *)
 end
 
 module type S = sig

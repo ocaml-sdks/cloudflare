@@ -89,17 +89,17 @@ let list ~account_id ?per_page ?page ?task ?author ?source ?hide_experimental
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "task" Stdlib.Fun.id task;
            Cloudflare_runtime.Query.opt "author" Stdlib.Fun.id author;
            Cloudflare_runtime.Query.opt "source" Cloudflare_runtime.Query.float
              source;
-           Cloudflare_runtime.Query.opt "hide_experimental" string_of_bool
-             hide_experimental;
+           Cloudflare_runtime.Query.opt "hide_experimental"
+             Stdlib.string_of_bool hide_experimental;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "include_deprecated" string_of_bool
-             include_deprecated;
+           Cloudflare_runtime.Query.opt "include_deprecated"
+             Stdlib.string_of_bool include_deprecated;
            Cloudflare_runtime.Query.opt "format" Stdlib.Fun.id format;
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()

@@ -10,7 +10,7 @@ module Dns_firewall_reverse_dns_response_with_ptr = struct
       (fun ptr -> { ptr })
     |> Jsont.Object.mem "ptr"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ptr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -22,7 +22,7 @@ module Dns_firewall_reverse_dns_patch = struct
     Jsont.Object.map ~kind:"Dns_firewall_reverse_dns_patch" (fun ptr -> { ptr })
     |> Jsont.Object.mem "ptr"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ptr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

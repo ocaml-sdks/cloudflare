@@ -9,7 +9,7 @@ module Url_info = struct
     Jsont.Object.map ~kind:"Url_info" (fun result -> { result })
     |> Jsont.Object.mem "result"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

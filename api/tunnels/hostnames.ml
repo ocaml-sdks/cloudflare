@@ -36,8 +36,9 @@ module Post_hostname_record_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Post_hostname_record_body"
       (fun canonical hostname -> { canonical; hostname })
-    |> Jsont.Object.mem "canonical" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.canonical)
+    |> Jsont.Object.mem "canonical" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.canonical)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -49,11 +50,12 @@ module Patch_hostname_record_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Patch_hostname_record_body"
       (fun canonical hostname -> { canonical; hostname })
-    |> Jsont.Object.mem "canonical" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.canonical)
+    |> Jsont.Object.mem "canonical" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.canonical)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hostname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -73,8 +75,10 @@ let list ~account_id ~tunnel_id ?hostname ?canonical ?is_deleted ?per_page ?page
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
-           Cloudflare_runtime.Query.opt "canonical" string_of_bool canonical;
-           Cloudflare_runtime.Query.opt "is_deleted" string_of_bool is_deleted;
+           Cloudflare_runtime.Query.opt "canonical" Stdlib.string_of_bool
+             canonical;
+           Cloudflare_runtime.Query.opt "is_deleted" Stdlib.string_of_bool
+             is_deleted;
            Cloudflare_runtime.Query.opt "per_page"
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float

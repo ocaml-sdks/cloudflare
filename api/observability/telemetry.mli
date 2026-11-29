@@ -649,9 +649,9 @@ end
 (** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. *)
 module Query_body_timeframe : sig
   type t = {
-    from : int;
+    from : int64;
         (** Start timestamp for the query timeframe. Unix timestamp in milliseconds *)
-    to_ : int;
+    to_ : int64;
         (** End timestamp for the query timeframe. Unix timestamp in milliseconds *)
   }
 
@@ -1562,9 +1562,9 @@ end
 (** Time range for the query execution. 'from' must be earlier than 'to'. No fractional milliseconds. *)
 module Query_run_timeframe : sig
   type t = {
-    from : int;
+    from : int64;
         (** Start timestamp for the query timeframe. Unix timestamp in milliseconds *)
-    to_ : int;
+    to_ : int64;
         (** End timestamp for the query timeframe. Unix timestamp in milliseconds *)
   }
 

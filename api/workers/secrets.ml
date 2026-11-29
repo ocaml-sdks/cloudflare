@@ -90,10 +90,11 @@ module Binding_kind_secret_key = struct
     |> Jsont.Object.mem "format" Binding_kind_secret_key_format.jsont
          ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.mem "key_base64" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.key_base64)
-    |> Jsont.Object.mem "key_jwk" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.key_jwk)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key_base64)
+    |> Jsont.Object.mem "key_jwk" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key_jwk)
     |> Jsont.Object.mem "usages"
          (Cloudflare_runtime.lenient []
             (Jsont.list Binding_kind_secret_key_usages_item.jsont))
@@ -113,23 +114,17 @@ module Secret = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "secret_text"; "secret_key" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Secret_text =
-      Jsont.Object.Case.map "secret_text" Binding_kind_secret_text.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Secret_text x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "secret_text")
+        Binding_kind_secret_text.jsont ~dec:(fun x -> Secret_text x)
     in
     let case_Secret_key =
-      Jsont.Object.Case.map "secret_key" Binding_kind_secret_key.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Secret_key x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "secret_key")
+        Binding_kind_secret_key.jsont ~dec:(fun x -> Secret_key x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -139,7 +134,7 @@ module Secret = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -164,11 +159,11 @@ module Secret_patch_request = struct
         { secrets; version_tags })
     |> Jsont.Object.mem "secrets"
          (Jsont.option (Jsont.Object.as_string_map Secret.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secrets)
     |> Jsont.Object.mem "version_tags" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.version_tags)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.version_tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -238,7 +233,8 @@ let get ~account_id ~script_name ~secret_name ?url_encoded () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "url_encoded" string_of_bool url_encoded;
+           Cloudflare_runtime.Query.opt "url_encoded" Stdlib.string_of_bool
+             url_encoded;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Secret.jsont))
@@ -259,9 +255,11 @@ let delete ~account_id ~script_name ~secret_name ?url_encoded () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "url_encoded" string_of_bool url_encoded;
+           Cloudflare_runtime.Query.opt "url_encoded" Stdlib.string_of_bool
+             url_encoded;
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()

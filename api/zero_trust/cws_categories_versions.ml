@@ -12,10 +12,10 @@ module Category_version_summary = struct
   type t = {
     bundle_format : string;
     bundle_hash : string;
-    category_count : int;
+    category_count : int64;
     created_at : string;
-    definition_count : int;
-    group_count : int;
+    definition_count : int64;
+    group_count : int64;
     id : string;
     metadata : Json_value.t Cloudflare_runtime.String_map.t;
     version : string;
@@ -52,16 +52,17 @@ module Category_version_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.bundle_hash)
     |> Jsont.Object.mem "category_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.category_count)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "definition_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.definition_count)
-    |> Jsont.Object.mem "group_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.group_count)
+    |> Jsont.Object.mem "group_count"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.group_count)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "metadata"
@@ -91,7 +92,7 @@ module Bundle_group = struct
     description : string option;
     id : string;
     kind : string;
-    legacy_id : int option;
+    legacy_id : int64 option;
     member_ids : string list;
     metadata : Json_value.t Cloudflare_runtime.String_map.t option;
     name : string;
@@ -103,21 +104,22 @@ module Bundle_group = struct
       (fun description id kind legacy_id member_ids metadata name scope ->
         { description; id; kind; legacy_id; member_ids; metadata; name; scope })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.legacy_id)
+    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.legacy_id)
     |> Jsont.Object.mem "member_ids"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.member_ids)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -140,11 +142,11 @@ module Bundle_definition = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "spec"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Json_value.jsont))
@@ -161,7 +163,7 @@ module Bundle_category = struct
     id : string;
     key : string;
     kind : string;
-    legacy_id : int option;
+    legacy_id : int64 option;
     metadata : Json_value.t Cloudflare_runtime.String_map.t option;
     name : string;
   }
@@ -183,26 +185,27 @@ module Bundle_category = struct
         })
     |> Jsont.Object.mem "children"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.children)
     |> Jsont.Object.mem "definitions"
          (Cloudflare_runtime.lenient [] (Jsont.list Bundle_definition.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.definitions)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.legacy_id)
+    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.legacy_id)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -223,7 +226,7 @@ module Category_bundle = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.mem "groups"
          (Jsont.option (Jsont.list Bundle_group.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.groups)
     |> Jsont.Object.mem "root" Bundle_category.jsont ~enc:(fun (r : t) ->
         r.root)
@@ -235,10 +238,10 @@ module Category_version = struct
     bundle : Category_bundle.t;
     bundle_format : string;
     bundle_hash : string;
-    category_count : int;
+    category_count : int64;
     created_at : string;
-    definition_count : int;
-    group_count : int;
+    definition_count : int64;
+    group_count : int64;
     id : string;
     metadata : Json_value.t Cloudflare_runtime.String_map.t;
     version : string;
@@ -279,16 +282,17 @@ module Category_version = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.bundle_hash)
     |> Jsont.Object.mem "category_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.category_count)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "definition_count"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.definition_count)
-    |> Jsont.Object.mem "group_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.group_count)
+    |> Jsont.Object.mem "group_count"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.group_count)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "metadata"
@@ -314,7 +318,8 @@ let list ~application_key ?cursor ?per_page () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.Int64.to_string
+             per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

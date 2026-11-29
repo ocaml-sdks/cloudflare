@@ -179,7 +179,7 @@ module Ases_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -282,8 +282,8 @@ module Ases_result_meta = struct
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         (Jsont.option Ases_result_meta_confidence_info.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.confidence_info)
+         (Jsont.option Ases_result_meta_confidence_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
             (Jsont.list Ases_result_meta_date_range_item.jsont))
@@ -526,7 +526,7 @@ let ases ?limit ?name ?date_end ?asn ?location ?continent ?order_by ?reverse
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
@@ -534,7 +534,7 @@ let ases ?limit ?name ?date_end ?asn ?location ?continent ?order_by ?reverse
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt "orderBy" Ases_order_by.to_string
              order_by;
-           Cloudflare_runtime.Query.opt "reverse" string_of_bool reverse;
+           Cloudflare_runtime.Query.opt "reverse" Stdlib.string_of_bool reverse;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])
     ~response:
@@ -549,7 +549,7 @@ let locations ?limit ?name ?date_end ?asn ?location ?continent ?order_by
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
@@ -557,7 +557,7 @@ let locations ?limit ?name ?date_end ?asn ?location ?continent ?order_by
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt "orderBy" Ases_order_by.to_string
              order_by;
-           Cloudflare_runtime.Query.opt "reverse" string_of_bool reverse;
+           Cloudflare_runtime.Query.opt "reverse" Stdlib.string_of_bool reverse;
            Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
          ])
     ~response:

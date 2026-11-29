@@ -9,7 +9,7 @@ module K2_stream_cors_options = struct
     Jsont.Object.map ~kind:"K2_stream_cors_options" (fun origins -> { origins })
     |> Jsont.Object.mem "origins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -25,11 +25,11 @@ module K2_stream_http_input = struct
     Jsont.Object.map ~kind:"K2_stream_http_input"
       (fun authentication cors enabled -> { authentication; cors; enabled })
     |> Jsont.Object.mem "authentication" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.authentication)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.authentication)
     |> Jsont.Object.mem "cors" (Jsont.option K2_stream_cors_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -115,17 +115,17 @@ module Create_k2_stream_request = struct
       (fun http name retention_seconds worker_binding ->
         { http; name; retention_seconds; worker_binding })
     |> Jsont.Object.mem "http" (Jsont.option K2_stream_http_input.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "retention_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retention_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retention_seconds)
     |> Jsont.Object.mem "worker_binding"
          (Jsont.option K2_stream_worker_binding_input.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.worker_binding)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -141,15 +141,15 @@ module Update_k2_stream_request = struct
       (fun http retention_seconds worker_binding ->
         { http; retention_seconds; worker_binding })
     |> Jsont.Object.mem "http" (Jsont.option K2_stream_http_input.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http)
     |> Jsont.Object.mem "retention_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retention_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retention_seconds)
     |> Jsont.Object.mem "worker_binding"
          (Jsont.option K2_stream_worker_binding_input.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.worker_binding)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -166,8 +166,8 @@ let list ~account_id ?name ?page ?per_page () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont K2_stream.jsont))

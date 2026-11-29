@@ -38,21 +38,12 @@ Example: [Fallthrough Expression for [zone.domain.tld]]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Request_expression_templates_fallthrough.t ->
   unit ->
   Response_expression_templates_fallthrough.t Cloudflare_runtime.op

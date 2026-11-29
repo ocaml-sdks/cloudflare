@@ -23,24 +23,19 @@ module Addin_auth = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "Org"; "NoAuth" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Org =
-      Jsont.Object.Case.map "Org" Addin_auth_Org.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Org x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "Org") Addin_auth_Org.jsont
+        ~dec:(fun x -> Org x)
     in
     let case_No_auth =
-      Jsont.Object.Case.map "NoAuth"
+      Jsont.Object.Case.map (Stdlib.Option.Some "NoAuth")
         (Jsont.Object.map ~kind:"NoAuth" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          No_auth)
+        ~dec:(fun () -> No_auth)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -48,7 +43,7 @@ module Addin_auth = struct
     in
     Jsont.Object.map ~kind:"Addin_auth" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function

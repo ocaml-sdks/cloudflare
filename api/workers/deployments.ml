@@ -13,11 +13,11 @@ module Deployment_annotations = struct
       (fun workers_message workers_triggered_by ->
         { workers_message; workers_triggered_by })
     |> Jsont.Object.mem "workers/message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.workers_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_message)
     |> Jsont.Object.mem "workers/triggered_by" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.workers_triggered_by)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_triggered_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -39,8 +39,8 @@ module Deployment_code_update_strategy_2 = struct
     Jsont.Object.map ~kind:"Deployment_code_update_strategy_2"
       (fun max_delay mode -> { max_delay; mode })
     |> Jsont.Object.mem "max_delay" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_delay)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_delay)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -135,15 +135,15 @@ module Deployment = struct
         })
     |> Jsont.Object.mem "annotations"
          (Jsont.option Deployment_annotations.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.annotations)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "author_email" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.author_email)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.author_email)
     |> Jsont.Object.mem "code_update_strategy"
          (Jsont.option Deployment_code_update_strategy.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.code_update_strategy)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.code_update_strategy)
     |> Jsont.Object.mem "created_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_on)
@@ -189,8 +189,8 @@ let list ~account_id ~script_name ?since ?until ?page ?per_page () =
          [
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -210,7 +210,7 @@ let create ~account_id ~script_name ?force ~body () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "force" string_of_bool force ])
+         [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
     ~body:(Cloudflare_runtime.Json_body (Deployment.jsont, body))
     ~response:
       (Cloudflare_runtime.Json

@@ -132,8 +132,8 @@ module Ingest_body_messages_item = struct
     |> Jsont.Object.mem "role" Ingest_body_messages_item_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -152,8 +152,8 @@ module Ingest_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -197,8 +197,8 @@ module List_memories_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.session_id)
+    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.mem "type" List_memories_item_type.jsont
@@ -251,8 +251,8 @@ module Get_memory_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.session_id)
+    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.mem "type" List_memories_item_type.jsont
@@ -317,16 +317,16 @@ module Recall_body = struct
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "referenceDate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reference_date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reference_date)
     |> Jsont.Object.mem "responseLength"
          (Jsont.option Recall_body_response_length.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.response_length)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.response_length)
     |> Jsont.Object.mem "thinkingLevel"
          (Jsont.option Recall_body_thinking_level.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.thinking_level)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.thinking_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -345,8 +345,8 @@ module Recall_result_candidates_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.session_id)
+    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -363,8 +363,8 @@ module Recall_result = struct
     Jsont.Object.map ~kind:"Recall_result" (fun answer candidates count ->
         { answer; candidates; count })
     |> Jsont.Object.mem "answer" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.answer)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.answer)
     |> Jsont.Object.mem "candidates"
          (Cloudflare_runtime.lenient []
             (Jsont.list Recall_result_candidates_item.jsont))
@@ -384,8 +384,8 @@ module Remember_body = struct
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -395,8 +395,8 @@ module Summary_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Summary_body" (fun session_id -> { session_id })
     |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -422,7 +422,7 @@ let list_namespaces ~account_id ?per_page ?order ?direction ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_namespaces_order.to_string
              order;
            Cloudflare_runtime.Query.opt "direction"
@@ -476,7 +476,8 @@ let delete_namespace ~account_id ~namespace_name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let list_profiles ~account_id ~namespace_name ?per_page ?cursor () =
@@ -493,7 +494,7 @@ let list_profiles ~account_id ~namespace_name ?per_page ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:
@@ -515,7 +516,8 @@ let delete_profile ~account_id ~namespace_name ~profile_name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let ingest ~account_id ~namespace_name ~profile_name ~body () =
@@ -534,7 +536,8 @@ let ingest ~account_id ~namespace_name ~profile_name ~body () =
     ~body:(Cloudflare_runtime.Json_body (Ingest_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let list_memories ~account_id ~namespace_name ~profile_name ?per_page ?cursor
@@ -554,7 +557,7 @@ let list_memories ~account_id ~namespace_name ~profile_name ?per_page ?cursor
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "session_id" Stdlib.Fun.id session_id;
            Cloudflare_runtime.Query.opt "type" List_memories_type.to_string
@@ -657,7 +660,8 @@ let delete_session ~account_id ~namespace_name ~profile_name ~session_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let summary ~account_id ~namespace_name ~profile_name ~body () =

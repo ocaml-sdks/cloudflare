@@ -2,15 +2,9 @@
 
 [@@@warning "-30"]
 
-module Regional_hostname_response_created_on = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Regional_hostname_response = struct
   type t = {
-    created_on : Regional_hostname_response_created_on.t;
+    created_on : string;
     hostname : string;
     region_key : string;
     routing : string;
@@ -20,7 +14,8 @@ module Regional_hostname_response = struct
     Jsont.Object.map ~kind:"Regional_hostname_response"
       (fun created_on hostname region_key routing ->
         { created_on; hostname; region_key; routing })
-    |> Jsont.Object.mem "created_on" Regional_hostname_response_created_on.jsont
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
@@ -44,8 +39,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.region_key)
     |> Jsont.Object.mem "routing" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.routing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

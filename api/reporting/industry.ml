@@ -11,7 +11,7 @@ module Account_industry_single_response = struct
     |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
     |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.unlock_time)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -41,9 +41,9 @@ module Account_industry_patch_response = struct
     |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
     |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.unlock_time)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
     |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.valid_from)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -60,7 +60,7 @@ let get ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Account_industry_single_response.jsont)))
     ()
 
@@ -77,6 +77,6 @@ let update ~account_id ~body () =
       (Cloudflare_runtime.Json_body (Patch_account_industry_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Account_industry_patch_response.jsont)))
     ()

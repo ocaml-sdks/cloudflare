@@ -8,8 +8,8 @@ module Get_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun content -> { content })
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.content)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -21,12 +21,15 @@ let get ~account_id ~transformer_id ?version_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/logpush/transformers/";
-           Cloudflare_runtime.path_segment (string_of_int transformer_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int transformer_id);
            "/content";
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "version_id" string_of_int version_id ])
+         [
+           Cloudflare_runtime.Query.opt "version_id" Stdlib.Int64.to_string
+             version_id;
+         ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))

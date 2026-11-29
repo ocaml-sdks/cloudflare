@@ -8,18 +8,9 @@
 
 (** {1 Types} *)
 
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [include] member of {!Operation_id_selector.t}. *)
 module Operation_id_selector_include : sig
-  type t = { operation_ids : Uuid_2.t list }
+  type t = { operation_ids : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -41,24 +32,15 @@ module Replace_operations_attached_to_label_request : sig
   (** JSON codec. *)
 end
 
-(** Type of the [created_at] member of {!Full_managed_label.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-update}. *)
 module Full_managed_label : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -75,21 +57,12 @@ Example: [login]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   name:string ->
   body:Replace_operations_attached_to_label_request.t ->
   unit ->

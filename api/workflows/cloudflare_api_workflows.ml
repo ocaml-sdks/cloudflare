@@ -94,8 +94,8 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.instances)
     |> Jsont.Object.mem "jurisdiction"
          (Jsont.option List_item_jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
@@ -103,16 +103,16 @@ module List_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "schedules"
          (Jsont.option (Jsont.list List_item_schedules_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schedules)
     |> Jsont.Object.mem "script_deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.script_deleted)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.script_deleted)
     |> Jsont.Object.mem "script_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.triggered_on)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -174,8 +174,8 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.instances)
     |> Jsont.Object.mem "jurisdiction"
          (Jsont.option List_item_jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
@@ -183,26 +183,27 @@ module Get_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "schedules"
          (Jsont.option (Jsont.list List_item_schedules_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schedules)
     |> Jsont.Object.mem "script_deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.script_deleted)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.script_deleted)
     |> Jsont.Object.mem "script_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.triggered_on)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Update_body_concurrency = struct
-  type t = { limit : int option }
+  type t = { limit : int64 option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body_concurrency" (fun limit -> { limit })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -241,12 +242,12 @@ module Update_body_default_retention = struct
         { error_retention; success_retention })
     |> Jsont.Object.mem "error_retention"
          (Jsont.option Update_body_default_retention_error_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_retention)
     |> Jsont.Object.mem "success_retention"
          (Jsont.option Update_body_default_retention_error_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.success_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -271,12 +272,13 @@ module Update_body_jurisdiction = struct
 end
 
 module Update_body_limits = struct
-  type t = { steps : int option }
+  type t = { steps : int64 option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body_limits" (fun steps -> { steps })
-    |> Jsont.Object.mem "steps" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.steps)
+    |> Jsont.Object.mem "steps" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -326,22 +328,22 @@ module Update_body = struct
          ~enc:(fun (r : t) -> r.class_name)
     |> Jsont.Object.mem "concurrency"
          (Jsont.option Update_body_concurrency.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.concurrency)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.concurrency)
     |> Jsont.Object.mem "default_retention"
          (Jsont.option Update_body_default_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_retention)
     |> Jsont.Object.mem "jurisdiction"
          (Jsont.option Update_body_jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "limits" (Jsont.option Update_body_limits.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.limits)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limits)
     |> Jsont.Object.mem "schedules"
          (Jsont.option (Jsont.list Update_body_schedules_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schedules)
     |> Jsont.Object.mem "script_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -405,8 +407,8 @@ module Update_result = struct
          ~enc:(fun (r : t) -> r.is_deleted)
     |> Jsont.Object.mem "jurisdiction"
          (Jsont.option List_item_jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
@@ -419,7 +421,7 @@ module Update_result = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.terminator_running)
     |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.triggered_on)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.mem "version_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
@@ -434,8 +436,8 @@ module Delete_result = struct
         { status; success })
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

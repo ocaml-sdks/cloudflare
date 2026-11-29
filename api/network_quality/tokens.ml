@@ -3,19 +3,23 @@
 [@@@warning "-30"]
 
 module Token_request = struct
-  type t = { bytes : int; eyeball_id : string; source_ips : string list option }
+  type t = {
+    bytes : int64;
+    eyeball_id : string;
+    source_ips : string list option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Token_request" (fun bytes eyeball_id source_ips ->
         { bytes; eyeball_id; source_ips })
-    |> Jsont.Object.mem "bytes" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.bytes)
+    |> Jsont.Object.mem "bytes" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.bytes)
     |> Jsont.Object.mem "eyeball_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.eyeball_id)
     |> Jsont.Object.mem "source_ips"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

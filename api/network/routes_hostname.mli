@@ -10,8 +10,21 @@
 
 (** The type of tunnel. *)
 module Hostname_route_tun_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Cfd_tunnel
+    | Warp_connector
+    | Warp
+    | Magic
+    | Ip_sec
+    | Gre
+    | Cni
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)

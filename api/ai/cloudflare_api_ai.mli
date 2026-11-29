@@ -244,7 +244,7 @@ module Run_model_body_prompt : sig
     repetition_penalty : float option;
         (** Penalty for repeated tokens; higher values discourage repetition. *)
     response_format : Run_model_body_prompt_response_format.t option;
-    seed : int option;
+    seed : int64 option;
         (** Random seed for reproducibility of the generation. *)
     stream : bool option;
         (** If true, the response will be streamed back incrementally using SSE, Server Sent Events. *)
@@ -412,7 +412,7 @@ module Run_model_body_messages : sig
     repetition_penalty : float option;
         (** Penalty for repeated tokens; higher values discourage repetition. *)
     response_format : Run_model_body_prompt_response_format.t option;
-    seed : int option;
+    seed : int64 option;
         (** Random seed for reproducibility of the generation. *)
     stream : bool option;
         (** If true, the response will be streamed back incrementally using SSE, Server Sent Events. *)

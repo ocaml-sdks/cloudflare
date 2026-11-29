@@ -11,11 +11,11 @@
 (** A single Stream usage data point for a time period. *)
 module Stream_usage_data_point : sig
   type t = {
-    stream_minutes_viewed : int option;
+    stream_minutes_viewed : int64 option;
         (** Number of Stream billable minutes viewed in this time period.
 
 Example: [12500]. *)
-    ts : int option;
+    ts : int64 option;
         (** Unix timestamp (epoch seconds) for the start of this time period.
 
 Example: [1693526400]. *)

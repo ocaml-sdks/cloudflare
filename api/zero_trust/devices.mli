@@ -246,7 +246,7 @@ val list :
   ?last_seen_user_email:string ->
   ?seen_after:string ->
   ?seen_before:string ->
-  ?per_page:int ->
+  ?per_page:int64 ->
   ?search:string ->
   ?active_registrations:List_active_registrations.t ->
   ?has_registration_type:Registration_type.t ->

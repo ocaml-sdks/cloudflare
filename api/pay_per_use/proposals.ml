@@ -5,7 +5,7 @@
 module Ppu_proposal = struct
   type t = {
     created_at : string;
-    price_id : int;
+    price_id : int64;
     price_usd_microcents : int;
     zone_name : string option;
   }
@@ -17,14 +17,14 @@ module Ppu_proposal = struct
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.price_id)
+    |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.price_id)
     |> Jsont.Object.mem "price_usd_microcents"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.mem "zone_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.zone_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -61,7 +61,7 @@ end
 module Ppu_operator_proposal_action_request = struct
   type t = {
     action : Ppu_operator_proposal_action_request_action.t;
-    price_id : int;
+    price_id : int64;
   }
 
   let jsont =
@@ -70,8 +70,8 @@ module Ppu_operator_proposal_action_request = struct
     |> Jsont.Object.mem "action"
          Ppu_operator_proposal_action_request_action.jsont ~enc:(fun (r : t) ->
            r.action)
-    |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.price_id)
+    |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.price_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -112,11 +112,11 @@ module Ppu_price = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "effective_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.effective_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.effective_at)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "price_usd_microcents"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.price_usd_microcents)
@@ -137,8 +137,8 @@ let list ~account_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -159,6 +159,6 @@ let decide ~account_id ~body () =
          (Ppu_operator_proposal_action_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Ppu_price.jsont)))
     ()

@@ -2,17 +2,11 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Full_managed_label = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
     name : string;
     source : string;
@@ -39,28 +33,24 @@ module Full_managed_label = struct
           source;
           mapped_resources;
         })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "mapped_resources" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mapped_resources)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mapped_resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 let get ~zone_id ~name ?with_mapped_resource_counts () =
@@ -69,8 +59,7 @@ let get ~zone_id ~name ?with_mapped_resource_counts () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/managed/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
          ])
@@ -78,7 +67,7 @@ let get ~zone_id ~name ?with_mapped_resource_counts () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "with_mapped_resource_counts"
-             string_of_bool with_mapped_resource_counts;
+             Stdlib.string_of_bool with_mapped_resource_counts;
          ])
     ~response:
       (Cloudflare_runtime.Json

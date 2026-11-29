@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module List_item = struct
-  type t = { created_on : string; id : string; limit : int; name : string }
+  type t = { created_on : string; id : string; limit : int64; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_item" (fun created_on id limit name ->
@@ -13,27 +13,27 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Create_body = struct
-  type t = { limit : int; name : string }
+  type t = { limit : int64; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun limit name -> { limit; name })
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Create_result = struct
-  type t = { created_on : string; id : string; limit : int; name : string }
+  type t = { created_on : string; id : string; limit : int64; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_result" (fun created_on id limit name ->
@@ -43,8 +43,8 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -69,7 +69,7 @@ module Get_result = struct
   type t = {
     created_on : string;
     id : string;
-    limit : int;
+    limit : int64;
     name : string;
     referencing_workflows : Get_result_referencing_workflows_item.t list;
   }
@@ -83,8 +83,8 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "referencing_workflows"
@@ -96,12 +96,12 @@ module Get_result = struct
 end
 
 module Edit_body = struct
-  type t = { limit : int }
+  type t = { limit : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun limit -> { limit })
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -113,8 +113,8 @@ module Delete_result = struct
         { status; success })
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.success)
+    |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -150,7 +150,7 @@ module Scim_schema_attr = struct
         })
     |> Jsont.Object.mem "canonicalValues"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.canonical_values)
     |> Jsont.Object.mem "caseExact"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -167,7 +167,7 @@ module Scim_schema_attr = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "referenceTypes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reference_types)
     |> Jsont.Object.mem "required" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.required)
@@ -175,7 +175,7 @@ module Scim_schema_attr = struct
          ~enc:(fun (r : t) -> r.returned)
     |> Jsont.Object.mem "subAttributes"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sub_attributes)
     |> Jsont.Object.mem "type" Scim_schema_attr_type.jsont ~enc:(fun (r : t) ->
         r.type_)
@@ -191,11 +191,11 @@ module Scim_schema_meta = struct
     Jsont.Object.map ~kind:"Scim_schema_meta" (fun location resource_type ->
         { location; resource_type })
     |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.location)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "resourceType" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -218,13 +218,13 @@ module Scim_schema = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.attributes)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "meta" (Jsont.option Scim_schema_meta.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.meta)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "schemas"
@@ -251,14 +251,16 @@ module Scim_schema_list_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Scim_schema.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "itemsPerPage" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.items_per_page)
+    |> Jsont.Object.mem "itemsPerPage" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.items_per_page)
     |> Jsont.Object.mem "schemas"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.start_index)
+    |> Jsont.Object.mem "startIndex" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_index)
     |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

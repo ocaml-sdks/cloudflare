@@ -10,7 +10,7 @@ module Pir_organization_reference = struct
         { domains; name })
     |> Jsont.Object.mem "domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -198,41 +198,41 @@ module Pir_organization_profile_facts = struct
         })
     |> Jsont.Object.mem "brands"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.brands)
     |> Jsont.Object.mem "domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "key_suppliers"
          (Jsont.option (Jsont.list Pir_organization_reference.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_suppliers)
     |> Jsont.Object.mem "operating_countries"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operating_countries)
     |> Jsont.Object.mem "organization_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.organization_name)
     |> Jsont.Object.mem "peers"
          (Jsont.option (Jsont.list Pir_organization_reference.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peers)
     |> Jsont.Object.mem "protected_targets"
          (Jsont.option
             (Jsont.list
                Pir_organization_profile_facts_protected_targets_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.protected_targets)
     |> Jsont.Object.mem "sectors"
          (Jsont.option
             (Jsont.list Pir_organization_profile_facts_sectors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sectors)
     |> Jsont.Object.mem "technologies"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technologies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -249,8 +249,8 @@ module Pir_organization_profile = struct
       (fun additional_context facts schema_version ->
         { additional_context; facts; schema_version })
     |> Jsont.Object.mem "additional_context" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.additional_context)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.additional_context)
     |> Jsont.Object.mem "facts" Pir_organization_profile_facts.jsont
          ~enc:(fun (r : t) -> r.facts)
     |> Jsont.Object.mem "schema_version"
@@ -280,8 +280,9 @@ module Update_body_2 = struct
         { profile; revision })
     |> Jsont.Object.mem "profile" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.profile)
-    |> Jsont.Object.mem "revision" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.revision)
+    |> Jsont.Object.mem "revision" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

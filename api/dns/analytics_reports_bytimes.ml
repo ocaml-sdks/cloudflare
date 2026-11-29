@@ -80,8 +80,8 @@ module Report_bytime_query = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.dimensions)
     |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filters)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "metrics"
@@ -92,7 +92,7 @@ module Report_bytime_query = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "sort"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sort)
     |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
@@ -155,7 +155,7 @@ let get ~zone_id ?metrics ?dimensions ?since ?until ?limit ?sort ?filters
            Cloudflare_runtime.Query.opt "dimensions" Stdlib.Fun.id dimensions;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "sort" Stdlib.Fun.id sort;
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;
            Cloudflare_runtime.Query.opt "time_delta" Time_delta.to_string

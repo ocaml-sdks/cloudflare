@@ -20,8 +20,9 @@ module Destination_exists_delete_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Destination_exists_delete_result" (fun exists ->
         { exists })
-    |> Jsont.Object.mem "exists" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.exists)
+    |> Jsont.Object.mem "exists" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exists)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -60,7 +61,7 @@ let destination_exists_delete ~account_or_zone ~account_or_zone_id ~body () =
       (Cloudflare_runtime.Json_body (Destination_exists_delete_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Destination_exists_delete_result.jsont)))
     ()
 

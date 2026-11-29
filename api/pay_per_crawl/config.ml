@@ -23,7 +23,7 @@ module Daric_config = struct
   type t = {
     bot_overrides : Bot_access_mode.t Cloudflare_runtime.String_map.t option;
     enabled : bool option;
-    price_usd_microcents : int option;
+    price_usd_microcents : int64 option;
   }
 
   let jsont =
@@ -32,13 +32,14 @@ module Daric_config = struct
         { bot_overrides; enabled; price_usd_microcents })
     |> Jsont.Object.mem "bot_overrides"
          (Jsont.option (Jsont.Object.as_string_map Bot_access_mode.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bot_overrides)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "price_usd_microcents" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.price_usd_microcents)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "price_usd_microcents" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -46,7 +47,7 @@ module Daric_config_create = struct
   type t = {
     bot_overrides : Bot_access_mode.t Cloudflare_runtime.String_map.t;
     enabled : bool;
-    price_usd_microcents : int;
+    price_usd_microcents : int64;
   }
 
   let jsont =
@@ -61,7 +62,7 @@ module Daric_config_create = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

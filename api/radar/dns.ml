@@ -181,7 +181,7 @@ module Summary_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1067,8 +1067,10 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt_list "cacheHit" string_of_bool cache_hit;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "cacheHit" Stdlib.string_of_bool
+             cache_hit;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
@@ -1081,16 +1083,16 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?asn ?location
              Summary_dnssec_item.to_string dnssec;
            Cloudflare_runtime.Query.opt_list "dnssecAware"
              Summary_dnssec_aware_item.to_string dnssec_aware;
-           Cloudflare_runtime.Query.opt_list "dnssecE2e" string_of_bool
+           Cloudflare_runtime.Query.opt_list "dnssecE2e" Stdlib.string_of_bool
              dnssec_e2e;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Summary_as_category_item.to_string as_category;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Summary_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt_list "matchingAnswer" string_of_bool
-             matching_answer;
+           Cloudflare_runtime.Query.opt_list "matchingAnswer"
+             Stdlib.string_of_bool matching_answer;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
          ])
@@ -1119,8 +1121,10 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt_list "cacheHit" string_of_bool cache_hit;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "cacheHit" Stdlib.string_of_bool
+             cache_hit;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
@@ -1133,14 +1137,14 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Summary_dnssec_item.to_string dnssec;
            Cloudflare_runtime.Query.opt_list "dnssecAware"
              Summary_dnssec_aware_item.to_string dnssec_aware;
-           Cloudflare_runtime.Query.opt_list "dnssecE2e" string_of_bool
+           Cloudflare_runtime.Query.opt_list "dnssecE2e" Stdlib.string_of_bool
              dnssec_e2e;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Summary_as_category_item.to_string as_category;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Summary_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt_list "matchingAnswer" string_of_bool
-             matching_answer;
+           Cloudflare_runtime.Query.opt_list "matchingAnswer"
+             Stdlib.string_of_bool matching_answer;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
          ])
@@ -1176,8 +1180,10 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt_list "cacheHit" string_of_bool cache_hit;
-           Cloudflare_runtime.Query.opt_list "nodata" string_of_bool nodata;
+           Cloudflare_runtime.Query.opt_list "cacheHit" Stdlib.string_of_bool
+             cache_hit;
+           Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
+             nodata;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
@@ -1190,16 +1196,16 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
              Summary_dnssec_item.to_string dnssec;
            Cloudflare_runtime.Query.opt_list "dnssecAware"
              Summary_dnssec_aware_item.to_string dnssec_aware;
-           Cloudflare_runtime.Query.opt_list "dnssecE2e" string_of_bool
+           Cloudflare_runtime.Query.opt_list "dnssecE2e" Stdlib.string_of_bool
              dnssec_e2e;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Summary_as_category_item.to_string as_category;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Summary_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt_list "matchingAnswer" string_of_bool
-             matching_answer;
+           Cloudflare_runtime.Query.opt_list "matchingAnswer"
+             Stdlib.string_of_bool matching_answer;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt "normalization"
              Timeseries_groups_normalization.to_string normalization;

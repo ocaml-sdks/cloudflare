@@ -28,6 +28,9 @@ module Source = struct
     else
       let k = blit_pending t.pending t.off buf in
       t.off <- t.off + k;
+      if t.off >= String.length t.pending then (
+        t.pending <- "";
+        t.off <- 0);
       k
 end
 

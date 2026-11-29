@@ -9,8 +9,8 @@ module Regex_validation_query = struct
     Jsont.Object.map ~kind:"Regex_validation_query"
       (fun max_match_bytes regex -> { max_match_bytes; regex })
     |> Jsont.Object.mem "max_match_bytes" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_match_bytes)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_match_bytes)
     |> Jsont.Object.mem "regex" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.regex)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

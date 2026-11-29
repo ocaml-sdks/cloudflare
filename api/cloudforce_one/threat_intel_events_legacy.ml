@@ -127,8 +127,8 @@ module Get_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.indicator_type_id)
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.insight)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.insight)
     |> Jsont.Object.mem "killChain" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.kill_chain)
     |> Jsont.Object.mem "mitreAttack"
@@ -164,8 +164,8 @@ module Get_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.references_ids)
     |> Jsont.Object.mem "releasabilityId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.releasability_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.releasability_id)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -192,11 +192,12 @@ module Graphql_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Graphql_response" (fun data errors ->
         { data; errors })
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.data)
+    |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

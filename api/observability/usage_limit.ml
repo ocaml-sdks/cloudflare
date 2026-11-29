@@ -81,8 +81,8 @@ module Usage_limit = struct
         r.limit)
     |> Jsont.Object.mem "plan" Usage_limit_plan.jsont ~enc:(fun (r : t) ->
         r.plan)
-    |> Jsont.Object.mem "resets_at" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.resets_at)
+    |> Jsont.Object.mem "resets_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resets_at)
     |> Jsont.Object.mem "sample_rate"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sample_rate)

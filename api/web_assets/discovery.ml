@@ -2,14 +2,8 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Get_result = struct
-  type t = { schemas : Jsont.json list; timestamp : Timestamp_2.t }
+  type t = { schemas : Jsont.json list; timestamp : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun schemas timestamp ->
@@ -18,15 +12,9 @@ module Get_result = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "timestamp" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.timestamp)
+    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 let get ~zone_id () =
@@ -35,8 +23,7 @@ let get ~zone_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/discovery";
          ])
     ~response:

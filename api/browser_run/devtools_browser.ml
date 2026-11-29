@@ -14,11 +14,11 @@ module Create_body_guardrails = struct
         { allowed_domain_sets; allowed_domains })
     |> Jsont.Object.mem "allowedDomainSets"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_domain_sets)
     |> Jsont.Object.mem "allowedDomains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -29,8 +29,8 @@ module Create_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun guardrails -> { guardrails })
     |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.guardrails)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -44,8 +44,8 @@ module Create_response = struct
     |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.mem "webSocketDebuggerUrl" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.web_socket_debugger_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -93,24 +93,24 @@ module Protocol_response_domains_item = struct
         { commands; dependencies; domain; events; experimental; types })
     |> Jsont.Object.mem "commands"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commands)
     |> Jsont.Object.mem "dependencies"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependencies)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "events"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.mem "experimental" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.experimental)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.experimental)
     |> Jsont.Object.mem "types"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -143,8 +143,8 @@ module Protocol_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "version" (Jsont.option Protocol_response_version.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -211,11 +211,12 @@ let create ~account_id ?keep_alive ?lab ?targets ?live_view_url_expires_in_ms
          [
            Cloudflare_runtime.Query.opt "keep_alive"
              Cloudflare_runtime.Query.float keep_alive;
-           Cloudflare_runtime.Query.opt "lab" string_of_bool lab;
-           Cloudflare_runtime.Query.opt "targets" string_of_bool targets;
+           Cloudflare_runtime.Query.opt "lab" Stdlib.string_of_bool lab;
+           Cloudflare_runtime.Query.opt "targets" Stdlib.string_of_bool targets;
            Cloudflare_runtime.Query.opt "liveViewUrlExpiresInMs"
              Cloudflare_runtime.Query.float live_view_url_expires_in_ms;
-           Cloudflare_runtime.Query.opt "recording" string_of_bool recording;
+           Cloudflare_runtime.Query.opt "recording" Stdlib.string_of_bool
+             recording;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()

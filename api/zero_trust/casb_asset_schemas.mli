@@ -45,7 +45,7 @@ Example: [3f1c2d6e-8b4a-4f7e-9c1d-2a5b6c7d8e9f]. *)
         (** Who defines the asset class: [system] for built-in asset classes, [cloudflare] for asset types provided by Cloudflare, and [custom] for the account's own asset types.
 
 Example: [system]. *)
-    version : int option;
+    version : int64 option;
         (** Current version. Present for [cloudflare] and [custom] asset types.
 
 Example: [3]. *)
@@ -125,7 +125,7 @@ Example: [3f1c2d6e-8b4a-4f7e-9c1d-2a5b6c7d8e9f]. *)
 Example: [system]. *)
     schema : Jsont.json;
         (** Fields and related attributes a custom finding type may reference for this asset class, as a JSON Schema. Top-level properties are [asset] and, when related resources exist, [associated]. *)
-    version : int option;
+    version : int64 option;
         (** Current version. Present for [cloudflare] and [custom] asset types.
 
 Example: [3]. *)

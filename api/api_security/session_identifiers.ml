@@ -94,25 +94,21 @@ module Configuration = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 let get ~zone_id ?normalize () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/configuration";
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "normalize" string_of_bool normalize ])
+         [
+           Cloudflare_runtime.Query.opt "normalize" Stdlib.string_of_bool
+             normalize;
+         ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Configuration.jsont))
@@ -124,13 +120,15 @@ let update ~zone_id ?normalize ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/configuration";
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "normalize" string_of_bool normalize ])
+         [
+           Cloudflare_runtime.Query.opt "normalize" Stdlib.string_of_bool
+             normalize;
+         ])
     ~body:(Cloudflare_runtime.Json_body (Configuration.jsont, body))
     ~response:
       (Cloudflare_runtime.Json

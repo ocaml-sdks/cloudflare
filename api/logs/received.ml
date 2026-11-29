@@ -106,7 +106,7 @@ let get ~zone_id ?start ~end_ ?fields ?sample ?count ?timestamps () =
            Cloudflare_runtime.Query.opt "fields" Stdlib.Fun.id fields;
            Cloudflare_runtime.Query.opt "sample" Cloudflare_runtime.Query.float
              sample;
-           Cloudflare_runtime.Query.opt "count" string_of_int count;
+           Cloudflare_runtime.Query.opt "count" Stdlib.string_of_int count;
            Cloudflare_runtime.Query.opt "timestamps" Timestamps.to_string
              timestamps;
          ])

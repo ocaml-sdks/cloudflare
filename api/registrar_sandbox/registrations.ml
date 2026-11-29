@@ -100,17 +100,17 @@ module Domain_check_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "pricing" (Jsont.option Pricing_registration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.pricing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pricing)
     |> Jsont.Object.mem "reason" (Jsont.option Domain_check_result_reason.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "registrable"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.registrable)
     |> Jsont.Object.mem "tier" (Jsont.option Domain_check_result_tier.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tier)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -190,18 +190,18 @@ module Domain_search_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "pricing" (Jsont.option Pricing_registration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.pricing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pricing)
     |> Jsont.Object.mem "reason"
          (Jsont.option Domain_search_result_reason.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "registrable"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.registrable)
     |> Jsont.Object.mem "tier" (Jsont.option Domain_search_result_tier.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tier)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -312,7 +312,7 @@ module Registration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.domain_name)
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.expires_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "locked" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.locked)
     |> Jsont.Object.mem "privacy_mode" Registration_privacy_mode.jsont
@@ -394,8 +394,8 @@ module Registration_contact_postal_info = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "organization" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.organization)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -413,8 +413,8 @@ module Registration_contact = struct
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.mem "fax" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.fax)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.fax)
     |> Jsont.Object.mem "phone" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.phone)
     |> Jsont.Object.mem "postal_info" Registration_contact_postal_info.jsont
@@ -436,17 +436,17 @@ module Registration_contacts = struct
         { administrator; billing; registrant; technical })
     |> Jsont.Object.mem "administrator"
          (Jsont.option Registration_contact.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.administrator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.administrator)
     |> Jsont.Object.mem "billing" (Jsont.option Registration_contact.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.billing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.billing)
     |> Jsont.Object.mem "registrant" (Jsont.option Registration_contact.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.registrant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.registrant)
     |> Jsont.Object.mem "technical" (Jsont.option Registration_contact.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.technical)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.technical)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -500,25 +500,27 @@ module Registration_create_request = struct
           years;
         })
     |> Jsont.Object.mem "acknowledgements" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.acknowledgements)
-    |> Jsont.Object.mem "auto_renew" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.auto_renew)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.acknowledgements)
+    |> Jsont.Object.mem "auto_renew" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_renew)
     |> Jsont.Object.mem "contact_extensions" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.contact_extensions)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.contact_extensions)
     |> Jsont.Object.mem "contacts" (Jsont.option Registration_contacts.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.contacts)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.contacts)
     |> Jsont.Object.mem "domain_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.domain_name)
     |> Jsont.Object.mem "privacy_mode"
          (Jsont.option Registration_create_request_privacy_mode.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.privacy_mode)
-    |> Jsont.Object.mem "years" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.years)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.privacy_mode)
+    |> Jsont.Object.mem "years" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.years)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -542,8 +544,8 @@ module Workflow_links = struct
     Jsont.Object.map ~kind:"Workflow_links" (fun resource self ->
         { resource; self })
     |> Jsont.Object.mem "resource" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource)
     |> Jsont.Object.mem "self" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.self)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -600,14 +602,15 @@ module Workflow_status = struct
     |> Jsont.Object.mem "completed"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.completed)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.context)
+    |> Jsont.Object.mem "context" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Workflow_error.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "links" Workflow_links.jsont ~enc:(fun (r : t) ->
         r.links)
     |> Jsont.Object.mem "state" Workflow_status_state.jsont ~enc:(fun (r : t) ->
@@ -624,8 +627,9 @@ module Registration_update_request = struct
   let jsont =
     Jsont.Object.map ~kind:"Registration_update_request" (fun auto_renew ->
         { auto_renew })
-    |> Jsont.Object.mem "auto_renew" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.auto_renew)
+    |> Jsont.Object.mem "auto_renew" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_renew)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -657,9 +661,9 @@ let search ~account_id ~q ?extensions ?limit () =
       (Stdlib.List.concat
          [
            [ ("q", Stdlib.Fun.id q) ];
-           Cloudflare_runtime.Query.opt_list "extensions" Stdlib.Fun.id
+           Cloudflare_runtime.Query.opt_csv "extensions" Stdlib.Fun.id
              extensions;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -679,7 +683,7 @@ let list ~account_id ?cursor ?per_page ?direction ?sort_by () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "sort_by" List_sort_by.to_string sort_by;

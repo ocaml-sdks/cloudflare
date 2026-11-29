@@ -43,18 +43,6 @@ module Method = struct
     Jsont.map ~kind:"Method" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Uuid_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Operation_feature_thresholds_thresholds = struct
   type t = {
     auth_id_tokens : int option;
@@ -93,27 +81,32 @@ module Operation_feature_thresholds_thresholds = struct
           suggested_threshold;
         })
     |> Jsont.Object.mem "auth_id_tokens" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_id_tokens)
-    |> Jsont.Object.mem "data_points" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.data_points)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_id_tokens)
+    |> Jsont.Object.mem "data_points" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data_points)
     |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_updated)
-    |> Jsont.Object.mem "p50" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.p50)
-    |> Jsont.Object.mem "p90" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.p90)
-    |> Jsont.Object.mem "p99" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.p99)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_updated)
+    |> Jsont.Object.mem "p50" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p50)
+    |> Jsont.Object.mem "p90" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p90)
+    |> Jsont.Object.mem "p99" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p99)
     |> Jsont.Object.mem "period_seconds" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.period_seconds)
-    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.requests)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.period_seconds)
+    |> Jsont.Object.mem "requests" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.mem "suggested_threshold" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.suggested_threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.suggested_threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -125,8 +118,8 @@ module Operation_feature_thresholds = struct
         { thresholds })
     |> Jsont.Object.mem "thresholds"
          (Jsont.option Operation_feature_thresholds_thresholds.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.thresholds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.thresholds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -141,10 +134,11 @@ module Parameter_schemas_definition = struct
       (fun parameters responses -> { parameters; responses })
     |> Jsont.Object.mem "parameters"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "responses" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.responses)
+    |> Jsont.Object.mem "responses" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.responses)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -160,12 +154,12 @@ module Operation_feature_parameter_schemas_parameter_schemas = struct
       (fun last_updated parameter_schemas ->
         { last_updated; parameter_schemas })
     |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_updated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "parameter_schemas"
          (Jsont.option Parameter_schemas_definition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.parameter_schemas)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parameter_schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -190,11 +184,11 @@ module Operation_feature_api_routing_api_routing = struct
     Jsont.Object.map ~kind:"Operation_feature_api_routing_api_routing"
       (fun last_updated route -> { last_updated; route })
     |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_updated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "route" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.route)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.route)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -206,8 +200,8 @@ module Operation_feature_api_routing = struct
         { api_routing })
     |> Jsont.Object.mem "api_routing"
          (Jsont.option Operation_feature_api_routing_api_routing.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.api_routing)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.api_routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -218,11 +212,11 @@ module Confidence_intervals_bounds = struct
     Jsont.Object.map ~kind:"Confidence_intervals_bounds" (fun lower upper ->
         { lower; upper })
     |> Jsont.Object.mem "lower" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lower)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lower)
     |> Jsont.Object.mem "upper" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.upper)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.upper)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -241,14 +235,14 @@ struct
         "Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold_confidence_intervals"
       (fun p90 p95 p99 -> { p90; p95; p99 })
     |> Jsont.Object.mem "p90" (Jsont.option Confidence_intervals_bounds.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p90)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p90)
     |> Jsont.Object.mem "p95" (Jsont.option Confidence_intervals_bounds.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p95)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p95)
     |> Jsont.Object.mem "p99" (Jsont.option Confidence_intervals_bounds.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p99)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p99)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -271,11 +265,12 @@ struct
     |> Jsont.Object.mem "confidence_intervals"
          (Jsont.option
             Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold_confidence_intervals
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence_intervals)
     |> Jsont.Object.mem "mean" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mean)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mean)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -294,12 +289,13 @@ module Operation_feature_confidence_intervals_confidence_intervals = struct
       (fun last_updated suggested_threshold ->
         { last_updated; suggested_threshold })
     |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_updated)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "suggested_threshold"
          (Jsont.option
             Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suggested_threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -316,15 +312,15 @@ module Operation_feature_confidence_intervals = struct
     |> Jsont.Object.mem "confidence_intervals"
          (Jsont.option
             Operation_feature_confidence_intervals_confidence_intervals.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.confidence_intervals)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confidence_intervals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Operation_feature_schema_info_schema_info_active_schema = struct
   type t = {
     created_at : string option;
-    id : Uuid_2.t option;
+    id : string option;
     name : string option;
   }
 
@@ -333,14 +329,14 @@ module Operation_feature_schema_info_schema_info_active_schema = struct
       ~kind:"Operation_feature_schema_info_schema_info_active_schema"
       (fun created_at id name -> { created_at; id; name })
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
-    |> Jsont.Object.mem "id" (Jsont.option Uuid_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -380,13 +376,13 @@ module Operation_feature_schema_info_schema_info = struct
     |> Jsont.Object.mem "active_schema"
          (Jsont.option
             Operation_feature_schema_info_schema_info_active_schema.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.active_schema)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.active_schema)
     |> Jsont.Object.mem "mitigation_action"
          (Jsont.option
             Operation_feature_schema_info_schema_info_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -398,8 +394,8 @@ module Operation_feature_schema_info = struct
         { schema_info })
     |> Jsont.Object.mem "schema_info"
          (Jsont.option Operation_feature_schema_info_schema_info.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.schema_info)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.schema_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -468,8 +464,8 @@ module Operation = struct
     endpoint : string;
     host : string;
     method_ : Method.t;
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     features : Operation_features.t option;
   }
 
@@ -482,20 +478,16 @@ module Operation = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
-    |> Jsont.Object.mem "operation_id" Uuid_2.jsont ~enc:(fun (r : t) ->
-        r.operation_id)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
+    |> Jsont.Object.mem "operation_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.mem "features" (Jsont.option Operation_features.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.features)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.features)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module List_order = struct
@@ -570,21 +562,15 @@ module Basic_operation = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Object_with_operation_id_operation_id = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Object_with_operation_id = struct
-  type t = { operation_id : Object_with_operation_id_operation_id.t }
+  type t = { operation_id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Object_with_operation_id" (fun operation_id ->
         { operation_id })
     |> Jsont.Object.mem "operation_id"
-         Object_with_operation_id_operation_id.jsont ~enc:(fun (r : t) ->
-           r.operation_id)
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -599,10 +585,11 @@ module Operation_schema_fragment = struct
       (fun parameters request_body -> { parameters; request_body })
     |> Jsont.Object.mem "parameters"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.mem "requestBody" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.request_body)
+    |> Jsont.Object.mem "requestBody" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.request_body)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -616,12 +603,12 @@ module Operation_schemas = struct
     Jsont.Object.map ~kind:"Operation_schemas" (fun learned uploaded ->
         { learned; uploaded })
     |> Jsont.Object.mem "learned" (Jsont.option Operation_schema_fragment.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.learned)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.learned)
     |> Jsont.Object.mem "uploaded"
          (Jsont.option Operation_schema_fragment.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.uploaded)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -630,8 +617,8 @@ module Create_result = struct
     endpoint : string;
     host : string;
     method_ : Method.t;
-    last_updated : Timestamp_2.t;
-    operation_id : Uuid_2.t;
+    last_updated : string;
+    operation_id : string;
     features : Operation_features.t option;
     schemas : Operation_schemas.t option;
   }
@@ -653,16 +640,18 @@ module Create_result = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
-    |> Jsont.Object.mem "operation_id" Uuid_2.jsont ~enc:(fun (r : t) ->
-        r.operation_id)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
+    |> Jsont.Object.mem "operation_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.mem "features" (Jsont.option Operation_features.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.features)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.features)
     |> Jsont.Object.mem "schemas" (Jsont.option Operation_schemas.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.schemas)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -673,15 +662,14 @@ let list ~zone_id ?page ?per_page ?order ?direction ?host ?method_ ?endpoint
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
@@ -701,8 +689,7 @@ let bulk_create ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations";
          ])
     ~body:
@@ -718,8 +705,7 @@ let bulk_delete ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations";
          ])
     ~body:
@@ -733,8 +719,7 @@ let create ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/item";
          ])
     ~body:(Cloudflare_runtime.Json_body (Basic_operation.jsont, body))
@@ -749,8 +734,7 @@ let get ~zone_id ~operation_id ?feature ?with_schemas () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])
@@ -759,7 +743,7 @@ let get ~zone_id ~operation_id ?feature ?with_schemas () =
          [
            Cloudflare_runtime.Query.opt_list "feature"
              List_feature_item.to_string feature;
-           Cloudflare_runtime.Query.opt "with_schemas" string_of_bool
+           Cloudflare_runtime.Query.opt "with_schemas" Stdlib.string_of_bool
              with_schemas;
          ])
     ~response:
@@ -773,8 +757,7 @@ let delete ~zone_id ~operation_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id operation_id);
          ])

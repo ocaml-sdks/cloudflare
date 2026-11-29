@@ -8,8 +8,8 @@ module Signature_link_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Signature_link_response" (fun link -> { link })
     |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.link)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -19,11 +19,11 @@ module Iron_clad_contract = struct
   let jsont =
     Jsont.Object.map ~kind:"Iron_clad_contract" (fun body id -> { body; id })
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.body)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -84,10 +84,10 @@ let get_signature ~account_id ?remote () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "remote" string_of_bool remote ])
+         [ Cloudflare_runtime.Query.opt "remote" Stdlib.string_of_bool remote ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Jsont.string)))
     ()
 

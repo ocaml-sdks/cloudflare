@@ -182,15 +182,6 @@ Example: [198.41.199.225]. *)
   (** JSON codec. *)
 end
 
-(** Identifier *)
-module Interconnect_virtual_port_reservation_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [interconnects] member of {!List_result.t}. *)
 module Interconnect : sig
   type t = {
@@ -243,8 +234,7 @@ Example: [pni_ord]. *)
            {- \"1.5\"}\n\
            {- \"2\"}}\n\n\
            Example: [1.5]."]
-    virtual_port_reservation_id :
-      Interconnect_virtual_port_reservation_id.t option;
+    virtual_port_reservation_id : string option;
   }
 
   val jsont : t Jsont.t

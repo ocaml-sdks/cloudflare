@@ -2,9 +2,9 @@
 
     Generated operations do not perform any I/O. They return an {!op}: a
     description of the HTTP request and of how to decode the response. A
-    transport runs it: {!to_http} gives the HTTP request to send and
-    {!of_http} decodes the HTTP response. [Cloudflare_curl] (native) and
-    [Cloudflare_brr] ([fetch], in Workers and browsers) are such transports. *)
+    runner executes it: {!to_http} gives the HTTP request to send and
+    {!of_http} decodes the HTTP response. [Cloudflare_lwt] (native and
+    Workers), [Cloudflare_eio] and [Cloudflare_async] are such runners. *)
 
 module String_map : Map.S with type key = string and type 'a t = 'a Map.Make(String).t
 
@@ -38,8 +38,10 @@ module Multipart : sig
 
   val encode : part list -> string * string
   (** The [Content-Type] (with its boundary) and the body. The boundary is
-      deterministic, and chosen so that it occurs in no part. In part names
-      and filenames, double quotes, CR and LF are percent-encoded, as browsers do. *)
+      chosen randomly so that it occurs in no part. In part names and
+      filenames, double quotes, CR and LF are percent-encoded, as browsers
+      do. Raises [Invalid_argument] if a part's [content_type] contains
+      CR, LF or NUL. *)
 end
 
 type body =
@@ -96,6 +98,8 @@ module Query : sig
   val opt : string -> ('a -> string) -> 'a option -> (string * string) list
   val list : string -> ('a -> string) -> 'a list -> (string * string) list
   val opt_list : string -> ('a -> string) -> 'a list option -> (string * string) list
+  val csv : string -> ('a -> string) -> 'a list -> (string * string) list
+  val opt_csv : string -> ('a -> string) -> 'a list option -> (string * string) list
   val float : float -> string
   val json : 'a Jsont.t -> 'a -> string
 end
@@ -183,15 +187,24 @@ module Tagged : sig
   val tag_jsont : t -> string Jsont.t
   (** The codec of the tag member. *)
 
+  val opt_tag_jsont : t -> known:string list -> string option Jsont.t
+  (** [opt_tag_jsont t ~known] decodes known tag values to [Some s] without
+      pushing onto the stack, and unknown values to [None] (pushing them so
+      {!other} can restore the tag member). *)
+
   val known : t -> unit
-  (** In the decoder of a known case. *)
+  (** In the decoder of a known case (for {!tag_jsont}). *)
 
   val other : t -> Jsont.json -> Jsont.json
   (** In the decoder of the [Other] case: the members with the tag added back. *)
 
   val encode_other : t -> Jsont.json -> Jsont.json
   (** In the encoder of [Other j]: [j] without its tag member, which is
-      encoded by {!tag_jsont}. *)
+      encoded by {!tag_jsont} or {!opt_tag_jsont}. *)
+
+  val protect : (unit -> 'a) -> 'a
+  (** Run a function and restore the domain-local tag stack depth on exit,
+      so failed decodes or encodes never leave stale tags behind. *)
 end
 
 (** {1 Lenient decoding} *)

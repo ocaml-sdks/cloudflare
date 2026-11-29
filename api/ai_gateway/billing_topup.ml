@@ -11,8 +11,8 @@ module Create_body = struct
     |> Jsont.Object.mem "amount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.amount)
     |> Jsont.Object.mem "payment_method_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.payment_method_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.payment_method_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -30,13 +30,13 @@ module Create_topup_result = struct
       (fun brand client_secret last4 onboarding payment_intent_id ->
         { brand; client_secret; last4; onboarding; payment_intent_id })
     |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.brand)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.brand)
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.client_secret)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last4)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last4)
     |> Jsont.Object.mem "onboarding"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.onboarding)
@@ -176,20 +176,21 @@ module Get_topup_eligibility_v2_result_auto_topup = struct
          ~enc:(fun (r : t) -> r.can_configure)
     |> Jsont.Object.mem "config"
          (Jsont.option Get_topup_eligibility_v2_result_auto_topup_config.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.config)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "limits"
          Get_topup_eligibility_v2_result_auto_topup_limits.jsont
          ~enc:(fun (r : t) -> r.limits)
     |> Jsont.Object.mem "payment_method_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.payment_method_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.payment_method_id)
     |> Jsont.Object.mem "state"
          Get_topup_eligibility_v2_result_auto_topup_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "stopped_reason"
          (Jsont.option
             Get_topup_eligibility_v2_result_auto_topup_stopped_reason.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.stopped_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stopped_reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -223,7 +224,8 @@ module Get_topup_eligibility_v2_result_manual_topup = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.available)
     |> Jsont.Object.mem "default_payment_method_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.default_payment_method_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.default_payment_method_id)
     |> Jsont.Object.mem "limits"
          Get_topup_eligibility_v2_result_manual_topup_limits.jsont
          ~enc:(fun (r : t) -> r.limits)
@@ -334,27 +336,30 @@ module Get_topup_eligibility_v2_result_payment_methods_item = struct
           usable;
         })
     |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.brand)
-    |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.exp_month)
-    |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.exp_year)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.brand)
+    |> Jsont.Object.mem "exp_month" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exp_month)
+    |> Jsont.Object.mem "exp_year" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exp_year)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "is_default"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_default)
     |> Jsont.Object.mem "last4" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last4)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last4)
     |> Jsont.Object.mem "type"
          Get_topup_eligibility_v2_result_payment_methods_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "unusable_reason"
          (Jsont.option
             Get_topup_eligibility_v2_result_payment_methods_item_unusable_reason
-            .jsont) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unusable_reason)
     |> Jsont.Object.mem "usable" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.usable)
@@ -481,14 +486,15 @@ module Eligibility_body_payment_methods_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Eligibility_body_payment_methods_item"
       (fun default last_four type_ -> { default; last_four; type_ })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.default)
+    |> Jsont.Object.mem "default" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.mem "last_four" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_four)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_four)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -503,11 +509,11 @@ module Eligibility_body = struct
       (fun contract_version payment_methods ->
         { contract_version; payment_methods })
     |> Jsont.Object.mem "contract_version" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.contract_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.contract_version)
     |> Jsont.Object.mem "payment_methods"
          (Jsont.option (Jsont.list Eligibility_body_payment_methods_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payment_methods)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -583,8 +589,8 @@ module Get_topup_eligibility_result_display_payment_method = struct
     Jsont.Object.map ~kind:"Get_topup_eligibility_result_display_payment_method"
       (fun brand last4 -> { brand; last4 })
     |> Jsont.Object.mem "brand" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.brand)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.brand)
     |> Jsont.Object.mem "last4" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.last4)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -718,7 +724,8 @@ module Get_topup_eligibility_result = struct
          ~enc:(fun (r : t) -> r.aig_default_payment_method_state)
     |> Jsont.Object.mem "display_payment_method"
          (Jsont.option Get_topup_eligibility_result_display_payment_method.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.display_payment_method)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.display_payment_method)
     |> Jsont.Object.mem "eligible" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.eligible)
     |> Jsont.Object.mem "reason" Get_topup_eligibility_result_reason.jsont

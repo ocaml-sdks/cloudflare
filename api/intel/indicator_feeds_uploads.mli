@@ -49,7 +49,7 @@ Example: [12]. *)
 
 Example: [Unifying (attempt 2/3)]. *)
     updated_at : string option;
-    upload_id : int;
+    upload_id : int64;
   }
 
   val jsont : t Jsont.t
@@ -63,7 +63,7 @@ end
 val get :
   account_id:string ->
   feed_id:int ->
-  upload_id:int ->
+  upload_id:int64 ->
   unit ->
   Upload_status.t Cloudflare_runtime.op
 (** Get indicator feed upload status.

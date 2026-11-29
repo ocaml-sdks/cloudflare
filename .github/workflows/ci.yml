@@ -31,20 +31,30 @@ jobs:
           -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cfgen
           @install
       - run: opam exec -- dune test test
+      # Native examples and README snippet must compile.
+      - run: >
+          opam exec -- dune build
+          ./examples/dns_records/native.exe ./examples/dns_records/native_cohttp.exe
+          ./examples/zone_report/zone_report.exe ./examples/r2_copy/r2_copy.exe
+          ./test/readme/quick_rest.exe
       # Retries, Retry-After and timeouts against a fault-injection server.
       - run: |
-          opam exec -- dune build ./checks/robust_check/native.exe ./checks/robust_check/native_eio.exe ./checks/robust_check/native_async.exe
+          opam exec -- dune build ./checks/robust_check/native.exe ./checks/robust_check/native_cohttp.exe ./checks/robust_check/native_eio.exe ./checks/robust_check/native_async.exe
           python3 checks/robust_check/fault_server.py 8787 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
           sleep 1
-          for v in native native_eio native_async; do
+          for v in native native_cohttp native_eio native_async; do
             echo "== $v"
             ./_build/default/checks/robust_check/$v.exe http://127.0.0.1:8787 | tee $v.txt
             grep -q "timed out after 1s" $v.txt
+            grep -q "all at base_url: true" $v.txt
             # Each case's outcome (ok or error), without timings.
             grep -v '^ ' $v.txt | sed -E 's/^(.{34}) (ok|error)[^ ]*.*/\1 \2/' > $v.outcomes
           done
-          test "$(grep -c 'ok, server saw' native.txt)" -ge 3
-          # The Eio and Async runners behave as the Lwt one, case by case.
+          test "$(grep -c 'ok, server saw' native.txt)" -eq 6
+          # All four native runners behave identically, case by case.
+          diff native.outcomes native_cohttp.outcomes
           diff native.outcomes native_eio.outcomes
           diff native.outcomes native_async.outcomes
       # api/ must be what gen/gen-api.sh produces from gen/spec/ and
@@ -83,14 +93,13 @@ jobs:
       # with --deps-only above, which would only install its dependencies.
       - run: opam install wasm_of_ocaml-compiler
       - run: opam exec -- dune build @install
-      - run: opam exec -- dune build --profile release ./checks/kv_check/dist ./checks/kv_check/dist-js
-      # No doc warnings, apart from a known one: cloudflare-worker depends on
-      # cloudflare_lwt_js, the js implementation of cloudflare-api-lwt, whose
-      # Cloudflare_http has no interface of its own.
-      - run: opam install odoc
-      - run: |
-          opam exec -- dune build @doc 2>&1 | grep -v 'cloudflare_lwt__Cloudflare_http.cmt' | tee doc-warnings.log
-          test ! -s doc-warnings.log
+      - run: >
+          opam exec -- dune build --profile release
+          ./checks/kv_check/dist ./checks/kv_check/dist-js
+          ./examples/kv_counter/dist ./examples/kv_counter/dist-js
+          ./examples/do_counter/dist ./examples/do_counter/dist-js
+          ./examples/dns_records/dist ./examples/dns_records/dist-js
+      - run: opam exec -- dune build ./test/readme/quick_worker.bc
       # The Eio Worker code (worker/eio, checks/*eio*), which needs eio_js
       # (js_of_ocaml-eio): not released yet, so pinned from its branch. Drop
       # the pins once it is released.
@@ -99,6 +108,14 @@ jobs:
             opam pin add -n "$p" "git+https://github.com/vouillon/eio_js.git#js-promise"
           done
           opam install js_of_ocaml-eio
+      # No doc warnings (run after js_of_ocaml-eio is installed so worker/eio
+      # docs are built too), apart from a known one: cloudflare-worker depends
+      # on cloudflare_lwt_js, the js implementation of cloudflare-api-lwt,
+      # whose Cloudflare_http has no interface of its own.
+      - run: opam install odoc
+      - run: |
+          opam exec -- dune build @doc 2>&1 | grep -v 'cloudflare_lwt__Cloudflare_http.cmt' | tee doc-warnings.log
+          test ! -s doc-warnings.log
       # The wrappers' rules match the interfaces; the Eio Workers build (the
       # libraries with them), with both compilers.
       - run: >

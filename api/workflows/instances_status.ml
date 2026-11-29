@@ -7,8 +7,9 @@ module Edit_body_Terminate = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body_Terminate" (fun rollback -> { rollback })
-    |> Jsont.Object.mem "rollback" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rollback)
+    |> Jsont.Object.mem "rollback" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rollback)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -34,7 +35,7 @@ end
 
 module Edit_body_Restart_from = struct
   type t = {
-    count : int option;
+    count : int64 option;
     name : string;
     type_ : Edit_body_Restart_from_type.t option;
   }
@@ -42,13 +43,14 @@ module Edit_body_Restart_from = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body_Restart_from" (fun count name type_ ->
         { count; name; type_ })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "count" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" (Jsont.option Edit_body_Restart_from_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -58,8 +60,8 @@ module Edit_body_Restart = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body_Restart" (fun from -> { from })
     |> Jsont.Object.mem "from" (Jsont.option Edit_body_Restart_from.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.from)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -76,37 +78,29 @@ module Edit_body = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"status" in
     let known = [ "pause"; "resume"; "terminate"; "restart" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Pause =
-      Jsont.Object.Case.map "pause"
+      Jsont.Object.Case.map (Stdlib.Option.Some "pause")
         (Jsont.Object.map ~kind:"pause" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pause)
+        ~dec:(fun () -> Pause)
     in
     let case_Resume =
-      Jsont.Object.Case.map "resume"
+      Jsont.Object.Case.map (Stdlib.Option.Some "resume")
         (Jsont.Object.map ~kind:"resume" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Resume)
+        ~dec:(fun () -> Resume)
     in
     let case_Terminate =
-      Jsont.Object.Case.map "terminate" Edit_body_Terminate.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Terminate x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "terminate")
+        Edit_body_Terminate.jsont ~dec:(fun x -> Terminate x)
     in
     let case_Restart =
-      Jsont.Object.Case.map "restart" Edit_body_Restart.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Restart x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "restart")
+        Edit_body_Restart.jsont ~dec:(fun x -> Restart x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -114,7 +108,7 @@ module Edit_body = struct
     in
     Jsont.Object.map ~kind:"Edit_body" (fun status -> { status })
     |> Jsont.Object.case_mem "status"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.status)
          ~enc_case:(function

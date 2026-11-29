@@ -68,7 +68,7 @@ module Feature : sig
         (** The logical grouping (set) this feature belongs to.
 
 Example: [page_rules]. *)
-    id : int;  (** Numeric identifier of the feature.
+    id : int64;  (** Numeric identifier of the feature.
 
 Example: [1]. *)
     key : string;

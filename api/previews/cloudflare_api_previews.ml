@@ -16,5 +16,5 @@ let delete ~account_id ~worker_id ~preview_id ?force () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "force" string_of_bool force ])
+         [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

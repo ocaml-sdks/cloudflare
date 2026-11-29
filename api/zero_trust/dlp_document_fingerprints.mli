@@ -41,7 +41,7 @@ module Document_fingerprint : sig
     name : string;
     status : Dataset_upload_status.t;
     updated_at : string;
-    version : int option;
+    version : int64 option;
   }
 
   val jsont : t Jsont.t
@@ -80,7 +80,7 @@ module Document_fingerprint_upload : sig
     name : string;
     status : Dataset_upload_status.t;
     updated_at : string;
-    version : int;
+    version : int64;
   }
 
   val jsont : t Jsont.t

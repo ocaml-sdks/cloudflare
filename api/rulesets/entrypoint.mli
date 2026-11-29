@@ -8,24 +8,6 @@
 
 (** {1 Types} *)
 
-(** The unique ID of the ruleset. *)
-module Get_result_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The version of the ruleset. *)
-module Get_result_version : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The kind of the ruleset. *)
 module Ruleset_kind : sig
   type t =
@@ -287,15 +269,6 @@ end
 [@@ocaml.doc
   "Members specific to [action = \"ddos_dynamic\"] in {!Response_rule.t}."]
 
-(** The unique ID of the ruleset. *)
-module Execute_rule_action_parameters_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The configuration to use for matched data logging. *)
 module Execute_matched_data : sig
   type t = {
@@ -309,46 +282,20 @@ Example: [iGqBmyIUxuWt1rvxoAharN9FUXneUBxA/Y19PyyrEG0=]. *)
   (** JSON codec. *)
 end
 
-(** The action to perform when the rule matches. *)
-module Execute_overrides_action : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The action to perform when the rule matches. *)
-module Execute_category_overrides_item_action : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The category of a rule. *)
-module Execute_category_overrides_item_category : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Whether the rule should be executed. *)
-module Execute_category_overrides_item_enabled : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The sensitivity level to use for rules in the category. This option is only applicable for DDoS phases. *)
 module Execute_category_overrides_item_sensitivity_level : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Default
+    | Medium
+    | Low
+    | Eoff
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -357,9 +304,9 @@ end
 (** A category-level override. *)
 module Execute_category_overrides_item : sig
   type t = {
-    action : Execute_category_overrides_item_action.t option;
-    category : Execute_category_overrides_item_category.t;
-    enabled : Execute_category_overrides_item_enabled.t option;
+    action : string option;
+    category : string;
+    enabled : bool option;
     sensitivity_level :
       Execute_category_overrides_item_sensitivity_level.t option;
   }
@@ -368,46 +315,20 @@ module Execute_category_overrides_item : sig
   (** JSON codec. *)
 end
 
-(** Whether the rule should be executed. *)
-module Execute_overrides_enabled : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The action to perform when the rule matches. *)
-module Execute_rule_overrides_item_action : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Whether the rule should be executed. *)
-module Execute_rule_overrides_item_enabled : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The unique ID of the rule. *)
-module Execute_rule_overrides_item_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The sensitivity level to use for the rule. This option is only applicable for DDoS phases. *)
 module Execute_rule_overrides_item_sensitivity_level : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Default
+    | Medium
+    | Low
+    | Eoff
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -416,9 +337,9 @@ end
 (** A rule-level override. *)
 module Execute_rule_overrides_item : sig
   type t = {
-    action : Execute_rule_overrides_item_action.t option;
-    enabled : Execute_rule_overrides_item_enabled.t option;
-    id : Execute_rule_overrides_item_id.t;
+    action : string option;
+    enabled : bool option;
+    id : string;
     score_threshold : int option;
         (** The score threshold to use for the rule. *)
     sensitivity_level : Execute_rule_overrides_item_sensitivity_level.t option;
@@ -430,8 +351,18 @@ end
 
 (** A sensitivity level to set for all rules. This option has lower precedence than rule and category overrides and is only applicable for DDoS phases. *)
 module Execute_overrides_sensitivity_level : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Default
+    | Medium
+    | Low
+    | Eoff
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -440,10 +371,10 @@ end
 (** A set of overrides to apply to the target ruleset. *)
 module Execute_overrides : sig
   type t = {
-    action : Execute_overrides_action.t option;
+    action : string option;
     categories : Execute_category_overrides_item.t list option;
         (** A list of category-level overrides. This option has the second-highest precedence after rule-level overrides. *)
-    enabled : Execute_overrides_enabled.t option;
+    enabled : bool option;
     rules : Execute_rule_overrides_item.t list option;
         (** A list of rule-level overrides. This option has the highest precedence. *)
     sensitivity_level : Execute_overrides_sensitivity_level.t option;
@@ -456,7 +387,7 @@ end
 (** Type of the [action_parameters] member of {!Execute_rule.t}. *)
 module Execute_rule_action_parameters : sig
   type t = {
-    id : Execute_rule_action_parameters_id.t;
+    id : string;
     matched_data : Execute_matched_data.t option;
         (** The configuration to use for matched data logging. *)
     overrides : Execute_overrides.t option;
@@ -713,19 +644,10 @@ end
 [@@ocaml.doc
   "Members specific to [action = \"redirect\"] in {!Response_rule.t}."]
 
-(** The operation to perform on the header. *)
-module Rewrite_headers_value_add_static_header_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A header with a static value to add. *)
 module Rewrite_headers_value_add_static_header : sig
   type t = {
-    operation : Rewrite_headers_value_add_static_header_operation.t;
+    operation : string;
     value : string;
         (** A static value for the header.
 
@@ -743,17 +665,8 @@ module Rewrite_headers_value_add_dynamic_header : sig
         (** An expression that evaluates to a value for the header.
 
 Example: [ip.src]. *)
-    operation : Rewrite_headers_value_add_static_header_operation.t;
+    operation : string;
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The operation to perform on the header. *)
-module Rewrite_headers_value_set_static_header_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -762,7 +675,7 @@ end
 (** A header with a static value to set. *)
 module Rewrite_headers_value_set_static_header : sig
   type t = {
-    operation : Rewrite_headers_value_set_static_header_operation.t;
+    operation : string;
     value : string;
         (** A static value for the header.
 
@@ -780,17 +693,8 @@ module Rewrite_headers_value_set_dynamic_header : sig
         (** An expression that evaluates to a value for the header.
 
 Example: [ip.src]. *)
-    operation : Rewrite_headers_value_set_static_header_operation.t;
+    operation : string;
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The operation to perform on the header. *)
-module Rewrite_headers_value_remove_header_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -798,7 +702,7 @@ end
 
 (** A header to remove. *)
 module Rewrite_headers_value_remove_header : sig
-  type t = { operation : Rewrite_headers_value_remove_header_operation.t }
+  type t = { operation : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1056,8 +960,16 @@ end
 
 (** The operation to perform on the cache-control directive. *)
 module Set_cache_control_directive_set_directive_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Set
+    | Remove
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1079,8 +991,16 @@ end
 
 (** The operation to perform on the cache-control directive. *)
 module Set_cache_control_directive_remove_directive_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Set
+    | Remove
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1707,8 +1627,17 @@ end
 
 (** The operation to perform on the cache tags. *)
 module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Add
+    | Remove
+    | Set
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1743,8 +1672,17 @@ end
 
 (** The operation to perform on the cache tags. *)
 module Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Add
+    | Remove
+    | Set
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1779,8 +1717,17 @@ end
 
 (** The operation to perform on the cache tags. *)
 module Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Add
+    | Remove
+    | Set
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2087,8 +2034,39 @@ end
 
 (** The phase of the ruleset. *)
 module Skip_phases_item : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Ddos_l4
+    | Ddos_l7
+    | Http_config_settings
+    | Http_custom_errors
+    | Http_log_custom_fields
+    | Http_ratelimit
+    | Http_request_cache_settings
+    | Http_request_dynamic_redirect
+    | Http_request_firewall_custom
+    | Http_request_firewall_managed
+    | Http_request_late_transform
+    | Http_request_origin
+    | Http_request_redirect
+    | Http_request_sanitize
+    | Http_request_sbfm
+    | Http_request_transform
+    | Http_response_cache_settings
+    | Http_response_compression
+    | Http_response_firewall_custom
+    | Http_response_firewall_managed
+    | Http_response_headers_transform
+    | Magic_transit
+    | Magic_transit_ids_managed
+    | Magic_transit_managed
+    | Magic_transit_ratelimit
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2116,24 +2094,6 @@ module Skip_products_item : sig
   (** JSON codec. *)
 end
 
-(** The unique ID of the rule. *)
-module Skip_rules_value_item : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The unique ID of the ruleset. *)
-module Skip_rulesets_item : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [action_parameters] member of {!Skip_rule.t}. *)
 module Skip_rule_action_parameters : sig
   type t = {
@@ -2143,7 +2103,7 @@ module Skip_rule_action_parameters : sig
         (** A list of phases to skip the execution of. This option is incompatible with the rulesets option. *)
     products : Skip_products_item.t list option;
         (** A list of legacy security products to skip the execution of. *)
-    rules : Skip_rules_value_item.t list Cloudflare_runtime.String_map.t option;
+    rules : string list Cloudflare_runtime.String_map.t option;
         [@ocaml.doc
           "A mapping of ruleset IDs to a list of rule IDs in that ruleset to \
            skip the execution of. This option is incompatible with the ruleset \
@@ -2152,7 +2112,7 @@ module Skip_rule_action_parameters : sig
            [{\"4814384a9e5d4991b9815dcfc25d2f1f\":[\"8ac8bc2a661e475d940980f9317f28e1\"]}]."]
     ruleset : string option;
         (** A ruleset to skip the execution of. This option is incompatible with the rulesets option. *)
-    rulesets : Skip_rulesets_item.t list option;
+    rulesets : string list option;
         (** A list of ruleset IDs to skip the execution of. This option is incompatible with the ruleset and phases options. *)
   }
 
@@ -2258,13 +2218,13 @@ module Get_result : sig
         (** An informative description of the ruleset.
 
 Example: [A description for my ruleset.]. *)
-    id : Get_result_id.t;
+    id : string;
     last_updated : string;
         (** The timestamp of when the ruleset was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
     name : string;
-    version : Get_result_version.t;
+    version : string;
     kind : Ruleset_kind.t;  (** The kind of the ruleset.
 
 Example: [root]. *)
@@ -2291,15 +2251,6 @@ module Get_account_or_zone : sig
   (** The JSON (and query string) representation. *)
 
   val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Whether the rule should be executed. *)
-module Request_rule_enabled : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2335,7 +2286,7 @@ module Request_rule : sig
 
   type t = {
     categories : string list option;  (** The categories of the rule. *)
-    enabled : Request_rule_enabled.t option;
+    enabled : bool option;
     exposed_credential_check : Rule_exposed_credential_check.t option;
         (** Configuration for exposed credential checking. *)
     expression : string option;
@@ -2375,7 +2326,7 @@ module Update_body : sig
         (** An informative description of the ruleset.
 
 Example: [A description for my ruleset.]. *)
-    id : Get_result_id.t;
+    id : string;
     last_updated : string;
         (** The timestamp of when the ruleset was last modified.
 
@@ -2384,7 +2335,7 @@ Example: [2000-01-01T00:00:00Z]. *)
         (** The human-readable name of the ruleset.
 
 Example: [My ruleset]. *)
-    version : Get_result_version.t;
+    version : string;
     rules : Request_rule.t list option;  (** The list of rules in the ruleset. *)
   }
 

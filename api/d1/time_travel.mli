@@ -21,33 +21,15 @@ Example: [00000001-00000002-00004e2f-0a83ea2fceebc654de0640c422be4653]. *)
   (** JSON codec. *)
 end
 
-(** A bookmark representing a specific state of the database at a specific point in time. *)
-module Time_travel_restore_response_bookmark : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A bookmark representing a specific state of the database at a specific point in time. *)
-module Time_travel_restore_response_previous_bookmark : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response from a time travel restore operation. *)
 module Time_travel_restore_response : sig
   type t = {
-    bookmark : Time_travel_restore_response_bookmark.t option;
+    bookmark : string option;
     message : string option;
         (** A message describing the result of the restore operation.
 
 Example: [Database restored successfully]. *)
-    previous_bookmark : Time_travel_restore_response_previous_bookmark.t option;
+    previous_bookmark : string option;
   }
 
   val jsont : t Jsont.t

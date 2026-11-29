@@ -15,8 +15,8 @@ module Browser_extension_config = struct
       (fun min_extension_version team_domain created_at updated_at ->
         { min_extension_version; team_domain; created_at; updated_at })
     |> Jsont.Object.mem "min_extension_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_extension_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_extension_version)
     |> Jsont.Object.mem "team_domain"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.team_domain)
@@ -37,8 +37,8 @@ module Browser_extension_config_input = struct
       (fun min_extension_version team_name ->
         { min_extension_version; team_name })
     |> Jsont.Object.mem "min_extension_version" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_extension_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_extension_version)
     |> Jsont.Object.mem "team_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.team_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -119,7 +119,8 @@ let delete ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 (** {1 Subgroups} *)

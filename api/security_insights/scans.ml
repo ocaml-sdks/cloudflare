@@ -183,8 +183,8 @@ module New_scan_response = struct
   let jsont =
     Jsont.Object.map ~kind:"New_scan_response" (fun scan_id -> { scan_id })
     |> Jsont.Object.mem "scan_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scan_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scan_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

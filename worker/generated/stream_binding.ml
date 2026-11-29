@@ -40,20 +40,20 @@ module Videos_list_params = struct
       (fun limit before before_comp after after_comp ->
         { limit; before; before_comp; after; after_comp })
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.limit)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.before)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.mem "beforeComp" (Jsont.option Pagination_comparison.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.before_comp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.before_comp)
     |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.mem "afterComp" (Jsont.option Pagination_comparison.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.after_comp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.after_comp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -73,11 +73,11 @@ module Video_status = struct
     |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "step" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.step)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.step)
     |> Jsont.Object.mem "pctComplete" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.pct_complete)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pct_complete)
     |> Jsont.Object.mem "errorReasonCode"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.error_reason_code)
@@ -183,7 +183,7 @@ module Watermark = struct
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "downloadedFrom" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.downloaded_from)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.downloaded_from)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "opacity" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -209,14 +209,14 @@ module Public_details = struct
     Jsont.Object.map ~kind:"Public_details"
       (fun title share_link channel_link logo ->
         { title; share_link; channel_link; logo })
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "share_link" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.share_link)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.share_link)
     |> Jsont.Object.mem "channel_link" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.channel_link)
-    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.logo)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.channel_link)
+    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -316,8 +316,8 @@ module Video = struct
         })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.creator)
+    |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "thumbnail" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.thumbnail)
     |> Jsont.Object.mem "thumbnailTimestampPct"
@@ -327,7 +327,8 @@ module Video = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.ready_to_stream)
     |> Jsont.Object.mem "readyToStreamAt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.ready_to_stream_at)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.ready_to_stream_at)
     |> Jsont.Object.mem "status" Video_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "meta"
@@ -340,26 +341,29 @@ module Video = struct
     |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.scheduled_deletion)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.scheduled_deletion)
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "preview" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.preview)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.preview)
     |> Jsont.Object.mem "allowedOrigins"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.uploaded)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.require_signed_ur_ls)
+    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "uploadExpiry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.upload_expiry)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.upload_expiry)
     |> Jsont.Object.mem "maxSizeBytes" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.max_size_bytes)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_size_bytes)
     |> Jsont.Object.mem "maxDurationSeconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.max_duration_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.max_duration_seconds)
     |> Jsont.Object.mem "duration" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "input" Video_input.jsont ~enc:(fun (r : t) -> r.input)
@@ -370,14 +374,14 @@ module Video = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.dash_playback_url)
     |> Jsont.Object.mem "watermark" (Jsont.option Watermark.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.watermark)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.mem "liveInputId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.live_input_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.live_input_id)
     |> Jsont.Object.mem "clippedFromId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.clipped_from_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.clipped_from_id)
     |> Jsont.Object.mem "publicDetails" (Jsont.option Public_details.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.public_details)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.public_details)
     |> Jsont.Object.mem "customerCode"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_code)
@@ -414,15 +418,16 @@ module Caption = struct
   let jsont =
     Jsont.Object.map ~kind:"Caption" (fun generated label language status ->
         { generated; label; language; status })
-    |> Jsont.Object.mem "generated" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.generated)
+    |> Jsont.Object.mem "generated" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.generated)
     |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "language" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.language)
     |> Jsont.Object.mem "status" (Jsont.option Caption_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -478,8 +483,8 @@ module Download = struct
     |> Jsont.Object.mem "status" Download_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -490,11 +495,11 @@ module Download_get_response = struct
     Jsont.Object.map ~kind:"Download_get_response" (fun audio default ->
         { audio; default })
     |> Jsont.Object.mem "audio" (Jsont.option Download.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.audio)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.mem "default" (Jsont.option Download.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -531,27 +536,27 @@ module Update_video_params = struct
         })
     |> Jsont.Object.mem "allowedOrigins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.creator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "maxDurationSeconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_duration_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_duration_seconds)
     |> Jsont.Object.mem "meta"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scheduled_deletion)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.thumbnail_timestamp_pct)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.thumbnail_timestamp_pct)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -615,30 +620,23 @@ module Access_rule = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
     let known = [ "any"; "ip.geoip.country"; "ip.src" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Any =
-      Jsont.Object.Case.map "any"
+      Jsont.Object.Case.map (Stdlib.Option.Some "any")
         (Jsont.Object.map ~kind:"any" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Any)
+        ~dec:(fun () -> Any)
     in
     let case_Ip_geoip_country =
-      Jsont.Object.Case.map "ip.geoip.country"
-        Access_rule_Ip_geoip_country.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip_geoip_country x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip.geoip.country")
+        Access_rule_Ip_geoip_country.jsont ~dec:(fun x -> Ip_geoip_country x)
     in
     let case_Ip_src =
-      Jsont.Object.Case.map "ip.src" Access_rule_Ip_src.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ip_src x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "ip.src")
+        Access_rule_Ip_src.jsont ~dec:(fun x -> Ip_src x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -648,7 +646,7 @@ module Access_rule = struct
     |> Jsont.Object.mem "action" Access_rule_action.jsont ~enc:(fun (r : t) ->
         r.action)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -674,8 +672,9 @@ module Signed_token_flags = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Signed_token_flags" (fun original -> { original })
-    |> Jsont.Object.mem "original" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.original)
+    |> Jsont.Object.mem "original" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.original)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -701,22 +700,24 @@ module Signed_token_options = struct
           flags;
         })
     |> Jsont.Object.mem "signingKey" (Jsont.option Signing_key.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.signing_key)
-    |> Jsont.Object.mem "expiresAt" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "notBefore" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.not_before)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.signing_key)
+    |> Jsont.Object.mem "expiresAt" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "notBefore" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.mem "downloadable" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.downloadable)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.downloadable)
     |> Jsont.Object.mem "accessRules"
          (Jsont.option (Jsont.list Access_rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.access_rules)
     |> Jsont.Object.mem "flags" (Jsont.option Signed_token_flags.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.flags)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -734,20 +735,20 @@ module Watermark_create_params = struct
       (fun name opacity padding scale position ->
         { name; opacity; padding; scale; position })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "opacity" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.opacity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.opacity)
     |> Jsont.Object.mem "padding" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.padding)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.padding)
     |> Jsont.Object.mem "scale" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scale)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scale)
     |> Jsont.Object.mem "position" (Jsont.option Watermark_position.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.position)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -784,27 +785,27 @@ module Url_upload_params = struct
         })
     |> Jsont.Object.mem "allowedOrigins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.creator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "meta"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scheduled_deletion)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.thumbnail_timestamp_pct)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.thumbnail_timestamp_pct)
     |> Jsont.Object.mem "watermarkId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.watermark_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.watermark_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -859,31 +860,31 @@ module Direct_upload_create_params = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.max_duration_seconds)
     |> Jsont.Object.mem "expiry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.expiry)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expiry)
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.creator)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "meta"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "allowedOrigins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.thumbnail_timestamp_pct)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.thumbnail_timestamp_pct)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scheduled_deletion)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "watermark" (Jsont.option Direct_upload_watermark.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.watermark)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -904,9 +905,10 @@ module Direct_upload = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "watermark" (Jsont.option Watermark.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.watermark)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.scheduled_deletion)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.scheduled_deletion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1061,10 +1063,18 @@ module Video_handle = struct
 
   let id t =
     (Cloudflare_js.decode ~what:"StreamVideoHandle.id" Jsont.string)
-      (Js_of_ocaml.Js.Unsafe.get t "id")
+      (Cloudflare_js.sync ~what:"StreamVideoHandle.id" (fun () ->
+           Js_of_ocaml.Js.Unsafe.get t "id"))
 
-  let downloads t = Downloads.of_any (Js_of_ocaml.Js.Unsafe.get t "downloads")
-  let captions t = Captions.of_any (Js_of_ocaml.Js.Unsafe.get t "captions")
+  let downloads t =
+    Downloads.of_any
+      (Cloudflare_js.sync ~what:"StreamVideoHandle.downloads" (fun () ->
+           Js_of_ocaml.Js.Unsafe.get t "downloads"))
+
+  let captions t =
+    Captions.of_any
+      (Cloudflare_js.sync ~what:"StreamVideoHandle.captions" (fun () ->
+           Js_of_ocaml.Js.Unsafe.get t "captions"))
 
   let details t =
     Lwt.map
@@ -1168,8 +1178,16 @@ type t = Js_of_ocaml.Js.Unsafe.any
 
 let to_any x = x
 let of_any x = x
-let videos t = Videos.of_any (Js_of_ocaml.Js.Unsafe.get t "videos")
-let watermarks t = Watermarks.of_any (Js_of_ocaml.Js.Unsafe.get t "watermarks")
+
+let videos t =
+  Videos.of_any
+    (Cloudflare_js.sync ~what:"StreamBinding.videos" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "videos"))
+
+let watermarks t =
+  Watermarks.of_any
+    (Cloudflare_js.sync ~what:"StreamBinding.watermarks" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "watermarks"))
 
 let video t id =
   Video_handle.of_any

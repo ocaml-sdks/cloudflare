@@ -1,12 +1,17 @@
 module Rt = Cloudflare_runtime
 
 (* Model names have slashes ("@cf/meta/llama-3.1-8b-instruct"), kept as
-   path separators, and "@", legal in a path, kept as is. *)
+   path separators, and "@", legal in a path, kept as is. Reject empty,
+   "." and ".." segments to prevent path traversal. *)
 let model_path model =
+  let segs = String.split_on_char '/' model in
+  List.iter
+    (fun seg ->
+      if seg = "" || seg = "." || seg = ".." then
+        invalid_arg (Printf.sprintf "Cloudflare_ai: invalid model name %S" model))
+    segs;
   String.concat "/"
-    (List.map
-       (fun seg -> String.concat "@" (List.map Rt.path_segment (String.split_on_char '@' seg)))
-       (String.split_on_char '/' model))
+    (List.map (fun seg -> String.concat "@" (List.map Rt.path_segment (String.split_on_char '@' seg))) segs)
 
 module type S = Ai_intf.S
 
@@ -31,7 +36,16 @@ module Make (R : Rt.RUNNER) = struct
   let json_op t model input = op t model (Json_body (Jsont.json, input)) (Json (Rt.result_jsont Jsont.json))
   let client t = t.client
   let account_id t = t.account_id
-  let run t m x = run_op t (model_op t m x)
-  let run_json t model input = run_op t (json_op t model input)
-  let run_bytes t model input = run_op t (text_op t model input)
+
+  let run t m x =
+    let* op = guard (fun () -> model_op t m x) in
+    run_op t op
+
+  let run_json t model input =
+    let* op = guard (fun () -> json_op t model input) in
+    run_op t op
+
+  let run_bytes t model input =
+    let* op = guard (fun () -> text_op t model input) in
+    run_op t op
 end

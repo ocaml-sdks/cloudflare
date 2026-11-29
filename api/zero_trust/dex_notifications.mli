@@ -11,9 +11,9 @@
 (** Type of the [outcome_counts] member of {!Client_notification.t}. *)
 module Notification_outcome_counts : sig
   type t = {
-    delivered : int;  (** Number of delivered outcomes. *)
-    expired : int;  (** Number of expired outcomes. *)
-    failed : int;  (** Number of failed outcomes. *)
+    delivered : int64;  (** Number of delivered outcomes. *)
+    expired : int64;  (** Number of expired outcomes. *)
+    failed : int64;  (** Number of failed outcomes. *)
   }
 
   val jsont : t Jsont.t

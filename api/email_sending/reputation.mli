@@ -15,7 +15,7 @@ module Reputation_threshold : sig
         (** The rate at or above which the metric enters the at-risk band. A fraction between 0 and 1.
 
 Example: [0.05]. *)
-    minimum_denominator : int;
+    minimum_denominator : int64;
         (** The smallest eligible event count for this metric. Below this, the metric is skipped and cannot affect the account's status.
 
 Example: [100]. *)
@@ -38,7 +38,7 @@ module Reputation_policy : sig
         (** Bounce-rate thresholds used to evaluate reputation status. *)
     spam_rejection : Reputation_threshold.t;
         (** Spam-rejection-rate thresholds used to evaluate reputation status. *)
-    suspension_after_hours : int;
+    suspension_after_hours : int64;
         (** The grace period before suspension. The value must be a whole number of days. It applies only while grace_started_at is set; when grace_started_at is null, the account is not counting down to an automatic suspension.
 
 Example: [168]. *)

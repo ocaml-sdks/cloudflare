@@ -78,8 +78,9 @@ module Attachment_Attachment = struct
   let jsont =
     Jsont.Object.map ~kind:"Attachment_Attachment" (fun content_id ->
         { content_id })
-    |> Jsont.Object.mem "contentId" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.content_id)
+    |> Jsont.Object.mem "contentId" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -110,22 +111,17 @@ module Attachment = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"disposition" in
     let known = [ "attachment"; "inline" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Attachment =
-      Jsont.Object.Case.map "attachment" Attachment_Attachment.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Attachment x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "attachment")
+        Attachment_Attachment.jsont ~dec:(fun x -> Attachment x)
     in
     let case_Inline =
-      Jsont.Object.Case.map "inline" Attachment_Inline.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Inline x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "inline")
+        Attachment_Inline.jsont ~dec:(fun x -> Inline x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -141,7 +137,7 @@ module Attachment = struct
     |> Jsont.Object.mem "content" Attachment_content.jsont ~enc:(fun (r : t) ->
         r.content)
     |> Jsont.Object.case_mem "disposition"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.disposition)
          ~enc_case:(function
@@ -176,21 +172,21 @@ module Reply_message_builder = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
     |> Jsont.Object.mem "replyTo"
          (Jsont.option Reply_message_builder_from.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.reply_to)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reply_to)
     |> Jsont.Object.mem "headers"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.text)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.html)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.mem "attachments"
          (Jsont.option (Jsont.list Attachment.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attachments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -199,25 +195,37 @@ type t = Js_of_ocaml.Js.Unsafe.any
 
 let to_any x = x
 let of_any x = x
-let raw t = Cloudflare_stream.of_any (Js_of_ocaml.Js.Unsafe.get t "raw")
-let headers t = Fun.id (Js_of_ocaml.Js.Unsafe.get t "headers")
+
+let raw t =
+  Cloudflare_stream.of_any
+    (Cloudflare_js.sync ~what:"ForwardableEmailMessage.raw" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "raw"))
+
+let headers t =
+  Stdlib.Fun.id
+    (Cloudflare_js.sync ~what:"ForwardableEmailMessage.headers" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "headers"))
 
 let raw_size t =
   (Cloudflare_js.decode ~what:"ForwardableEmailMessage.rawSize" Jsont.number)
-    (Js_of_ocaml.Js.Unsafe.get t "rawSize")
+    (Cloudflare_js.sync ~what:"ForwardableEmailMessage.rawSize" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "rawSize"))
 
 let can_be_forwarded t =
   (Cloudflare_js.decode ~what:"ForwardableEmailMessage.canBeForwarded"
      Jsont.bool)
-    (Js_of_ocaml.Js.Unsafe.get t "canBeForwarded")
+    (Cloudflare_js.sync ~what:"ForwardableEmailMessage.canBeForwarded"
+       (fun () -> Js_of_ocaml.Js.Unsafe.get t "canBeForwarded"))
 
 let from t =
   (Cloudflare_js.decode ~what:"ForwardableEmailMessage.from" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "from")
+    (Cloudflare_js.sync ~what:"ForwardableEmailMessage.from" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "from"))
 
 let to_ t =
   (Cloudflare_js.decode ~what:"ForwardableEmailMessage.to" Jsont.string)
-    (Js_of_ocaml.Js.Unsafe.get t "to")
+    (Cloudflare_js.sync ~what:"ForwardableEmailMessage.to" (fun () ->
+         Js_of_ocaml.Js.Unsafe.get t "to"))
 
 let set_reject t reason =
   ignore

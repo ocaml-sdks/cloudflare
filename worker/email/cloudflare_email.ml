@@ -28,12 +28,13 @@ let headers m =
 let raw_string m = Cloudflare_stream.to_string (Incoming_email.raw m)
 
 let forward ?headers m rcpt =
-  let headers =
-    Option.map
-      (fun l ->
-        let h = Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "Headers") [||] in
-        List.iter (fun (k, v) -> ignore (J.meth_call h "set" [| J.js_str k; J.js_str v |])) l;
-        h)
-      headers
-  in
-  Incoming_email.forward ?headers m rcpt
+  Lwt.bind
+    (Lwt.wrap (fun () ->
+         Option.map
+           (fun l ->
+             J.sync ~what:"Email headers" (fun () ->
+                 let h = Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "Headers") [||] in
+                 List.iter (fun (k, v) -> ignore (J.meth_call h "append" [| J.js_str k; J.js_str v |])) l;
+                 h))
+           headers))
+    (fun headers -> Incoming_email.forward ?headers m rcpt)

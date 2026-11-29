@@ -213,7 +213,7 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -995,7 +995,7 @@ let browser ?agg_interval ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
              format;
@@ -1040,7 +1040,7 @@ let browser_family ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
              Bot_class_tls_version_item.to_string tls_version;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
              format;

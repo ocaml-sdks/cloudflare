@@ -36,11 +36,11 @@ module Create_session_result = struct
         { buckets; jwt })
     |> Jsont.Object.mem "buckets"
          (Jsont.option (Jsont.list (Jsont.list Jsont.string)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.buckets)
     |> Jsont.Object.mem "jwt" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jwt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jwt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

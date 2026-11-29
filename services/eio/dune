@@ -2,6 +2,5 @@
 (library
  (name cloudflare_services_eio)
  (public_name cloudflare-services-eio)
- (optional)
  (libraries cloudflare_services_rest cloudflare_eio cloudflare_runtime cloudflare_kv cloudflare_r2 cloudflare_d1
   cloudflare_queues cloudflare_ai eio cstruct))

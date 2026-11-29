@@ -8,35 +8,17 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Old_public_schema.t}. *)
-module Timestamp_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** UUID. *)
-module Uuid_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-list}. *)
 module Old_public_schema : sig
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     kind : string;  (** Kind of schema
 
 Example: [openapi_v3]. *)
     name : string;  (** Name of the schema
 
 Example: [petstore schema]. *)
-    schema_id : Uuid_2.t;
+    schema_id : string;
     source : string option;
         (** Source of the schema
 
@@ -44,15 +26,6 @@ Example: [<schema file bytes>]. *)
     validation_enabled : bool option;
         (** Flag whether schema is enabled for validation. *)
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -99,20 +72,9 @@ module Old_schema_upload_response : sig
   (** JSON codec. *)
 end
 
-(** Flag whether schema is enabled for validation. *)
-module Set_validation_body_validation_enabled : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Request body of {!val-set_validation}. *)
 module Set_validation_body : sig
-  type t = {
-    validation_enabled : Set_validation_body_validation_enabled.t option;
-  }
+  type t = { validation_enabled : bool option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -171,7 +133,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   ?page:int ->
   ?per_page:int ->
   ?omit_source:bool ->
@@ -197,7 +159,7 @@ Lists all OpenAPI schemas uploaded to API Shield for the zone, including their v
 @param validation_enabled Flag whether schema is enabled for validation. *)
 
 val create :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Create_body.t ->
   unit ->
   Old_schema_upload_response.t Cloudflare_runtime.op
@@ -212,7 +174,7 @@ Uploads an OpenAPI schema that defines expected request formats for API endpoint
 @deprecated *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   schema_id:string ->
   ?omit_source:bool ->
   unit ->
@@ -232,7 +194,7 @@ Gets detailed information about a specific uploaded OpenAPI schema, including it
 @param omit_source Omit the source-files of schemas and only retrieve their meta-data. *)
 
 val set_validation :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   schema_id:string ->
   body:Set_validation_body.t ->
   unit ->
@@ -250,10 +212,7 @@ Activates schema validation for an uploaded OpenAPI schema. Requests to matching
 @param schema_id Identifier for the schema-ID *)
 
 val delete :
-  zone_id:Identifier_2.t ->
-  schema_id:string ->
-  unit ->
-  unit Cloudflare_runtime.op
+  zone_id:string -> schema_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a schema.
 
 Permanently removes an uploaded OpenAPI schema from API Shield schema validation. Operations using this schema will lose their validation rules. Deprecated; use [/zones/{zone_id}/schema_validation/schemas/{schema_id}] instead.

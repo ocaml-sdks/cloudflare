@@ -33,8 +33,8 @@ module Override_code_create_request = struct
       (fun device_id duration_hours scope type_ ->
         { device_id; duration_hours; scope; type_ })
     |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.device_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_id)
     |> Jsont.Object.mem "duration_hours"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.duration_hours)
@@ -68,20 +68,20 @@ module Disable_for_time = struct
     Jsont.Object.map ~kind:"Disable_for_time" (fun v1 v3 v6 v12 v24 ->
         { v1; v3; v6; v12; v24 })
     |> Jsont.Object.mem "1" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.v1)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.v1)
     |> Jsont.Object.mem "3" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.v3)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.v3)
     |> Jsont.Object.mem "6" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.v6)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.v6)
     |> Jsont.Object.mem "12" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.v12)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.v12)
     |> Jsont.Object.mem "24" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.v24)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.v24)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -92,8 +92,8 @@ module List_result = struct
     Jsont.Object.map ~kind:"List_result" (fun disable_for_time ->
         { disable_for_time })
     |> Jsont.Object.mem "disable_for_time" (Jsont.option Disable_for_time.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.disable_for_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disable_for_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

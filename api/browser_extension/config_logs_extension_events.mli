@@ -65,9 +65,9 @@ end
 module Extension_event_filter_value : sig
   type t =
     | String of string
-    | Int of int
+    | Int of int64
     | List of string list
-    | List_2 of int list
+    | List_2 of int64 list
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

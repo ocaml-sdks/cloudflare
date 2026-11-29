@@ -24,14 +24,15 @@ let get_with_metadata kv key =
         (opt bytes_of_js (Js.Unsafe.get r "value")))
 
 let put ?expiration ?expiration_ttl ?metadata kv key value =
-  let options =
-    obj
-      [ ("expiration", Option.map (fun e -> Js.Unsafe.inject (Js.number_of_float e)) expiration);
-        ("expirationTtl", Option.map (fun e -> Js.Unsafe.inject e) expiration_ttl);
-        ("metadata", Option.map json_to_js metadata) ]
-  in
-  let value = Typed_array.Bytes.to_uint8Array (Bytes.of_string value) in
-  call kv "put" [| Js.Unsafe.inject (Js.string key); Js.Unsafe.inject value; options |] ignore
+  Lwt.bind
+    (Lwt.wrap (fun () ->
+         obj
+           [ ("expiration", Option.map (fun e -> Js.Unsafe.inject (Js.number_of_float (Float.floor e))) expiration);
+             ("expirationTtl", Option.map (fun e -> Js.Unsafe.inject e) expiration_ttl);
+             ("metadata", Option.map json_to_js metadata) ]))
+    (fun options ->
+      let value = Typed_array.Bytes.to_uint8Array (Bytes.of_string value) in
+      call kv "put" [| Js.Unsafe.inject (Js.string key); Js.Unsafe.inject value; options |] ignore)
 
 let delete kv key = call kv "delete" [| Js.Unsafe.inject (Js.string key) |] ignore
 
@@ -45,8 +46,9 @@ let list ?prefix ?limit ?cursor kv =
   in
   call kv "list" [| options |] (fun r ->
       let keys =
-        Array.to_list
-          (Js.to_array (Js.Unsafe.coerce (Js.Unsafe.get r "keys") : Js.Unsafe.any Js.js_array Js.t))
+        let ks = Js.Unsafe.get r "keys" in
+        if Cloudflare_js.absent ks then []
+        else Array.to_list (Js.to_array (Js.Unsafe.coerce ks : Js.Unsafe.any Js.js_array Js.t))
       in
       {
         Cloudflare_kv.keys =

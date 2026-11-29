@@ -107,7 +107,7 @@ module Zaraz_config_return_settings : sig
   type t = {
     auto_inject_script : bool;
         (** Automatic injection of Zaraz scripts enabled. *)
-    bot_score_threshold : int option;
+    bot_score_threshold : int64 option;
         (** Minimum bot score required to load Zaraz. *)
     context_enricher : Zaraz_config_return_settings_context_enricher.t option;
         (** Details of the worker that receives and edits Zaraz Context object. *)

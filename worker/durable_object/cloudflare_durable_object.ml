@@ -115,7 +115,7 @@ module Storage = struct
           ignore (meth c "toArray" [||]);
           { rows_read = J.float (Js.Unsafe.get c "rowsRead"); rows_written = J.float (Js.Unsafe.get c "rowsWritten") })
 
-    let database_size st = J.float (Js.Unsafe.get (Js.Unsafe.get st "sql") "databaseSize")
+    let database_size st = J.sync ~what:"SQL databaseSize" (fun () -> J.float (Js.Unsafe.get (Js.Unsafe.get st "sql") "databaseSize"))
   end
 
   (* An OCaml exception raised by [f] goes through JS (which rolls back)
@@ -130,7 +130,10 @@ module Storage = struct
           Js.Js_error.raise_ (Js.Js_error.of_error (Js.Unsafe.coerce (Cloudflare_stream.js_error_of_exn e)))
     in
     (try ignore (meth st "transactionSync" [| Js.Unsafe.inject (Js.wrap_callback callback) |])
-     with Js.Js_error.Exn _ as e -> ( match !result with Some (Error _) -> () | _ -> raise e));
+     with Js.Js_error.Exn e -> (
+       match !result with
+       | Some (Error _) -> ()
+       | _ -> raise (J.error (J.message ~what:"transactionSync" (Js.Unsafe.inject (Js.Js_error.to_error e))))));
     match !result with
     | Some (Ok v) -> v
     | Some (Error e) -> raise e
@@ -193,7 +196,11 @@ type websocket_handlers = {
 
 let websocket_handlers
     ?(close = fun ws (e : Cloudflare_worker.Websocket.close_event) ->
-      (try Cloudflare_worker.Websocket.close ~code:e.code ~reason:e.reason ws with _ -> ());
+      (try
+         if e.code = 1000 || (e.code >= 3000 && e.code <= 4999) then
+           Cloudflare_worker.Websocket.close ~code:e.code ~reason:e.reason ws
+         else Cloudflare_worker.Websocket.close ws
+       with _ -> ());
       Lwt.return_unit) ?(error = fun _ _ -> Lwt.return_unit) message =
   { message; close; error }
 (* Handlers return promises, rejected with readable JS errors on failure

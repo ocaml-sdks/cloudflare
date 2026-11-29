@@ -20,8 +20,8 @@ end
 module Get_item : sig
   type t = {
     author : Get_item_author.t;
-    authored_at : int;
-    committed_at : int;
+    authored_at : int64;
+    committed_at : int64;
     committer : Get_item_author.t;
     hash : string;
     message : string;

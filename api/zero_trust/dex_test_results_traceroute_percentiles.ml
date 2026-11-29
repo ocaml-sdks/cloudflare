@@ -14,17 +14,17 @@ module Percentiles = struct
     Jsont.Object.map ~kind:"Percentiles" (fun p50 p90 p95 p99 ->
         { p50; p90; p95; p99 })
     |> Jsont.Object.mem "p50" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p50)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p50)
     |> Jsont.Object.mem "p90" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p90)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p90)
     |> Jsont.Object.mem "p95" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p95)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p95)
     |> Jsont.Object.mem "p99" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p99)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p99)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -40,14 +40,14 @@ module Traceroute_details_percentiles_response = struct
       (fun hops_count packet_loss_pct round_trip_time_ms ->
         { hops_count; packet_loss_pct; round_trip_time_ms })
     |> Jsont.Object.mem "hopsCount" (Jsont.option Percentiles.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hops_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hops_count)
     |> Jsont.Object.mem "packetLossPct" (Jsont.option Percentiles.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.packet_loss_pct)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.packet_loss_pct)
     |> Jsont.Object.mem "roundTripTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.round_trip_time_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.round_trip_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

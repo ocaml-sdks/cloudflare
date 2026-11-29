@@ -107,18 +107,18 @@ module Domain_validation_data = struct
       (fun error_message method_ status txt_name txt_value ->
         { error_message; method_; status; txt_name; txt_value })
     |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_message)
     |> Jsont.Object.mem "method" Domain_validation_data_method.jsont
          ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.mem "status" Domain_validation_data_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "txt_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.txt_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.txt_name)
     |> Jsont.Object.mem "txt_value" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.txt_value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.txt_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -156,8 +156,8 @@ module Domain_verification_data = struct
     Jsont.Object.map ~kind:"Domain_verification_data"
       (fun error_message status -> { error_message; status })
     |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_message)
     |> Jsont.Object.mem "status" Domain_verification_data_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -247,8 +247,8 @@ let list ~project_name ~account_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Domain.jsont))
@@ -300,7 +300,8 @@ let delete ~domain_name ~project_name ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 (** {1 Subgroups} *)

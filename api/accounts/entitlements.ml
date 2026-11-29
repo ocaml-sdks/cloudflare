@@ -56,7 +56,7 @@ module Allocation = struct
 end
 
 module Feature = struct
-  type t = { feature_set : string; id : int; key : string; name : string }
+  type t = { feature_set : string; id : int64; key : string; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Feature" (fun feature_set id key name ->
@@ -64,8 +64,8 @@ module Feature = struct
     |> Jsont.Object.mem "feature_set"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.feature_set)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

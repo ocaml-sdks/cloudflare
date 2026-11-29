@@ -132,10 +132,10 @@ three raise `Cloudflare_runtime.Error` (`Cloudflare_lwt.Error` is the same
 exception), and share `Cloudflare_runtime.Retry`.
 
 ```ocaml
-(* Eio: direct style; a client holds the network, the clock and TLS. *)
+(* Eio: direct style; a connection holds the network, the clock and TLS. *)
 Eio_main.run @@ fun env ->
-let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-let zones = Cloudflare_eio.all ~auth client (Cloudflare_api_zones.list ()) in
+let conn = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+let zones = Cloudflare_eio.all ~auth conn (Cloudflare_api_zones.list ()) in
 ...
 
 (* Async *)
@@ -176,7 +176,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
     `Cloudflare_lwt.Io` for `Cloudflare_services_lwt.Kv` and `Cloudflare_worker.Kv`,
     `Cloudflare_eio.Io` (direct style), `Cloudflare_async.Io`. Code
     written against `S` and `S.Io` runs with every implementation
-    (`checks/{kv,r2,d1,queue}_check/check.ml`).
+    (`checks/{kv,r2,d1,queue,ai}_check/check.ml`).
   - Code that uses Lwt with a service must say so:
     `module F (K : Cloudflare_kv.S with type 'a Io.t = 'a Lwt.t)`.
   - The REST implementations are functors over a runner

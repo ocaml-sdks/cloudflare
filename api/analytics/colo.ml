@@ -8,12 +8,15 @@ module Bandwidth_by_colo = struct
   let jsont =
     Jsont.Object.map ~kind:"Bandwidth_by_colo" (fun all cached uncached ->
         { all; cached; uncached })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "cached" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.cached)
-    |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.uncached)
+    |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.all)
+    |> Jsont.Object.mem "cached" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cached)
+    |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -30,16 +33,21 @@ module Requests_by_colo = struct
     Jsont.Object.map ~kind:"Requests_by_colo"
       (fun all cached country http_status uncached ->
         { all; cached; country; http_status; uncached })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "cached" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.cached)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "http_status" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.http_status)
-    |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.uncached)
+    |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.all)
+    |> Jsont.Object.mem "cached" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cached)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "http_status" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_status)
+    |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -75,12 +83,15 @@ module Threats = struct
   let jsont =
     Jsont.Object.map ~kind:"Threats" (fun all country type_ ->
         { all; country; type_ })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "all" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.all)
+    |> Jsont.Object.mem "country" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.country)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -120,18 +131,20 @@ module Timeseries_by_colo_item = struct
       (fun bandwidth requests since threats until ->
         { bandwidth; requests; since; threats; until })
     |> Jsont.Object.mem "bandwidth" (Jsont.option Bandwidth_by_colo.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bandwidth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bandwidth)
     |> Jsont.Object.mem "requests" (Jsont.option Requests_by_colo.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.requests)
-    |> Jsont.Object.mem "since" (Jsont.option Since.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.since)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "since" (Jsont.option Since.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "threats" (Jsont.option Threats.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.threats)
-    |> Jsont.Object.mem "until" (Jsont.option Until.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.until)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.threats)
+    |> Jsont.Object.mem "until" (Jsont.option Until.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -149,18 +162,20 @@ module Totals_by_colo = struct
       (fun bandwidth requests since threats until ->
         { bandwidth; requests; since; threats; until })
     |> Jsont.Object.mem "bandwidth" (Jsont.option Bandwidth_by_colo.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bandwidth)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bandwidth)
     |> Jsont.Object.mem "requests" (Jsont.option Requests_by_colo.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.requests)
-    |> Jsont.Object.mem "since" (Jsont.option Since.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.since)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "since" (Jsont.option Since.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "threats" (Jsont.option Threats.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.threats)
-    |> Jsont.Object.mem "until" (Jsont.option Until.jsont) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.until)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.threats)
+    |> Jsont.Object.mem "until" (Jsont.option Until.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -175,15 +190,15 @@ module Datacenters_item = struct
     Jsont.Object.map ~kind:"Datacenters_item" (fun colo_id timeseries totals ->
         { colo_id; timeseries; totals })
     |> Jsont.Object.mem "colo_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.colo_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.colo_id)
     |> Jsont.Object.mem "timeseries"
          (Jsont.option (Jsont.list Timeseries_by_colo_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeseries)
     |> Jsont.Object.mem "totals" (Jsont.option Totals_by_colo.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.totals)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.totals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -227,7 +242,8 @@ let get ~zone_id ?until ?since ?continuous () =
            Cloudflare_runtime.Query.opt "since"
              (Cloudflare_runtime.Query.json Get_since.jsont)
              since;
-           Cloudflare_runtime.Query.opt "continuous" string_of_bool continuous;
+           Cloudflare_runtime.Query.opt "continuous" Stdlib.string_of_bool
+             continuous;
          ])
     ~response:
       (Cloudflare_runtime.Json

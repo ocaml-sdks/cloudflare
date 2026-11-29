@@ -2,47 +2,30 @@
 
 [@@@warning "-30"]
 
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Schema_hosts_schema_id = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Schema_hosts = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     hosts : string list;
     name : string;
-    schema_id : Schema_hosts_schema_id.t;
+    schema_id : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Schema_hosts"
       (fun created_at hosts name schema_id ->
         { created_at; hosts; name; schema_id })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "hosts"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.hosts)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "schema_id" Schema_hosts_schema_id.jsont
-         ~enc:(fun (r : t) -> r.schema_id)
+    |> Jsont.Object.mem "schema_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.schema_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 let list ~zone_id ?page ?per_page () =
@@ -51,15 +34,14 @@ let list ~zone_id ?page ?per_page () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/schemas/hosts";
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

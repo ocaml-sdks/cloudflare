@@ -59,8 +59,8 @@ module Relationship_edge = struct
           type_;
           updated_at;
         })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.confidence)
+    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -69,8 +69,8 @@ module Relationship_edge = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.entity_id)
     |> Jsont.Object.mem "entityType" Relationship_edge_entity_type.jsont
          ~enc:(fun (r : t) -> r.entity_type)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "relationshipUuid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.relationship_uuid)
@@ -115,29 +115,31 @@ module List_result = struct
           partial_results;
           relationships;
         })
-    |> Jsont.Object.mem "counts" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.counts)
+    |> Jsont.Object.mem "counts" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.counts)
     |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cursor)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.mem "entities"
          (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entities)
     |> Jsont.Object.mem "failedShardCount" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.failed_shard_count)
-    |> Jsont.Object.mem "hasMore" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.has_more)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.failed_shard_count)
+    |> Jsont.Object.mem "hasMore" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.has_more)
     |> Jsont.Object.mem "hydrationErrors" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hydration_errors)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hydration_errors)
     |> Jsont.Object.mem "partialResults" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.partial_results)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.partial_results)
     |> Jsont.Object.mem "relationships"
          (Jsont.option (Jsont.list Relationship_edge.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.relationships)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -269,8 +271,8 @@ module List_search_item = struct
     |> Jsont.Object.mem "op" List_search_item_op.jsont ~enc:(fun (r : t) ->
         r.op)
     |> Jsont.Object.mem "value" (Jsont.option List_search_item_value.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.value)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -306,12 +308,14 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body"
       (fun confidence dataset_id metadata target_id target_type type_ ->
         { confidence; dataset_id; metadata; target_id; target_type; type_ })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.confidence)
+    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "targetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.target_id)
     |> Jsont.Object.mem "targetType" Create_body_target_type.jsont
@@ -331,13 +335,15 @@ module Update_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun confidence metadata type_ ->
         { confidence; metadata; type_ })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.confidence)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -346,8 +352,9 @@ module Delete_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -371,7 +378,8 @@ let list ~account_id ~tag_uuid ?datasets ?search ?expand ?cursor ?page_size () =
              search;
            Cloudflare_runtime.Query.opt_list "expand" Stdlib.Fun.id expand;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "pageSize" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "pageSize" Stdlib.string_of_int
+             page_size;
          ])
     ~response:
       (Cloudflare_runtime.Json

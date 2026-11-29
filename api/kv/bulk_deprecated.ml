@@ -13,11 +13,11 @@ module Bulk_result = struct
       (fun successful_key_count unsuccessful_keys ->
         { successful_key_count; unsuccessful_keys })
     |> Jsont.Object.mem "successful_key_count" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.successful_key_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.successful_key_count)
     |> Jsont.Object.mem "unsuccessful_keys"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unsuccessful_keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

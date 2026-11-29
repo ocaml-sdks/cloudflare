@@ -218,7 +218,7 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -477,8 +477,8 @@ module Top_result_meta = struct
           units;
         })
     |> Jsont.Object.mem "confidenceInfo"
-         (Jsont.option Top_result_meta_confidence_info.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.confidence_info)
+         (Jsont.option Top_result_meta_confidence_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
             (Jsont.list Timeseries_groups_result_meta_date_range_item.jsont))
@@ -536,8 +536,8 @@ module Top_result_top_0_item = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "pctRankChange" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.pct_rank_change)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pct_rank_change)
     |> Jsont.Object.mem "rank" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -565,7 +565,7 @@ let timeseries_groups ?limit ?ranking_type ?name ?location ?domains
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "rankingType"
              Timeseries_groups_ranking_type.to_string ranking_type;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
@@ -592,7 +592,7 @@ let top ?limit ?name ?location ?domain_category ?date ?ranking_type ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "domainCategory" Stdlib.Fun.id

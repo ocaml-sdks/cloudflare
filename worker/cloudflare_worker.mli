@@ -45,7 +45,7 @@ module Request : sig
   val header : request -> string -> string option
   val body : request -> string Lwt.t  (** The body, as bytes. *)
   val body_stream : request -> Cloudflare_stream.t option  (** The body, as a stream ([None] if no body). *)
-  val json : 'a Jsont.t -> request -> 'a Lwt.t  (** Fails with [Failure] if undecodable. *)
+  val json : 'a Jsont.t -> request -> 'a Lwt.t  (** Fails with [Cloudflare_runtime.Error (Runtime _)] if undecodable. *)
 end
 
 (** WebSockets.

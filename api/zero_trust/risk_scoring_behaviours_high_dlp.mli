@@ -11,11 +11,11 @@
 (** DLP configuration of the high_dlp behavior. *)
 module Dlp_behavior_config : sig
   type t = {
-    duration_secs : int;
+    duration_secs : int64;
         (** Rolling window in seconds, from 60 to 172800.
 
 Example: [3600]. *)
-    hits : int;
+    hits : int64;
         (** Number of DLP policy matches that triggers the behavior.
 
 Example: [15]. *)

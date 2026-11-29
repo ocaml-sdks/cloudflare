@@ -4,12 +4,12 @@
 
 module List_result = struct
   type t = {
-    load_balancers : int;
-    max_origins_per_pool : int;
-    minimum_monitor_interval : int;
-    monitors : int;
-    origins : int;
-    pools : int;
+    load_balancers : int64;
+    max_origins_per_pool : int64;
+    minimum_monitor_interval : int64;
+    monitors : int64;
+    origins : int64;
+    pools : int64;
   }
 
   let jsont =
@@ -31,20 +31,20 @@ module List_result = struct
           pools;
         })
     |> Jsont.Object.mem "load_balancers"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.load_balancers)
     |> Jsont.Object.mem "max_origins_per_pool"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.max_origins_per_pool)
     |> Jsont.Object.mem "minimum_monitor_interval"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.minimum_monitor_interval)
-    |> Jsont.Object.mem "monitors" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.monitors)
-    |> Jsont.Object.mem "origins" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.origins)
-    |> Jsont.Object.mem "pools" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.pools)
+    |> Jsont.Object.mem "monitors" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.monitors)
+    |> Jsont.Object.mem "origins" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.origins)
+    |> Jsont.Object.mem "pools" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.pools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -9,7 +9,7 @@ module Flex_purge_by_tags = struct
     Jsont.Object.map ~kind:"Flex_purge_by_tags" (fun tags -> { tags })
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -21,7 +21,7 @@ module Flex_purge_by_hostnames = struct
     Jsont.Object.map ~kind:"Flex_purge_by_hostnames" (fun hosts -> { hosts })
     |> Jsont.Object.mem "hosts"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hosts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -34,7 +34,7 @@ module Flex_purge_by_prefixes = struct
         { prefixes })
     |> Jsont.Object.mem "prefixes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefixes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -46,8 +46,8 @@ module Everything = struct
     Jsont.Object.map ~kind:"Everything" (fun purge_everything ->
         { purge_everything })
     |> Jsont.Object.mem "purge_everything" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.purge_everything)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.purge_everything)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -58,7 +58,7 @@ module Single_file = struct
     Jsont.Object.map ~kind:"Single_file" (fun files -> { files })
     |> Jsont.Object.mem "files"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.files)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -74,11 +74,11 @@ module Single_file_with_url_and_headers_files_item = struct
       (fun headers url -> { headers; url })
     |> Jsont.Object.mem "headers"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -91,7 +91,7 @@ module Single_file_with_url_and_headers = struct
     |> Jsont.Object.mem "files"
          (Jsont.option
             (Jsont.list Single_file_with_url_and_headers_files_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.files)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -179,7 +179,7 @@ let invalidate_environment ~zone_id ~environment_id ~body () =
       (Cloudflare_runtime.Json_body (Invalidate_environment_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Invalidate_environment_result.jsont)))
     ()
 
@@ -198,7 +198,7 @@ let purge_environment ~zone_id ~environment_id ~body () =
       (Cloudflare_runtime.Json_body (Invalidate_environment_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Invalidate_environment_result.jsont)))
     ()
 
@@ -215,7 +215,7 @@ let invalidate ~zone_id ~body () =
       (Cloudflare_runtime.Json_body (Invalidate_environment_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Invalidate_environment_result.jsont)))
     ()
 
@@ -232,7 +232,7 @@ let purge ~zone_id ~body () =
       (Cloudflare_runtime.Json_body (Invalidate_environment_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Invalidate_environment_result.jsont)))
     ()
 

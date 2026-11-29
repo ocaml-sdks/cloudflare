@@ -12,8 +12,11 @@ bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
+  "cloudflare-api" {= version}
   "cloudflare-services" {= version}
   "cloudflare-api-eio" {= version}
+  "eio" {>= "1.0"}
+  "cstruct"
   "odoc" {with-doc}
 ]
 build: [

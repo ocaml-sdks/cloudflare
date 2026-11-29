@@ -82,8 +82,35 @@ end
 
 (** A test region. *)
 module Get_region : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Asia_east1
+    | Asia_northeast1
+    | Asia_northeast2
+    | Asia_south1
+    | Asia_southeast1
+    | Australia_southeast1
+    | Europe_north1
+    | Europe_southwest1
+    | Europe_west1
+    | Europe_west2
+    | Europe_west3
+    | Europe_west4
+    | Europe_west8
+    | Europe_west9
+    | Me_west1
+    | Southamerica_east1
+    | Us_central1
+    | Us_east1
+    | Us_east4
+    | Us_south1
+    | Us_west1
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)

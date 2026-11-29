@@ -6,7 +6,7 @@ module Category = struct
   type t = {
     created_at : string;
     description : string;
-    id : int;
+    id : int64;
     name : string;
   }
 
@@ -19,8 +19,8 @@ module Category = struct
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -38,8 +38,8 @@ let list ~account_id ?limit ?offset ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:
@@ -54,7 +54,7 @@ let get ~account_id ~id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/resource-library/categories/";
-           Cloudflare_runtime.path_segment (string_of_int id);
+           Cloudflare_runtime.path_segment (Stdlib.Int64.to_string id);
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Category.jsont))

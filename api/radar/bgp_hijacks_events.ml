@@ -225,18 +225,21 @@ let list ?page ?per_page ?event_id ?hijacker_asn ?victim_asn ?involved_asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt "eventId" string_of_int event_id;
-           Cloudflare_runtime.Query.opt "hijackerAsn" string_of_int hijacker_asn;
-           Cloudflare_runtime.Query.opt "victimAsn" string_of_int victim_asn;
-           Cloudflare_runtime.Query.opt "involvedAsn" string_of_int involved_asn;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "eventId" Stdlib.string_of_int event_id;
+           Cloudflare_runtime.Query.opt "hijackerAsn" Stdlib.string_of_int
+             hijacker_asn;
+           Cloudflare_runtime.Query.opt "victimAsn" Stdlib.string_of_int
+             victim_asn;
+           Cloudflare_runtime.Query.opt "involvedAsn" Stdlib.string_of_int
+             involved_asn;
            Cloudflare_runtime.Query.opt "involvedCountry" Stdlib.Fun.id
              involved_country;
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
-           Cloudflare_runtime.Query.opt "minConfidence" string_of_int
+           Cloudflare_runtime.Query.opt "minConfidence" Stdlib.string_of_int
              min_confidence;
-           Cloudflare_runtime.Query.opt "maxConfidence" string_of_int
+           Cloudflare_runtime.Query.opt "maxConfidence" Stdlib.string_of_int
              max_confidence;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;
            Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;

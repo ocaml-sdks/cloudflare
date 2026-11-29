@@ -294,8 +294,8 @@ let changes ?date_start ?date_end ?asn ?include_asn_info ?format () =
          [
            Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
            Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "asn" string_of_int asn;
-           Cloudflare_runtime.Query.opt "includeAsnInfo" string_of_bool
+           Cloudflare_runtime.Query.opt "asn" Stdlib.string_of_int asn;
+           Cloudflare_runtime.Query.opt "includeAsnInfo" Stdlib.string_of_bool
              include_asn_info;
            Cloudflare_runtime.Query.opt "format" Changes_format.to_string format;
          ])
@@ -310,10 +310,12 @@ let snapshot ?customer_asn ?provider_asn ?date ?include_asn_info ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "customerAsn" string_of_int customer_asn;
-           Cloudflare_runtime.Query.opt "providerAsn" string_of_int provider_asn;
+           Cloudflare_runtime.Query.opt "customerAsn" Stdlib.string_of_int
+             customer_asn;
+           Cloudflare_runtime.Query.opt "providerAsn" Stdlib.string_of_int
+             provider_asn;
            Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
-           Cloudflare_runtime.Query.opt "includeAsnInfo" string_of_bool
+           Cloudflare_runtime.Query.opt "includeAsnInfo" Stdlib.string_of_bool
              include_asn_info;
            Cloudflare_runtime.Query.opt "format" Changes_format.to_string format;
          ])

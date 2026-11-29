@@ -91,7 +91,7 @@ module Snapshot_expiration_config : sig
            (7 days), \"48h\" (48 hours), \"2880m\" (2,880 minutes). Defaults \
            to \"7d\".\n\n\
            Example: [7d]."]
-    min_snapshots_to_keep : int;
+    min_snapshots_to_keep : int64;
         (** Specifies the minimum number of snapshots to retain. Defaults to 100.
 
 Example: [100]. *)

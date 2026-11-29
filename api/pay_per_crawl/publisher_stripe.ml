@@ -10,11 +10,11 @@ module Stripe_connection = struct
       (fun connect_status stripe_account_id ->
         { connect_status; stripe_account_id })
     |> Jsont.Object.mem "connect_status" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connect_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connect_status)
     |> Jsont.Object.mem "stripe_account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.stripe_account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.stripe_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -24,8 +24,8 @@ module Stripe_connect_resp = struct
   let jsont =
     Jsont.Object.map ~kind:"Stripe_connect_resp" (fun url -> { url })
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -2,6 +2,5 @@
 (library
  (name cloudflare_services_async)
  (public_name cloudflare-services-async)
- (optional)
  (libraries cloudflare_services_rest cloudflare_async cloudflare_runtime cloudflare_kv cloudflare_r2 cloudflare_d1
   cloudflare_queues cloudflare_ai async_kernel))

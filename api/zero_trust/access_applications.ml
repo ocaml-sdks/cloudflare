@@ -2,18 +2,6 @@
 
 [@@@warning "-30"]
 
-module Created_at = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Updated_at = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Destination_overrides_item = struct
   type t = { behavior : string; path_pattern : string }
 
@@ -85,45 +73,34 @@ module End_user_destinations_item = struct
         "all_preview_workers";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Public =
-      Jsont.Object.Case.map "public" End_user_public_destination.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Public x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "public")
+        End_user_public_destination.jsont ~dec:(fun x -> Public x)
     in
     let case_Worker =
-      Jsont.Object.Case.map "worker" End_user_worker_destination.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Worker x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker")
+        End_user_worker_destination.jsont ~dec:(fun x -> Worker x)
     in
     let case_Preview_worker =
-      Jsont.Object.Case.map "preview_worker"
+      Jsont.Object.Case.map (Stdlib.Option.Some "preview_worker")
         End_user_preview_worker_destination.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Preview_worker x)
     in
     let case_All_workers =
-      Jsont.Object.Case.map "all_workers"
+      Jsont.Object.Case.map (Stdlib.Option.Some "all_workers")
         (Jsont.Object.map ~kind:"all_workers" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          All_workers)
+        ~dec:(fun () -> All_workers)
     in
     let case_All_preview_workers =
-      Jsont.Object.Case.map "all_preview_workers"
+      Jsont.Object.Case.map (Stdlib.Option.Some "all_preview_workers")
         (Jsont.Object.map ~kind:"all_preview_workers" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          All_preview_workers)
+        ~dec:(fun () -> All_preview_workers)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -133,10 +110,10 @@ module End_user_destinations_item = struct
         { overrides; type_ })
     |> Jsont.Object.mem "overrides"
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -175,17 +152,18 @@ module End_user_oauth_configuration_dynamic_client_registration = struct
       (fun allow_any_on_localhost allow_any_on_loopback allowed_uris enabled ->
         { allow_any_on_localhost; allow_any_on_loopback; allowed_uris; enabled })
     |> Jsont.Object.mem "allow_any_on_localhost" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_any_on_localhost)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_any_on_localhost)
     |> Jsont.Object.mem "allow_any_on_loopback" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_any_on_loopback)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_any_on_loopback)
     |> Jsont.Object.mem "allowed_uris"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_uris)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -200,11 +178,11 @@ module End_user_oauth_configuration_grant = struct
       (fun access_token_lifetime session_duration ->
         { access_token_lifetime; session_duration })
     |> Jsont.Object.mem "access_token_lifetime" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.access_token_lifetime)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.access_token_lifetime)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -223,29 +201,84 @@ module End_user_oauth_configuration = struct
     |> Jsont.Object.mem "dynamic_client_registration"
          (Jsont.option
             End_user_oauth_configuration_dynamic_client_registration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dynamic_client_registration)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dynamic_client_registration)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "grant"
          (Jsont.option End_user_oauth_configuration_grant.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.grant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_end_user_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_end_user_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_end_user_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
     destinations : End_user_destinations_item.t list option;
     domain : string option;
@@ -287,36 +320,36 @@ module App_response_end_user_application = struct
           user_populations;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list End_user_destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration" End_user_oauth_configuration.jsont
          ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "type" App_response_end_user_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
@@ -404,32 +437,32 @@ module Cors_headers = struct
           max_age;
         })
     |> Jsont.Object.mem "allow_all_headers" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_all_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_all_headers)
     |> Jsont.Object.mem "allow_all_methods" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_all_methods)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_all_methods)
     |> Jsont.Object.mem "allow_all_origins" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_all_origins)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_all_origins)
     |> Jsont.Object.mem "allow_credentials" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_credentials)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_credentials)
     |> Jsont.Object.mem "allowed_headers"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_headers)
     |> Jsont.Object.mem "allowed_methods"
          (Jsont.option (Jsont.list Allowed_methods_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_methods)
     |> Jsont.Object.mem "allowed_origins"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "max_age" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_age)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_age)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -444,11 +477,11 @@ module Destinations_item_Public = struct
         { overrides; uri })
     |> Jsont.Object.mem "overrides"
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.mem "uri" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.uri)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -477,21 +510,21 @@ module Destinations_item_Private = struct
       (fun cidr hostname l4_protocol port_range vnet_id ->
         { cidr; hostname; l4_protocol; port_range; vnet_id })
     |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cidr)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cidr)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hostname)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "l4_protocol"
          (Jsont.option Destinations_item_Private_l4_protocol.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.l4_protocol)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.l4_protocol)
     |> Jsont.Object.mem "port_range" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.port_range)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.port_range)
     |> Jsont.Object.mem "vnet_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.vnet_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.vnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -502,8 +535,8 @@ module Destinations_item_Via_mcp_server_portal = struct
     Jsont.Object.map ~kind:"Destinations_item_Via_mcp_server_portal"
       (fun mcp_server_id -> { mcp_server_id })
     |> Jsont.Object.mem "mcp_server_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mcp_server_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mcp_server_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -518,7 +551,7 @@ module Destinations_item_Worker = struct
       (fun overrides worker_id -> { overrides; worker_id })
     |> Jsont.Object.mem "overrides"
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
@@ -536,7 +569,7 @@ module Destinations_item_Preview_worker = struct
       (fun overrides worker_id -> { overrides; worker_id })
     |> Jsont.Object.mem "overrides"
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
@@ -551,7 +584,7 @@ module Destinations_item_All_workers = struct
         { overrides })
     |> Jsont.Object.mem "overrides"
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -564,7 +597,7 @@ module Destinations_item_All_preview_workers = struct
       (fun overrides -> { overrides })
     |> Jsont.Object.mem "overrides"
          (Jsont.option (Jsont.list Destination_overrides_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -595,53 +628,39 @@ module Destinations_item = struct
         "all_preview_workers";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Public =
-      Jsont.Object.Case.map "public" Destinations_item_Public.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Public x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "public")
+        Destinations_item_Public.jsont ~dec:(fun x -> Public x)
     in
     let case_Private =
-      Jsont.Object.Case.map "private" Destinations_item_Private.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Private x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "private")
+        Destinations_item_Private.jsont ~dec:(fun x -> Private x)
     in
     let case_Via_mcp_server_portal =
-      Jsont.Object.Case.map "via_mcp_server_portal"
+      Jsont.Object.Case.map (Stdlib.Option.Some "via_mcp_server_portal")
         Destinations_item_Via_mcp_server_portal.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Via_mcp_server_portal x)
     in
     let case_Worker =
-      Jsont.Object.Case.map "worker" Destinations_item_Worker.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Worker x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker")
+        Destinations_item_Worker.jsont ~dec:(fun x -> Worker x)
     in
     let case_Preview_worker =
-      Jsont.Object.Case.map "preview_worker"
-        Destinations_item_Preview_worker.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Preview_worker x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "preview_worker")
+        Destinations_item_Preview_worker.jsont ~dec:(fun x -> Preview_worker x)
     in
     let case_All_workers =
-      Jsont.Object.Case.map "all_workers" Destinations_item_All_workers.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          All_workers x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "all_workers")
+        Destinations_item_All_workers.jsont ~dec:(fun x -> All_workers x)
     in
     let case_All_preview_workers =
-      Jsont.Object.Case.map "all_preview_workers"
+      Jsont.Object.Case.map (Stdlib.Option.Some "all_preview_workers")
         Destinations_item_All_preview_workers.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           All_preview_workers x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -649,7 +668,7 @@ module Destinations_item = struct
     in
     Jsont.Object.map ~kind:"Destinations_item" (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -714,14 +733,14 @@ module Mfa_config = struct
     |> Jsont.Object.mem "allowed_authenticators"
          (Jsont.option
             (Jsont.list Mfa_config_allowed_authenticators_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_authenticators)
     |> Jsont.Object.mem "mfa_disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_disabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_disabled)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -740,14 +759,15 @@ module Oauth_configuration = struct
     |> Jsont.Object.mem "dynamic_client_registration"
          (Jsont.option
             End_user_oauth_configuration_dynamic_client_registration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dynamic_client_registration)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dynamic_client_registration)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "grant"
          (Jsont.option End_user_oauth_configuration_grant.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.grant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -812,7 +832,7 @@ module Scim_config_authentication_oauth2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scheme)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "token_url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token_url)
@@ -883,7 +903,7 @@ module Scim_config_authentication_oauth2_2 = struct
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "token_url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token_url)
@@ -920,35 +940,28 @@ module Scim_config_single_authentication = struct
     let known =
       [ "httpbasic"; "oauthbearertoken"; "oauth2"; "access_service_token" ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Httpbasic =
-      Jsont.Object.Case.map "httpbasic"
+      Jsont.Object.Case.map (Stdlib.Option.Some "httpbasic")
         Scim_config_authentication_http_basic_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Httpbasic x)
     in
     let case_Oauthbearertoken =
-      Jsont.Object.Case.map "oauthbearertoken"
+      Jsont.Object.Case.map (Stdlib.Option.Some "oauthbearertoken")
         Scim_config_authentication_oauth_bearer_token_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Oauthbearertoken x)
     in
     let case_Oauth2 =
-      Jsont.Object.Case.map "oauth2" Scim_config_authentication_oauth2_2.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Oauth2 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "oauth2")
+        Scim_config_authentication_oauth2_2.jsont ~dec:(fun x -> Oauth2 x)
     in
     let case_Access_service_token =
-      Jsont.Object.Case.map "access_service_token"
+      Jsont.Object.Case.map (Stdlib.Option.Some "access_service_token")
         Scim_config_authentication_access_service_token_2.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Access_service_token x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -957,7 +970,7 @@ module Scim_config_single_authentication = struct
     Jsont.Object.map ~kind:"Scim_config_single_authentication" (fun scheme ->
         { scheme })
     |> Jsont.Object.case_mem "scheme"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.scheme)
          ~enc_case:(function
@@ -1067,12 +1080,15 @@ module Scim_config_mapping_operations = struct
   let jsont =
     Jsont.Object.map ~kind:"Scim_config_mapping_operations"
       (fun create delete update -> { create; delete; update })
-    |> Jsont.Object.mem "create" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.create)
-    |> Jsont.Object.mem "delete" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.delete)
-    |> Jsont.Object.mem "update" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.update)
+    |> Jsont.Object.mem "create" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.create)
+    |> Jsont.Object.mem "delete" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delete)
+    |> Jsont.Object.mem "update" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.update)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1108,24 +1124,25 @@ module Scim_config_mapping = struct
     Jsont.Object.map ~kind:"Scim_config_mapping"
       (fun enabled filter operations schema strictness transform_jsonata ->
         { enabled; filter; operations; schema; strictness; transform_jsonata })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.filter)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "operations"
          (Jsont.option Scim_config_mapping_operations.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.operations)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.operations)
     |> Jsont.Object.mem "schema" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.schema)
     |> Jsont.Object.mem "strictness"
          (Jsont.option Scim_config_mapping_strictness.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.strictness)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strictness)
     |> Jsont.Object.mem "transform_jsonata" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.transform_jsonata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.transform_jsonata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1159,18 +1176,19 @@ module Scim_config = struct
         })
     |> Jsont.Object.mem "authentication"
          (Jsont.option Scim_config_authentication.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.authentication)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.authentication)
     |> Jsont.Object.mem "deactivate_on_delete" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.deactivate_on_delete)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.enabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deactivate_on_delete)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "idp_uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.idp_uid)
     |> Jsont.Object.mem "mappings"
          (Jsont.option (Jsont.list Scim_config_mapping.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mappings)
     |> Jsont.Object.mem "remote_uri"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -1179,9 +1197,63 @@ module Scim_config = struct
 end
 
 module App_response_self_hosted_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_self_hosted_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Approval_group = struct
@@ -1200,11 +1272,11 @@ module Approval_group = struct
          ~enc:(fun (r : t) -> r.approvals_needed)
     |> Jsont.Object.mem "email_addresses"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.email_addresses)
     |> Jsont.Object.mem "email_list_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.email_list_uuid)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.email_list_uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1239,11 +1311,11 @@ module Connection_rules_rdp = struct
         })
     |> Jsont.Object.mem "allowed_clipboard_local_to_remote_formats"
          (Jsont.option (Jsont.list Rdp_clipboard_format.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_clipboard_local_to_remote_formats)
     |> Jsont.Object.mem "allowed_clipboard_remote_to_local_formats"
          (Jsont.option (Jsont.list Rdp_clipboard_format.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_clipboard_remote_to_local_formats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -1254,8 +1326,8 @@ module Connection_rules = struct
   let jsont =
     Jsont.Object.map ~kind:"Connection_rules" (fun rdp -> { rdp })
     |> Jsont.Object.mem "rdp" (Jsont.option Connection_rules_rdp.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rdp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rdp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1448,8 +1520,8 @@ module Device_posture_rule_device_posture = struct
     Jsont.Object.map ~kind:"Device_posture_rule_device_posture"
       (fun account_id integration_uid -> { account_id; integration_uid })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "integration_uid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_uid)
@@ -1582,8 +1654,8 @@ module Github_organization_rule_github_organization = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "team" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.team)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.team)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -1905,8 +1977,8 @@ module Cloudflare_account_member_rule_cloudflare_account_member = struct
       ~kind:"Cloudflare_account_member_rule_cloudflare_account_member"
       (fun account_id -> { account_id })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2215,76 +2287,77 @@ module App_policy_response = struct
         })
     |> Jsont.Object.mem "approval_groups"
          (Jsont.option (Jsont.list Approval_group.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approval_groups)
     |> Jsont.Object.mem "approval_required" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.approval_required)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.approval_required)
     |> Jsont.Object.mem "connection_rules" (Jsont.option Connection_rules.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connection_rules)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connection_rules)
     |> Jsont.Object.mem "isolation_required" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.isolation_required)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.isolation_required)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "purpose_justification_prompt"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.purpose_justification_prompt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.purpose_justification_prompt)
     |> Jsont.Object.mem "purpose_justification_required"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.purpose_justification_required)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.decision)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.decision)
     |> Jsont.Object.mem "exclude"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "include"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "policy_resolution_account_id"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_resolution_account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_resolution_account_id)
     |> Jsont.Object.mem "require"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
-    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.precedence)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
+    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.precedence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_self_hosted_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
     allowed_idps : string list option;
@@ -2398,121 +2471,121 @@ module App_response_self_hosted_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_self_hosted_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -2566,11 +2639,11 @@ module Saml_saas_app_custom_attributes_item_source_name_by_idp_item = struct
       ~kind:"Saml_saas_app_custom_attributes_item_source_name_by_idp_item"
       (fun idp_id source_name -> { idp_id; source_name })
     |> Jsont.Object.mem "idp_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.idp_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.idp_id)
     |> Jsont.Object.mem "source_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2585,14 +2658,14 @@ module Saml_saas_app_custom_attributes_item_source = struct
     Jsont.Object.map ~kind:"Saml_saas_app_custom_attributes_item_source"
       (fun name name_by_idp -> { name; name_by_idp })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "name_by_idp"
          (Jsont.option
             (Jsont.list
                Saml_saas_app_custom_attributes_item_source_name_by_idp_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name_by_idp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -2611,21 +2684,22 @@ module Saml_saas_app_custom_attributes_item = struct
       (fun friendly_name name name_format required source ->
         { friendly_name; name; name_format; required; source })
     |> Jsont.Object.mem "friendly_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.friendly_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.friendly_name)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "name_format"
          (Jsont.option Saml_saas_app_custom_attributes_item_name_format.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name_format)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.required)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name_format)
+    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required)
     |> Jsont.Object.mem "source"
          (Jsont.option Saml_saas_app_custom_attributes_item_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2644,7 +2718,7 @@ module Saml_saas_app = struct
   type t = {
     auth_type : Saml_saas_app_auth_type.t option;
     consumer_service_url : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_attributes : Saml_saas_app_custom_attributes_item.t list option;
     default_relay_state : string option;
     idp_entity_id : string option;
@@ -2654,7 +2728,7 @@ module Saml_saas_app = struct
     saml_attribute_transform_jsonata : string option;
     sp_entity_id : string option;
     sso_endpoint : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   let jsont =
@@ -2690,47 +2764,47 @@ module Saml_saas_app = struct
           updated_at;
         })
     |> Jsont.Object.mem "auth_type" (Jsont.option Saml_saas_app_auth_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_type)
     |> Jsont.Object.mem "consumer_service_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.consumer_service_url)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.consumer_service_url)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_attributes"
          (Jsont.option (Jsont.list Saml_saas_app_custom_attributes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_attributes)
     |> Jsont.Object.mem "default_relay_state" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_relay_state)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_relay_state)
     |> Jsont.Object.mem "idp_entity_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.idp_entity_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.idp_entity_id)
     |> Jsont.Object.mem "name_id_format"
          (Jsont.option Saml_saas_app_name_id_format.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name_id_format)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name_id_format)
     |> Jsont.Object.mem "name_id_transform_jsonata" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name_id_transform_jsonata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name_id_transform_jsonata)
     |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.mem "saml_attribute_transform_jsonata"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.saml_attribute_transform_jsonata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.saml_attribute_transform_jsonata)
     |> Jsont.Object.mem "sp_entity_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sp_entity_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sp_entity_id)
     |> Jsont.Object.mem "sso_endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.sso_endpoint)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sso_endpoint)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2777,11 +2851,11 @@ module Oidc_saas_app_custom_claims_item_source = struct
     Jsont.Object.map ~kind:"Oidc_saas_app_custom_claims_item_source"
       (fun name name_by_idp -> { name; name_by_idp })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "name_by_idp"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name_by_idp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -2798,18 +2872,19 @@ module Oidc_saas_app_custom_claims_item = struct
     Jsont.Object.map ~kind:"Oidc_saas_app_custom_claims_item"
       (fun name required scope source -> { name; required; scope; source })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.required)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required)
     |> Jsont.Object.mem "scope"
          (Jsont.option Oidc_saas_app_custom_claims_item_scope.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scope)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.mem "source"
          (Jsont.option Oidc_saas_app_custom_claims_item_source.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.source)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2860,11 +2935,11 @@ module Oidc_saas_app_hybrid_and_implicit_options = struct
           return_id_token_from_authorization_endpoint;
         })
     |> Jsont.Object.mem "return_access_token_from_authorization_endpoint"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.return_access_token_from_authorization_endpoint)
     |> Jsont.Object.mem "return_id_token_from_authorization_endpoint"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.return_id_token_from_authorization_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2877,8 +2952,8 @@ module Oidc_saas_app_refresh_token_options = struct
     Jsont.Object.map ~kind:"Oidc_saas_app_refresh_token_options"
       (fun lifetime -> { lifetime })
     |> Jsont.Object.mem "lifetime" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lifetime)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lifetime)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -2912,7 +2987,7 @@ module Oidc_saas_app = struct
     auth_type : Oidc_saas_app_auth_type.t option;
     client_id : string option;
     client_secret : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_claims : Oidc_saas_app_custom_claims_item.t list option;
     grant_types : Oidc_saas_app_grant_types_item.t list option;
     group_filter_regex : string option;
@@ -2922,7 +2997,7 @@ module Oidc_saas_app = struct
     redirect_uris : string list option;
     refresh_token_options : Oidc_saas_app_refresh_token_options.t option;
     scopes : Oidc_saas_app_scopes_item.t list option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   let jsont =
@@ -2964,60 +3039,60 @@ module Oidc_saas_app = struct
           updated_at;
         })
     |> Jsont.Object.mem "access_token_lifetime" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.access_token_lifetime)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.access_token_lifetime)
     |> Jsont.Object.mem "allow_pkce_without_client_secret"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.allow_pkce_without_client_secret)
     |> Jsont.Object.mem "app_launcher_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_url)
     |> Jsont.Object.mem "auth_type" (Jsont.option Oidc_saas_app_auth_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auth_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auth_type)
     |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.client_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.client_id)
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.client_secret)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.client_secret)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_claims"
          (Jsont.option (Jsont.list Oidc_saas_app_custom_claims_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_claims)
     |> Jsont.Object.mem "grant_types"
          (Jsont.option (Jsont.list Oidc_saas_app_grant_types_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.grant_types)
     |> Jsont.Object.mem "group_filter_regex" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.group_filter_regex)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.group_filter_regex)
     |> Jsont.Object.mem "hybrid_and_implicit_options"
          (Jsont.option Oidc_saas_app_hybrid_and_implicit_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hybrid_and_implicit_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hybrid_and_implicit_options)
     |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.public_key)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.mem "redirect_uris"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redirect_uris)
     |> Jsont.Object.mem "refresh_token_options"
          (Jsont.option Oidc_saas_app_refresh_token_options.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.refresh_token_options)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.refresh_token_options)
     |> Jsont.Object.mem "scopes"
          (Jsont.option (Jsont.list Oidc_saas_app_scopes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -3089,17 +3164,71 @@ module App_response_saa_s_application_saas_app = struct
 end
 
 module App_response_saa_s_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_saa_s_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_saa_s_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
     auto_redirect_to_identity : bool option;
@@ -3150,71 +3279,125 @@ module App_response_saa_s_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "saas_app"
          (Jsont.option App_response_saa_s_application_saas_app.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.saas_app)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.saas_app)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
          (Jsont.option App_response_saa_s_application_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_browser_ssh_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_browser_ssh_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_browser_ssh_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
     allowed_idps : string list option;
@@ -3328,137 +3511,191 @@ module App_response_browser_ssh_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_browser_ssh_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_browser_vnc_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_browser_vnc_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_browser_vnc_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
     allowed_idps : string list option;
@@ -3572,129 +3809,183 @@ module App_response_browser_vnc_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_browser_vnc_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_app_launcher_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_app_launcher_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Footer_links_item = struct
@@ -3723,29 +4014,29 @@ module Landing_page_design = struct
       (fun button_color button_text_color image_url message title ->
         { button_color; button_text_color; image_url; message; title })
     |> Jsont.Object.mem "button_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.button_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.button_color)
     |> Jsont.Object.mem "button_text_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.button_text_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.button_text_color)
     |> Jsont.Object.mem "image_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.image_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.image_url)
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.title)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_app_launcher_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -3811,85 +4102,140 @@ module App_response_app_launcher_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type" App_response_app_launcher_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "app_launcher_logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_logo_url)
     |> Jsont.Object.mem "bg_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bg_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bg_color)
     |> Jsont.Object.mem "footer_links"
          (Jsont.option (Jsont.list Footer_links_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.footer_links)
     |> Jsont.Object.mem "header_bg_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.header_bg_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.header_bg_color)
     |> Jsont.Object.mem "landing_page_design"
          (Jsont.option Landing_page_design.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.landing_page_design)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.landing_page_design)
     |> Jsont.Object.mem "skip_app_launcher_login_page" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_app_launcher_login_page)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_app_launcher_login_page)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_device_enrollment_permissions_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"App_response_device_enrollment_permissions_application_type"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module App_response_device_enrollment_permissions_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -3938,66 +4284,121 @@ module App_response_device_enrollment_permissions_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_device_enrollment_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_browser_isolation_permissions_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"App_response_browser_isolation_permissions_application_type"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module App_response_browser_isolation_permissions_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -4046,66 +4447,121 @@ module App_response_browser_isolation_permissions_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_browser_isolation_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_gateway_identity_proxy_endpoint_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"App_response_gateway_identity_proxy_endpoint_application_type"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module App_response_gateway_identity_proxy_endpoint_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -4154,66 +4610,120 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_gateway_identity_proxy_endpoint_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_bookmark_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_bookmark_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_bookmark_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     app_launcher_visible : bool option;
     domain : string option;
     logo_url : string option;
@@ -4252,40 +4762,40 @@ module App_response_bookmark_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
          (Jsont.option App_response_bookmark_application_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -4323,21 +4833,75 @@ module Infra_mfa_config = struct
     |> Jsont.Object.mem "allowed_authenticators"
          (Jsont.option
             (Jsont.list Infra_mfa_config_allowed_authenticators_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_authenticators)
     |> Jsont.Object.mem "mfa_disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_disabled)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_disabled)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_infrastructure_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_infrastructure_application_type"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Target_criteria_infra_app = struct
@@ -4370,8 +4934,8 @@ module Connection_rules_ssh = struct
     Jsont.Object.map ~kind:"Connection_rules_ssh"
       (fun allow_email_alias usernames -> { allow_email_alias; usernames })
     |> Jsont.Object.mem "allow_email_alias" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_email_alias)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_email_alias)
     |> Jsont.Object.mem "usernames"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -4385,8 +4949,8 @@ module Connection_rules_infra = struct
   let jsont =
     Jsont.Object.map ~kind:"Connection_rules_infra" (fun ssh -> { ssh })
     |> Jsont.Object.mem "ssh" (Jsont.option Connection_rules_ssh.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ssh)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ssh)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -4435,51 +4999,51 @@ module Infra_policy_resp = struct
         })
     |> Jsont.Object.mem "connection_rules"
          (Jsont.option Connection_rules_infra.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connection_rules)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connection_rules)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.decision)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.decision)
     |> Jsont.Object.mem "exclude"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "include"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "policy_resolution_account_id"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_resolution_account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_resolution_account_id)
     |> Jsont.Object.mem "require"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_infrastructure_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     mfa_config : Infra_mfa_config.t option;
     name : string option;
     session_duration : string option;
@@ -4515,26 +5079,26 @@ module App_response_infrastructure_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_infrastructure_application_type.jsont ~enc:(fun (r : t) ->
            r.type_)
@@ -4545,7 +5109,7 @@ module App_response_infrastructure_application = struct
          ~enc:(fun (r : t) -> r.target_criteria)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list Infra_policy_resp.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -4574,17 +5138,71 @@ module Target_criteria_self_hosted_app = struct
 end
 
 module App_response_browser_rdp_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_browser_rdp_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_browser_rdp_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     target_criteria : Target_criteria_self_hosted_app.t list;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
@@ -4701,142 +5319,196 @@ module App_response_browser_rdp_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "target_criteria"
          (Cloudflare_runtime.lenient []
             (Jsont.list Target_criteria_self_hosted_app.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.target_criteria)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_browser_rdp_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_mcp_server_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_mcp_server_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module App_response_mcp_server_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
@@ -4911,95 +5583,149 @@ module App_response_mcp_server_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_mcp_server_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module App_response_mcp_server_portal_application_type = struct
-  type t = Jsont.json
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
 
-  let jsont = Jsont.json
+  let of_string = function
+    | "self_hosted" -> Self_hosted
+    | "end_user" -> End_user
+    | "saas" -> Saas
+    | "ssh" -> Ssh
+    | "vnc" -> Vnc
+    | "app_launcher" -> App_launcher
+    | "warp" -> Warp
+    | "biso" -> Biso
+    | "bookmark" -> Bookmark
+    | "dash_sso" -> Dash_sso
+    | "infrastructure" -> Infrastructure
+    | "rdp" -> Rdp
+    | "mcp" -> Mcp
+    | "mcp_portal" -> Mcp_portal
+    | "proxy_endpoint" -> Proxy_endpoint
+    | s -> Other s
+
+  let to_string = function
+    | Self_hosted -> "self_hosted"
+    | End_user -> "end_user"
+    | Saas -> "saas"
+    | Ssh -> "ssh"
+    | Vnc -> "vnc"
+    | App_launcher -> "app_launcher"
+    | Warp -> "warp"
+    | Biso -> "biso"
+    | Bookmark -> "bookmark"
+    | Dash_sso -> "dash_sso"
+    | Infrastructure -> "infrastructure"
+    | Rdp -> "rdp"
+    | Mcp -> "mcp"
+    | Mcp_portal -> "mcp_portal"
+    | Proxy_endpoint -> "proxy_endpoint"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"App_response_mcp_server_portal_application_type"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module App_response_mcp_server_portal_application = struct
   type t = {
     aud : string option;
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
@@ -5077,83 +5803,83 @@ module App_response_mcp_server_portal_application = struct
           policies;
         })
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Created_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aud)
+    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Updated_at.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
          App_response_mcp_server_portal_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -5697,23 +6423,23 @@ module End_user_props = struct
         })
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list End_user_destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration" End_user_oauth_configuration.jsont
          ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "type" App_response_end_user_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
@@ -5735,20 +6461,15 @@ module App_policy_link = struct
     Jsont.Object.map ~kind:"App_policy_link" (fun account_id id precedence ->
         { account_id; id; precedence })
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.precedence)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.precedence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module App_request_self_hosted_application_policies_item_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module App_request_self_hosted_application_policies_item_3 = struct
@@ -5810,42 +6531,43 @@ module App_request_self_hosted_application_policies_item_3 = struct
           require;
         })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.precedence)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "precedence" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.precedence)
     |> Jsont.Object.mem "approval_groups"
          (Jsont.option (Jsont.list Approval_group.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approval_groups)
     |> Jsont.Object.mem "approval_required" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.approval_required)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.approval_required)
     |> Jsont.Object.mem "connection_rules" (Jsont.option Connection_rules.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connection_rules)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connection_rules)
     |> Jsont.Object.mem "isolation_required" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.isolation_required)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.isolation_required)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "purpose_justification_prompt"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.purpose_justification_prompt)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.purpose_justification_prompt)
     |> Jsont.Object.mem "purpose_justification_required"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.purpose_justification_required)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "decision" Decision.jsont ~enc:(fun (r : t) ->
         r.decision)
     |> Jsont.Object.mem "exclude"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "include"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
@@ -5855,11 +6577,11 @@ module App_request_self_hosted_application_policies_item_3 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "policy_resolution_account_id"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_resolution_account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_resolution_account_id)
     |> Jsont.Object.mem "require"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -5867,8 +6589,7 @@ end
 module App_request_self_hosted_application_policies_item = struct
   type t =
     | App_policy_link of App_policy_link.t
-    | App_request_self_hosted_application_policies_item_2 of
-        App_request_self_hosted_application_policies_item_2.t
+    | String of string
     | App_request_self_hosted_application_policies_item_3 of
         App_request_self_hosted_application_policies_item_3.t
     | Other of Jsont.json
@@ -5884,8 +6605,7 @@ module App_request_self_hosted_application_policies_item = struct
             App_policy_link.jsont
             (fun x -> App_policy_link x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
-            App_request_self_hosted_application_policies_item_2.jsont (fun x ->
-              App_request_self_hosted_application_policies_item_2 x);
+            Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
@@ -5914,9 +6634,7 @@ module App_request_self_hosted_application_policies_item = struct
     let enc = function
       | App_policy_link x ->
           Cloudflare_runtime.Untagged.encode App_policy_link.jsont x
-      | App_request_self_hosted_application_policies_item_2 x ->
-          Cloudflare_runtime.Untagged.encode
-            App_request_self_hosted_application_policies_item_2.jsont x
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | App_request_self_hosted_application_policies_item_3 x ->
           Cloudflare_runtime.Untagged.encode
             App_request_self_hosted_application_policies_item_3.jsont x
@@ -6033,110 +6751,110 @@ module App_request_self_hosted_application = struct
           policies;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_self_hosted_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6186,43 +6904,43 @@ module App_request_saa_s_application = struct
         })
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "saas_app"
          (Jsont.option App_response_saa_s_application_saas_app.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.saas_app)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.saas_app)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
          (Jsont.option App_response_saa_s_application_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6334,110 +7052,110 @@ module App_request_browser_ssh_application = struct
           policies;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_browser_ssh_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6549,110 +7267,110 @@ module App_request_browser_vnc_application = struct
           policies;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_browser_vnc_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6717,57 +7435,57 @@ module App_request_app_launcher_application = struct
         })
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type" App_response_app_launcher_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "app_launcher_logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_logo_url)
     |> Jsont.Object.mem "bg_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bg_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bg_color)
     |> Jsont.Object.mem "footer_links"
          (Jsont.option (Jsont.list Footer_links_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.footer_links)
     |> Jsont.Object.mem "header_bg_color" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.header_bg_color)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.header_bg_color)
     |> Jsont.Object.mem "landing_page_design"
          (Jsont.option Landing_page_design.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.landing_page_design)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.landing_page_design)
     |> Jsont.Object.mem "skip_app_launcher_login_page" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_app_launcher_login_page)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_app_launcher_login_page)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6815,38 +7533,38 @@ module App_request_device_enrollment_permissions_application = struct
         })
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_device_enrollment_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6894,38 +7612,38 @@ module App_request_browser_isolation_permissions_application = struct
         })
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_browser_isolation_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -6973,38 +7691,38 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
         })
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_gateway_identity_proxy_endpoint_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -7025,29 +7743,29 @@ module App_request_bookmark_application = struct
       (fun app_launcher_visible domain logo_url name tags type_ policies ->
         { app_launcher_visible; domain; logo_url; name; tags; type_; policies })
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
          (Jsont.option App_response_bookmark_application_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.type_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -7088,16 +7806,16 @@ module Infra_policy_req = struct
         })
     |> Jsont.Object.mem "connection_rules"
          (Jsont.option Connection_rules_infra.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connection_rules)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connection_rules)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "decision" Decision.jsont ~enc:(fun (r : t) ->
         r.decision)
     |> Jsont.Object.mem "exclude"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "include"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
@@ -7107,11 +7825,11 @@ module Infra_policy_req = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "policy_resolution_account_id"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.policy_resolution_account_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policy_resolution_account_id)
     |> Jsont.Object.mem "require"
          (Jsont.option (Jsont.list Rule.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -7131,14 +7849,14 @@ module App_request_infrastructure_application = struct
       (fun mfa_config name session_duration type_ target_criteria policies ->
         { mfa_config; name; session_duration; type_; target_criteria; policies })
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
          App_response_infrastructure_application_type.jsont ~enc:(fun (r : t) ->
            r.type_)
@@ -7149,7 +7867,7 @@ module App_request_infrastructure_application = struct
          ~enc:(fun (r : t) -> r.target_criteria)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list Infra_policy_req.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -7269,110 +7987,110 @@ module App_request_browser_rdp_application = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.target_criteria)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allow_iframe" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_iframe)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_iframe)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.app_launcher_visible)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.app_launcher_visible)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "cors_headers" (Jsont.option Cors_headers.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cors_headers)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cors_headers)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "eager_redirect_cookie_setting"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.eager_redirect_cookie_setting)
     |> Jsont.Object.mem "enable_binding_cookie" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.enable_binding_cookie)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_binding_cookie)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Mfa_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mfa_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mfa_config)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "path_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_cookie_attribute)
     |> Jsont.Object.mem "read_service_tokens_from_header"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.read_service_tokens_from_header)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.read_service_tokens_from_header)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "self_hosted_domains"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
     |> Jsont.Object.mem "service_auth_401_redirect" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.service_auth_401_redirect)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service_auth_401_redirect)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "skip_interstitial" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.skip_interstitial)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_browser_rdp_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -7445,68 +8163,68 @@ module App_request_mcp_server_application = struct
           policies;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" App_response_mcp_server_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -7582,64 +8300,64 @@ module App_request_mcp_server_portal_application = struct
           policies;
         })
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_authenticate_via_warp)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_authenticate_via_warp)
     |> Jsont.Object.mem "allowed_idps"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.auto_redirect_to_identity)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
     |> Jsont.Object.mem "custom_deny_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_message)
     |> Jsont.Object.mem "custom_deny_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_deny_url)
     |> Jsont.Object.mem "custom_non_identity_deny_url"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.custom_non_identity_deny_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_non_identity_deny_url)
     |> Jsont.Object.mem "custom_pages"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_pages)
     |> Jsont.Object.mem "destinations"
          (Jsont.option (Jsont.list Destinations_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domain)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "http_only_cookie_attribute" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.http_only_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.http_only_cookie_attribute)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.logo_url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.logo_url)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "oauth_configuration"
          (Jsont.option Oauth_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.oauth_configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.oauth_configuration)
     |> Jsont.Object.mem "options_preflight_bypass" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.options_preflight_bypass)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.options_preflight_bypass)
     |> Jsont.Object.mem "same_site_cookie_attribute" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.same_site_cookie_attribute)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.same_site_cookie_attribute)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scim_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.session_duration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
          App_response_mcp_server_portal_application_type.jsont
@@ -7647,7 +8365,7 @@ module App_request_mcp_server_portal_application = struct
     |> Jsont.Object.mem "policies"
          (Jsont.option
             (Jsont.list App_request_self_hosted_application_policies_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -8084,8 +8802,8 @@ module Delete_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun id -> { id })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -8110,10 +8828,10 @@ let list ~account_or_zone ~account_or_zone_id ?name ?domain ?aud
            Cloudflare_runtime.Query.opt "aud" Stdlib.Fun.id aud;
            Cloudflare_runtime.Query.opt "target_attributes" Stdlib.Fun.id
              target_attributes;
-           Cloudflare_runtime.Query.opt "exact" string_of_bool exact;
+           Cloudflare_runtime.Query.opt "exact" Stdlib.string_of_bool exact;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -8209,7 +8927,8 @@ let revoke_tokens ~account_or_zone ~app_id ~account_or_zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:None (Jsont.option Jsont.json)))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 (** {1 Subgroups} *)

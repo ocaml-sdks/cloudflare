@@ -13,14 +13,14 @@ module Day_report_result = struct
     Jsont.Object.map ~kind:"Day_report_result" (fun cidr date offense_count ->
         { cidr; date; offense_count })
     |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cidr)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cidr)
     |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "offense_count" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.offense_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.offense_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -32,7 +32,7 @@ let day_report ~account_id ~asn_id ?date () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/botnet_feed/asn/";
-           Cloudflare_runtime.path_segment (string_of_int asn_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn_id);
            "/day_report";
          ])
     ~query:
@@ -51,7 +51,7 @@ let full_report ~account_id ~asn_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/botnet_feed/asn/";
-           Cloudflare_runtime.path_segment (string_of_int asn_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn_id);
            "/full_report";
          ])
     ~response:

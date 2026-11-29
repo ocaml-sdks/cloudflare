@@ -181,7 +181,7 @@ module Attacks_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -286,7 +286,7 @@ module Attacks_result_meta = struct
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
          (Jsont.option Attacks_result_meta_confidence_info.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.confidence_info)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
             (Jsont.list Attacks_result_meta_date_range_item.jsont))
@@ -512,7 +512,7 @@ let attacks ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -527,7 +527,7 @@ let attacks ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
              Attacks_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "limitDirection"
              Attacks_limit_direction.to_string limit_direction;
-           Cloudflare_runtime.Query.opt "limitPerLocation" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerLocation" Stdlib.string_of_int
              limit_per_location;
            Cloudflare_runtime.Query.opt "magnitude" Attacks_magnitude.to_string
              magnitude;
@@ -547,7 +547,7 @@ let industry ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -574,7 +574,7 @@ let vertical ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;

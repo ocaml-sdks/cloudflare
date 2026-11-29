@@ -43,7 +43,8 @@ module Legacy_account_settings = struct
           use_account_custom_ns_by_default;
         })
     |> Jsont.Object.mem "access_approval_expiry" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.access_approval_expiry)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.access_approval_expiry)
     |> Jsont.Object.mem "api_access_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.api_access_enabled)
@@ -70,7 +71,7 @@ module Legacy_account = struct
       (fun account_pubname account_tag account_type created_on settings ->
         { account_pubname; account_tag; account_type; created_on; settings })
     |> Jsont.Object.mem "account_pubname" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.account_pubname)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account_pubname)
     |> Jsont.Object.mem "account_tag"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_tag)
@@ -145,10 +146,11 @@ let list ~tenant_id ?account_pubname ?account_pubname_starts_with
            Cloudflare_runtime.Query.opt "order_by" Stdlib.Fun.id order_by;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "include_total" string_of_bool
+           Cloudflare_runtime.Query.opt "include_total" Stdlib.string_of_bool
              include_total;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
          ])
     ~response:
       (Cloudflare_runtime.Json

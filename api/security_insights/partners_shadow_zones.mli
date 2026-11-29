@@ -36,7 +36,7 @@ Example: [2026-09-16T10:30:00.123Z]. *)
         (** A partner-discovered domain that is not in the account.
 
 Example: [example.com]. *)
-    shadow_host_count : int;
+    shadow_host_count : int64;
         (** Number of partner-discovered hosts beneath the domain that are not in the account.
 
 Example: [4]. *)
@@ -59,7 +59,7 @@ Example: [false]. *)
 Example: [premium]. *)
     items : Shadow_zone.t list;
         (** Paginated shadow zones. Empty for baseline accounts. *)
-    total_count : int;
+    total_count : int64;
         (** Total number of shadow zones discovered for the account.
 
 Example: [30]. *)

@@ -210,7 +210,7 @@ module Model_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -449,7 +449,7 @@ let model ?agg_interval ?name ?date_range ?date_start ?date_end ?limit_per_group
            Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
              date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Model_format.to_string format;
          ])
@@ -474,7 +474,7 @@ let task ?agg_interval ?name ?date_range ?date_start ?date_end ?limit_per_group
            Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
              date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Model_format.to_string format;
          ])

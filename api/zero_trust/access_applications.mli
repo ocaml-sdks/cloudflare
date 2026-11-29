@@ -8,24 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!App_response_end_user_application.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [updated_at] member of {!App_response_end_user_application.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [overrides] member of {!End_user_destinations_item.t}. *)
 module Destination_overrides_item : sig
   type t = {
@@ -155,8 +137,29 @@ end
 
 (** The application type. *)
 module App_response_end_user_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -169,12 +172,12 @@ module App_response_end_user_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     destinations : End_user_destinations_item.t list option;
@@ -682,8 +685,29 @@ end
 
 (** The application type. *)
 module App_response_self_hosted_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1517,12 +1541,12 @@ module App_response_self_hosted_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -1762,7 +1786,7 @@ module Saml_saas_app : sig
         (** The service provider's endpoint that is responsible for receiving and parsing a SAML assertion.
 
 Example: [https://example.com]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_attributes : Saml_saas_app_custom_attributes_item.t list option;
     default_relay_state : string option;
         (** The URL that the user will be redirected to after a successful login for IDP initiated logins.
@@ -1794,7 +1818,7 @@ Example: [$ ~>| groups | {'group_name': name} |]. *)
 Example: [example unique name]. *)
     sso_endpoint : string option;
         (** The endpoint where your SaaS application will send login requests. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t
@@ -1969,7 +1993,7 @@ Example: [oidc client id]. *)
         (** The application client secret, only returned on POST request.
 
 Example: [oidc client secret]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_claims : Oidc_saas_app_custom_claims_item.t list option;
     grant_types : Oidc_saas_app_grant_types_item.t list option;
         [@ocaml.doc
@@ -1996,7 +2020,7 @@ Example: [example unique name]. *)
           "Define the user information shared with access, \"offline_access\" \
            scope will be automatically enabled if refresh tokens are enabled\n\n\
            Example: [[\"openid\",\"groups\",\"email\",\"profile\"]]."]
-    updated_at : Updated_at.t option;
+    updated_at : string option;
   }
 
   val jsont : t Jsont.t
@@ -2016,8 +2040,29 @@ end
 
 (** The application type. *)
 module App_response_saa_s_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2030,12 +2075,12 @@ module App_response_saa_s_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     app_launcher_visible : bool option;
@@ -2069,8 +2114,29 @@ end
 
 (** The application type. *)
 module App_response_browser_ssh_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2083,12 +2149,12 @@ module App_response_browser_ssh_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -2205,8 +2271,29 @@ end
 
 (** The application type. *)
 module App_response_browser_vnc_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2219,12 +2306,12 @@ module App_response_browser_vnc_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -2341,8 +2428,29 @@ end
 
 (** The application type. *)
 module App_response_app_launcher_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2401,12 +2509,12 @@ module App_response_app_launcher_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -2456,8 +2564,29 @@ end
 
 (** The application type. *)
 module App_response_device_enrollment_permissions_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2470,12 +2599,12 @@ module App_response_device_enrollment_permissions_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -2503,8 +2632,29 @@ end
 
 (** The application type. *)
 module App_response_browser_isolation_permissions_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2517,12 +2667,12 @@ module App_response_browser_isolation_permissions_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -2550,8 +2700,29 @@ end
 
 (** The application type. *)
 module App_response_gateway_identity_proxy_endpoint_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2564,12 +2735,12 @@ module App_response_gateway_identity_proxy_endpoint_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -2599,8 +2770,29 @@ end
 
 (** The application type. *)
 module App_response_bookmark_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2613,12 +2805,12 @@ module App_response_bookmark_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     app_launcher_visible : bool option;
         (** Displays the application in the App Launcher.
 
@@ -2688,8 +2880,29 @@ end
 
 (** The application type. *)
 module App_response_infrastructure_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2775,12 +2988,12 @@ module App_response_infrastructure_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     mfa_config : Infra_mfa_config.t option;
         (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
     name : string option;
@@ -2813,8 +3026,29 @@ end
 
 (** The application type. *)
 module App_response_browser_rdp_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2827,12 +3061,12 @@ module App_response_browser_rdp_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     target_criteria : Target_criteria_self_hosted_app.t list;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
@@ -2950,8 +3184,29 @@ end
 
 (** The application type. *)
 module App_response_mcp_server_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -2964,12 +3219,12 @@ module App_response_mcp_server_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -3028,8 +3283,29 @@ end
 
 (** The application type. *)
 module App_response_mcp_server_portal_application_type : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Self_hosted
+    | End_user
+    | Saas
+    | Ssh
+    | Vnc
+    | App_launcher
+    | Warp
+    | Biso
+    | Bookmark
+    | Dash_sso
+    | Infrastructure
+    | Rdp
+    | Mcp
+    | Mcp_portal
+    | Proxy_endpoint
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -3042,12 +3318,12 @@ module App_response_mcp_server_portal_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -3220,15 +3496,6 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 end
 
-(** A policy UID to link to this application. *)
-module App_request_self_hosted_application_policies_item_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** An application-scoped policy JSON. If the policy does not yet exist, it will be created. *)
 module App_request_self_hosted_application_policies_item_3 : sig
   type t = {
@@ -3291,8 +3558,7 @@ module App_request_self_hosted_application_policies_item : sig
   type t =
     | App_policy_link of App_policy_link.t
         (** A JSON that links a reusable policy to an application. *)
-    | App_request_self_hosted_application_policies_item_2 of
-        App_request_self_hosted_application_policies_item_2.t
+    | String of string
     | App_request_self_hosted_application_policies_item_3 of
         App_request_self_hosted_application_policies_item_3.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)

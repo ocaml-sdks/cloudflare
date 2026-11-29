@@ -3,18 +3,18 @@
 [@@@warning "-30"]
 
 module Get_result_default_retention = struct
-  type t = { error_retention : int option; success_retention : int option }
+  type t = { error_retention : int64 option; success_retention : int64 option }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result_default_retention"
       (fun error_retention success_retention ->
         { error_retention; success_retention })
-    |> Jsont.Object.mem "error_retention" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_retention)
-    |> Jsont.Object.mem "success_retention" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.success_retention)
+    |> Jsont.Object.mem "error_retention" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_retention)
+    |> Jsont.Object.mem "success_retention" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -26,8 +26,8 @@ module Get_result = struct
         { default_retention })
     |> Jsont.Object.mem "default_retention"
          (Jsont.option Get_result_default_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -66,12 +66,12 @@ module Edit_body_default_retention = struct
         { error_retention; success_retention })
     |> Jsont.Object.mem "error_retention"
          (Jsont.option Edit_body_default_retention_error_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_retention)
     |> Jsont.Object.mem "success_retention"
          (Jsont.option Edit_body_default_retention_error_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.success_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -83,8 +83,8 @@ module Edit_body = struct
         { default_retention })
     |> Jsont.Object.mem "default_retention"
          (Jsont.option Edit_body_default_retention.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_retention)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

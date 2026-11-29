@@ -82,8 +82,8 @@ module Image_variant_public_request_hero = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.never_require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.never_require_signed_ur_ls)
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -96,8 +96,8 @@ module Image_variant_public_request = struct
     Jsont.Object.map ~kind:"Image_variant_public_request" (fun hero -> { hero })
     |> Jsont.Object.mem "hero"
          (Jsont.option Image_variant_public_request_hero.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.hero)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hero)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -109,8 +109,8 @@ module Image_variants_response = struct
         { variants })
     |> Jsont.Object.mem "variants"
          (Jsont.option Image_variant_public_request.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.variants)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.variants)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -128,8 +128,8 @@ module Image_variant_definition = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.never_require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.never_require_signed_ur_ls)
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -141,8 +141,8 @@ module Image_variant_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Image_variant_response" (fun variant -> { variant })
     |> Jsont.Object.mem "variant" (Jsont.option Image_variant_definition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.variant)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -157,8 +157,8 @@ module Image_variant_patch_request = struct
       (fun never_require_signed_ur_ls options ->
         { never_require_signed_ur_ls; options })
     |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.never_require_signed_ur_ls)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.never_require_signed_ur_ls)
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

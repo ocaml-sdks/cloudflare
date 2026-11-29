@@ -39,8 +39,8 @@ module List_result_request_types_item = struct
           result;
           source;
         })
-    |> Jsont.Object.mem "category" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.category)
+    |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -57,8 +57,8 @@ module List_result_request_types_item = struct
     |> Jsont.Object.mem "response_tokens"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.response_tokens)
-    |> Jsont.Object.mem "result" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.result)
+    |> Jsont.Object.mem "result" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

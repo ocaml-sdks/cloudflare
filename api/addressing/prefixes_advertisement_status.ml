@@ -9,11 +9,12 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result"
       (fun advertised advertised_modified_at ->
         { advertised; advertised_modified_at })
-    |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.advertised)
+    |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.advertised)
     |> Jsont.Object.mem "advertised_modified_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.advertised_modified_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.advertised_modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

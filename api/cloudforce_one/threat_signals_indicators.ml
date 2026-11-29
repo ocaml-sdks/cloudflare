@@ -40,11 +40,12 @@ module List_result_indicators_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.article_id)
     |> Jsont.Object.mem "article_title" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.article_title)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.article_title)
     |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.dataset_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.feed_display_name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.feed_display_name)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -82,16 +83,16 @@ module List_result_pagination = struct
         })
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.cursor)
+    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.mem "has_more" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.has_more)
     |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.page)
     |> Jsont.Object.mem "per_page" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.per_page)
-    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "total_count_is_exact"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.total_count_is_exact)
@@ -133,9 +134,9 @@ let list ~account_id ?feed_id ?article_id ?search ?per_page ?sort ?include_total
            Cloudflare_runtime.Query.opt "feed_id" Stdlib.Fun.id feed_id;
            Cloudflare_runtime.Query.opt "article_id" Stdlib.Fun.id article_id;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "sort" Stdlib.Fun.id sort;
-           Cloudflare_runtime.Query.opt "include_total" string_of_bool
+           Cloudflare_runtime.Query.opt "include_total" Stdlib.string_of_bool
              include_total;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])

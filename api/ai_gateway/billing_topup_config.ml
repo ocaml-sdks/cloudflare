@@ -15,19 +15,19 @@ module Get_topup_config_result = struct
     Jsont.Object.map ~kind:"Get_topup_config_result"
       (fun amount disabled_reason error last_failed_at threshold ->
         { amount; disabled_reason; error; last_failed_at; threshold })
-    |> Jsont.Object.mem "amount" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.mem "amount" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
     |> Jsont.Object.mem "disabledReason" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.disabled_reason)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled_reason)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.error)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "lastFailedAt" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.last_failed_at)
-    |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.threshold)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_failed_at)
+    |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -81,8 +81,8 @@ module Create_body_2 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.consent_version)
     |> Jsont.Object.mem "contract_version" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.contract_version)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.contract_version)
     |> Jsont.Object.mem "payment_method_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.payment_method_id)
@@ -90,8 +90,8 @@ module Create_body_2 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.setup_idempotency_key)
     |> Jsont.Object.mem "setup_intent_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.setup_intent_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.setup_intent_id)
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

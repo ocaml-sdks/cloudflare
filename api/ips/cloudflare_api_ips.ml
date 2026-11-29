@@ -13,15 +13,15 @@ module Ips = struct
     Jsont.Object.map ~kind:"Ips" (fun etag ipv4_cidrs ipv6_cidrs ->
         { etag; ipv4_cidrs; ipv6_cidrs })
     |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.etag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "ipv4_cidrs"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv4_cidrs)
     |> Jsont.Object.mem "ipv6_cidrs"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6_cidrs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -39,19 +39,19 @@ module Ips_jdcloud = struct
       (fun etag ipv4_cidrs ipv6_cidrs jdcloud_cidrs ->
         { etag; ipv4_cidrs; ipv6_cidrs; jdcloud_cidrs })
     |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.etag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.mem "ipv4_cidrs"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv4_cidrs)
     |> Jsont.Object.mem "ipv6_cidrs"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6_cidrs)
     |> Jsont.Object.mem "jdcloud_cidrs"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jdcloud_cidrs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

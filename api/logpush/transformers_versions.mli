@@ -15,7 +15,8 @@ module Transformer_version : sig
         (** When this version was created (RFC 3339).
 
 Example: [2026-08-10T15:30:00Z]. *)
-    id : int option;  (** Unique identifier for this version.
+    id : int64 option;
+        (** Unique identifier for this version.
 
 Example: [1]. *)
     version : int option;  (** Sequential version number.

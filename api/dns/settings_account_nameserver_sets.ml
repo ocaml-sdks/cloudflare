@@ -25,7 +25,7 @@ module Nameserver_set_standard_response = struct
   type t = {
     created_on : string;
     id : string;
-    ip_set : int;
+    ip_set : int64;
     name : string;
     advanced : bool;
     nameservers : Nameserver_set_response_member.t list;
@@ -40,8 +40,8 @@ module Nameserver_set_standard_response = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip_set" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.ip_set)
+    |> Jsont.Object.mem "ip_set" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.ip_set)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "advanced" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -105,7 +105,7 @@ module Nameserver_set_advanced_response = struct
   type t = {
     created_on : string;
     id : string;
-    ip_set : int;
+    ip_set : int64;
     name : string;
     advanced : bool;
     nameservers : Nameserver_set_advanced_response_member.t list;
@@ -120,8 +120,8 @@ module Nameserver_set_advanced_response = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip_set" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.ip_set)
+    |> Jsont.Object.mem "ip_set" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.ip_set)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "advanced" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -200,13 +200,14 @@ module Nameserver_set_response = struct
 end
 
 module Nameserver_set_create_member = struct
-  type t = { ip_count : int option; name : string }
+  type t = { ip_count : int64 option; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Nameserver_set_create_member" (fun ip_count name ->
         { ip_count; name })
-    |> Jsont.Object.mem "ip_count" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ip_count)
+    |> Jsont.Object.mem "ip_count" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -215,7 +216,7 @@ end
 module Nameserver_set_create = struct
   type t = {
     advanced : bool option;
-    ip_set : int option;
+    ip_set : int64 option;
     name : string;
     nameservers : Nameserver_set_create_member.t list;
   }
@@ -224,10 +225,12 @@ module Nameserver_set_create = struct
     Jsont.Object.map ~kind:"Nameserver_set_create"
       (fun advanced ip_set name nameservers ->
         { advanced; ip_set; name; nameservers })
-    |> Jsont.Object.mem "advanced" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.advanced)
-    |> Jsont.Object.mem "ip_set" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.ip_set)
+    |> Jsont.Object.mem "advanced" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.advanced)
+    |> Jsont.Object.mem "ip_set" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip_set)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "nameservers"
@@ -244,8 +247,8 @@ module Nameserver_set_patch = struct
   let jsont =
     Jsont.Object.map ~kind:"Nameserver_set_patch" (fun name -> { name })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -271,8 +274,8 @@ let list ~account_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

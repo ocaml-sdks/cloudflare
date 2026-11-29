@@ -16,8 +16,10 @@ let get ~account_id ~app_id ?start_time ?end_time ?filters () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "start_time" string_of_int start_time;
-           Cloudflare_runtime.Query.opt "end_time" string_of_int end_time;
+           Cloudflare_runtime.Query.opt "start_time" Stdlib.Int64.to_string
+             start_time;
+           Cloudflare_runtime.Query.opt "end_time" Stdlib.Int64.to_string
+             end_time;
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

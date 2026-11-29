@@ -8,15 +8,6 @@
 
 (** {1 Types} *)
 
-(** Type of the [created_at] member of {!Get_result.t}. *)
-module Created_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [custom_pages] member of {!Get_result.t}. *)
 module Custom_pages : sig
   type t = {
@@ -236,15 +227,6 @@ Example: [30]. *)
   (** JSON codec. *)
 end
 
-(** Type of the [updated_at] member of {!Get_result.t}. *)
-module Updated_at : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
@@ -258,7 +240,7 @@ Example: [false]. *)
 Example: [test.cloudflareaccess.com]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
         (** Determines whether to deny all requests to Cloudflare-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your Cloudflare-protected resources. For domains you want to be public across all subdomains, add the domain to the [deny_unmatched_requests_exempted_zone_names] array.
@@ -306,7 +288,7 @@ Example: [true]. *)
         (** A description of the reason why the UI read only field is being toggled.
 
 Example: [Temporarily turn off the UI read only lock to make a change via the UI]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     user_seat_expiration_inactive_time : string option;
         (** The amount of time a user seat is inactive before it expires. When the user seat exceeds the set time of inactivity, the user is removed as an active seat and no longer counts against your Teams seat count.  Minimum value for this setting is 1 month (730h). Must be in the format [300ms] or [2h45m]. Valid time units are: [ns], [us] (or [µs]), [ms], [s], [m], [h].
 
@@ -437,7 +419,7 @@ Example: [false]. *)
 Example: [test.cloudflareaccess.com]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. *)
-    created_at : Created_at.t option;
+    created_at : string option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
         (** Determines whether to deny all requests to Cloudflare-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your Cloudflare-protected resources. For domains you want to be public across all subdomains, add the domain to the [deny_unmatched_requests_exempted_zone_names] array.
@@ -485,7 +467,7 @@ Example: [true]. *)
         (** A description of the reason why the UI read only field is being toggled.
 
 Example: [Temporarily turn off the UI read only lock to make a change via the UI]. *)
-    updated_at : Updated_at.t option;
+    updated_at : string option;
     user_seat_expiration_inactive_time : string option;
         (** The amount of time a user seat is inactive before it expires. When the user seat exceeds the set time of inactivity, the user is removed as an active seat and no longer counts against your Teams seat count.  Minimum value for this setting is 1 month (730h). Must be in the format [300ms] or [2h45m]. Valid time units are: [ns], [us] (or [µs]), [ms], [s], [m], [h].
 

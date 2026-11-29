@@ -79,8 +79,9 @@ module Container_instance_status = struct
   let jsont =
     Jsont.Object.map ~kind:"Container_instance_status"
       (fun exit_code state updated_at -> { exit_code; state; updated_at })
-    |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.exit_code)
+    |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exit_code)
     |> Jsont.Object.mem "state" Container_instance_status_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "updated_at"
@@ -120,22 +121,22 @@ module Container_instance = struct
          ~enc:(fun (r : t) -> r.application_id)
     |> Jsont.Object.mem "configuration"
          (Jsont.option Container_instance_configuration.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.configuration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.configuration)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.mem "location"
          (Jsont.option Container_instance_location.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.location)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.started_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Container_instance_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -186,7 +187,7 @@ let list_v1 ~account_id ~application_id ?per_page ?page_token ?state
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
            Cloudflare_runtime.Query.opt "state" List_v1_state.to_string state;
            Cloudflare_runtime.Query.opt "name_prefix" Stdlib.Fun.id name_prefix;
@@ -212,7 +213,7 @@ let list ~account_id ~application_id ?per_page ?page_token ?state ?name_prefix
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
            Cloudflare_runtime.Query.opt "state" List_v1_state.to_string state;
            Cloudflare_runtime.Query.opt "name_prefix" Stdlib.Fun.id name_prefix;

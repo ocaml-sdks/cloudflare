@@ -36,17 +36,20 @@ module Make (R : Rt.RUNNER) = struct
     in
     Api.bulk_push ~queue_id:t.queue_id ~account_id:t.account_id ~body ()
 
-  let send_batch ?delay_seconds t ps = Io.map ignore (run t (send_batch_op ?delay_seconds t ps))
+  let send_batch ?delay_seconds t = function
+    | [] -> Io.return ()
+    | ps -> Io.map ignore (run t (send_batch_op ?delay_seconds t ps))
 
   type lease = string
 
   (* Pulled bodies are strings; the content type, when known, is in the
-     metadata ("CF-Content-Type"). JSON bodies are decoded. *)
+     metadata ("CF-Content-Type"). JSON bodies are decoded; bytes bodies
+     become [`Bytes]. *)
   let content_type (m : Jsont.json option) =
     match m with
     | Some (Jsont.Object (mems, _)) -> (
         match List.find_opt (fun ((n, _), _) -> String.lowercase_ascii n = "cf-content-type") mems with
-        | Some (_, Jsont.String (s, _)) -> Some s
+        | Some (_, Jsont.String (s, _)) -> Some (String.lowercase_ascii (String.trim s))
         | _ -> None)
     | _ -> None
 
@@ -55,6 +58,7 @@ module Make (R : Rt.RUNNER) = struct
     match content_type item.metadata with
     | Some "json" -> (
         match Jsont_bytesrw.decode_string Jsont.json s with Ok j -> `Json j | Error _ -> `Text s)
+    | Some "bytes" -> `Bytes s
     | _ -> `Text s
 
   let pull_op ?(batch_size = 5) ?(visibility_timeout_ms = 30000) t =
@@ -93,5 +97,13 @@ module Make (R : Rt.RUNNER) = struct
     in
     Api.ack ~queue_id:t.queue_id ~account_id:t.account_id ~body ()
 
-  let ack ?retry t leases = Io.map ignore (run t (ack_op ?retry t leases))
+  let ack ?retry t leases =
+    let* (r : Api.Ack_result.t) = run t (ack_op ?retry t leases) in
+    match r.warnings with
+    | Some w when not (Rt.String_map.is_empty w) ->
+        let details =
+          String.concat "; " (List.map (fun (k, v) -> k ^ ": " ^ v) (Rt.String_map.bindings w))
+        in
+        Io.fail (Rt.Error (Rt.Runtime ("Queues.ack warnings: " ^ details)))
+    | _ -> Io.return ()
 end

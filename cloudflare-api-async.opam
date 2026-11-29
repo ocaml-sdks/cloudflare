@@ -11,7 +11,8 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
-  "async" {>= "v0.16"}
+  "async_kernel" {>= "v0.16"}
+  "async_unix" {>= "v0.16"}
   "core" {>= "v0.16"}
   "curl" {>= "0.9"}
   "odoc" {with-doc}

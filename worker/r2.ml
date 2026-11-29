@@ -48,17 +48,35 @@ let get_stream b k =
   call b "get" [| key k |] (fun o ->
       Lwt.return (if absent o then None else Some (info o, Cloudflare_stream.of_any (Js.Unsafe.get o "body"))))
 
-(* A stream of unknown length goes through a FixedLengthStream. *)
-let stream_body ?length s =
+(* A stream of known length goes through a FixedLengthStream; coordinate
+   the pipeTo promise with the R2 call so neither can reject unhandled. *)
+let with_stream_body ?length s f =
   match length with
-  | None -> Cloudflare_stream.to_any s
+  | None -> f (Cloudflare_stream.to_any s)
   | Some n ->
-      let fixed = Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "FixedLengthStream") [| Js.Unsafe.inject (Js.number_of_float n) |] in
-      ignore (Js.Unsafe.meth_call (Cloudflare_stream.to_any s) "pipeTo" [| Js.Unsafe.get fixed "writable" |]);
-      Js.Unsafe.get fixed "readable"
+      Lwt.bind
+        (Lwt.wrap (fun () ->
+             Cloudflare_js.sync ~what:"FixedLengthStream" (fun () ->
+                 let fixed =
+                   Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "FixedLengthStream")
+                     [| Js.Unsafe.inject (Js.number_of_float n) |]
+                 in
+                 let pipe =
+                   Cloudflare_js.await ~what:"R2 stream pipeTo"
+                     (Js.Unsafe.meth_call (Cloudflare_stream.to_any s) "pipeTo" [| Js.Unsafe.get fixed "writable" |])
+                 in
+                 (Js.Unsafe.get fixed "readable", pipe))))
+        (fun (readable, pipe) ->
+          let p_res = Lwt.catch (fun () -> Lwt.map Result.ok (f readable)) (fun e -> Lwt.return (Error e)) in
+          let pipe_res = Lwt.catch (fun () -> Lwt.map Result.ok pipe) (fun e -> Lwt.return (Error e)) in
+          Lwt.bind (Lwt.both p_res pipe_res) (function
+            | Ok v, Ok _ -> Lwt.return v
+            | Error e, _ -> Lwt.fail e
+            | Ok _, Error e -> Lwt.fail e))
 
 let put_stream ?content_type ?length b k s =
-  call b "put" [| key k; stream_body ?length s; put_options ?content_type () |] (fun _ -> Lwt.return ())
+  with_stream_body ?length s (fun body ->
+      call b "put" [| key k; body; put_options ?content_type () |] (fun _ -> Lwt.return ()))
 
 let put_with_metadata ?content_type ~custom_metadata b k v =
   call b "put" [| key k; put_body v; put_options ?content_type ~custom_metadata () |] (fun _ -> Lwt.return ())
@@ -83,7 +101,10 @@ let list ?prefix ?delimiter ?limit ?cursor b =
         ("include", Some (Js.Unsafe.inject (Js.array [| Js.string "httpMetadata" |]))) ]
   in
   call b "list" [| options |] (fun r ->
-      let arr name = Array.to_list (Js.to_array (Js.Unsafe.coerce (Js.Unsafe.get r name) : Js.Unsafe.any Js.js_array Js.t)) in
+      let arr name =
+        let v = Js.Unsafe.get r name in
+        if absent v then [] else Array.to_list (Js.to_array (Js.Unsafe.coerce v : Js.Unsafe.any Js.js_array Js.t))
+      in
       Lwt.return
         {
           Cloudflare_r2.objects = List.map info (arr "objects");
@@ -261,9 +282,10 @@ let put_object ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if
     (fun o -> Lwt.return (opt object_info o))
 
 let put_object_stream ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if ?length b k s =
-  call b "put"
-    [| key k; stream_body ?length s; options ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if () |]
-    (fun o -> Lwt.return (opt object_info o))
+  with_stream_body ?length s (fun body ->
+      call b "put"
+        [| key k; body; options ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if () |]
+        (fun o -> Lwt.return (opt object_info o)))
 
 (* Multipart uploads *)
 
@@ -289,7 +311,7 @@ module Multipart = struct
           { part_number = int_of_float (Cloudflare_js.float (Js.Unsafe.get p "partNumber")); etag = str (Js.Unsafe.get p "etag") })
 
   let upload_part u n v = upload u n (put_body v)
-  let upload_part_stream ?length u n s = upload u n (stream_body ?length s)
+  let upload_part_stream ?length u n s = with_stream_body ?length s (fun body -> upload u n body)
 
   let complete u parts =
     let part p = obj [ ("partNumber", Some (number p.part_number)); ("etag", Some (Cloudflare_js.js_str p.etag)) ] in

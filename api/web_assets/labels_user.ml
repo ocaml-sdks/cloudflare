@@ -13,19 +13,14 @@ module Label_request = struct
     Jsont.Object.map ~kind:"Label_request" (fun description metadata name ->
         { description; metadata; name })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Timestamp_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Label_source = struct
@@ -47,9 +42,9 @@ end
 
 module Label = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
     name : string;
     source : Label_source.t;
@@ -59,13 +54,15 @@ module Label = struct
     Jsont.Object.map ~kind:"Label"
       (fun created_at description last_updated metadata name source ->
         { created_at; description; last_updated; metadata; name; source })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -74,17 +71,11 @@ module Label = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Full_label = struct
   type t = {
-    created_at : Timestamp_2.t;
+    created_at : string;
     description : string;
-    last_updated : Timestamp_2.t;
+    last_updated : string;
     metadata : Jsont.json;
     name : string;
     source : Label_source.t;
@@ -111,21 +102,23 @@ module Full_label = struct
           source;
           mapped_resources;
         })
-    |> Jsont.Object.mem "created_at" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated" Timestamp_2.jsont ~enc:(fun (r : t) ->
-        r.last_updated)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.mem "mapped_resources" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mapped_resources)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mapped_resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -136,10 +129,11 @@ module Put_label_request = struct
     Jsont.Object.map ~kind:"Put_label_request" (fun description metadata ->
         { description; metadata })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -150,10 +144,11 @@ module Patch_label_request = struct
     Jsont.Object.map ~kind:"Patch_label_request" (fun description metadata ->
         { description; metadata })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -163,8 +158,7 @@ let bulk_create ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/user";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Label_request.jsont, body))
@@ -178,8 +172,7 @@ let bulk_delete ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/user";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Jsont.string, body))
@@ -193,8 +186,7 @@ let get ~zone_id ~name ?with_mapped_resource_counts () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/user/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
          ])
@@ -202,7 +194,7 @@ let get ~zone_id ~name ?with_mapped_resource_counts () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "with_mapped_resource_counts"
-             string_of_bool with_mapped_resource_counts;
+             Stdlib.string_of_bool with_mapped_resource_counts;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -215,8 +207,7 @@ let update ~zone_id ~name ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/user/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
          ])
@@ -231,8 +222,7 @@ let edit ~zone_id ~name ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/user/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
          ])
@@ -247,8 +237,7 @@ let delete ~zone_id ~name () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/labels/user/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
          ])

@@ -124,8 +124,8 @@ module Tagged_resource_object_namespace_worker = struct
       (fun navigation -> { navigation })
     |> Jsont.Object.mem "navigation"
          (Jsont.option Namespace_worker_navigation.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.navigation)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.navigation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -288,361 +288,273 @@ module Tagged_resource_object = struct
         "zone_ruleset";
       ]
     in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Access_application =
-      Jsont.Object.Case.map "access_application"
+      Jsont.Object.Case.map (Stdlib.Option.Some "access_application")
         (Jsont.Object.map ~kind:"access_application" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Access_application)
+        ~dec:(fun () -> Access_application)
     in
     let case_Access_application_policy =
-      Jsont.Object.Case.map "access_application_policy"
+      Jsont.Object.Case.map (Stdlib.Option.Some "access_application_policy")
         Tagged_resource_object_access_application_policy.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Access_application_policy x)
     in
     let case_Access_group =
-      Jsont.Object.Case.map "access_group"
+      Jsont.Object.Case.map (Stdlib.Option.Some "access_group")
         (Jsont.Object.map ~kind:"access_group" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Access_group)
+        ~dec:(fun () -> Access_group)
     in
     let case_Access_service_token =
-      Jsont.Object.Case.map "access_service_token"
+      Jsont.Object.Case.map (Stdlib.Option.Some "access_service_token")
         (Jsont.Object.map ~kind:"access_service_token" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Access_service_token)
+        ~dec:(fun () -> Access_service_token)
     in
     let case_Account =
-      Jsont.Object.Case.map "account"
+      Jsont.Object.Case.map (Stdlib.Option.Some "account")
         (Jsont.Object.map ~kind:"account" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Account)
+        ~dec:(fun () -> Account)
     in
     let case_Account_ruleset =
-      Jsont.Object.Case.map "account_ruleset"
+      Jsont.Object.Case.map (Stdlib.Option.Some "account_ruleset")
         (Jsont.Object.map ~kind:"account_ruleset" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Account_ruleset)
+        ~dec:(fun () -> Account_ruleset)
     in
     let case_Ai_gateway =
-      Jsont.Object.Case.map "ai_gateway"
+      Jsont.Object.Case.map (Stdlib.Option.Some "ai_gateway")
         (Jsont.Object.map ~kind:"ai_gateway" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ai_gateway)
+        ~dec:(fun () -> Ai_gateway)
     in
     let case_Ai_search_instance =
-      Jsont.Object.Case.map "ai_search_instance"
+      Jsont.Object.Case.map (Stdlib.Option.Some "ai_search_instance")
         (Jsont.Object.map ~kind:"ai_search_instance" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ai_search_instance)
+        ~dec:(fun () -> Ai_search_instance)
     in
     let case_Ai_search_namespace =
-      Jsont.Object.Case.map "ai_search_namespace"
+      Jsont.Object.Case.map (Stdlib.Option.Some "ai_search_namespace")
         (Jsont.Object.map ~kind:"ai_search_namespace" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Ai_search_namespace)
+        ~dec:(fun () -> Ai_search_namespace)
     in
     let case_Alerting_policy =
-      Jsont.Object.Case.map "alerting_policy"
+      Jsont.Object.Case.map (Stdlib.Option.Some "alerting_policy")
         (Jsont.Object.map ~kind:"alerting_policy" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Alerting_policy)
+        ~dec:(fun () -> Alerting_policy)
     in
     let case_Alerting_webhook =
-      Jsont.Object.Case.map "alerting_webhook"
+      Jsont.Object.Case.map (Stdlib.Option.Some "alerting_webhook")
         (Jsont.Object.map ~kind:"alerting_webhook" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Alerting_webhook)
+        ~dec:(fun () -> Alerting_webhook)
     in
     let case_Api_gateway_operation =
-      Jsont.Object.Case.map "api_gateway_operation"
+      Jsont.Object.Case.map (Stdlib.Option.Some "api_gateway_operation")
         Tagged_resource_object_api_gateway_operation.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Api_gateway_operation x)
     in
     let case_App_library_application =
-      Jsont.Object.Case.map "app_library_application"
+      Jsont.Object.Case.map (Stdlib.Option.Some "app_library_application")
         (Jsont.Object.map ~kind:"app_library_application" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          App_library_application)
+        ~dec:(fun () -> App_library_application)
     in
     let case_Cloudflared_tunnel =
-      Jsont.Object.Case.map "cloudflared_tunnel"
+      Jsont.Object.Case.map (Stdlib.Option.Some "cloudflared_tunnel")
         (Jsont.Object.map ~kind:"cloudflared_tunnel" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cloudflared_tunnel)
+        ~dec:(fun () -> Cloudflared_tunnel)
     in
     let case_Custom_certificate =
-      Jsont.Object.Case.map "custom_certificate"
+      Jsont.Object.Case.map (Stdlib.Option.Some "custom_certificate")
         Tagged_resource_object_custom_certificate.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Custom_certificate x)
     in
     let case_Custom_hostname =
-      Jsont.Object.Case.map "custom_hostname"
+      Jsont.Object.Case.map (Stdlib.Option.Some "custom_hostname")
         Tagged_resource_object_custom_hostname.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Custom_hostname x)
     in
     let case_Cws_deployment =
-      Jsont.Object.Case.map "cws_deployment"
+      Jsont.Object.Case.map (Stdlib.Option.Some "cws_deployment")
         (Jsont.Object.map ~kind:"cws_deployment" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cws_deployment)
+        ~dec:(fun () -> Cws_deployment)
     in
     let case_Cws_policy =
-      Jsont.Object.Case.map "cws_policy"
+      Jsont.Object.Case.map (Stdlib.Option.Some "cws_policy")
         (Jsont.Object.map ~kind:"cws_policy" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cws_policy)
+        ~dec:(fun () -> Cws_policy)
     in
     let case_Cws_policy_set =
-      Jsont.Object.Case.map "cws_policy_set"
+      Jsont.Object.Case.map (Stdlib.Option.Some "cws_policy_set")
         (Jsont.Object.map ~kind:"cws_policy_set" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cws_policy_set)
+        ~dec:(fun () -> Cws_policy_set)
     in
     let case_Cws_workload =
-      Jsont.Object.Case.map "cws_workload"
+      Jsont.Object.Case.map (Stdlib.Option.Some "cws_workload")
         (Jsont.Object.map ~kind:"cws_workload" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Cws_workload)
+        ~dec:(fun () -> Cws_workload)
     in
     let case_D1_database =
-      Jsont.Object.Case.map "d1_database"
+      Jsont.Object.Case.map (Stdlib.Option.Some "d1_database")
         (Jsont.Object.map ~kind:"d1_database" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          D1_database)
+        ~dec:(fun () -> D1_database)
     in
     let case_Device =
-      Jsont.Object.Case.map "device"
+      Jsont.Object.Case.map (Stdlib.Option.Some "device")
         (Jsont.Object.map ~kind:"device" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Device)
+        ~dec:(fun () -> Device)
     in
     let case_Dns_record =
-      Jsont.Object.Case.map "dns_record" Tagged_resource_object_dns_record.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Dns_record x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "dns_record")
+        Tagged_resource_object_dns_record.jsont ~dec:(fun x -> Dns_record x)
     in
     let case_Durable_object_namespace =
-      Jsont.Object.Case.map "durable_object_namespace"
+      Jsont.Object.Case.map (Stdlib.Option.Some "durable_object_namespace")
         (Jsont.Object.map ~kind:"durable_object_namespace" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Durable_object_namespace)
+        ~dec:(fun () -> Durable_object_namespace)
     in
     let case_Gateway_list =
-      Jsont.Object.Case.map "gateway_list"
+      Jsont.Object.Case.map (Stdlib.Option.Some "gateway_list")
         (Jsont.Object.map ~kind:"gateway_list" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Gateway_list)
+        ~dec:(fun () -> Gateway_list)
     in
     let case_Gateway_rule =
-      Jsont.Object.Case.map "gateway_rule"
+      Jsont.Object.Case.map (Stdlib.Option.Some "gateway_rule")
         (Jsont.Object.map ~kind:"gateway_rule" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Gateway_rule)
+        ~dec:(fun () -> Gateway_rule)
     in
     let case_Healthcheck =
-      Jsont.Object.Case.map "healthcheck"
-        Tagged_resource_object_healthcheck.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Healthcheck x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "healthcheck")
+        Tagged_resource_object_healthcheck.jsont ~dec:(fun x -> Healthcheck x)
     in
     let case_Image =
-      Jsont.Object.Case.map "image"
+      Jsont.Object.Case.map (Stdlib.Option.Some "image")
         (Jsont.Object.map ~kind:"image" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Image)
+        ~dec:(fun () -> Image)
     in
     let case_Infrastructure_target =
-      Jsont.Object.Case.map "infrastructure_target"
+      Jsont.Object.Case.map (Stdlib.Option.Some "infrastructure_target")
         (Jsont.Object.map ~kind:"infrastructure_target" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Infrastructure_target)
+        ~dec:(fun () -> Infrastructure_target)
     in
     let case_Kv_namespace =
-      Jsont.Object.Case.map "kv_namespace"
+      Jsont.Object.Case.map (Stdlib.Option.Some "kv_namespace")
         (Jsont.Object.map ~kind:"kv_namespace" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Kv_namespace)
+        ~dec:(fun () -> Kv_namespace)
     in
     let case_Load_balancer =
-      Jsont.Object.Case.map "load_balancer"
+      Jsont.Object.Case.map (Stdlib.Option.Some "load_balancer")
         Tagged_resource_object_load_balancer.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Load_balancer x)
     in
     let case_Load_balancer_monitor =
-      Jsont.Object.Case.map "load_balancer_monitor"
+      Jsont.Object.Case.map (Stdlib.Option.Some "load_balancer_monitor")
         (Jsont.Object.map ~kind:"load_balancer_monitor" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Load_balancer_monitor)
+        ~dec:(fun () -> Load_balancer_monitor)
     in
     let case_Load_balancer_pool =
-      Jsont.Object.Case.map "load_balancer_pool"
+      Jsont.Object.Case.map (Stdlib.Option.Some "load_balancer_pool")
         (Jsont.Object.map ~kind:"load_balancer_pool" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Load_balancer_pool)
+        ~dec:(fun () -> Load_balancer_pool)
     in
     let case_Managed_client_certificate =
-      Jsont.Object.Case.map "managed_client_certificate"
+      Jsont.Object.Case.map (Stdlib.Option.Some "managed_client_certificate")
         Tagged_resource_object_managed_client_certificate.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Managed_client_certificate x)
     in
     let case_Namespace_worker =
-      Jsont.Object.Case.map "namespace_worker"
+      Jsont.Object.Case.map (Stdlib.Option.Some "namespace_worker")
         Tagged_resource_object_namespace_worker.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Namespace_worker x)
     in
     let case_Pages_project =
-      Jsont.Object.Case.map "pages_project"
+      Jsont.Object.Case.map (Stdlib.Option.Some "pages_project")
         (Jsont.Object.map ~kind:"pages_project" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Pages_project)
+        ~dec:(fun () -> Pages_project)
     in
     let case_Queue =
-      Jsont.Object.Case.map "queue"
+      Jsont.Object.Case.map (Stdlib.Option.Some "queue")
         (Jsont.Object.map ~kind:"queue" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Queue)
+        ~dec:(fun () -> Queue)
     in
     let case_R2_bucket =
-      Jsont.Object.Case.map "r2_bucket"
+      Jsont.Object.Case.map (Stdlib.Option.Some "r2_bucket")
         (Jsont.Object.map ~kind:"r2_bucket" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          R2_bucket)
+        ~dec:(fun () -> R2_bucket)
     in
     let case_Resource_share =
-      Jsont.Object.Case.map "resource_share"
+      Jsont.Object.Case.map (Stdlib.Option.Some "resource_share")
         (Jsont.Object.map ~kind:"resource_share" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Resource_share)
+        ~dec:(fun () -> Resource_share)
     in
     let case_Stream_live_input =
-      Jsont.Object.Case.map "stream_live_input"
+      Jsont.Object.Case.map (Stdlib.Option.Some "stream_live_input")
         (Jsont.Object.map ~kind:"stream_live_input" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Stream_live_input)
+        ~dec:(fun () -> Stream_live_input)
     in
     let case_Stream_video =
-      Jsont.Object.Case.map "stream_video"
+      Jsont.Object.Case.map (Stdlib.Option.Some "stream_video")
         (Jsont.Object.map ~kind:"stream_video" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Stream_video)
+        ~dec:(fun () -> Stream_video)
     in
     let case_Vectorize_index =
-      Jsont.Object.Case.map "vectorize_index"
+      Jsont.Object.Case.map (Stdlib.Option.Some "vectorize_index")
         (Jsont.Object.map ~kind:"vectorize_index" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Vectorize_index)
+        ~dec:(fun () -> Vectorize_index)
     in
     let case_Worker =
-      Jsont.Object.Case.map "worker"
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker")
         (Jsont.Object.map ~kind:"worker" ()
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Worker)
+        ~dec:(fun () -> Worker)
     in
     let case_Worker_route =
-      Jsont.Object.Case.map "worker_route"
-        Tagged_resource_object_worker_route.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Worker_route x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker_route")
+        Tagged_resource_object_worker_route.jsont ~dec:(fun x -> Worker_route x)
     in
     let case_Worker_version =
-      Jsont.Object.Case.map "worker_version"
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker_version")
         Tagged_resource_object_worker_version.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
           Worker_version x)
     in
     let case_Zone =
-      Jsont.Object.Case.map "zone" Tagged_resource_object_zone.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Zone x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "zone")
+        Tagged_resource_object_zone.jsont ~dec:(fun x -> Zone x)
     in
     let case_Zone_ruleset =
-      Jsont.Object.Case.map "zone_ruleset"
-        Tagged_resource_object_zone_ruleset.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Zone_ruleset x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "zone_ruleset")
+        Tagged_resource_object_zone_ruleset.jsont ~dec:(fun x -> Zone_ruleset x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -663,10 +575,10 @@ module Tagged_resource_object = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tags_updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tags_updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tags_updated_at)
     |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.type_)
          ~enc_case:(function
@@ -959,13 +871,13 @@ let list ~account_id ?include_navigation ?type_ ?name ?id ?case_insensitive ?tag
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "include_navigation" string_of_bool
-             include_navigation;
+           Cloudflare_runtime.Query.opt "include_navigation"
+             Stdlib.string_of_bool include_navigation;
            Cloudflare_runtime.Query.opt_list "type" Resource_type.to_string
              type_;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "id" Stdlib.Fun.id id;
-           Cloudflare_runtime.Query.opt "case_insensitive" string_of_bool
+           Cloudflare_runtime.Query.opt "case_insensitive" Stdlib.string_of_bool
              case_insensitive;
            Cloudflare_runtime.Query.opt_list "tag" Stdlib.Fun.id tag;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;

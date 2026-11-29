@@ -28,7 +28,8 @@ module Videos_list_params : sig
   type t = {
     limit : float option;  (** The maximum number of videos to return. *)
     before : string option;
-        (** Return videos created before this timestamp. (RFC3339/RFC3339Nano) *)
+        (** Return videos created before this timestamp. (RFC3339/RFC3339Nano)
+        *)
     before_comp : Pagination_comparison.t option;
         (** Comparison operator for the [before] field. *)
     after : string option;
@@ -92,16 +93,28 @@ module Watermark : sig
     created : string;
         (** The date and a time a watermark profile was created. *)
     downloaded_from : string option;
-        (** The source URL for a downloaded image. If the watermark profile was created via direct upload, this field is null. *)
+        (** The source URL for a downloaded image. If the watermark profile was
+            created via direct upload, this field is null. *)
     name : string;  (** A short description of the watermark profile. *)
     opacity : float;
-        (** The translucency of the image. A value of [0.0] makes the image completely transparent, and [1.0] makes the image completely opaque. Note that if the image is already semi-transparent, setting this to [1.0] will not make the image completely opaque. *)
+        (** The translucency of the image. A value of [0.0] makes the image
+            completely transparent, and [1.0] makes the image completely opaque.
+            Note that if the image is already semi-transparent, setting this to
+            [1.0] will not make the image completely opaque. *)
     padding : float;
-        (** The whitespace between the adjacent edges (determined by position) of the video and the image. [0.0] indicates no padding, and [1.0] indicates a fully padded video width or length, as determined by the algorithm. *)
+        (** The whitespace between the adjacent edges (determined by position)
+            of the video and the image. [0.0] indicates no padding, and [1.0]
+            indicates a fully padded video width or length, as determined by the
+            algorithm. *)
     scale : float;
-        (** The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. [0.0] indicates no scaling (use the size of the image as-is), and [1.0 ]fills the entire video. *)
+        (** The size of the image relative to the overall size of the video.
+            This parameter will adapt to horizontal and vertical videos
+            automatically. [0.0] indicates no scaling (use the size of the image
+            as-is), and [1.0 ]fills the entire video. *)
     position : Watermark_position.t;
-        (** The location of the image. Valid positions are: [upperRight], [upperLeft], [lowerLeft], [lowerRight], and [center]. Note that [center] ignores the [padding] parameter. *)
+        (** The location of the image. Valid positions are: [upperRight],
+            [upperLeft], [lowerLeft], [lowerRight], and [center]. Note that
+            [center] ignores the [padding] parameter. *)
   }
 
   val jsont : t Jsont.t
@@ -166,7 +179,10 @@ module Video : sig
     customer_code : string;
         (** The unique customer code associated with the video.
 
-Use this to construct URLs that require a customer code, such as player URLs using signed tokens. [https://customer-{customerCode}.cloudflarestream.com/{token}/iframe] *)
+            Use this to construct URLs that require a customer code, such as
+            player URLs using signed tokens.
+            [https://customer-{customerCode}.cloudflarestream.com/{token}/iframe]
+        *)
   }
 
   val jsont : t Jsont.t
@@ -249,13 +265,16 @@ module Download : sig
   (** JSON codec. *)
 end
 
-(** An object with download type keys. Each key is optional and only present if that download type has been created. *)
+(** An object with download type keys. Each key is optional and only present if
+    that download type has been created. *)
 module Download_get_response : sig
   type t = {
     audio : Download.t option;
-        (** The audio-only download. Only present if this download type has been created. *)
+        (** The audio-only download. Only present if this download type has been
+            created. *)
     default : Download.t option;
-        (** The default video download. Only present if this download type has been created. *)
+        (** The default video download. Only present if this download type has
+            been created. *)
   }
 
   val jsont : t Jsont.t
@@ -265,19 +284,34 @@ end
 module Update_video_params : sig
   type t = {
     allowed_origins : string list option;
-        (** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use [*] for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. *)
+        (** Lists the origins allowed to display the video. Enter allowed origin
+            domains in an array and use [*] for wildcard subdomains. Empty
+            arrays allow the video to be viewed on any origin. *)
     creator : string option;
         (** A user-defined identifier for the media creator. *)
     max_duration_seconds : float option;
-        (** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of [-1] means the value is unknown. *)
+        (** The maximum duration in seconds for a video upload. Can be set for a
+            video that is not yet uploaded to limit its duration. Uploads that
+            exceed the specified duration will fail during processing. A value
+            of [-1] means the value is unknown. *)
     meta : string Cloudflare_runtime.String_map.t option;
-        (** A user modifiable key-value store used to reference other systems of record for managing videos. *)
+        (** A user modifiable key-value store used to reference other systems of
+            record for managing videos. *)
     require_signed_ur_ls : bool option;
-        (** Indicates whether the video can be a accessed using the id. When set to [true], a signed token must be generated with a signing key to view the video. *)
+        (** Indicates whether the video can be a accessed using the id. When set
+            to [true], a signed token must be generated with a signing key to
+            view the video. *)
     scheduled_deletion : string option;
-        (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. *)
+        (** Indicates the date and time at which the video will be deleted. Omit
+            the field to indicate no change, or include with a [null] value to
+            remove an existing scheduled deletion. If specified, must be at
+            least 30 days from upload time. *)
     thumbnail_timestamp_pct : float option;
-        (** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. *)
+        (** The timestamp for a thumbnail image calculated as a percentage value
+            of the video's duration. To convert from a second-wise timestamp to
+            a percentage, divide the desired timestamp by the total duration of
+            the video. If this value is not set, the default thumbnail image is
+            taken from 0s of the video. *)
   }
 
   val jsont : t Jsont.t
@@ -288,7 +322,8 @@ module Signing_key : sig
   type t = {
     id : string;  (** The ID of a Stream signing key. *)
     pem : string;
-        (** The base64-encoded private key, in PEM format, for the signing key. *)
+        (** The base64-encoded private key, in PEM format, for the signing key.
+        *)
   }
 
   val jsont : t Jsont.t
@@ -348,7 +383,8 @@ end
 module Signed_token_flags : sig
   type t = {
     original : bool option;
-        (** Whether the token serves the original video without transformations. *)
+        (** Whether the token serves the original video without transformations.
+        *)
   }
 
   val jsont : t Jsont.t
@@ -358,15 +394,23 @@ end
 module Signed_token_options : sig
   type t = {
     signing_key : Signing_key.t option;
-        (** The signing key to sign the token with. When omitted, the token is signed with a key Stream manages for the account. *)
+        (** The signing key to sign the token with. When omitted, the token is
+            signed with a key Stream manages for the account. *)
     expires_at : Jsont.json option;
-        (** When the token stops being accepted, as a [Date] or a Unix timestamp in seconds. Must be in the future and no more than 24 hours from now. Defaults to one hour from now. *)
+        (** When the token stops being accepted, as a [Date] or a Unix timestamp
+            in seconds. Must be in the future and no more than 24 hours from
+            now. Defaults to one hour from now. *)
     not_before : Jsont.json option;
-        (** When the token starts being accepted, as a [Date] or a Unix timestamp in seconds. Must be earlier than [expiresAt]. Defaults to one hour ago. *)
+        (** When the token starts being accepted, as a [Date] or a Unix
+            timestamp in seconds. Must be earlier than [expiresAt]. Defaults to
+            one hour ago. *)
     downloadable : bool option;
-        (** Whether the token can also be used to access the video's MP4 downloads. *)
+        (** Whether the token can also be used to access the video's MP4
+            downloads. *)
     access_rules : Access_rule.t list option;
-        (** Rules that allow or block viewers by IP address or country. Rules are evaluated in order, and the first rule that matches is applied. *)
+        (** Rules that allow or block viewers by IP address or country. Rules
+            are evaluated in order, and the first rule that matches is applied.
+        *)
     flags : Signed_token_flags.t option;  (** Additional flags for the token. *)
   }
 
@@ -378,11 +422,20 @@ module Watermark_create_params : sig
   type t = {
     name : string option;  (** A short description of the watermark profile. *)
     opacity : float option;
-        (** The translucency of the image. A value of [0.0] makes the image completely transparent, and [1.0] makes the image completely opaque. Note that if the image is already semi-transparent, setting this to [1.0] will not make the image completely opaque. *)
+        (** The translucency of the image. A value of [0.0] makes the image
+            completely transparent, and [1.0] makes the image completely opaque.
+            Note that if the image is already semi-transparent, setting this to
+            [1.0] will not make the image completely opaque. *)
     padding : float option;
-        (** The whitespace between the adjacent edges (determined by position) of the video and the image. [0.0] indicates no padding, and [1.0] indicates a fully padded video width or length, as determined by the algorithm. *)
+        (** The whitespace between the adjacent edges (determined by position)
+            of the video and the image. [0.0] indicates no padding, and [1.0]
+            indicates a fully padded video width or length, as determined by the
+            algorithm. *)
     scale : float option;
-        (** The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. [0.0] indicates no scaling (use the size of the image as-is), and [1.0 ]fills the entire video. *)
+        (** The size of the image relative to the overall size of the video.
+            This parameter will adapt to horizontal and vertical videos
+            automatically. [0.0] indicates no scaling (use the size of the image
+            as-is), and [1.0 ]fills the entire video. *)
     position : Watermark_position.t option;  (** The location of the image. *)
   }
 
@@ -393,17 +446,29 @@ end
 module Url_upload_params : sig
   type t = {
     allowed_origins : string list option;
-        (** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use [*] for wildcard subdomains. Empty arrays allow the video to be viewed on any origin. *)
+        (** Lists the origins allowed to display the video. Enter allowed origin
+            domains in an array and use [*] for wildcard subdomains. Empty
+            arrays allow the video to be viewed on any origin. *)
     creator : string option;
         (** A user-defined identifier for the media creator. *)
     meta : string Cloudflare_runtime.String_map.t option;
-        (** A user modifiable key-value store used to reference other systems of record for managing videos. *)
+        (** A user modifiable key-value store used to reference other systems of
+            record for managing videos. *)
     require_signed_ur_ls : bool option;
-        (** Indicates whether the video can be a accessed using the id. When set to [true], a signed token must be generated with a signing key to view the video. *)
+        (** Indicates whether the video can be a accessed using the id. When set
+            to [true], a signed token must be generated with a signing key to
+            view the video. *)
     scheduled_deletion : string option;
-        (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. *)
+        (** Indicates the date and time at which the video will be deleted. Omit
+            the field to indicate no change, or include with a [null] value to
+            remove an existing scheduled deletion. If specified, must be at
+            least 30 days from upload time. *)
     thumbnail_timestamp_pct : float option;
-        (** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video. If this value is not set, the default thumbnail image is taken from 0s of the video. *)
+        (** The timestamp for a thumbnail image calculated as a percentage value
+            of the video's duration. To convert from a second-wise timestamp to
+            a percentage, divide the desired timestamp by the total duration of
+            the video. If this value is not set, the default thumbnail image is
+            taken from 0s of the video. *)
     watermark_id : string option;
         (** The identifier for the watermark profile *)
   }
@@ -430,15 +495,19 @@ module Direct_upload_create_params : sig
     creator : string option;
         (** A user-defined identifier for the media creator. *)
     meta : string Cloudflare_runtime.String_map.t option;
-        (** A user modifiable key-value store used to reference other systems of record for managing videos. *)
+        (** A user modifiable key-value store used to reference other systems of
+            record for managing videos. *)
     allowed_origins : string list option;
         (** Lists the origins allowed to display the video. *)
     require_signed_ur_ls : bool option;
-        (** Indicates whether the video can be accessed using the id. When set to [true], a signed token must be generated with a signing key to view the video. *)
+        (** Indicates whether the video can be accessed using the id. When set
+            to [true], a signed token must be generated with a signing key to
+            view the video. *)
     thumbnail_timestamp_pct : float option;
         (** The thumbnail timestamp percentage. *)
     scheduled_deletion : string option;
-        (** The date and time at which the video will be deleted. Include [null] to remove a scheduled deletion. *)
+        (** The date and time at which the video will be deleted. Include [null]
+            to remove a scheduled deletion. *)
     watermark : Direct_upload_watermark.t option;
         (** The watermark profile to apply. *)
   }
@@ -450,7 +519,8 @@ end
 module Direct_upload : sig
   type t = {
     upload_url : string;
-        (** The URL an unauthenticated upload can use for a single multipart request. *)
+        (** The URL an unauthenticated upload can use for a single multipart
+            request. *)
     id : string;
         (** A Cloudflare-generated unique identifier for a media item. *)
     watermark : Watermark.t option;
@@ -466,9 +536,12 @@ end
 module Clip_params : sig
   type t = {
     start_time_seconds : float;
-        (** The point in the source video, in whole seconds, where the clip starts. *)
+        (** The point in the source video, in whole seconds, where the clip
+            starts. *)
     end_time_seconds : float;
-        (** The point in the source video, in whole seconds, where the clip ends. Must be greater than [startTimeSeconds] and no later than the end of the source video. *)
+        (** The point in the source video, in whole seconds, where the clip
+            ends. Must be greater than [startTimeSeconds] and no later than the
+            end of the source video. *)
   }
 
   val jsont : t Jsont.t
@@ -484,7 +557,7 @@ module Videos : sig
 
   val list : ?params:Videos_list_params.t -> t -> Video.t list Lwt.t
   (** Lists all videos in a users account.
-      
+
       @return The list of videos. *)
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
@@ -498,33 +571,35 @@ module Captions : sig
   val of_any : Js_of_ocaml.Js.Unsafe.any -> t
 
   val upload : t -> string -> Cloudflare_stream.t -> Caption.t Lwt.t
-  (** Uploads the caption or subtitle file to the endpoint for a specific BCP47 language. One caption or subtitle file per language is allowed.
-      
+  (** Uploads the caption or subtitle file to the endpoint for a specific BCP47
+      language. One caption or subtitle file per language is allowed.
+
       @param language The BCP 47 language tag for the caption or subtitle.
       @param input The caption or subtitle stream to upload.
       @return The created caption entry. *)
 
   val generate : t -> string -> Caption.t Lwt.t
   (** Generate captions or subtitles for the provided language via AI.
-      
+
       @param language The BCP 47 language tag to generate.
       @return The generated caption entry. *)
 
   val list : ?language:string -> t -> Caption.t list Lwt.t
-  (** Lists the captions or subtitles. Use the language parameter to filter by a specific language.
-      
+  (** Lists the captions or subtitles. Use the language parameter to filter by a
+      specific language.
+
       @param language The optional BCP 47 language tag to filter by.
       @return The list of captions or subtitles. *)
 
   val get : t -> string -> Cloudflare_stream.t Lwt.t
   (** Gets the WebVTT file for a caption or subtitle track.
-      
+
       @param language The BCP 47 language tag of the track.
       @return The track's WebVTT file as a stream. *)
 
   val delete : t -> string -> unit Lwt.t
   (** Removes the captions or subtitles from a video.
-      
+
       @param language The BCP 47 language tag to remove.
       @return A promise that resolves when deletion completes. *)
 
@@ -540,19 +615,21 @@ module Downloads : sig
 
   val generate :
     ?download_type:Download_type.t -> t -> Download_get_response.t Lwt.t
-  (** Generates a download for a video when a video is ready to view. Available types are [default] and [audio]. Defaults to [default] when omitted.
-      
+  (** Generates a download for a video when a video is ready to view. Available
+      types are [default] and [audio]. Defaults to [default] when omitted.
+
       @param download_type The download type to create.
       @return The current downloads for the video. *)
 
   val get : t -> Download_get_response.t Lwt.t
   (** Lists the downloads created for a video.
-      
+
       @return The current downloads for the video. *)
 
   val delete : ?download_type:Download_type.t -> t -> unit Lwt.t
-  (** Delete the downloads for a video. Available types are [default] and [audio]. Defaults to [default] when omitted.
-      
+  (** Delete the downloads for a video. Available types are [default] and
+      [audio]. Defaults to [default] when omitted.
+
       @param download_type The download type to delete.
       @return A promise that resolves when deletion completes. *)
 
@@ -574,23 +651,23 @@ module Video_handle : sig
 
   val details : t -> Video.t Lwt.t
   (** Get a full videos details
-      
+
       @return The full video details. *)
 
   val update : t -> Update_video_params.t -> Video.t Lwt.t
   (** Update details for a single video.
-      
+
       @param params The fields to update for the video.
       @return The updated video details. *)
 
   val delete : t -> unit Lwt.t
   (** Deletes a video and its copies from Cloudflare Stream.
-      
+
       @return A promise that resolves when deletion completes. *)
 
   val generate_token : ?options:Signed_token_options.t -> t -> string Lwt.t
   (** Creates a signed URL token for a video.
-      
+
       @param options Optional settings for the token.
       @return The signed token that was created. *)
 
@@ -607,32 +684,32 @@ module Watermarks : sig
   val generate_from_stream :
     t -> Cloudflare_stream.t -> Watermark_create_params.t -> Watermark.t Lwt.t
   (** Generate a new watermark profile
-      
+
       @param input The image stream to upload
       @param params The watermark creation parameters.
       @return The created watermark profile. *)
 
   val generate : t -> string -> Watermark_create_params.t -> Watermark.t Lwt.t
   (** Generate a new watermark profile
-      
+
       @param url The image url to upload
       @param params The watermark creation parameters.
       @return The created watermark profile. *)
 
   val list : t -> Watermark.t list Lwt.t
   (** Lists all watermark profiles for an account.
-      
+
       @return The list of watermark profiles. *)
 
   val get : t -> string -> Watermark.t Lwt.t
   (** Retrieves details for a single watermark profile.
-      
+
       @param watermark_id The watermark profile identifier.
       @return The watermark profile details. *)
 
   val delete : t -> string -> unit Lwt.t
   (** Deletes a watermark profile.
-      
+
       @param watermark_id The watermark profile identifier.
       @return A promise that resolves when deletion completes. *)
 
@@ -650,13 +727,13 @@ val watermarks : t -> Watermarks.t
 
 val video : t -> string -> Video_handle.t
 (** Returns a handle scoped to a single video for per-video operations.
-    
+
     @param id The unique identifier for the video.
     @return A handle for per-video operations. *)
 
 val upload : ?params:Url_upload_params.t -> t -> string -> Video.t Lwt.t
 (** Uploads a new video from a provided URL.
-    
+
     @param url The URL to upload from.
     @param params Optional upload parameters.
     @return The uploaded video details. *)
@@ -664,13 +741,13 @@ val upload : ?params:Url_upload_params.t -> t -> string -> Video.t Lwt.t
 val create_direct_upload :
   t -> Direct_upload_create_params.t -> Direct_upload.t Lwt.t
 (** Creates a direct upload that allows video uploads without an API key.
-    
+
     @param params Parameters for the direct upload
     @return The direct upload details. *)
 
 val clip : t -> string -> Clip_params.t -> Video.t Lwt.t
 (** Creates a new video by clipping a time range from an existing video.
-    
+
     @param video_id The unique identifier of the source video to clip from.
     @param params The time range to clip from the source video.
     @return The details of the newly created clip. *)

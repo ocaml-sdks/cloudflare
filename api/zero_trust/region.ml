@@ -9,7 +9,7 @@ module Active_account_region = struct
     Jsont.Object.map ~kind:"Active_account_region" (fun region_key ->
         { region_key })
     |> Jsont.Object.mem "region_key" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.region_key)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.region_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

@@ -97,7 +97,8 @@ module Policy_log_trigger_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.date_detected)
     |> Jsont.Object.mem "fields_of_interest" (Jsont.option Jsont.json)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.fields_of_interest)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.fields_of_interest)
     |> Jsont.Object.mem "finding_type_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.finding_type_name)
@@ -154,8 +155,8 @@ let list ~account_id ?since ?until ?integration_id ?policy_name ?page ?per_page
            Cloudflare_runtime.Query.opt "integration_id" Stdlib.Fun.id
              integration_id;
            Cloudflare_runtime.Query.opt "policy_name" Stdlib.Fun.id policy_name;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json

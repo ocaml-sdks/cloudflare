@@ -33,11 +33,11 @@ module Slot_info = struct
       (fun account ccr_device_name facility id occupied site speed ->
         { account; ccr_device_name; facility; id; occupied; site; speed })
     |> Jsont.Object.mem "account" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.account)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.account)
     |> Jsont.Object.mem "ccr_device_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ccr_device_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ccr_device_name)
     |> Jsont.Object.mem "facility" Facility_info.jsont ~enc:(fun (r : t) ->
         r.facility)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -60,8 +60,9 @@ module Slot_list = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Slot_info.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "next" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.next)
+    |> Jsont.Object.mem "next" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -82,9 +83,10 @@ let list ~account_id ?address_contains ?site ?speed ?occupied ?cursor ?limit ()
              address_contains;
            Cloudflare_runtime.Query.opt "site" Stdlib.Fun.id site;
            Cloudflare_runtime.Query.opt "speed" Stdlib.Fun.id speed;
-           Cloudflare_runtime.Query.opt "occupied" string_of_bool occupied;
-           Cloudflare_runtime.Query.opt "cursor" string_of_int cursor;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "occupied" Stdlib.string_of_bool
+             occupied;
+           Cloudflare_runtime.Query.opt "cursor" Stdlib.string_of_int cursor;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:(Cloudflare_runtime.Json Slot_list.jsont) ()
 

@@ -50,8 +50,8 @@ module Appeal_eligibility = struct
     |> Jsont.Object.mem "max_appeals" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.max_appeals)
     |> Jsont.Object.mem "notice_deadline" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.notice_deadline)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.notice_deadline)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

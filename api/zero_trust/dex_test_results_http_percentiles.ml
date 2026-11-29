@@ -14,17 +14,17 @@ module Percentiles = struct
     Jsont.Object.map ~kind:"Percentiles" (fun p50 p90 p95 p99 ->
         { p50; p90; p95; p99 })
     |> Jsont.Object.mem "p50" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p50)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p50)
     |> Jsont.Object.mem "p90" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p90)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p90)
     |> Jsont.Object.mem "p95" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p95)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p95)
     |> Jsont.Object.mem "p99" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.p99)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.p99)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -45,14 +45,14 @@ module Http_details_percentiles_response = struct
           server_response_time_ms;
         })
     |> Jsont.Object.mem "dnsResponseTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.dns_response_time_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dns_response_time_ms)
     |> Jsont.Object.mem "resourceFetchTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resource_fetch_time_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource_fetch_time_ms)
     |> Jsont.Object.mem "serverResponseTimeMs" (Jsont.option Percentiles.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.server_response_time_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.server_response_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

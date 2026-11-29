@@ -10,7 +10,7 @@ module Override_codes = struct
         { disable_for_time })
     |> Jsont.Object.mem "disable_for_time"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_for_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

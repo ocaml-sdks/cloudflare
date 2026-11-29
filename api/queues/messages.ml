@@ -8,8 +8,8 @@ module Queue_message_text = struct
   let jsont =
     Jsont.Object.map ~kind:"Queue_message_text" (fun body -> { body })
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.body)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -18,8 +18,9 @@ module Queue_message_json = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Queue_message_json" (fun body -> { body })
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.body)
+    |> Jsont.Object.mem "body" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -34,21 +35,17 @@ module Queue_message = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"content_type" in
     let known = [ "text"; "json" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Text =
-      Jsont.Object.Case.map "text" Queue_message_text.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Text x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "text") Queue_message_text.jsont
+        ~dec:(fun x -> Text x)
     in
     let case_Json =
-      Jsont.Object.Case.map "json" Queue_message_json.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Json x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "json") Queue_message_json.jsont
+        ~dec:(fun x -> Json x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -57,10 +54,10 @@ module Queue_message = struct
     Jsont.Object.map ~kind:"Queue_message" (fun delay_seconds content_type ->
         { delay_seconds; content_type })
     |> Jsont.Object.mem "delay_seconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.delay_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delay_seconds)
     |> Jsont.Object.case_mem "content_type"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.content_type)
          ~enc_case:(function
@@ -102,8 +99,8 @@ module Push_result_metadata = struct
   let jsont =
     Jsont.Object.map ~kind:"Push_result_metadata" (fun metrics -> { metrics })
     |> Jsont.Object.mem "metrics" (Jsont.option Queue_metrics.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metrics)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -113,8 +110,8 @@ module Push_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Push_result" (fun metadata -> { metadata })
     |> Jsont.Object.mem "metadata" (Jsont.option Push_result_metadata.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -124,8 +121,8 @@ module Ack_body_acks_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Ack_body_acks_item" (fun lease_id -> { lease_id })
     |> Jsont.Object.mem "lease_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lease_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lease_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -136,11 +133,11 @@ module Ack_body_retries_item = struct
     Jsont.Object.map ~kind:"Ack_body_retries_item"
       (fun delay_seconds lease_id -> { delay_seconds; lease_id })
     |> Jsont.Object.mem "delay_seconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.delay_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delay_seconds)
     |> Jsont.Object.mem "lease_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lease_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lease_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -154,11 +151,11 @@ module Ack_body = struct
     Jsont.Object.map ~kind:"Ack_body" (fun acks retries -> { acks; retries })
     |> Jsont.Object.mem "acks"
          (Jsont.option (Jsont.list Ack_body_acks_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.acks)
     |> Jsont.Object.mem "retries"
          (Jsont.option (Jsont.list Ack_body_retries_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -174,14 +171,14 @@ module Ack_result = struct
     Jsont.Object.map ~kind:"Ack_result" (fun ack_count retry_count warnings ->
         { ack_count; retry_count; warnings })
     |> Jsont.Object.mem "ackCount" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ack_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ack_count)
     |> Jsont.Object.mem "retryCount" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.retry_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.retry_count)
     |> Jsont.Object.mem "warnings"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -196,11 +193,11 @@ module Queue_batch = struct
     Jsont.Object.map ~kind:"Queue_batch" (fun delay_seconds messages ->
         { delay_seconds; messages })
     |> Jsont.Object.mem "delay_seconds" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.delay_seconds)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delay_seconds)
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Queue_message.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -216,11 +213,11 @@ module Extend_leases_body = struct
       (fun extend visibility_timeout_ms -> { extend; visibility_timeout_ms })
     |> Jsont.Object.mem "extend"
          (Jsont.option (Jsont.list Ack_body_acks_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.extend)
     |> Jsont.Object.mem "visibility_timeout_ms" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.visibility_timeout_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.visibility_timeout_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -234,11 +231,11 @@ module Extend_leases_result = struct
     Jsont.Object.map ~kind:"Extend_leases_result" (fun extend_count warnings ->
         { extend_count; warnings })
     |> Jsont.Object.mem "extendCount" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.extend_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.extend_count)
     |> Jsont.Object.mem "warnings"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -249,8 +246,8 @@ module Peek_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Peek_body" (fun batch_size -> { batch_size })
     |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.batch_size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.batch_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -269,22 +266,23 @@ module Queue_peek_batch_item = struct
       (fun attempts body id metadata ref timestamp_ms ->
         { attempts; body; id; metadata; ref; timestamp_ms })
     |> Jsont.Object.mem "attempts" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attempts)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attempts)
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.body)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ref)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.mem "timestamp_ms" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -295,7 +293,7 @@ module Peek_result = struct
     Jsont.Object.map ~kind:"Peek_result" (fun messages -> { messages })
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Queue_peek_batch_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -315,22 +313,23 @@ module Queue_pull_batch_item = struct
       (fun attempts body id lease_id metadata timestamp_ms ->
         { attempts; body; id; lease_id; metadata; timestamp_ms })
     |> Jsont.Object.mem "attempts" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.attempts)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.attempts)
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.body)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "lease_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.lease_id)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lease_id)
+    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "timestamp_ms" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.timestamp_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -341,7 +340,7 @@ module Preview_result = struct
     Jsont.Object.map ~kind:"Preview_result" (fun messages -> { messages })
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Queue_pull_batch_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -353,7 +352,7 @@ module Ack_preview_result = struct
     Jsont.Object.map ~kind:"Ack_preview_result" (fun warnings -> { warnings })
     |> Jsont.Object.mem "warnings"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -365,11 +364,11 @@ module Pull_body = struct
     Jsont.Object.map ~kind:"Pull_body" (fun batch_size visibility_timeout_ms ->
         { batch_size; visibility_timeout_ms })
     |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.batch_size)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.batch_size)
     |> Jsont.Object.mem "visibility_timeout_ms" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.visibility_timeout_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.visibility_timeout_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -385,15 +384,15 @@ module Pull_result = struct
       (fun message_backlog_count messages metadata ->
         { message_backlog_count; messages; metadata })
     |> Jsont.Object.mem "message_backlog_count" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.message_backlog_count)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message_backlog_count)
     |> Jsont.Object.mem "messages"
          (Jsont.option (Jsont.list Queue_pull_batch_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "metadata" (Jsont.option Push_result_metadata.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.metadata)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -426,8 +425,8 @@ module Purge_result_errors_item = struct
     Jsont.Object.map ~kind:"Purge_result_errors_item" (fun message ->
         { message })
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.message)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -442,11 +441,11 @@ module Purge_result = struct
         { errors; warnings })
     |> Jsont.Object.mem "errors"
          (Jsont.option (Jsont.list Purge_result_errors_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "warnings"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

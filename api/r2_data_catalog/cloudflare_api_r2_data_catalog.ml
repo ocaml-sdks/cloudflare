@@ -79,7 +79,7 @@ end
 module Snapshot_expiration_config = struct
   type t = {
     max_snapshot_age : string;
-    min_snapshots_to_keep : int;
+    min_snapshots_to_keep : int64;
     state : Catalog_maintenance_state.t;
   }
 
@@ -91,7 +91,7 @@ module Snapshot_expiration_config = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.max_snapshot_age)
     |> Jsont.Object.mem "min_snapshots_to_keep"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
     |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
          ~enc:(fun (r : t) -> r.state)
@@ -111,15 +111,15 @@ module Catalog_maintenance_config = struct
         { compaction; interval; snapshot_expiration })
     |> Jsont.Object.mem "compaction"
          (Jsont.option Catalog_compaction_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.compaction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compaction)
     |> Jsont.Object.mem "interval" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.interval)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interval)
     |> Jsont.Object.mem "snapshot_expiration"
          (Jsont.option Snapshot_expiration_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.snapshot_expiration)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -177,21 +177,21 @@ module Catalog = struct
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "catalog_uri" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.catalog_uri)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.catalog_uri)
     |> Jsont.Object.mem "credential_status"
          (Jsont.option Credential_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.credential_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.credential_status)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "maintenance_config"
          (Jsont.option Catalog_maintenance_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.maintenance_config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.maintenance_config)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "status" Catalog_status.jsont ~enc:(fun (r : t) ->
@@ -229,8 +229,8 @@ module Catalog_activation_request = struct
         { credential })
     |> Jsont.Object.mem "credential"
          (Jsont.option Catalog_credential_request.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.credential)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.credential)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -241,8 +241,8 @@ module Catalog_activation_response = struct
     Jsont.Object.map ~kind:"Catalog_activation_response"
       (fun catalog_uri id name -> { catalog_uri; id; name })
     |> Jsont.Object.mem "catalog_uri" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.catalog_uri)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.catalog_uri)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -291,7 +291,7 @@ let delete ~account_id ~bucket_name ?force () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "force" string_of_bool force ])
+         [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
     ~response:Cloudflare_runtime.Empty ()
 
 let disable ~account_id ~bucket_name () =

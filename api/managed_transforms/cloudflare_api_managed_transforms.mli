@@ -8,21 +8,10 @@
 
 (** {1 Types} *)
 
-(** The human-readable identifier of the Managed Transform. *)
-module Managed_transforms_managed_request_headers_item_conflicts_with_item : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A Managed Transform object. *)
 module Managed_transforms_managed_request_headers_item : sig
   type t = {
-    conflicts_with :
-      Managed_transforms_managed_request_headers_item_conflicts_with_item.t list
-      option;
+    conflicts_with : string list option;
         (** The Managed Transforms that this Managed Transform conflicts with. *)
     enabled : bool;
         (** Whether the Managed Transform is enabled.
@@ -42,9 +31,7 @@ end
 (** A Managed Transform object. *)
 module Managed_transforms_managed_response_headers_item : sig
   type t = {
-    conflicts_with :
-      Managed_transforms_managed_request_headers_item_conflicts_with_item.t list
-      option;
+    conflicts_with : string list option;
         (** The Managed Transforms that this Managed Transform conflicts with. *)
     enabled : bool;
         (** Whether the Managed Transform is enabled.

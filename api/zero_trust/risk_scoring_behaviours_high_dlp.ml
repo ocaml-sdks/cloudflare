@@ -3,15 +3,16 @@
 [@@@warning "-30"]
 
 module Dlp_behavior_config = struct
-  type t = { duration_secs : int; hits : int }
+  type t = { duration_secs : int64; hits : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Dlp_behavior_config" (fun duration_secs hits ->
         { duration_secs; hits })
-    |> Jsont.Object.mem "duration_secs" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration_secs)
-    |> Jsont.Object.mem "hits" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.hits)
+    |> Jsont.Object.mem "duration_secs"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.duration_secs)
+    |> Jsont.Object.mem "hits" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.hits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -79,15 +80,16 @@ module Update_high_dlp_behavior = struct
       (fun config enabled points risk_level ->
         { config; enabled; points; risk_level })
     |> Jsont.Object.mem "config" (Jsont.option Dlp_behavior_config.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.config)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "points" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.points)
+    |> Jsont.Object.mem "points" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.points)
     |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.risk_level)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

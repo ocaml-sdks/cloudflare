@@ -29,11 +29,11 @@ module S3_source_schema = struct
     Jsont.Object.map ~kind:"S3_source_schema" (fun endpoint region secret ->
         { endpoint; region; secret })
     |> Jsont.Object.mem "endpoint" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.endpoint)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.endpoint)
     |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.region)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -95,8 +95,8 @@ module R2_source_schema = struct
     Jsont.Object.map ~kind:"R2_source_schema" (fun jurisdiction secret ->
         { jurisdiction; secret })
     |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -119,26 +119,21 @@ module Source_job_schema = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"vendor" in
     let known = [ "s3"; "gcs"; "r2" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_S3 =
-      Jsont.Object.Case.map "s3" S3_source_schema.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          S3 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "s3") S3_source_schema.jsont
+        ~dec:(fun x -> S3 x)
     in
     let case_Gcs =
-      Jsont.Object.Case.map "gcs" Gcs_source_schema.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Gcs x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "gcs") Gcs_source_schema.jsont
+        ~dec:(fun x -> Gcs x)
     in
     let case_R2 =
-      Jsont.Object.Case.map "r2" R2_source_schema.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          R2 x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "r2") R2_source_schema.jsont
+        ~dec:(fun x -> R2 x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -151,13 +146,13 @@ module Source_job_schema = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "keys"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.mem "pathPrefix" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.path_prefix)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path_prefix)
     |> Jsont.Object.case_mem "vendor"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.vendor)
          ~enc_case:(function
@@ -200,8 +195,8 @@ module Connectivity_response = struct
         { connectivity_status })
     |> Jsont.Object.mem "connectivityStatus"
          (Jsont.option Connectivity_response_connectivity_status.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.connectivity_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.connectivity_status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -220,8 +215,8 @@ module R2_target_schema = struct
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.jurisdiction)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)

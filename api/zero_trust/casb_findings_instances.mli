@@ -106,11 +106,11 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
         (** Unique identifier for the DLP context.
 
 Example: [7653ff3a-d25e-4c10-8034-3460937c045b]. *)
-    match_context_max_extent : int option;
+    match_context_max_extent : int64 option;
         (** DLP Right Boundary of match context.
 
 Example: [512]. *)
-    match_context_min_extent : int option;
+    match_context_min_extent : int64 option;
         (** DLP Left Boundary of match context.
 
 Example: [1]. *)

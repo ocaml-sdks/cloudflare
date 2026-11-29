@@ -141,12 +141,12 @@ module Verification_info = struct
         { record_name; record_target })
     |> Jsont.Object.mem "record_name"
          (Jsont.option Verification_info_record_name.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.record_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.record_name)
     |> Jsont.Object.mem "record_target"
          (Jsont.option Verification_info_record_target.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.record_target)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.record_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -202,31 +202,32 @@ module Verification = struct
           verification_status;
           verification_type;
         })
-    |> Jsont.Object.mem "brand_check" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.brand_check)
+    |> Jsont.Object.mem "brand_check" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.brand_check)
     |> Jsont.Object.mem "cert_pack_uuid" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.cert_pack_uuid)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cert_pack_uuid)
     |> Jsont.Object.mem "certificate_status" Certificate_status.jsont
          ~enc:(fun (r : t) -> r.certificate_status)
     |> Jsont.Object.mem "signature" (Jsont.option Signature_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.signature)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.signature)
     |> Jsont.Object.mem "validation_method"
          (Jsont.option Validation_method_2.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.mem "verification_info"
          (Jsont.option Verification_info.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.verification_info)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verification_info)
     |> Jsont.Object.mem "verification_status" (Jsont.option Jsont.bool)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.verification_status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verification_status)
     |> Jsont.Object.mem "verification_type"
          (Jsont.option Verification_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.verification_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verification_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -238,7 +239,7 @@ module Ssl_verification_response_collection = struct
         { result })
     |> Jsont.Object.mem "result"
          (Jsont.option (Jsont.list Verification.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -273,8 +274,8 @@ module Validation_method_3 = struct
         { validation_method })
     |> Jsont.Object.mem "validation_method"
          (Jsont.option Validation_method_definition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -288,12 +289,12 @@ module Edit_result = struct
     Jsont.Object.map ~kind:"Edit_result" (fun status validation_method ->
         { status; validation_method })
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.status)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "validation_method"
          (Jsont.option Validation_method_definition.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -308,7 +309,7 @@ let get ~zone_id ?retry () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "retry" string_of_bool retry ])
+         [ Cloudflare_runtime.Query.opt "retry" Stdlib.string_of_bool retry ])
     ~response:
       (Cloudflare_runtime.Json Ssl_verification_response_collection.jsont) ()
 

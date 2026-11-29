@@ -510,8 +510,16 @@ end
 
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module List_result_item_placement_mode : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | Smart
+    | Targeted
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -519,8 +527,17 @@ end
 
 (** Status of {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
 module List_result_item_placement_status : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t =
+    | SUCCESS
+    | UNSUPPORTED_APPLICATION
+    | INSUFFICIENT_INVOCATIONS
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1103,15 +1120,6 @@ end
 [@@ocaml.doc
   "Members specific to [type = \"dispatch_namespace\"] in {!Binding_item.t}."]
 
-(** Namespace identifier tag. *)
-module Binding_kind_durable_object_namespace_namespace_id : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 module Binding_kind_durable_object_namespace : sig
   type t = {
     class_name : string option;
@@ -1130,7 +1138,7 @@ Example: [production]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
-    namespace_id : Binding_kind_durable_object_namespace_namespace_id.t option;
+    namespace_id : string option;
     script_name : string option;
         (** The script where the Durable Object is defined, if it is external to this Worker.
 

@@ -44,15 +44,9 @@ module Global_settings = struct
          ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
     |> Jsont.Object.mem "validation_override_mitigation_action"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_override_mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
 end
 
 module Update_body_validation_default_mitigation_action = struct
@@ -97,8 +91,8 @@ module Update_body = struct
          ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
     |> Jsont.Object.mem "validation_override_mitigation_action"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_override_mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -121,12 +115,12 @@ module Global_setting_change_base = struct
         })
     |> Jsont.Object.mem "validation_default_mitigation_action"
          (Jsont.option Update_body_validation_default_mitigation_action.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_default_mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_default_mitigation_action)
     |> Jsont.Object.mem "validation_override_mitigation_action"
          (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.validation_override_mitigation_action)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -136,8 +130,7 @@ let get ~zone_id () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings";
          ])
     ~response:
@@ -151,8 +144,7 @@ let update ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings";
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
@@ -167,8 +159,7 @@ let edit ~zone_id ~body () =
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/schema_validation/settings";
          ])
     ~body:

@@ -12,12 +12,12 @@ module Get_spending_limit_result_config = struct
   let jsont =
     Jsont.Object.map ~kind:"Get_spending_limit_result_config"
       (fun amount duration strategy -> { amount; duration; strategy })
-    |> Jsont.Object.mem "amount" (Jsont.option Jsont.number) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.duration)
-    |> Jsont.Object.mem "strategy" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.strategy)
+    |> Jsont.Object.mem "amount" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.amount)
+    |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.duration)
+    |> Jsont.Object.mem "strategy" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.strategy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

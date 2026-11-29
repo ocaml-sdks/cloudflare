@@ -47,8 +47,8 @@ module Create_metadata_index_response = struct
     Jsont.Object.map ~kind:"Create_metadata_index_response" (fun mutation_id ->
         { mutation_id })
     |> Jsont.Object.mem "mutationId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mutation_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -71,8 +71,8 @@ module Delete_metadata_index_response = struct
     Jsont.Object.map ~kind:"Delete_metadata_index_response" (fun mutation_id ->
         { mutation_id })
     |> Jsont.Object.mem "mutationId" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.mutation_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -110,11 +110,11 @@ module List_metadata_index_response_metadata_indexes_item = struct
     |> Jsont.Object.mem "indexType"
          (Jsont.option
             List_metadata_index_response_metadata_indexes_item_index_type.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.index_type)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.index_type)
     |> Jsont.Object.mem "propertyName" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.property_name)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.property_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -130,7 +130,7 @@ module List_metadata_index_response = struct
     |> Jsont.Object.mem "metadataIndexes"
          (Jsont.option
             (Jsont.list List_metadata_index_response_metadata_indexes_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata_indexes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

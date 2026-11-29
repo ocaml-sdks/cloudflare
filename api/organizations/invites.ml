@@ -98,7 +98,7 @@ module Organization_invite_member = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "meta"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "status" Organization_invite_member_status.jsont
          ~enc:(fun (r : t) -> r.status)

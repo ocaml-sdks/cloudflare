@@ -29,20 +29,13 @@ module Response_expression_templates_fallthrough = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Identifier_2 = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 let create ~zone_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
          [
            "/zones/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Identifier_2.jsont) zone_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/api_gateway/expression-template/fallthrough";
          ])
     ~body:

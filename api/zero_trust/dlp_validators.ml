@@ -148,8 +148,8 @@ module Validator_Worker = struct
     Jsont.Object.map ~kind:"Validator_Worker" (fun default name script_tag ->
         { default; name; script_tag })
     |> Jsont.Object.mem "default" (Jsont.option Worker_default.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "script_tag"
@@ -175,22 +175,17 @@ module Validator = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
     let known = [ "proximity_words"; "worker" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Proximity_words =
-      Jsont.Object.Case.map "proximity_words" Validator_Proximity_words.jsont
-        ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Proximity_words x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "proximity_words")
+        Validator_Proximity_words.jsont ~dec:(fun x -> Proximity_words x)
     in
     let case_Worker =
-      Jsont.Object.Case.map "worker" Validator_Worker.jsont ~dec:(fun x ->
-          Cloudflare_runtime.Tagged.known tagged;
-          Worker x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "worker") Validator_Worker.jsont
+        ~dec:(fun x -> Worker x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id
         |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
         |> Jsont.Object.finish)
@@ -210,7 +205,7 @@ module Validator = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.case_mem "kind"
-         (Cloudflare_runtime.Tagged.tag_jsont tagged)
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
          ~enc:(fun (r : t) -> r.kind)
          ~enc_case:(function

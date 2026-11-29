@@ -31,9 +31,9 @@ module List_result_traffic_anomalies_item_asn_details = struct
     |> Jsont.Object.mem "location"
          (Jsont.option
             List_result_traffic_anomalies_item_asn_details_location.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.name)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -43,8 +43,8 @@ module List_result_traffic_anomalies_item_origin_details = struct
   let jsont =
     Jsont.Object.map ~kind:"List_result_traffic_anomalies_item_origin_details"
       (fun name origin -> { name; origin })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -93,18 +93,18 @@ module List_result_traffic_anomalies_item = struct
         })
     |> Jsont.Object.mem "asnDetails"
          (Jsont.option List_result_traffic_anomalies_item_asn_details.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.asn_details)
-    |> Jsont.Object.mem "endDate" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.end_date)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.asn_details)
+    |> Jsont.Object.mem "endDate" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "locationDetails"
          (Jsont.option
             List_result_traffic_anomalies_item_asn_details_location.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.location_details)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location_details)
     |> Jsont.Object.mem "originDetails"
          (Jsont.option List_result_traffic_anomalies_item_origin_details.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.origin_details)
-    |> Jsont.Object.mem "outageId" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.outage_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.origin_details)
+    |> Jsont.Object.mem "outageId" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.outage_id)
     |> Jsont.Object.mem "startDate" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -115,7 +115,7 @@ module List_result_traffic_anomalies_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "visibleInDataSources"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.visible_in_data_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -313,18 +313,18 @@ module Get_result_traffic_anomaly = struct
         })
     |> Jsont.Object.mem "asnDetails"
          (Jsont.option List_result_traffic_anomalies_item_asn_details.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.asn_details)
-    |> Jsont.Object.mem "endDate" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.end_date)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.asn_details)
+    |> Jsont.Object.mem "endDate" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "locationDetails"
          (Jsont.option
             List_result_traffic_anomalies_item_asn_details_location.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.location_details)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location_details)
     |> Jsont.Object.mem "originDetails"
          (Jsont.option List_result_traffic_anomalies_item_origin_details.jsont)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.origin_details)
-    |> Jsont.Object.mem "outageId" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.outage_id)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.origin_details)
+    |> Jsont.Object.mem "outageId" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.outage_id)
     |> Jsont.Object.mem "startDate" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -335,7 +335,7 @@ module Get_result_traffic_anomaly = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "visibleInDataSources"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None
+         ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.visible_in_data_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -358,8 +358,8 @@ let list ?limit ?offset ?date_range ?date_start ?date_end ?status ?type_
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
-           Cloudflare_runtime.Query.opt "offset" string_of_int offset;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;
            Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
            Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
@@ -368,7 +368,7 @@ let list ?limit ?offset ?date_range ?date_start ?date_end ?status ?type_
              type_;
            Cloudflare_runtime.Query.opt "dataSource" List_data_source.to_string
              data_source;
-           Cloudflare_runtime.Query.opt "asn" string_of_int asn;
+           Cloudflare_runtime.Query.opt "asn" Stdlib.string_of_int asn;
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt "origin" Stdlib.Fun.id origin;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;

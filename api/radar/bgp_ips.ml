@@ -214,7 +214,7 @@ module Timeseries_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -449,8 +449,8 @@ module Timeseries_result_meta = struct
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "delay"
          (Jsont.option Timeseries_result_meta_delay.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.delay)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delay)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.last_updated)
@@ -541,7 +541,7 @@ let timeseries ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Timeseries_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt "includeDelay" string_of_bool
+           Cloudflare_runtime.Query.opt "includeDelay" Stdlib.string_of_bool
              include_delay;
            Cloudflare_runtime.Query.opt "format" Timeseries_format.to_string
              format;

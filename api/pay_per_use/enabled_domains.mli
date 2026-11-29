@@ -33,7 +33,7 @@ module Enabled_domain : sig
         (** Earlier non-null exclusive expiration from the accepted price agreement and publisher zone lifecycles, or null when neither expires *)
     license_status : Enabled_domain_license_status.t;
         (** Whether the selected accepted price agreement is currently active or retained after expiration *)
-    price_usd_microcents : int;
+    price_usd_microcents : int64;
         (** Price of the selected accepted agreement in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price. *)
   }
 

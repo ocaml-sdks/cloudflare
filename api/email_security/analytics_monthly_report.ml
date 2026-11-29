@@ -9,10 +9,11 @@ module Get_result_by_month_value_item = struct
     Jsont.Object.map ~kind:"Get_result_by_month_value_item"
       (fun disposition total -> { disposition; total })
     |> Jsont.Object.mem "disposition" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.disposition)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.total)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disposition)
+    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -29,7 +30,7 @@ module Get_result = struct
          (Jsont.option
             (Jsont.Object.as_string_map
                (Jsont.list Get_result_by_month_value_item.jsont)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.by_month)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

@@ -1,5 +1,6 @@
 (tests
  (names test_dns_records test_untagged)
+ (package cloudflare-api)
  (modules test_dns_records test_untagged)
  (deps list_response.json list_response_null_comment.json)
  (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_runtime jsont jsont.bytesrw))
@@ -7,6 +8,7 @@
 ; Cloudflare_services_lwt.Ai needs a Cloudflare_lwt backend to link, though it makes no request.
 (test
  (name test_ai_rest)
+ (package cloudflare-services-lwt)
  (modules test_ai_rest)
  (libraries cloudflare_services_lwt cloudflare_ai cloudflare_runtime cloudflare_lwt_unix jsont jsont.bytesrw))
 
@@ -14,6 +16,7 @@
 ; write each request as a MIME message, e.g. to parse it with Python.
 (test
  (name test_multipart)
+ (package cloudflare-api)
  (modules test_multipart)
  (libraries cloudflare_api_workers cloudflare_api_images cloudflare_api_dns cloudflare_api_ai
   cloudflare_api_brand_protection cloudflare_runtime jsont jsont.bytesrw str))
@@ -22,11 +25,21 @@
 ; environment, Retry-After, retry predicates, log events.
 (test
  (name test_client)
+ (package cloudflare-api)
  (modules test_client)
  (libraries cloudflare_runtime))
 
 ; The requests of the services' exposed operations ([*_op]).
 (test
  (name test_service_ops)
+ (package cloudflare-services-lwt)
  (modules test_service_ops)
  (libraries cloudflare_services_lwt cloudflare_runtime cloudflare_lwt_unix jsont))
+
+; Unit tests for runtime edge cases, SSE streaming, and REST services via a mock runner.
+(test
+ (name test_runtime_services)
+ (package cloudflare-services)
+ (modules test_runtime_services)
+ (libraries cloudflare_runtime cloudflare_services_rest cloudflare_kv cloudflare_r2
+  cloudflare_d1 cloudflare_queues cloudflare_ai jsont jsont.bytesrw))

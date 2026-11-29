@@ -34,7 +34,7 @@ module Dataset_column : sig
   type t = {
     entry_id : string;
     header_name : string;
-    num_cells : int;
+    num_cells : int64;
     upload_status : Dataset_upload_status.t;
   }
 
@@ -44,7 +44,11 @@ end
 
 (** Type of the [uploads] member of {!Dataset.t}. *)
 module Dataset_upload : sig
-  type t = { num_cells : int; status : Dataset_upload_status.t; version : int }
+  type t = {
+    num_cells : int64;
+    status : Dataset_upload_status.t;
+    version : int64;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -60,7 +64,7 @@ module Dataset : sig
     encoding_version : int;
     id : string;
     name : string;
-    num_cells : int;
+    num_cells : int64;
     secret : bool;
     status : Dataset_upload_status.t;
     updated_at : string;
@@ -100,12 +104,12 @@ module Dataset_creation : sig
   type t = {
     dataset : Dataset.t;
     encoding_version : int;  (** Encoding version to use for dataset. *)
-    max_cells : int;
+    max_cells : int64;
     secret : string option;
         (** The secret to use for Exact Data Match datasets.
 
 This is not present in Custom Wordlists. *)
-    version : int;  (** The version to use when uploading the dataset. *)
+    version : int64;  (** The version to use when uploading the dataset. *)
   }
 
   val jsont : t Jsont.t
@@ -133,9 +137,9 @@ module Dataset_new_version : sig
     case_sensitive : bool option;
     columns : Dataset_column.t list option;
     encoding_version : int;
-    max_cells : int;
+    max_cells : int64;
     secret : string option;
-    version : int;
+    version : int64;
   }
 
   val jsont : t Jsont.t
@@ -254,7 +258,7 @@ Creates a new version of a DLP dataset, allowing you to stage changes before act
 val upload :
   account_id:string ->
   dataset_id:string ->
-  version:int ->
+  version:int64 ->
   body:string ->
   unit ->
   Dataset.t Cloudflare_runtime.op
@@ -271,7 +275,7 @@ This is used for single-column EDMv1 and Custom Word Lists. The EDM format can o
 val define_columns :
   account_id:string ->
   dataset_id:string ->
-  version:int ->
+  version:int64 ->
   body:New_dataset_column.t list ->
   unit ->
   Dataset_column.t list Cloudflare_runtime.op
@@ -288,7 +292,7 @@ This is used for multi-column EDMv2 datasets. The EDMv2 format can only be creat
 val upload_column :
   account_id:string ->
   dataset_id:string ->
-  version:int ->
+  version:int64 ->
   entry_id:string ->
   body:string ->
   unit ->

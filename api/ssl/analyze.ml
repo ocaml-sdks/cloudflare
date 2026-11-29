@@ -31,11 +31,11 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body" (fun bundle_method certificate ->
         { bundle_method; certificate })
     |> Jsont.Object.mem "bundle_method" (Jsont.option Bundle_method.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.bundle_method)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bundle_method)
     |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.certificate)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.certificate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

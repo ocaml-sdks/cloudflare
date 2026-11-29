@@ -393,8 +393,8 @@ module Pir_topic_suggested_actors_item = struct
     Jsont.Object.map ~kind:"Pir_topic_suggested_actors_item"
       (fun alias default_selected id name ->
         { alias; default_selected; id; name })
-    |> Jsont.Object.mem "alias" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.alias)
+    |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.alias)
     |> Jsont.Object.mem "default_selected"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.default_selected)

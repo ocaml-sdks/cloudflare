@@ -3,25 +3,25 @@
 [@@@warning "-30"]
 
 module Sql_query_statistics = struct
-  type t = { bytes_read : int; elapsed_ms : int; rows_read : int }
+  type t = { bytes_read : int64; elapsed_ms : int64; rows_read : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Sql_query_statistics"
       (fun bytes_read elapsed_ms rows_read ->
         { bytes_read; elapsed_ms; rows_read })
-    |> Jsont.Object.mem "bytes_read" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.bytes_read)
-    |> Jsont.Object.mem "elapsed_ms" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.elapsed_ms)
-    |> Jsont.Object.mem "rows_read" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rows_read)
+    |> Jsont.Object.mem "bytes_read" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.bytes_read)
+    |> Jsont.Object.mem "elapsed_ms" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.elapsed_ms)
+    |> Jsont.Object.mem "rows_read" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Sql_query_response = struct
   type t = {
     data : Jsont.json list;
-    rows : int;
+    rows : int64;
     statistics : Sql_query_statistics.t;
   }
 
@@ -32,8 +32,8 @@ module Sql_query_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "statistics" Sql_query_statistics.jsont
          ~enc:(fun (r : t) -> r.statistics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -56,8 +56,8 @@ module Click_house_json_query_response = struct
   type t = {
     data : Jsont.json list;
     meta : Click_house_json_query_response_meta_item.t list;
-    rows : int;
-    rows_before_limit_at_least : int;
+    rows : int64;
+    rows_before_limit_at_least : int64;
     statistics : Sql_query_statistics.t;
   }
 
@@ -74,10 +74,10 @@ module Click_house_json_query_response = struct
             (Jsont.list Click_house_json_query_response_meta_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "rows_before_limit_at_least"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.rows_before_limit_at_least)
     |> Jsont.Object.mem "statistics" Sql_query_statistics.jsont
          ~enc:(fun (r : t) -> r.statistics)
@@ -85,7 +85,7 @@ module Click_house_json_query_response = struct
 end
 
 module Log_explorer_query_response = struct
-  type t = { data : Jsont.json list; rows : int }
+  type t = { data : Jsont.json list; rows : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Log_explorer_query_response" (fun data rows ->
@@ -94,8 +94,8 @@ module Log_explorer_query_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -273,8 +273,8 @@ module Sql_query_time_range = struct
     Jsont.Object.map ~kind:"Sql_query_time_range" (fun end_ start ->
         { end_; start })
     |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.end_)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -293,16 +293,16 @@ module Sql_query_request = struct
       (fun params query scope time_range ->
         { params; query; scope; time_range })
     |> Jsont.Object.mem "params" (Jsont.option Sql_query_request_params.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.params)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "scope" (Jsont.option Sql_query_scope.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.scope)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.mem "time_range" (Jsont.option Sql_query_time_range.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.time_range)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.time_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

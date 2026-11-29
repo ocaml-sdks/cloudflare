@@ -14,12 +14,13 @@ module Timeseries_result_meta = struct
     Jsont.Object.map ~kind:"Timeseries_result_meta"
       (fun data_time effective_collector query_time stale ->
         { data_time; effective_collector; query_time; stale })
-    |> Jsont.Object.mem "dataTime" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.data_time)
+    |> Jsont.Object.mem "dataTime" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.data_time)
     |> Jsont.Object.mem "effectiveCollector" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.effective_collector)
-    |> Jsont.Object.mem "queryTime" (Jsont.option Jsont.string) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.query_time)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.effective_collector)
+    |> Jsont.Object.mem "queryTime" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -82,7 +83,7 @@ let timeseries ~asn ?ip_version ?date_start ?date_end ?limit ?format () =
       (Stdlib.String.concat ""
          [
            "/radar/bgp/routes/upstreams/";
-           Cloudflare_runtime.path_segment (string_of_int asn);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int asn);
            "/timeseries";
          ])
     ~query:
@@ -92,7 +93,7 @@ let timeseries ~asn ?ip_version ?date_start ?date_end ?limit ?format () =
              Timeseries_ip_version.to_string ip_version;
            Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
            Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "format" Timeseries_format.to_string
              format;
          ])

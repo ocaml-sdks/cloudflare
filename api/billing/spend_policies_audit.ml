@@ -40,14 +40,14 @@ end
 module Policy_audit_entry = struct
   type t = {
     action : Policy_action.t;
-    balance_cents : int;
+    balance_cents : int64;
     billing_period_end : string;
     billing_period_start : string;
     created_at : string;
-    policy_version : int;
+    policy_version : int64;
     reason : string;
     source : Policy_audit_entry_source.t;
-    threshold_cents : int;
+    threshold_cents : int64;
     trigger : string;
   }
 
@@ -79,8 +79,9 @@ module Policy_audit_entry = struct
         })
     |> Jsont.Object.mem "action" Policy_action.jsont ~enc:(fun (r : t) ->
         r.action)
-    |> Jsont.Object.mem "balance_cents" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.balance_cents)
+    |> Jsont.Object.mem "balance_cents"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.balance_cents)
     |> Jsont.Object.mem "billing_period_end"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.billing_period_end)
@@ -91,14 +92,14 @@ module Policy_audit_entry = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "policy_version"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.policy_version)
     |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "source" Policy_audit_entry_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "threshold_cents"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.threshold_cents)
     |> Jsont.Object.mem "trigger" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.trigger)
@@ -136,7 +137,7 @@ let list ~account_id ~policy_id ?limit ?period () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "period" List_period.to_string period;
          ])
     ~response:

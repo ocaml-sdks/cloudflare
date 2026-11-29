@@ -68,7 +68,7 @@ end
 
 module Maintenance_run_operation = struct
   type t = {
-    duration_ms : int;
+    duration_ms : int64;
     error_code : int option;
     metrics : Jsont.json option;
     operation : Maintenance_run_operation_operation.t;
@@ -79,12 +79,15 @@ module Maintenance_run_operation = struct
     Jsont.Object.map ~kind:"Maintenance_run_operation"
       (fun duration_ms error_code metrics operation status ->
         { duration_ms; error_code; metrics; operation; status })
-    |> Jsont.Object.mem "duration_ms" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.mem "error_code" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.error_code)
-    |> Jsont.Object.mem "metrics" (Jsont.option Jsont.json) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.metrics)
+    |> Jsont.Object.mem "duration_ms"
+         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.duration_ms)
+    |> Jsont.Object.mem "error_code" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.error_code)
+    |> Jsont.Object.mem "metrics" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.mem "operation" Maintenance_run_operation_operation.jsont
          ~enc:(fun (r : t) -> r.operation)
     |> Jsont.Object.mem "status" Maintenance_run_operation_status.jsont
@@ -130,12 +133,12 @@ module Maintenance_run_record = struct
     completed_at : string option;
     configuration_type : Maintenance_run_record_configuration_type.t;
     customer_message : string option;
-    duration_ms : int option;
+    duration_ms : int64 option;
     operation_results : Maintenance_run_operation.t list;
     outcome : string option;
     primary_error_code : int option;
     request_id : string option;
-    run_id : int;
+    run_id : int64;
     started_at : string;
     status : Maintenance_run_record_status.t;
   }
@@ -169,32 +172,33 @@ module Maintenance_run_record = struct
           status;
         })
     |> Jsont.Object.mem "completed_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.completed_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.completed_at)
     |> Jsont.Object.mem "configuration_type"
          Maintenance_run_record_configuration_type.jsont ~enc:(fun (r : t) ->
            r.configuration_type)
     |> Jsont.Object.mem "customer_message" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.customer_message)
-    |> Jsont.Object.mem "duration_ms" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.duration_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.customer_message)
+    |> Jsont.Object.mem "duration_ms" (Jsont.option Jsont.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.duration_ms)
     |> Jsont.Object.mem "operation_results"
          (Cloudflare_runtime.lenient []
             (Jsont.list Maintenance_run_operation.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operation_results)
     |> Jsont.Object.mem "outcome" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.outcome)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.outcome)
     |> Jsont.Object.mem "primary_error_code" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.primary_error_code)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.primary_error_code)
     |> Jsont.Object.mem "request_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.request_id)
-    |> Jsont.Object.mem "run_id" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.run_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.request_id)
+    |> Jsont.Object.mem "run_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.run_id)
     |> Jsont.Object.mem "started_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.started_at)
@@ -213,7 +217,7 @@ module Maintenance_runs_response = struct
     Jsont.Object.map ~kind:"Maintenance_runs_response"
       (fun next_page_token runs -> { next_page_token; runs })
     |> Jsont.Object.mem "next_page_token" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc:(fun (r : t) -> r.next_page_token)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.mem "runs"
          (Cloudflare_runtime.lenient []
             (Jsont.list Maintenance_run_record.jsont))
@@ -241,7 +245,8 @@ let list ~account_id ~bucket_name ~namespace ~table_name ?page_size ?page_token
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
          ])
     ~response:

@@ -15,8 +15,8 @@ module Namespace_details = struct
       (fun created_at namespace namespace_uuid updated_at ->
         { created_at; namespace; namespace_uuid; updated_at })
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.created_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "namespace"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -25,8 +25,8 @@ module Namespace_details = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.namespace_uuid)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.updated_at)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -44,19 +44,19 @@ module Namespace_list_response = struct
         { details; namespace_uuids; namespaces; next_page_token })
     |> Jsont.Object.mem "details"
          (Jsont.option (Jsont.list Namespace_details.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.details)
     |> Jsont.Object.mem "namespace_uuids"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.namespace_uuids)
     |> Jsont.Object.mem "namespaces"
          (Cloudflare_runtime.lenient [] (Jsont.list (Jsont.list Jsont.string)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.namespaces)
     |> Jsont.Object.mem "next_page_token" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.next_page_token)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -76,11 +76,12 @@ let list ~account_id ~bucket_name ?page_token ?page_size ?parent ?return_uuids
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "page_size" string_of_int page_size;
+           Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
+             page_size;
            Cloudflare_runtime.Query.opt "parent" Stdlib.Fun.id parent;
-           Cloudflare_runtime.Query.opt "return_uuids" string_of_bool
+           Cloudflare_runtime.Query.opt "return_uuids" Stdlib.string_of_bool
              return_uuids;
-           Cloudflare_runtime.Query.opt "return_details" string_of_bool
+           Cloudflare_runtime.Query.opt "return_details" Stdlib.string_of_bool
              return_details;
          ])
     ~response:

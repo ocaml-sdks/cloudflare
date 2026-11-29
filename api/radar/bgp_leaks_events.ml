@@ -175,11 +175,12 @@ let list ?page ?per_page ?event_id ?leak_asn ?involved_asn ?involved_country
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
-           Cloudflare_runtime.Query.opt "eventId" string_of_int event_id;
-           Cloudflare_runtime.Query.opt "leakAsn" string_of_int leak_asn;
-           Cloudflare_runtime.Query.opt "involvedAsn" string_of_int involved_asn;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "eventId" Stdlib.string_of_int event_id;
+           Cloudflare_runtime.Query.opt "leakAsn" Stdlib.string_of_int leak_asn;
+           Cloudflare_runtime.Query.opt "involvedAsn" Stdlib.string_of_int
+             involved_asn;
            Cloudflare_runtime.Query.opt "involvedCountry" Stdlib.Fun.id
              involved_country;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;

@@ -96,8 +96,8 @@ module Scan_result_scan_asns = struct
   let jsont =
     Jsont.Object.map ~kind:"Scan_result_scan_asns" (fun asn -> { asn })
     |> Jsont.Object.mem "asn" (Jsont.option Scan_result_scan_asns_asn.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.asn)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -137,8 +137,8 @@ module Scan_result_scan_domains_example_com_categories_content_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.super_category_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -160,17 +160,17 @@ module Scan_result_scan_domains_example_com_categories_inherited = struct
             (Jsont.list
                Scan_result_scan_domains_example_com_categories_content_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.from)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "risks"
          (Jsont.option
             (Jsont.list
                Scan_result_scan_domains_example_com_categories_content_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -192,7 +192,7 @@ module Scan_result_scan_domains_example_com_categories = struct
             (Jsont.list
                Scan_result_scan_domains_example_com_categories_content_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "inherited"
          Scan_result_scan_domains_example_com_categories_inherited.jsont
@@ -202,7 +202,7 @@ module Scan_result_scan_domains_example_com_categories = struct
             (Jsont.list
                Scan_result_scan_domains_example_com_categories_content_item
                .jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -241,8 +241,9 @@ module Scan_result_scan_domains_example_com_rank = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "rank" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rank)
+    |> Jsont.Object.mem "rank" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -284,8 +285,8 @@ module Scan_result_scan_domains = struct
         { example_com })
     |> Jsont.Object.mem "example.com"
          (Jsont.option Scan_result_scan_domains_example_com.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.example_com)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.example_com)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -407,8 +408,8 @@ module Scan_result_scan_ips = struct
   let jsont =
     Jsont.Object.map ~kind:"Scan_result_scan_ips" (fun ip -> { ip })
     |> Jsont.Object.mem "ip" (Jsont.option Scan_result_scan_ips_ip.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ip)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -431,8 +432,8 @@ module Scan_result_scan_links = struct
   let jsont =
     Jsont.Object.map ~kind:"Scan_result_scan_links" (fun link -> { link })
     |> Jsont.Object.mem "link" (Jsont.option Scan_result_scan_links_link.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.link)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -448,8 +449,8 @@ module Scan_result_scan_meta_processors_categories_content_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "super_category_id" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.super_category_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -635,8 +636,8 @@ module Scan_result_scan_meta_processors_tech_item = struct
     |> Jsont.Object.mem "confidence" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.description)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "evidence"
          Scan_result_scan_meta_processors_tech_item_evidence.jsont
          ~enc:(fun (r : t) -> r.evidence)
@@ -709,8 +710,8 @@ module Scan_result_scan_page_console_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.url)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -774,8 +775,8 @@ module Scan_result_scan_page_cookies_item = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.priority)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "sameParty"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.same_party)
@@ -1415,24 +1416,24 @@ module Scan_result_scan = struct
           verdicts;
         })
     |> Jsont.Object.mem "asns" (Jsont.option Scan_result_scan_asns.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.asns)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.asns)
     |> Jsont.Object.mem "certificates"
          (Cloudflare_runtime.lenient []
             (Jsont.list Scan_result_scan_certificates_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.certificates)
     |> Jsont.Object.mem "domains" (Jsont.option Scan_result_scan_domains.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.domains)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "geo" Scan_result_scan_geo.jsont ~enc:(fun (r : t) ->
         r.geo)
     |> Jsont.Object.mem "ips" (Jsont.option Scan_result_scan_ips.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.ips)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ips)
     |> Jsont.Object.mem "links" (Jsont.option Scan_result_scan_links.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.links)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "meta" Scan_result_scan_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "page" Scan_result_scan_page.jsont ~enc:(fun (r : t) ->
@@ -1474,7 +1475,7 @@ let scans ~account_id ?scan_id ?limit ?next_cursor ?date_start ?date_end ?url
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "scan_id" Stdlib.Fun.id scan_id;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "next_cursor" Stdlib.Fun.id next_cursor;
            Cloudflare_runtime.Query.opt "date_start" Stdlib.Fun.id date_start;
            Cloudflare_runtime.Query.opt "date_end" Stdlib.Fun.id date_end;
@@ -1489,9 +1490,9 @@ let scans ~account_id ?scan_id ?limit ?next_cursor ?date_start ?date_end ?url
            Cloudflare_runtime.Query.opt "page_path" Stdlib.Fun.id page_path;
            Cloudflare_runtime.Query.opt "page_asn" Stdlib.Fun.id page_asn;
            Cloudflare_runtime.Query.opt "page_ip" Stdlib.Fun.id page_ip;
-           Cloudflare_runtime.Query.opt "account_scans" string_of_bool
+           Cloudflare_runtime.Query.opt "account_scans" Stdlib.string_of_bool
              account_scans;
-           Cloudflare_runtime.Query.opt "is_malicious" string_of_bool
+           Cloudflare_runtime.Query.opt "is_malicious" Stdlib.string_of_bool
              is_malicious;
          ])
     ~response:
@@ -1511,7 +1512,7 @@ let scan ~scan_id ~account_id ?full () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "full" string_of_bool full ])
+         [ Cloudflare_runtime.Query.opt "full" Stdlib.string_of_bool full ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Scan_result.jsont))

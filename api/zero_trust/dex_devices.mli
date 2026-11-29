@@ -118,7 +118,7 @@ module Device : sig
   type t = {
     always_on : bool option;
     battery_charging : bool option;
-    battery_cycles : int option;
+    battery_cycles : int64 option;
     battery_pct : float option;
     colo : string;  (** Cloudflare colo airport code.
 
@@ -134,9 +134,9 @@ Example: [SJC]. *)
         (** Deprecated: use registrationId. Device registration identifier (UUID).
 
 {b Deprecated.} *)
-    disk_read_bps : int option;
+    disk_read_bps : int64 option;
     disk_usage_pct : float option;
-    disk_write_bps : int option;
+    disk_write_bps : int64 option;
     doh_subdomain : string option;
     estimated_loss_pct : float option;
     firewall_enabled : bool option;
@@ -150,14 +150,14 @@ Example: [SJC]. *)
         (** The mode under which the WARP client is run.
 
 Example: [proxy]. *)
-    network_rcvd_bps : int option;
-    network_sent_bps : int option;
+    network_rcvd_bps : int64 option;
+    network_sent_bps : int64 option;
     network_ssid : string option;
     person_email : string option;  (** User contact email address *)
     platform : string;  (** Operating system.
 
 Example: [windows]. *)
-    ram_available_kb : int option;
+    ram_available_kb : int64 option;
     ram_used_pct : float option;
     ram_used_pct_by_app : Ram_used_pct_by_app.t list option;
     registration_id : string option;
@@ -175,7 +175,7 @@ Example: [connected]. *)
     version : string;  (** WARP client version.
 
 Example: [1.0.0]. *)
-    wifi_strength_dbm : int option;
+    wifi_strength_dbm : int64 option;
   }
 
   val jsont : t Jsont.t

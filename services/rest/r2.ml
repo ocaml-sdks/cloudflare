@@ -16,18 +16,21 @@ type listing = { objects : Api.R2_object.t list; delimited : string list; cursor
 let listing_jsont =
   let info =
     Jsont.Object.map (fun delimited cursor truncated -> (delimited, cursor, truncated))
-    |> Jsont.Object.mem "delimited" (Jsont.list Jsont.string) ~dec_absent:[] ~enc:(fun (d, _, _) -> d)
-    |> Jsont.Object.opt_mem "cursor" Jsont.string ~enc:(fun (_, c, _) -> c)
-    |> Jsont.Object.mem "is_truncated" Jsont.bool ~dec_absent:false ~enc:(fun (_, _, t) -> t)
+    |> Jsont.Object.mem "delimited" (Rt.lenient [] (Jsont.list Jsont.string)) ~dec_absent:[] ~enc:(fun (d, _, _) -> d)
+    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string) ~dec_absent:None ~enc_omit:Option.is_none
+         ~enc:(fun (_, c, _) -> c)
+    |> Jsont.Object.mem "is_truncated" (Rt.lenient false Jsont.bool) ~dec_absent:false ~enc:(fun (_, _, t) -> t)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
   in
   Jsont.Object.map (fun objects (delimited, cursor, truncated) -> { objects; delimited; cursor; truncated })
-  |> Jsont.Object.mem "result" (Jsont.list Api.R2_object.jsont) ~dec_absent:[] ~enc:(fun l -> l.objects)
-  |> Jsont.Object.mem "result_info" info ~dec_absent:([], None, false) ~enc:(fun l -> (l.delimited, l.cursor, l.truncated))
+  |> Jsont.Object.mem "result" (Rt.lenient [] (Jsont.list Api.R2_object.jsont)) ~dec_absent:[] ~enc:(fun l -> l.objects)
+  |> Jsont.Object.mem "result_info" (Rt.lenient ([], None, false) info) ~dec_absent:([], None, false)
+       ~enc:(fun l -> (l.delimited, l.cursor, l.truncated))
   |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
 let info_of_headers key headers =
-  let h k = List.assoc_opt k (List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers) in
+  let lower = List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers in
+  let h k = List.assoc_opt k lower in
   {
     Cloudflare_r2.key;
     size = Option.fold ~none:0. ~some:(fun s -> Option.value ~default:0. (float_of_string_opt s)) (h "content-length");
@@ -61,7 +64,7 @@ module Make (R : Rt.RUNNER) = struct
         {
           Cloudflare_r2.objects = List.map info_of_object l.objects;
           prefixes = l.delimited;
-          cursor = (if l.truncated then l.cursor else None);
+          cursor = (if l.truncated then (match l.cursor with Some c when c <> "" -> Some c | _ -> None) else None);
         })
       (run t { op with response = Rt.Json listing_jsont })
 

@@ -11,9 +11,9 @@
 (** Type of the [default_retention] member of {!Get_result.t}. *)
 module Get_result_default_retention : sig
   type t = {
-    error_retention : int option;
+    error_retention : int64 option;
         (** Default error retention in milliseconds. *)
-    success_retention : int option;
+    success_retention : int64 option;
         (** Default success retention in milliseconds. *)
   }
 

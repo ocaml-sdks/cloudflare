@@ -16,17 +16,20 @@ module Insights_database_usage = struct
       (fun database_id database_name queries rows_read rows_written ->
         { database_id; database_name; queries; rows_read; rows_written })
     |> Jsont.Object.mem "database_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.database_id)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.database_id)
     |> Jsont.Object.mem "database_name" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.database_name)
-    |> Jsont.Object.mem "queries" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.queries)
-    |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rows_read)
-    |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rows_written)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.database_name)
+    |> Jsont.Object.mem "queries" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.queries)
+    |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rows_read)
+    |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rows_written)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -85,26 +88,29 @@ module Insights_query_usage = struct
           total_duration_ms;
         })
     |> Jsont.Object.mem "avg_duration_ms" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.avg_duration_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.avg_duration_ms)
     |> Jsont.Object.mem "database_id" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.database_id)
-    |> Jsont.Object.mem "executions" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.executions)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.database_id)
+    |> Jsont.Object.mem "executions" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.executions)
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.query)
-    |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rows_read)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query)
+    |> Jsont.Object.mem "rows_read" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.mem "rows_returned" (Jsont.option Jsont.int)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.rows_returned)
-    |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.rows_written)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rows_returned)
+    |> Jsont.Object.mem "rows_written" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rows_written)
     |> Jsont.Object.mem "total_duration_ms" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.total_duration_ms)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.total_duration_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -306,7 +312,7 @@ module Recommendations_result_recommendations = struct
       (fun items -> { items })
     |> Jsont.Object.mem "items"
          (Jsont.option (Jsont.list Insights_recommendation.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -319,8 +325,8 @@ module Recommendations_result = struct
         { recommendations })
     |> Jsont.Object.mem "recommendations"
          (Jsont.option Recommendations_result_recommendations.jsont)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.recommendations)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.recommendations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -341,10 +347,10 @@ let databases ~account_id ?order_by ?database_name ?exact ?since ?until ?limit
              order_by;
            Cloudflare_runtime.Query.opt "database_name" Stdlib.Fun.id
              database_name;
-           Cloudflare_runtime.Query.opt "exact" string_of_bool exact;
+           Cloudflare_runtime.Query.opt "exact" Stdlib.string_of_bool exact;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -368,7 +374,7 @@ let queries ~account_id ?order_by ?database_id ?since ?until ?limit () =
            Cloudflare_runtime.Query.opt "database_id" Stdlib.Fun.id database_id;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -387,9 +393,9 @@ let recommendations ~account_id ?database_id ?limit ?cursor () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt_list "database_id" Stdlib.Fun.id
+           Cloudflare_runtime.Query.opt_csv "database_id" Stdlib.Fun.id
              database_id;
-           Cloudflare_runtime.Query.opt "limit" string_of_int limit;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
     ~response:

@@ -38,14 +38,25 @@ class Entrypoint extends WorkerEntrypoint {
   email(message) { return handler("email")(message, this.env, this.ctx); }
   tail(events) { return handler("tail")(events, this.env, this.ctx); }
 }
-for (const m of Object.keys(handlers.methods ?? {}))
-  Entrypoint.prototype[m] = function (...args) { return handlers.methods[m](this.env, this.ctx, ...args); };
+const reserved = new Set([
+  "constructor", "fetch", "alarm", "queue", "scheduled", "tail", "tailStream", "trace", "email", "test", "connect",
+  "webSocketMessage", "webSocketClose", "webSocketError", "then", "dup", "env", "ctx",
+  "__proto__", "prototype", "toString", "valueOf", "hasOwnProperty", "isPrototypeOf", "propertyIsEnumerable",
+  "toLocaleString", "__defineGetter__", "__defineSetter__", "__lookupGetter__", "__lookupSetter__",
+]);
+for (const m of Object.keys(handlers.methods ?? {})) {
+  if (!reserved.has(m))
+    Object.defineProperty(Entrypoint.prototype, m, {
+      value: function (...args) { return handlers.methods[m](this.env, this.ctx, ...args); },
+      writable: true,
+      configurable: true,
+    });
+}
 export default Entrypoint;
 
 // The base of each Durable Object class defined in OCaml (see
 // Cloudflare_durable_object.define); worker-bundle appends one
 // `export class NAME extends durableObject("NAME") {}` per class.
-const reserved = new Set(["constructor", "fetch", "alarm", "webSocketMessage", "webSocketClose", "webSocketError", "connect"]);
 function durableObject(name) {
   return class extends DurableObject {
     constructor(ctx, env) {
@@ -57,11 +68,15 @@ function durableObject(name) {
       const proto = Object.getPrototypeOf(this);
       for (const m of Object.keys(this.impl.methods))
         if (!reserved.has(m) && !Object.hasOwn(proto, m))
-          proto[m] = function (...args) {
-            const f = this.impl.methods[m];
-            if (!f) throw new Error(`Durable Object ${name} has no method ${m}`);
-            return f(...args);
-          };
+          Object.defineProperty(proto, m, {
+            value: function (...args) {
+              const f = this.impl.methods[m];
+              if (!f) throw new Error(`Durable Object ${name} has no method ${m}`);
+              return f(...args);
+            },
+            writable: true,
+            configurable: true,
+          });
     }
     fetch(request) {
       if (!this.impl.fetch) throw new Error(`Durable Object ${name} has no fetch handler`);

@@ -211,7 +211,7 @@ module Bitrate_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -859,7 +859,7 @@ let industry ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_normalization.to_string normalization;
            Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
          ])
@@ -960,7 +960,7 @@ let vector ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_normalization.to_string normalization;
            Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
          ])
@@ -997,7 +997,7 @@ let vertical ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_normalization.to_string normalization;
            Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "limitPerGroup" string_of_int
+           Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
          ])

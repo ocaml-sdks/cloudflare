@@ -9,8 +9,8 @@ module Query_string_matches_item = struct
     Jsont.Object.map ~kind:"Query_string_matches_item"
       (fun max_edit_distance pattern -> { max_edit_distance; pattern })
     |> Jsont.Object.mem "max_edit_distance" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_edit_distance)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_edit_distance)
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -30,20 +30,21 @@ module Query = struct
       (fun max_time min_time scan string_matches tag ->
         { max_time; min_time; scan; string_matches; tag })
     |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_time)
     |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_time)
-    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.scan)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_time)
+    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scan)
     |> Jsont.Object.mem "string_matches"
          (Jsont.option (Jsont.list Query_string_matches_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.string_matches)
     |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -54,8 +55,8 @@ module Edit_body_string_matches_item = struct
     Jsont.Object.map ~kind:"Edit_body_string_matches_item"
       (fun max_edit_distance pattern -> { max_edit_distance; pattern })
     |> Jsont.Object.mem "max_edit_distance" (Jsont.option Jsont.number)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_edit_distance)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_edit_distance)
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -72,17 +73,19 @@ module Edit_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun id scan string_matches tag ->
         { id; scan; string_matches; tag })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.int) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool) ~dec_absent:None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) -> r.scan)
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scan)
     |> Jsont.Object.mem "string_matches"
          (Jsont.option (Jsont.list Edit_body_string_matches_item.jsont))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.string_matches)
     |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.tag)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -93,7 +96,7 @@ module Query_bulk = struct
     Jsont.Object.map ~kind:"Query_bulk" (fun queries -> { queries })
     |> Jsont.Object.mem "queries"
          (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.queries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -121,11 +124,11 @@ module Get_result_1_item_parameters = struct
       (fun max_time min_time string_matches ->
         { max_time; min_time; string_matches })
     |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.max_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.max_time)
     |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.min_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.min_time)
     |> Jsont.Object.mem "string_matches"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_result_1_item_parameters_string_matches_item.jsont))
@@ -151,8 +154,8 @@ module Get_result_1_item = struct
     |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "parameters"
-         (Jsont.option Get_result_1_item_parameters.jsont) ~dec_absent:None
-         ~enc:(fun (r : t) -> r.parameters)
+         (Jsont.option Get_result_1_item_parameters.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "query_tag" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -252,7 +255,7 @@ let create_account ~account_id ?id ?tag ?scan ~body () =
          [
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
            Cloudflare_runtime.Query.opt "tag" Stdlib.Fun.id tag;
-           Cloudflare_runtime.Query.opt "scan" string_of_bool scan;
+           Cloudflare_runtime.Query.opt "scan" Stdlib.string_of_bool scan;
          ])
     ~body:(Cloudflare_runtime.Json_body (Query.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
@@ -283,7 +286,7 @@ let delete ~account_id ?id ?tag ?scan () =
          [
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
            Cloudflare_runtime.Query.opt "tag" Stdlib.Fun.id tag;
-           Cloudflare_runtime.Query.opt "scan" string_of_bool scan;
+           Cloudflare_runtime.Query.opt "scan" Stdlib.string_of_bool scan;
          ])
     ~response:Cloudflare_runtime.Empty ()
 
@@ -307,9 +310,9 @@ let dismiss_account ~account_id ~query_id ~domain_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/brand-protection/queries/";
-           Cloudflare_runtime.path_segment (string_of_int query_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
            "/matches/";
-           Cloudflare_runtime.path_segment (string_of_int domain_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int domain_id);
            "/dismiss";
          ])
     ~response:Cloudflare_runtime.Empty ()
@@ -322,9 +325,9 @@ let undismiss_account ~account_id ~query_id ~domain_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/brand-protection/queries/";
-           Cloudflare_runtime.path_segment (string_of_int query_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
            "/matches/";
-           Cloudflare_runtime.path_segment (string_of_int domain_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int domain_id);
            "/undismiss";
          ])
     ~response:Cloudflare_runtime.Empty ()
@@ -342,8 +345,8 @@ let get_account_2 ~account_id ?id ?page ?per_page () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
-           Cloudflare_runtime.Query.opt "page" string_of_int page;
-           Cloudflare_runtime.Query.opt "per_page" string_of_int per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -358,9 +361,9 @@ let dismiss_account_2 ~account_id ~query_id ~domain_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/brand-protection/queries/";
-           Cloudflare_runtime.path_segment (string_of_int query_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
            "/matches/";
-           Cloudflare_runtime.path_segment (string_of_int domain_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int domain_id);
            "/dismiss";
          ])
     ~response:
@@ -376,9 +379,9 @@ let undismiss_account_2 ~account_id ~query_id ~domain_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/brand-protection/queries/";
-           Cloudflare_runtime.path_segment (string_of_int query_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
            "/matches/";
-           Cloudflare_runtime.path_segment (string_of_int domain_id);
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int domain_id);
            "/undismiss";
          ])
     ~response:

@@ -17,7 +17,7 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.grant_trust_to_all_accounts_in_org)
     |> Jsont.Object.mem "trusting_accounts"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusting_accounts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -33,12 +33,12 @@ module Update_body = struct
       (fun grant_trust_to_all_accounts_in_org trusting_accounts ->
         { grant_trust_to_all_accounts_in_org; trusting_accounts })
     |> Jsont.Object.mem "grant_trust_to_all_accounts_in_org"
-         (Jsont.option Jsont.bool) ~dec_absent:None
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.grant_trust_to_all_accounts_in_org)
     |> Jsont.Object.mem "trusting_accounts"
          (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusting_accounts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end

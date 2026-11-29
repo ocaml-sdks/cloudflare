@@ -64,15 +64,6 @@ Example: [disable_override]. *)
   (** JSON codec. *)
 end
 
-(** Identifier. *)
-module Identifier_2 : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** When set, this overrides both zone level and operation level mitigation actions.
 
 {ul
@@ -218,7 +209,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   unit ->
   Old_zone_schema_validation_settings.t Cloudflare_runtime.op
 (** Retrieve zone level schema validation settings.
@@ -232,7 +223,7 @@ Retrieves zone level schema validation settings currently set on the zone. Depre
 @deprecated *)
 
 val update :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Old_zone_schema_validation_settings_put.t ->
   unit ->
   Old_zone_schema_validation_settings.t Cloudflare_runtime.op
@@ -247,7 +238,7 @@ Updates zone level schema validation settings on the zone. Deprecated; use [/zon
 @deprecated *)
 
 val edit :
-  zone_id:Identifier_2.t ->
+  zone_id:string ->
   body:Old_zone_schema_validation_settings_patch.t ->
   unit ->
   Old_zone_schema_validation_settings.t Cloudflare_runtime.op
