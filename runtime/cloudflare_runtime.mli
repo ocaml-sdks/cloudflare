@@ -251,11 +251,14 @@ type error =
   | Api of { status : int; errors : message list; messages : message list }
       (** The API answered with an error (non-2xx status). *)
   | Unexpected of { status : int; reason : string; body : string }
-      (** The response body could not be decoded. *)
+      (** The response body could not be decoded, or was not what the
+          operation expects. [body] is its start (at most 64 KiB). *)
   | Transport of string  (** No HTTP response (network, TLS, ...). *)
   | Runtime of string
-      (** A call to a Worker binding (KV, R2, ...) failed; the message of
-          the JavaScript exception. *)
+      (** A call to a Worker binding (KV, R2, ...) failed (the message of
+          the JavaScript exception), or a service reported a partial
+          failure of an operation otherwise performed (e.g. the warnings of
+          a Queues acknowledgement). *)
 
 val failure_jsont : (message list * message list) Jsont.t
 (** The body of a failed request ([success: false]). *)

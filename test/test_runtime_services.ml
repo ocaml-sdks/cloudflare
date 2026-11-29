@@ -288,8 +288,8 @@ let test_d1_service () =
           {|{"success":true,"errors":[],"messages":[],"result":[{"success":true,"results":[],"meta":{}},{"success":true,"results":[],"meta":{}}]}|} ))
   in
   check_raises (fun () -> D1.all d1_two Jsont.int "SELECT 1")
-    (function R.Error (R.Runtime _) -> true | _ -> false)
-    "D1.all on 2 statement results raises Runtime";
+    (function R.Error (R.Unexpected _) -> true | _ -> false)
+    "D1.all on 2 statement results raises Unexpected";
   (* Inner statement success: false fails with Runtime. *)
   let d1_fail =
     D1.v ~account_id:"acc" ~database_id:"db" (fun _ ->

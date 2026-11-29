@@ -65,6 +65,13 @@ let print_records ~zone_name =
     (below), the timeout is an idle timeout.
   - `run`, `fold_pages` and `all` take `?timeout`, `?retry` (e.g.
     `Cloudflare_lwt.no_retry`) and `?on_retry`.
+  - All methods are retried, POST included, as in the official SDKs: a
+    request that timed out on the client's side may still have been
+    performed, so a retried D1 `INSERT` or queue send can happen twice.
+    Pass `~retry:Cloudflare_lwt.no_retry` (or a client with it) where that
+    matters.
+  - No runner reuses connections: each request (each page of `all`)
+    opens its own, TLS handshake included.
   - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
     delays, and which statuses are retried
     (`~retryable:(fun s -> s = 429)`; transport errors always are).
@@ -176,6 +183,9 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
   checking certificates against the system's CA certificates
   (`?authenticator` to change that). `make` seeds mirage-crypto's random
   number generator if needed.
+  - Requests without a body and downloads connect to the first address
+    the host name resolves to; requests with a body (and uploads) try them
+    in turn.
   - Each request has its own connection, on a switch that is finished
     when the request is over.
   - `download ~auth client op f` calls `f` with the response; its body (an

@@ -23,7 +23,10 @@ module type S = sig
 
   val ack : ?retry:(lease * int option) list -> t -> lease list -> unit Io.t
   (** [ack q leases] acknowledges messages; [retry] gives messages back to
-      the queue, after an optional delay in seconds. *)
+      the queue, after an optional delay in seconds. If the API returns
+      warnings (e.g. leases that expired), it fails with
+      [Cloudflare_runtime.Error (Runtime _)] listing them, the other
+      acknowledgements having been applied. *)
 
   (** {1 The generated layer}
 

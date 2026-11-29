@@ -502,6 +502,31 @@ let to_http ?(base_url = base_url) ?user_agent ~auth (op : _ op) =
   let base_url = strip_trailing_slash base_url in
   { meth; url = base_url ^ op.path ^ query; headers; body }
 
+(* What errors keep of a body, and of a decoding error (jsont styles its
+   messages with ANSI escapes, which do not belong in logs). *)
+let max_error_body = 65536
+
+let error_body body =
+  if String.length body <= max_error_body then body else String.sub body 0 max_error_body
+
+let plain s =
+  let b = Buffer.create (String.length s) in
+  let n = String.length s in
+  let rec go i =
+    if i < n then
+      if s.[i] = '\027' && i + 1 < n && s.[i + 1] = '[' then
+        let j = ref (i + 2) in
+        while !j < n && not (s.[!j] >= '@' && s.[!j] <= '~') do incr j done;
+        go (!j + 1)
+      else (
+        Buffer.add_char b s.[i];
+        go (i + 1))
+  in
+  go 0;
+  Buffer.contents b
+
+let unexpected ~status ~reason body = Unexpected { status; reason = plain reason; body = error_body body }
+
 let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> string -> (a, error) result =
  fun ?(headers = []) op ~status body ->
   if status >= 200 && status < 300 then
@@ -509,14 +534,14 @@ let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> s
     | Json t -> (
         match Tagged.protect (fun () -> Jsont_bytesrw.decode_string t body) with
         | Ok v -> Ok v
-        | Error reason -> Error (Unexpected { status; reason; body }))
+        | Error reason -> Error (unexpected ~status ~reason body))
     | Text -> Ok body
     | Empty -> Ok ()
     | Raw -> Ok { status; headers = List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers; body }
   else
     match Jsont_bytesrw.decode_string failure_jsont body with
     | Ok (errors, messages) -> Error (Api { status; errors; messages })
-    | Error reason -> Error (Unexpected { status; reason; body })
+    | Error reason -> Error (unexpected ~status ~reason body)
 
 exception Error of error
 
@@ -591,10 +616,15 @@ module Retry = struct
      date (with [now]). *)
   let retry_after ?now headers =
     let non_negative d = if Float.is_finite d && d >= 0. then Some d else None in
+    (* Decimal numbers only (not "0x10" or "1e3", which float_of_string
+       takes). *)
+    let number v =
+      let v = String.trim v in
+      let digits_or_dot = String.for_all (fun c -> (c >= '0' && c <= '9') || c = '.') v in
+      if v <> "" && v.[0] <> '.' && digits_or_dot then float_of_string_opt v else None
+    in
     let from_ms =
-      Option.bind
-        (Option.bind (header headers "retry-after-ms") (fun v -> float_of_string_opt (String.trim v)))
-        (fun ms -> non_negative (ms /. 1000.))
+      Option.bind (Option.bind (header headers "retry-after-ms") number) (fun ms -> non_negative (ms /. 1000.))
     in
     match from_ms with
     | Some _ as d -> d
@@ -602,7 +632,7 @@ module Retry = struct
         match header headers "retry-after" with
         | None -> None
         | Some v -> (
-            match float_of_string_opt (String.trim v) with
+            match number v with
             | Some d -> non_negative d
             | None -> (
                 match (now, http_date v) with
@@ -638,7 +668,7 @@ module Retry = struct
   let failure ~headers ~status body =
     match of_http ~headers raw_op ~status body with
     | Error e -> e
-    | Ok _ -> Unexpected { status; reason = "unexpected status"; body }
+    | Ok _ -> unexpected ~status ~reason:"unexpected status" body
 
   let timed_out timeout = Transport (Printf.sprintf "timed out after %gs" timeout)
 end

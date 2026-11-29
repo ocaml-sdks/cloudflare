@@ -70,7 +70,11 @@ module Make (R : Rt.RUNNER) = struct
   let expect_one results =
     match results with
     | [ r ] -> Io.return r
-    | l -> Io.fail (Rt.Error (Rt.Runtime (Printf.sprintf "D1: %d results for one statement" (List.length l))))
+    | l ->
+        Io.fail
+          (Rt.Error
+             (Rt.Unexpected
+                { status = 200; reason = Printf.sprintf "D1: %d results for one statement" (List.length l); body = "" }))
 
   let one ?params t row sql =
     let* results = exec t (query_op ?params t row sql) in
