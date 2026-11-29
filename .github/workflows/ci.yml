@@ -72,6 +72,54 @@ jobs:
       - run: npm ci --prefix gen/workers/extract
       - run: opam exec -- ./gen/gen-workers.sh && git diff --stat --exit-code -- worker/generated
 
+  opam-install:
+    # Each package installed by opam from this checkout, as opam-repository
+    # builds it: on its own (dune build -p), against the others installed,
+    # which catches a dependency missing from its opam file.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: >
+          opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
+          ./cloudflare-api-lwt-curl.opam ./cloudflare-api-lwt-cohttp.opam
+          ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
+          ./cloudflare-services.opam ./cloudflare-services-lwt.opam
+          ./cloudflare-services-eio.opam ./cloudflare-services-async.opam
+          ./cfgen.opam
+
+  lower-bounds:
+    # The oldest versions the opam files allow (as opam-repository's
+    # lower-bounds check): the packages must build with them. Allowed to
+    # fail until the bounds are known to hold.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      OPAMCRITERIA: "+removed,+count[version-lag,solution]"
+      OPAMFIXUPCRITERIA: "+removed,+count[version-lag,solution]"
+      OPAMUPGRADECRITERIA: "+removed,+count[version-lag,solution]"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: >
+          opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
+          ./cloudflare-api-lwt-curl.opam ./cloudflare-api-lwt-cohttp.opam
+          ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
+          ./cloudflare-services.opam ./cloudflare-services-lwt.opam
+          ./cloudflare-services-eio.opam ./cloudflare-services-async.opam
+          ./cfgen.opam
+      - run: opam list --installed --columns=name,version
+      - run: >
+          opam exec -- dune build
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cfgen
+          @install
+
   js:
     # cloudflare-api-lwt-js and cloudflare-worker, with js_of_ocaml and
     # wasm_of_ocaml from master: the Worker checks build wasm with
