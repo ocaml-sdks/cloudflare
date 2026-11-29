@@ -13,7 +13,7 @@
     code written against the service signatures ([Cloudflare_kv.S], ...)
     runs with them unchanged. Their [t]s are those of the Lwt bindings
     ([Kv.t = Cloudflare_worker.Kv.t], ...), so the typed environments of
-    [cfgen-env] work as they are. Failures raise
+    [cloudflare-gen-env] work as they are. Failures raise
     {!Cloudflare_runtime.Error}. *)
 
 open Cloudflare_worker

@@ -32,7 +32,7 @@ How the REST API bindings are generated from Cloudflare's OpenAPI specification.
 {ul
 {- a scalar (string, number, boolean, enum) is a text part;}
 {- [format: binary], or a string the spec shows uploaded with curl's [@file] syntax (an example such as ["@document.pdf"], or [--form 'file=@…'] in its description), is a file part, a [Cloudflare_runtime.Multipart.file]: bytes, with an optional filename and content type;}
-{- an array of binary is a list of files, in parts with the same name; with ["x-cfgen-part-name": "filename"] (set in [gen/overrides.json] for Worker script uploads, as wrangler does), each part is named by its file's filename instead;}
+{- an array of binary is a list of files, in parts with the same name; with ["x-cloudflare-gen-part-name": "filename"] (set in [gen/overrides.json] for Worker script uploads, as wrangler does), each part is named by its file's filename instead;}
 {- anything else (objects, arrays) is a JSON part ([application/json]), encoded with the jsont codec of its type;}
 {- [additionalProperties] (parts with names chosen by the user, e.g. a snippet's files) is a list of named parts. Text and JSON parts come before files. [Cloudflare_runtime.to_http] encodes the parts, with a deterministic boundary chosen not to occur in them, so runners send forms like any other body. Form bodies are typed after the group's other types, so that they do not move existing definitions.}}}
 {- {b Operations that also take JSON or raw bytes} (6, e.g. the Workers script upload, whose raw body is a service-worker script) keep that body, and get a second function, suffixed [_multipart], for the form ([Legacy.Scripts.update_multipart]).}

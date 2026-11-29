@@ -25,7 +25,7 @@ let () =
 {- js, an exception: [OCamlException: OCaml exception during initialisation: Failure("…")]. [worker-bundle] wraps js_of_ocaml output so that the raw exception (an array, shown as "\[object Array\]") becomes a JS [Error].}
 {- [run] never called: "Top-level await in module is unsettled".}
 {- wasm, a module that cannot be instantiated (e.g. a library whose primitives have no wasm implementation, in dev builds): the [LinkError]. The shim reports it: the loader's own promise is not awaited, and workerd fires no [unhandledrejection] event during startup.}}}}}
-{- {b Typed environment:} [cfgen-env --wrangler wrangler.toml DIR] (from the [cfgen] package), run in the Worker's project directory, writes [env.ml]/[env.mli], with typed accessors for the Worker's bindings, from [wrangler types]. Bindings with an OCaml implementation get their OCaml types (see "Other bindings" for the list); variables become strings. The project needs wrangler and TypeScript from npm ([npm install --save-dev wrangler typescript]): [cfgen-env] runs [wrangler types], then its TypeScript extractor with the project's TypeScript. In this repository, [worker/gen-env.sh] does the same. [examples/kv_counter] and [examples/do_counter] use it.}
+{- {b Typed environment:} [cloudflare-gen-env --wrangler wrangler.toml DIR] (from the [cloudflare-gen] package), run in the Worker's project directory, writes [env.ml]/[env.mli], with typed accessors for the Worker's bindings, from [wrangler types]. Bindings with an OCaml implementation get their OCaml types (see "Other bindings" for the list); variables become strings. The project needs wrangler and TypeScript from npm ([npm install --save-dev wrangler typescript]): [cloudflare-gen-env] runs [wrangler types], then its TypeScript extractor with the project's TypeScript. In this repository, [worker/gen-env.sh] does the same. [examples/kv_counter] and [examples/do_counter] use it.}
 {- {b [Cloudflare_worker]:} [run ~fetch ~methods ~scheduled ~queue], [Request] and [Response] (bytes, text, JSON with jsont, streams; [Request.make] and the [Response] accessors for outgoing requests), [fetch], [wait_until], [var], the Cache API ([Cache.default], [open_], [match_], [put], [delete]), WebSockets (see below), and built-in bindings ([Kv], [R2], [D1], [Queues], [Ai], [Service], [Rate_limit], [Analytics_engine]). An exception escaping a handler is logged and answered with a 500.}
 {- {b [Cloudflare_stream]:} JS [ReadableStream]s with Lwt ([iter], [fold], [to_string], [of_chunks]). Streams can be passed through without entering OCaml memory, e.g. from R2 to a response.}
 {- {b Exceptions:} OCaml exceptions never reach JavaScript as raw OCaml values. Raw, they are unreadable there: an array under js_of_ocaml, an opaque [WebAssembly.Exception] under wasm_of_ocaml.
@@ -62,7 +62,7 @@ let () =
 
 {ul
 {- {b Handlers} ([run ~fetch ~scheduled ~queue]), [wait_until], [fetch], [await] (JS promises) and [await_lwt] (Lwt code) are in direct style. Each handler call runs in its own group of fibers.}
-{- {b Services:} [Kv], [R2], [D1], [Queues] and [Ai] over the bindings (the same [t]s as [Cloudflare_worker.Kv] and the others, so [cfgen-env]'s typed environments work as they are), and [Rest.Kv], [Rest.R2], … over the REST API ([fetch]). Their [Io] is direct style, so code written against the service signatures runs with them: [checks/eio_worker_check] runs the KV, R2 and D1 scenarios of [checks/{kv,r2,d1}_check].}
+{- {b Services:} [Kv], [R2], [D1], [Queues] and [Ai] over the bindings (the same [t]s as [Cloudflare_worker.Kv] and the others, so [cloudflare-gen-env]'s typed environments work as they are), and [Rest.Kv], [Rest.R2], … over the REST API ([fetch]). Their [Io] is direct style, so code written against the service signatures runs with them: [checks/eio_worker_check] runs the KV, R2 and D1 scenarios of [checks/{kv,r2,d1}_check].}
 {- {b Requests and I/O contexts.} Workers tie I/O to the request that does it. eio_js resumes the fibers of a request in that request's own context, even when another request wakes them, e.g. through an [Eio.Promise]: their I/O is still done on behalf of their own request. With Lwt, such a request's [fetch] runs on behalf of the request that woke it, and is cancelled when that request ends.
 
 {ul
@@ -125,7 +125,7 @@ let () =
 {- typed [Element], [End_tag], [Text_chunk], [Comment], [Doctype] and [Document_end];}
 {- inserted content is [Text] (escaped), [Html], or a [Stream].}}
 
-Handlers return [unit Lwt.t]. The rewriter waits for those still running; a handler whose thread has already terminated returns nothing to JS, so synchronous handlers create no promise. Hand-written: the API is callback-based, which [cfgen-workers] does not translate.
+Handlers return [unit Lwt.t]. The rewriter waits for those still running; a handler whose thread has already terminated returns nothing to JS, so synchronous handlers create no promise. Hand-written: the API is callback-based, which [cloudflare-gen-workers] does not translate.
 
 [checks/html_check] checks, under both compilers:
 
@@ -207,4 +207,4 @@ Cloudflare_socket.close s
 {- {b Analytics Engine} ([Cloudflare_worker.Analytics_engine.write_data_point ?indexes ?blobs ?doubles]).}
 {- {b Rate limiting} ([Cloudflare_worker.Rate_limit.limit ?delta rl key], [true] if within the limit).}
 {- [checks/ai_check] checks both locally, under both compilers, with [wrangler-local.toml] (the configuration without the AI binding). The limiter allows 3 calls per key, then refuses. The local Analytics Engine accepts everything, even invalid points.}
-{- {b [cfgen-env] types:} KV, R2, D1, Queue (producer), Durable Object namespace, service ([Fetcher], plus typed RPC modules for TypeScript Workers—see {{!page-durable_objects} RPC and Durable Objects}), AI, Analytics Engine, rate limiter, and all generated bindings from [gen/workers/bindings.json] (see {{!page-generated_bindings} Generated Worker bindings}). Any other binding is a raw JS value.}}
+{- {b [cloudflare-gen-env] types:} KV, R2, D1, Queue (producer), Durable Object namespace, service ([Fetcher], plus typed RPC modules for TypeScript Workers—see {{!page-durable_objects} RPC and Durable Objects}), AI, Analytics Engine, rate limiter, and all generated bindings from [gen/workers/bindings.json] (see {{!page-generated_bindings} Generated Worker bindings}). Any other binding is a raw JS value.}}

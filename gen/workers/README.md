@@ -1,6 +1,6 @@
 # Workers runtime bindings: spike (2026-11-27)
 
-> Since 2026-11-28, `cfgen-workers` (`../src/workers_gen.ml`,
+> Since 2026-11-28, `cloudflare-gen-workers` (`../src/workers_gen.ml`,
 > `../gen-workers.sh`) generates the long-tail bindings (Vectorize,
 > Hyperdrive, Workflows, Secrets Store) from `types/runtime.json`. See
 > `../../doc/generated-bindings.md`. The open questions below were

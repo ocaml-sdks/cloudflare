@@ -3,4 +3,4 @@
 ; services/ and worker/).
 (executable
  (name md2mld)
- (libraries cfgen))
+ (libraries cloudflare_gen))

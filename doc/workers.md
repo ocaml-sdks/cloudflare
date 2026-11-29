@@ -35,13 +35,13 @@ let () =
       `LinkError`. The shim reports it: the loader's own promise is not
       awaited, and workerd fires no `unhandledrejection` event during
       startup.
-- **Typed environment:** `cfgen-env --wrangler wrangler.toml DIR` (from
-  the `cfgen` package), run in the Worker's project directory, writes
+- **Typed environment:** `cloudflare-gen-env --wrangler wrangler.toml DIR` (from
+  the `cloudflare-gen` package), run in the Worker's project directory, writes
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
   `wrangler types`. Bindings with an OCaml implementation get their OCaml
   types (see "Other bindings" for the list); variables become strings. The
   project needs wrangler and TypeScript from npm
-  (`npm install --save-dev wrangler typescript`): `cfgen-env` runs
+  (`npm install --save-dev wrangler typescript`): `cloudflare-gen-env` runs
   `wrangler types`, then its TypeScript extractor with the project's
   TypeScript. In this repository, `worker/gen-env.sh` does the same.
   `examples/kv_counter` and `examples/do_counter` use it.
@@ -108,7 +108,7 @@ let () =
   `await` (JS promises) and `await_lwt` (Lwt code) are in direct style.
   Each handler call runs in its own group of fibers.
 - **Services:** `Kv`, `R2`, `D1`, `Queues` and `Ai` over the bindings (the
-  same `t`s as `Cloudflare_worker.Kv` and the others, so `cfgen-env`'s typed
+  same `t`s as `Cloudflare_worker.Kv` and the others, so `cloudflare-gen-env`'s typed
   environments work as they are), and `Rest.Kv`, `Rest.R2`, … over the
   REST API (`fetch`). Their `Io` is direct style, so code written against
   the service signatures runs with them: `checks/eio_worker_check` runs
@@ -253,7 +253,7 @@ streams through a Worker:
 Handlers return `unit Lwt.t`. The rewriter waits for those still running;
 a handler whose thread has already terminated returns nothing to JS, so
 synchronous handlers create no promise. Hand-written: the API is
-callback-based, which `cfgen-workers` does not translate.
+callback-based, which `cloudflare-gen-workers` does not translate.
 
 `checks/html_check` checks, under both compilers:
 - text replacement, with escaping;
@@ -376,7 +376,7 @@ Cloudflare_socket.close s
   `wrangler-local.toml` (the configuration without the AI binding). The
   limiter allows 3 calls per key, then refuses. The local Analytics
   Engine accepts everything, even invalid points.
-- **`cfgen-env` types:** KV, R2, D1, Queue (producer), Durable Object
+- **`cloudflare-gen-env` types:** KV, R2, D1, Queue (producer), Durable Object
   namespace, service (`Fetcher`, plus typed RPC modules for TypeScript
   Workers—see [RPC and Durable Objects](durable-objects.md)), AI, Analytics
   Engine, rate limiter, and all generated bindings from

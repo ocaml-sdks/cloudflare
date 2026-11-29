@@ -3,7 +3,7 @@
 Bindings to Workers runtime APIs, generated from the runtime's TypeScript declarations.
 
 
-`cfgen-workers` (`gen/gen-workers.sh`) generates bindings from the Workers
+`cloudflare-gen-workers` (`gen/gen-workers.sh`) generates bindings from the Workers
 runtime's TypeScript declarations (`gen/workers/types/runtime.d.ts`, extracted
 to JSON by `gen/workers/extract/extract.mjs`). `gen/workers/bindings.json` lists
 the modules; they are committed in `worker/generated/`
@@ -31,7 +31,7 @@ the modules; they are committed in `worker/generated/`
 | `Cloudflare_worker_bindings.Incoming_email` | a received email (`Cloudflare_email.handle`) |
 | `Cloudflare_worker_bindings.Trace_item` | what a tail Worker receives (`Cloudflare_tail.handle`) |
 
-`cfgen-env` reads `bindings.json` too, so every generated binding
+`cloudflare-gen-env` reads `bindings.json` too, so every generated binding
 (including submodules, e.g. `Cloudflare_worker_bindings.Ai_search.Instance` for an
 `ai_search` binding) gets its OCaml type in `env.mli`.
 
@@ -114,7 +114,7 @@ the modules; they are committed in `worker/generated/`
   - Mutations apply asynchronously, and `describe` can show them before
     queries do.
   - `wrangler types` calls every Vectorize binding `VectorizeIndex` (the
-    beta API), so `cfgen-env` maps that to the v2 binding too.
+    beta API), so `cloudflare-gen-env` maps that to the v2 binding too.
 - **CI** checks that `worker/generated/` is what `gen/gen-workers.sh`
   produces. It extracts `runtime.json` again with the TypeScript compiler
   (`npm ci --prefix gen/workers/extract`).

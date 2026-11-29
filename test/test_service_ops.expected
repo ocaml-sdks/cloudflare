@@ -3,16 +3,16 @@ Kv.get_op: GET https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/name
 Kv.metadata_op: GET https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/metadata/k
 Kv.put_op: PUT https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k?expiration_ttl=60 [application/octet-stream]
   value
-Kv.put_op ~metadata: PUT https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k [multipart/form-data; boundary=cfgen-00000000000000000000000000000000]
-  --cfgen-00000000000000000000000000000000
+Kv.put_op ~metadata: PUT https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k [multipart/form-data; boundary=ocaml-cloudflare-00000000000000000000000000000000]
+  --ocaml-cloudflare-00000000000000000000000000000000
   Content-Disposition: form-data; name="value"
   
   value
-  --cfgen-00000000000000000000000000000000
+  --ocaml-cloudflare-00000000000000000000000000000000
   Content-Disposition: form-data; name="metadata"
   
   {}
-  --cfgen-00000000000000000000000000000000--
+  --ocaml-cloudflare-00000000000000000000000000000000--
   
 Kv.delete_op: DELETE https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/values/k
 Kv.list_op: GET https://api.cloudflare.com/client/v4/accounts/acc/storage/kv/namespaces/ns/keys?limit=10&prefix=p%2F&cursor=c

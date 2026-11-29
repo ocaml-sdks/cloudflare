@@ -1,13 +1,13 @@
-; cfgen-env --wrangler WRANGLER_CONFIG OUTDIR [TARGET_CONFIG...]: typed
+; cloudflare-gen-env --wrangler WRANGLER_CONFIG OUTDIR [TARGET_CONFIG...]: typed
 ; accessors for a Worker's bindings, from `wrangler types` (run in the
 ; Worker's project). The extractor and bindings.json are embedded.
-; cfgen-env ENV.json OUTDIR [BINDINGS.json [TARGETS.json]]: the same from
+; cloudflare-gen-env ENV.json OUTDIR [BINDINGS.json [TARGETS.json]]: the same from
 ; already extracted declarations.
 (executable
- (name cfgen_env)
- (public_name cfgen-env)
- (package cfgen)
- (libraries cfgen yojson str))
+ (name cloudflare_gen_env)
+ (public_name cloudflare-gen-env)
+ (package cloudflare-gen)
+ (libraries cloudflare_gen yojson str))
 
 (rule
  (target embedded.ml)
@@ -15,10 +15,10 @@
  (action
   (with-stdout-to %{target}
    (progn
-    (echo "let extract_mjs = {cfgen_embedded|")
+    (echo "let extract_mjs = {cloudflare_gen_embedded|")
     (cat ../../gen/workers/extract/extract.mjs)
-    (echo "|cfgen_embedded}\nlet targets_mjs = {cfgen_embedded|")
+    (echo "|cloudflare_gen_embedded}\nlet targets_mjs = {cloudflare_gen_embedded|")
     (cat ../../gen/workers/extract/targets.mjs)
-    (echo "|cfgen_embedded}\nlet bindings_json = {cfgen_embedded|")
+    (echo "|cloudflare_gen_embedded}\nlet bindings_json = {cloudflare_gen_embedded|")
     (cat ../../gen/workers/bindings.json)
-    (echo "|cfgen_embedded}\n")))))
+    (echo "|cloudflare_gen_embedded}\n")))))

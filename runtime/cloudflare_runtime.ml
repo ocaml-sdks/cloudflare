@@ -134,7 +134,7 @@ module Multipart = struct
     let state = Domain.DLS.get rng in
     let rec go () =
       let a = Random.State.bits64 state and b = Random.State.bits64 state in
-      let cand = Printf.sprintf "cfgen-%016Lx%016Lx" a b in
+      let cand = Printf.sprintf "ocaml-cloudflare-%016Lx%016Lx" a b in
       if occurs cand then go () else cand
     in
     go ()

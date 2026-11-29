@@ -1,6 +1,6 @@
 # Run with: npx wrangler dev -c examples/do_counter/wrangler.toml (after
 # dune build ./examples/do_counter/dist). env.ml and env.mli come from this
-# file: cfgen-env --wrangler wrangler.toml . (worker/gen-env.sh in this repository)
+# file: cloudflare-gen-env --wrangler wrangler.toml . (worker/gen-env.sh in this repository)
 name = "do-counter"
 main = "../../_build/default/examples/do_counter/dist/index.js"
 compatibility_date = "2026-11-01"

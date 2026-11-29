@@ -82,7 +82,7 @@
  (depopts js_of_ocaml-eio eio eio_js_backend cstruct))
 
 (package
- (name cfgen)
+ (name cloudflare-gen)
  (synopsis "Generator of the Cloudflare API bindings (development tool)")
- (description "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen/gen-api.sh), Worker bindings from the Workers runtime's TypeScript declarations (cfgen-workers), and typed Worker environments from wrangler configurations (cfgen-env).")
+ (description "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen/gen-api.sh), Worker bindings from the Workers runtime's TypeScript declarations (cloudflare-gen-workers), and typed Worker environments from wrangler configurations (cloudflare-gen-env).")
  (depends (ocaml (>= 5.1)) dune (cmarkit (>= 0.3.0)) (yojson (>= 2.0.0))))

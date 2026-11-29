@@ -1,5 +1,5 @@
 (* A visit counter in Workers KV, through the Worker's KV binding, with the
-   typed environment that cfgen-env generates from wrangler.toml (Env).
+   typed environment that cloudflare-gen-env generates from wrangler.toml (Env).
 
    GET /some/path  counts a visit to /some/path and returns the count
    GET /           lists the counts

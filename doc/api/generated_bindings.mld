@@ -2,7 +2,7 @@
 
 Bindings to Workers runtime APIs, generated from the runtime's TypeScript declarations.
 
-[cfgen-workers] ([gen/gen-workers.sh]) generates bindings from the Workers runtime's TypeScript declarations ([gen/workers/types/runtime.d.ts], extracted to JSON by [gen/workers/extract/extract.mjs]). [gen/workers/bindings.json] lists the modules; they are committed in [worker/generated/] ([cloudflare-worker.bindings]). There are 19 of them:
+[cloudflare-gen-workers] ([gen/gen-workers.sh]) generates bindings from the Workers runtime's TypeScript declarations ([gen/workers/types/runtime.d.ts], extracted to JSON by [gen/workers/extract/extract.mjs]). [gen/workers/bindings.json] lists the modules; they are committed in [worker/generated/] ([cloudflare-worker.bindings]). There are 19 of them:
 
 {t
 | Module | Binding |
@@ -28,7 +28,7 @@ Bindings to Workers runtime APIs, generated from the runtime's TypeScript declar
 | [Cloudflare_worker_bindings.Trace_item] | what a tail Worker receives ([Cloudflare_tail.handle]) |
 }
 
-[cfgen-env] reads [bindings.json] too, so every generated binding (including submodules, e.g. [Cloudflare_worker_bindings.Ai_search.Instance] for an [ai_search] binding) gets its OCaml type in [env.mli].
+[cloudflare-gen-env] reads [bindings.json] too, so every generated binding (including submodules, e.g. [Cloudflare_worker_bindings.Ai_search.Instance] for an [ai_search] binding) gets its OCaml type in [env.mli].
 
 {ul
 {- {b Data types:} [Ts_schema] converts TypeScript types to JSON Schema, and the REST API's normaliser and emitter turn them into OCaml types with jsont codecs. This handles interfaces, type literals, intersections, [Partial]/[Pick]/[Omit], [Exclude], [Record], generics (instantiated in place), and unions (tagged, untagged, or enums).
@@ -76,6 +76,6 @@ Bindings to Workers runtime APIs, generated from the runtime's TypeScript declar
 {- query (with values and metadata, and filtered on an indexed metadata field);}
 {- [query_by_id], [get_by_ids] (with a missing id), and delete.}
 {- Mutations apply asynchronously, and [describe] can show them before queries do.}
-{- [wrangler types] calls every Vectorize binding [VectorizeIndex] (the beta API), so [cfgen-env] maps that to the v2 binding too.}}}
+{- [wrangler types] calls every Vectorize binding [VectorizeIndex] (the beta API), so [cloudflare-gen-env] maps that to the v2 binding too.}}}
 {- {b CI} checks that [worker/generated/] is what [gen/gen-workers.sh] produces. It extracts [runtime.json] again with the TypeScript compiler ([npm ci --prefix gen/workers/extract]).}
 {- {b Hand-written bindings stay:} the KV, R2, D1, Queues, Durable Object and AI bindings are overloaded or generic in TypeScript (KV: 0 of 5 methods translate as is). They also share interfaces with their REST implementations.}}

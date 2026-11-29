@@ -94,7 +94,7 @@ First release.
     `cloudflare:sockets`), with TLS and STARTTLS; Hyperdrive's `connect`
     returns them.
 - Bindings generated from the Workers runtime's TypeScript declarations
-  (`cfgen-workers`): Vectorize, Hyperdrive, Workflows, Secrets Store,
+  (`cloudflare-gen-workers`): Vectorize, Hyperdrive, Workflows, Secrets Store,
   Images, Browser Rendering, Workers for Platforms, AI Search, Media,
   Stream, Artifacts, Agent Memory, Analytics Engine SQL, Pipelines,
   Containers, and more, as `Cloudflare_worker_bindings.Vectorize` and so on
@@ -109,11 +109,11 @@ First release.
   `cloudflare-worker.eio.bindings`: the generated bindings, HTMLRewriter,
   Workflows, Email, Tail and rate limiting in direct style.
   REST R2 streams too (`Rest.R2.get_stream`, `put_stream`), as JS streams.
-- `worker-bundle` turns compiled OCaml into a Worker; `cfgen-env
+- `worker-bundle` turns compiled OCaml into a Worker; `cloudflare-gen-env
   --wrangler` generates the Worker's typed environment from its wrangler
   configuration, in the Worker's own project (its TypeScript extractor
   and `bindings.json` are built in).
 
 ### Tools
 
-- `cfgen`: the generators (`gen/gen-api.sh`, `gen/gen-workers.sh`) and `cfgen-env`.
+- `cloudflare-gen`: the generators (`gen/gen-api.sh`, `gen/gen-workers.sh`) and `cloudflare-gen-env`.

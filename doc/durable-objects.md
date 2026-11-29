@@ -28,7 +28,7 @@ raw JS values.
 
 ### Typed RPC to TypeScript Workers
 
-`cfgen-env --wrangler wrangler.toml DIR target/wrangler.toml…` (or
+`cloudflare-gen-env --wrangler wrangler.toml DIR target/wrangler.toml…` (or
 `worker/gen-env.sh`, with the same arguments, in this repository) takes the
 configurations of the Workers that service bindings point to. With them,
 `wrangler types` types each such binding as
@@ -36,7 +36,7 @@ configurations of the Workers that service bindings point to. With them,
 - `gen/workers/extract/targets.mjs` extracts the target's TypeScript source.
   The checker infers unannotated parameter and return types; private
   members are skipped.
-- `cfgen-env` then generates, in `env.ml`, a module with one function per
+- `cloudflare-gen-env` then generates, in `env.ml`, a module with one function per
   RPC method of the target's entrypoint class (e.g.
   `Env.Calc.add : Calc.t -> float -> float -> float Lwt.t`). Its types
   come from the same generator as the runtime bindings.

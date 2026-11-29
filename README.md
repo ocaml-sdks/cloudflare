@@ -57,7 +57,7 @@ let () =
 | `cloudflare-services-async` | `Cloudflare_services_async`: the same with Async |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`), and their REST implementations as functors over a runner (`Cloudflare_services_rest`) |
 | `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API, WebSockets, and the `Kv`, `R2`, `D1`, `Queues`, `Ai`, `Service`, `Rate_limit` and `Analytics_engine` bindings), `Cloudflare_stream` (`.stream`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Cloudflare_html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Cloudflare_email` (`.email`), `Cloudflare_email_message` (`.email-message`), `Cloudflare_tail` (`.tail`), `Cloudflare_socket` (`.socket`), the 19 generated runtime bindings (`.generated`), optional direct-style Eio support (`.eio`, `.eio.durable-object`, `.eio.flow`, `.eio.bindings`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
-| `cfgen` | The generators (`gen/gen-api.sh`; `gen/gen-workers.sh`, i.e. `cfgen-workers`) and `cfgen-env` (typed Worker environments) |
+| `cloudflare-gen` | The generators (`gen/gen-api.sh`; `gen/gen-workers.sh`, i.e. `cloudflare-gen-workers`) and `cloudflare-gen-env` (typed Worker environments) |
 
 `cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
 the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
@@ -106,7 +106,7 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `eio/`: `Cloudflare_worker_eio`, Workers in direct style;
   - `js/`: `Cloudflare_js`, helpers for bindings;
   - `bundle/` (`worker-bundle`), `shim/` (the loader shim), `env/`
-    (`cfgen-env`) and `gen-env.sh`.
+    (`cloudflare-gen-env`) and `gen-env.sh`.
 - `gen/`: the generators and their inputs.
   - `gen-api.sh` regenerates `api/` from `spec/openapi.json`,
     `overrides.json` (corrections to the spec) and `groups.json`;
@@ -114,9 +114,9 @@ the REST API's, converted from the OpenAPI specification. The guides:
     `workers/bindings.json` and `workers/types/runtime.d.ts`.
   - `src/`: the code. `markdown_odoc.ml` (Markdown to odoc),
     `normalise.ml` (OpenAPI to an intermediate representation), `emit.ml`
-    (`.mli`/`.ml` output), `overrides.ml`, `main.ml` (`cfgen`);
-    `ts_schema.ml`, `workers_emit.ml`, `workers_gen.ml` (`cfgen-workers`,
-    also used by `cfgen-env`).
+    (`.mli`/`.ml` output), `overrides.ml`, `main.ml` (`cloudflare-gen`);
+    `ts_schema.ml`, `workers_emit.ml`, `workers_gen.ml` (`cloudflare-gen-workers`,
+    also used by `cloudflare-gen-env`).
   - `workers/extract/`: the TypeScript-to-JSON extractor.
 - `examples/`: small programs to start from. Their dune files use the
   packages' public names and `%{bin:worker-bundle}`, so they build outside

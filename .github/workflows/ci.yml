@@ -21,7 +21,7 @@ jobs:
           ./cloudflare-api-lwt-cohttp.opam ./cloudflare-api-eio.opam
           ./cloudflare-api-async.opam ./cloudflare-services.opam
           ./cloudflare-services-lwt.opam ./cloudflare-services-eio.opam
-          ./cloudflare-services-async.opam ./cfgen.opam
+          ./cloudflare-services-async.opam ./cloudflare-gen.opam
       # Not dependencies of any package (--deps-only above would only
       # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
       # format their output; eio_main runs the Eio checks.
@@ -31,7 +31,7 @@ jobs:
       - run: opam lint *.opam
       - run: >
           opam exec -- dune build
-          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cfgen
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
           @install
       - run: opam exec -- dune test test
       # Native examples and README snippet must compile.
@@ -89,7 +89,7 @@ jobs:
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
           ./cloudflare-services.opam ./cloudflare-services-lwt.opam
           ./cloudflare-services-eio.opam ./cloudflare-services-async.opam
-          ./cfgen.opam
+          ./cloudflare-gen.opam
 
   lower-bounds:
     # The oldest versions the opam files allow (as opam-repository's
@@ -111,11 +111,11 @@ jobs:
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
           ./cloudflare-services.opam ./cloudflare-services-lwt.opam
           ./cloudflare-services-eio.opam ./cloudflare-services-async.opam
-          ./cfgen.opam
+          ./cloudflare-gen.opam
       - run: opam list --installed --columns=name,version
       - run: >
           opam exec -- dune build
-          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cfgen
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
           @install
 
   js:

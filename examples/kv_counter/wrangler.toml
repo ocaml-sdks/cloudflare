@@ -1,7 +1,7 @@
 # Run with: npx wrangler dev -c examples/kv_counter/wrangler.toml (after
 # dune build ./examples/kv_counter/dist), or deploy with an id of a real
 # namespace. env.ml and env.mli come from this file:
-# cfgen-env --wrangler wrangler.toml . (worker/gen-env.sh in this repository)
+# cloudflare-gen-env --wrangler wrangler.toml . (worker/gen-env.sh in this repository)
 name = "kv-counter"
 main = "../../_build/default/examples/kv_counter/dist/index.js"
 compatibility_date = "2026-11-01"

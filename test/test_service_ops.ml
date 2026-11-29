@@ -11,7 +11,7 @@ let normalize_boundary ct body =
   let prefix = "multipart/form-data; boundary=" in
   if String.starts_with ~prefix ct then
     let b = String.sub ct (String.length prefix) (String.length ct - String.length prefix) in
-    let ph = "cfgen-00000000000000000000000000000000" in
+    let ph = "ocaml-cloudflare-00000000000000000000000000000000" in
     let replace s =
       let n = String.length b and m = String.length s in
       let buf = Buffer.create m in

@@ -1,6 +1,6 @@
 {
   "private": true,
   "type": "module",
-  "description": "Extract the Workers runtime declarations (.d.ts) to JSON, for cfgen.",
+  "description": "Extract the Workers runtime declarations (.d.ts) to JSON, for cloudflare-gen.",
   "devDependencies": { "typescript": "5.9.3" }
 }

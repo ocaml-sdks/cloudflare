@@ -1,20 +1,20 @@
 (library
- (name cfgen)
+ (name cloudflare_gen)
  (modules markdown_odoc normalise emit overrides ts_schema workers_emit)
  (libraries cmarkit yojson str))
 
 (executable
  (name main)
- (public_name cfgen)
- (package cfgen)
+ (public_name cloudflare-gen)
+ (package cloudflare-gen)
  (modules main)
- (libraries cfgen yojson))
+ (libraries cloudflare_gen yojson))
 
-; cfgen-workers RUNTIME.json BINDINGS.json OUTDIR: bindings to Workers
+; cloudflare-gen-workers RUNTIME.json BINDINGS.json OUTDIR: bindings to Workers
 ; runtime APIs, from their TypeScript declarations.
 (executable
  (name workers_gen)
- (public_name cfgen-workers)
- (package cfgen)
+ (public_name cloudflare-gen-workers)
+ (package cloudflare-gen)
  (modules workers_gen)
- (libraries cfgen yojson str))
+ (libraries cloudflare_gen yojson str))

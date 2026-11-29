@@ -11,8 +11,8 @@ if [ "$#" -lt 2 ]; then
   echo "usage: $0 WRANGLER_CONFIG OUTDIR [OTHER_CONFIG...]" >&2
   exit 2
 fi
-# cfgen-env --wrangler does it all (it is what a Worker's project runs, with
-# cfgen installed); here, from this repository's checkout, whose
+# cloudflare-gen-env --wrangler does it all (it is what a Worker's project runs, with
+# cloudflare-gen installed); here, from this repository's checkout, whose
 # node_modules has wrangler and TypeScript.
 CONFIG=$(realpath "$1")
 mkdir -p "$2"
@@ -24,5 +24,5 @@ for c in "$@"; do
 done
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
-dune build ./worker/env/cfgen_env.exe
-./_build/default/worker/env/cfgen_env.exe --wrangler "$CONFIG" "$OUT" "$@"
+dune build ./worker/env/cloudflare_gen_env.exe
+./_build/default/worker/env/cloudflare_gen_env.exe --wrangler "$CONFIG" "$OUT" "$@"

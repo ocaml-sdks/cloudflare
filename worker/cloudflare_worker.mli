@@ -18,7 +18,7 @@ type request = Fetch.request Js.t
 type response = Fetch.response Js.t
 
 type env = Js.Unsafe.any
-(** The Worker's bindings ([env]). [cfgen-env] generates typed accessors
+(** The Worker's bindings ([env]). [cloudflare-gen-env] generates typed accessors
     from the wrangler configuration. *)
 
 type ctx
