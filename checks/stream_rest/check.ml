@@ -39,9 +39,9 @@ let run ~mb ~with_length bucket =
       let* () =
         match got with
         | None -> Lwt.return (line "download: object not found")
-        | Some (info, body) ->
+        | Some (info, d) ->
             let* bytes, chunks, sum =
-              Lwt_stream.fold (fun c (n, k, ab) -> (n + String.length c, k + 1, adler ab c)) body (0, 0, (1, 0))
+              Lwt_stream.fold (fun c (n, k, ab) -> (n + String.length c, k + 1, adler ab c)) d.body (0, 0, (1, 0))
             in
             Lwt.return
               (line "downloaded %d bytes in %d chunks (size header %.0f): adler32 %s, expected %s: %s" bytes chunks info.size

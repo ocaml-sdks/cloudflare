@@ -41,7 +41,7 @@ let stream_text ai model input =
     Lwt.fail (J.error (Printf.sprintf "AI model %s: the output is not a stream" model))
   else
     let p = Cloudflare_ai.Text_stream.parser () in
-    let src = Cloudflare_stream.to_lwt_stream (Cloudflare_stream.of_any r) in
+    let src, close = Cloudflare_stream.to_cancellable_lwt_stream (Cloudflare_stream.of_any r) in
     let pending = ref [] in
     let finished = ref false in
     let rec next () =
@@ -60,4 +60,4 @@ let stream_text ai model input =
                 pending := Cloudflare_ai.Text_stream.finish p;
                 next ())
     in
-    Lwt.return (Lwt_stream.from next)
+    Lwt.return (Lwt_stream.from next, close)

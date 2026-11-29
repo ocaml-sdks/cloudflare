@@ -57,7 +57,13 @@ First release.
   writes with checksums and preconditions, and full object details
   (`Cloudflare_worker.R2.head_object`, `get_object`, `put_object`, `Multipart`).
 - Workers AI: typed models (text generation, embeddings), any model as
-  JSON, binary outputs, and streamed text.
+  JSON, binary outputs, and streamed text (with a function to stop it
+  early).
+- Streams can be given up on: `Cloudflare_services_lwt.R2.get_stream`
+  returns the download (`close`), `stream_text` a `close` function (for
+  the binding, it cancels the model's stream), and the JS streams of the
+  Eio Workers' REST R2 close their download when cancelled
+  (`Cloudflare_stream.of_lwt_stream ~on_cancel`).
 
 ### Workers
 

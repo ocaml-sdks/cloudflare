@@ -212,14 +212,14 @@ let fetch req env _ctx =
       W.Websocket.close ws;
       Response.text (Printf.sprintf "WebSocket client: sent %S, got %S\n" "hi from Eio" reply)
   | "/ai-stream" ->
-      let text, pieces = collect (W.Ai.stream_text (W.Ai.of_env env "AI") llm text_input) in
+      let text, pieces = collect (fst (W.Ai.stream_text (W.Ai.of_env env "AI") llm text_input)) in
       Response.text (Printf.sprintf "AI binding, streamed in %d pieces: %S\n" pieces text)
   | "/ai-rest-stream" -> (
       match Request.header req "authorization" with
       | Some a when String.starts_with ~prefix:"Bearer " a ->
           let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
           let ai = W.Rest.Ai.v ~account_id:(q "account") (Cloudflare_lwt.Client.make auth) in
-          let text, pieces = collect (W.Rest.Ai.stream_text ai llm text_input) in
+          let text, pieces = collect (fst (W.Rest.Ai.stream_text ai llm text_input)) in
           Response.text (Printf.sprintf "AI over REST, streamed in %d pieces: %S\n" pieces text)
       | _ -> Response.text ~status:400 "need a Bearer token\n")
   | "/socket" ->

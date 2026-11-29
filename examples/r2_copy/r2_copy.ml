@@ -37,17 +37,19 @@ let get bucket key file =
   | None ->
       let* () = Lwt_io.eprintf "%s: no such object\n" key in
       exit 1
-  | Some (info, chunks) ->
+  | Some (info, (d : Cloudflare_lwt.download)) ->
       let tmp = Printf.sprintf "%s.%d.tmp" file (Unix.getpid ()) in
       let* () =
         Lwt.catch
           (fun () ->
             let* () =
               Lwt_io.with_file ~mode:Output tmp (fun oc ->
-                  Lwt_stream.iter_s (Lwt_io.write oc) chunks)
+                  Lwt_stream.iter_s (Lwt_io.write oc) d.body)
             in
             Lwt_unix.rename tmp file)
           (fun exn ->
+            (* Give up on the download at once (e.g. the disk is full). *)
+            d.close ();
             let* () =
               Lwt.catch
                 (fun () -> Lwt_unix.unlink tmp)

@@ -7,8 +7,10 @@ include Cloudflare_services_rest.R2.S with module Io = Cloudflare_lwt.Io and typ
 
 (** {1 Streaming} *)
 
-val get_stream : t -> string -> (Cloudflare_r2.info * string Lwt_stream.t) option Lwt.t
-(** The object's body as a stream of chunks (read it to the end). *)
+val get_stream : t -> string -> (Cloudflare_r2.info * Cloudflare_lwt.download) option Lwt.t
+(** The object's body, as it arrives: read [body] to the end, or give up
+    with [close] (see [Cloudflare_lwt.download]); [None] if there is no
+    such object. *)
 
 val put_stream : ?content_type:string -> ?length:int -> t -> string -> string Lwt_stream.t -> unit Lwt.t
 (** Store an object from a stream of chunks, without holding it in memory.

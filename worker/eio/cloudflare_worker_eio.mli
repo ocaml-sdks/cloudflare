@@ -351,10 +351,11 @@ module Ai : sig
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 
-  val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> unit -> string option
+  val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (unit -> string option) * (unit -> unit)
   (** [stream_text ai model input] gives a function returning the next
       piece of the generated text, as the model produces it, or [None] at
-      the end. *)
+      the end, and a function to stop it early (it cancels the model's
+      stream). *)
 end
 
 (** {1 The REST API, from a Worker}
@@ -378,7 +379,8 @@ module Rest : sig
 
     val get_stream : t -> string -> (Cloudflare_r2.info * Stream.t) option
     (** The object's body as it arrives, as a JS stream (as [R2.get_stream];
-        e.g. to send as a response); [None] if there is no such object. *)
+        e.g. to send as a response); [None] if there is no such object.
+        Cancelling the stream closes the download. *)
 
     val put_stream : ?content_type:string -> ?length:int -> t -> string -> Stream.t -> unit
     (** Store an object from a JS stream (e.g. a request's body), without
@@ -397,7 +399,8 @@ module Rest : sig
   module Ai : sig
     include Cloudflare_services_rest.Ai.S with module Io = Io and type client := Cloudflare_lwt.Client.t
 
-    val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> unit -> string option
-    (** As [Ai.stream_text], reading the response body as it arrives. *)
+    val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (unit -> string option) * (unit -> unit)
+    (** As [Ai.stream_text], reading the response body as it arrives; the
+        second function closes the download. *)
   end
 end

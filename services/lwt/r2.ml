@@ -5,7 +5,7 @@ let get_stream t key =
   Lwt.catch
     (fun () ->
       Lwt.map
-        (fun (d : Cloudflare_lwt.download) -> Some (info_of_headers key d.headers, d.body))
+        (fun (d : Cloudflare_lwt.download) -> Some (info_of_headers key d.headers, d))
         (Cloudflare_lwt.Client.download (client t) (get_op t key)))
     (function
       | Cloudflare_lwt.Error (Cloudflare_runtime.Api { status = 404; errors; _ })

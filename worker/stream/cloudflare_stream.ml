@@ -50,7 +50,7 @@ let promise_of_lwt t =
     (Promise.make (fun ~resolve ~reject ->
          Lwt.on_any t resolve (fun e -> reject (Promise.error_of_any (js_error_of_exn e)))))
 
-let of_chunks next =
+let of_chunks ?(on_cancel = ignore) next =
   let cancelled = ref false in
   let pull controller =
     (* A failing producer errors the stream, with a readable message. *)
@@ -68,7 +68,10 @@ let of_chunks next =
              try ignore (Js.Unsafe.meth_call controller "error" [| js_error_of_exn e |]) with _ -> ());
            Lwt.return ()))
   in
-  let cancel _reason = cancelled := true in
+  let cancel _reason =
+    cancelled := true;
+    on_cancel ()
+  in
   Js.Unsafe.new_obj (Js.Unsafe.get Js.Unsafe.global "ReadableStream")
     [|
       Js.Unsafe.inject
@@ -79,11 +82,12 @@ let of_chunks next =
            |]);
     |]
 
-let to_lwt_stream s =
+let to_cancellable_lwt_stream s =
   let reader =
     Cloudflare_js.sync ~what:"ReadableStream.getReader" (fun () -> Js.Unsafe.meth_call s "getReader" [||])
   in
-  Lwt_stream.from (fun () ->
+  let cancel () = try ignore (Js.Unsafe.meth_call reader "cancel" [||]) with _ -> () in
+  ( Lwt_stream.from (fun () ->
       Lwt.catch
         (fun () ->
           Lwt.map
@@ -95,9 +99,11 @@ let to_lwt_stream s =
             (await (Js.Unsafe.meth_call reader "read" [||])))
         (fun e ->
           release reader;
-          Lwt.fail e))
+          Lwt.fail e)),
+    cancel )
 
-let of_lwt_stream ls = of_chunks (fun () -> Lwt_stream.get ls)
+let to_lwt_stream s = fst (to_cancellable_lwt_stream s)
+let of_lwt_stream ?on_cancel ls = of_chunks ?on_cancel (fun () -> Lwt_stream.get ls)
 
 let of_string s =
   let sent = ref false in

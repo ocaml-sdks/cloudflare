@@ -25,5 +25,5 @@ let stream_text t model input =
                       pending := Cloudflare_ai.Text_stream.finish p;
                       next ())
           in
-          Lwt_stream.from next)
+          (Lwt_stream.from next, d.close))
         (Cloudflare_lwt.Client.download (client t) op))

@@ -5,7 +5,7 @@ let line buf fmt = Printf.kbprintf (fun b -> Buffer.add_char b '\n') buf fmt
 
 let run ~stream_text ~run_bytes ai =
   let buf = Buffer.create 256 in
-  let* s =
+  let* s, _close =
     stream_text ai "@cf/ibm-granite/granite-4.0-h-micro"
       (Cloudflare_ai.Text_generation.input ~max_tokens:32 ~seed:42
          [ { role = "user"; content = "Count from one to five, in words, separated by spaces." } ])

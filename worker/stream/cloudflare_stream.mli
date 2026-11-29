@@ -19,18 +19,24 @@ val fold : ('acc -> string -> 'acc Lwt.t) -> 'acc -> t -> 'acc Lwt.t
 val to_string : t -> string Lwt.t
 (** The whole content, in memory. *)
 
-val of_chunks : (unit -> string option Lwt.t) -> t
+val of_chunks : ?on_cancel:(unit -> unit) -> (unit -> string option Lwt.t) -> t
 (** [of_chunks next] is a stream whose chunks are produced, on demand, by
-    [next] ([None] ends the stream). *)
+    [next] ([None] ends the stream). [on_cancel] is called if the stream is
+    cancelled (e.g. its reader gives up), to release what [next] uses. *)
 
 val of_string : string -> t
 
 val to_lwt_stream : t -> string Lwt_stream.t
 (** The chunks of a JS stream, read on demand. *)
 
-val of_lwt_stream : string Lwt_stream.t -> t
+val to_cancellable_lwt_stream : t -> string Lwt_stream.t * (unit -> unit)
+(** {!to_lwt_stream}, and a function cancelling the JS stream (to give up
+    on it: its source is told to stop). *)
+
+val of_lwt_stream : ?on_cancel:(unit -> unit) -> string Lwt_stream.t -> t
 (** A JS stream pulling its chunks from an Lwt stream (e.g. a REST download
-    from [Cloudflare_lwt.download], to send as a response). *)
+    from [Cloudflare_lwt.download], to send as a response). [on_cancel]:
+    see {!of_chunks} (e.g. the download's [close]). *)
 
 (** {1 Exceptions crossing into JavaScript}
 

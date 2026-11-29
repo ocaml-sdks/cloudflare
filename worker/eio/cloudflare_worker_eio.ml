@@ -316,7 +316,9 @@ module Ai = struct
   let run t m x = await_lwt (B.run t m x)
   let run_json t m x = await_lwt (B.run_json t m x)
   let run_bytes t m x = await_lwt (B.run_bytes t m x)
-  let stream_text t model input = pull_of_lwt_stream (await_lwt (B.stream_text t model input))
+  let stream_text t model input =
+    let s, close = await_lwt (B.stream_text t model input) in
+    (pull_of_lwt_stream s, close)
 end
 
 module Runner = struct
@@ -341,7 +343,7 @@ module Rest = struct
            (fun () ->
              Lwt.map
                (fun (d : Cloudflare_lwt.download) ->
-                 Some (info_of_headers key d.headers, Cloudflare_stream.of_lwt_stream d.body))
+                 Some (info_of_headers key d.headers, Cloudflare_stream.of_lwt_stream ~on_cancel:d.close d.body))
                (Cloudflare_lwt.Client.download (client t) (get_op t key)))
            (function
              | Cloudflare_runtime.Error (Cloudflare_runtime.Api { status = 404; _ }) -> Lwt.return None
@@ -380,6 +382,6 @@ module Rest = struct
                 pending := Cloudflare_ai.Text_stream.finish p;
                 next ())
       in
-      next
+      (next, d.close)
   end
 end
