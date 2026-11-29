@@ -14,7 +14,7 @@ depends: [
   "async_kernel" {>= "v0.16"}
   "async_unix" {>= "v0.16"}
   "core" {>= "v0.16"}
-  "curl" {>= "0.9"}
+  "curl" {>= "0.10.0"}
   "odoc" {with-doc}
 ]
 build: [

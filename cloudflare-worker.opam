@@ -19,8 +19,8 @@ depends: [
   "js_of_ocaml-ppx" {>= "6.4.0"}
   "js_of_ocaml-lwt" {>= "6.4.0"}
   "jsont" {>= "0.4.0"}
-  "bytesrw" {>= "0.1"}
-  "lwt" {>= "5.7"}
+  "bytesrw" {>= "0.1.0"}
+  "lwt" {>= "5.7.0"}
   "odoc" {with-doc}
 ]
 depopts: ["js_of_ocaml-eio" "eio" "eio_js_backend" "cstruct"]

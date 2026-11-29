@@ -26,6 +26,9 @@ jobs:
       # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
       # format their output; eio_main runs the Eio checks.
       - run: opam install ocamlformat.0.30.0 eio_main
+      # The opam files (generated from dune-project) as opam-repository
+      # checks them.
+      - run: opam lint *.opam
       - run: >
           opam exec -- dune build
           -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cfgen

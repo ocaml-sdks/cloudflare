@@ -77,9 +77,14 @@ let () =
 ## Workers with Eio
 
 `Cloudflare_worker_eio` (`cloudflare-worker.eio`) writes Workers in direct
-style, with Eio fibers scheduled by eio_js (`js_of_ocaml-eio`, not yet
-released: the library and `checks/eio_worker_check` are skipped without
-it).
+style, with Eio fibers scheduled by eio_js.
+
+> **Not installable from opam yet.** eio_js (`js_of_ocaml-eio`,
+> `eio_js_backend`) is not released, so `cloudflare-worker.eio` and its
+> sublibraries are only built when it is installed by hand, e.g. pinned
+> from <https://github.com/vouillon/eio_js> (branch `js-promise`), as CI
+> does. Without it, `cloudflare-worker` installs without them, and the Eio
+> checks are skipped.
 
 ```ocaml
 module W = Cloudflare_worker_eio

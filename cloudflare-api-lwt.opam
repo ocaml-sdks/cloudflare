@@ -13,7 +13,7 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
-  "lwt" {>= "5.7"}
+  "lwt" {>= "5.7.0"}
   "odoc" {with-doc}
 ]
 build: [
