@@ -309,16 +309,28 @@ module Retry : sig
   type t = {
     max_retries : int;  (** Retries after the first attempt. *)
     initial_delay : float;  (** Seconds before the first retry. *)
-    max_delay : float;  (** Cap on the delay between attempts, and on [Retry-After]. *)
+    max_delay : float;  (** Cap on the delay between attempts (backoff). *)
+    max_retry_after : float;
+        (** The longest delay the server may ask for ([Retry-After]), which
+            is then waited for exactly; beyond it, the request fails
+            instead (default 60 s). *)
     retryable : int -> bool;  (** Which HTTP statuses are retried (default {!retryable_status}). *)
   }
 
   val default : t
-  (** 2 retries, 0.5 s doubling up to 8 s, on {!retryable_status}. *)
+  (** 2 retries, 0.5 s doubling up to 8 s, on {!retryable_status};
+      [Retry-After] honoured up to 60 s. *)
 
   val none : t
 
-  val make : ?max_retries:int -> ?initial_delay:float -> ?max_delay:float -> ?retryable:(int -> bool) -> unit -> t
+  val make :
+    ?max_retries:int ->
+    ?initial_delay:float ->
+    ?max_delay:float ->
+    ?max_retry_after:float ->
+    ?retryable:(int -> bool) ->
+    unit ->
+    t
   (** A policy, from {!default}'s values. *)
 
   val retryable_status : int -> bool
@@ -336,7 +348,9 @@ module Retry : sig
 
   val delay : t -> attempt:int -> retry_after:float option -> float option
   (** The delay before retrying after attempt number [attempt] (from 1)
-      failed with a retryable error, or [None] to give up. *)
+      failed with a retryable error, or [None] to give up: the server's
+      delay ([retry_after]) if it asked for one, up to [max_retry_after]
+      (beyond it, [None]), else exponential backoff with jitter. *)
 
   val decode :
     ?retryable:(int -> bool) ->

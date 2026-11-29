@@ -29,7 +29,9 @@ First release.
   `CLOUDFLARE_API_TOKEN` (or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`,
   or `CLOUDFLARE_API_USER_SERVICE_KEY`) and `CLOUDFLARE_BASE_URL`; user
   service keys; request logging (`~log`, or `CLOUDFLARE_LOG=debug|info`);
-  a `User-Agent`; `Retry-After` as an HTTP date and `retry-after-ms`;
+  a `User-Agent`; `Retry-After` as an HTTP date and `retry-after-ms`,
+  waited for exactly up to `max_retry_after` (60 s), beyond which the
+  request fails instead of retrying early;
   custom retry predicates.
 - The REST services and `Cloudflare_runtime.RUNNER` take a runner's
   client (`Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id

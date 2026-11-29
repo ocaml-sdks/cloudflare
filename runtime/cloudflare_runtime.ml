@@ -530,17 +530,25 @@ let make_op = make
 module Retry = struct
   let retryable_status s = s = 408 || s = 409 || s = 429 || s >= 500
 
-  type t = { max_retries : int; initial_delay : float; max_delay : float; retryable : int -> bool }
+  type t = {
+    max_retries : int;
+    initial_delay : float;
+    max_delay : float;
+    max_retry_after : float;
+    retryable : int -> bool;
+  }
 
-  let default = { max_retries = 2; initial_delay = 0.5; max_delay = 8.; retryable = retryable_status }
+  let default =
+    { max_retries = 2; initial_delay = 0.5; max_delay = 8.; max_retry_after = 60.; retryable = retryable_status }
   let none = { default with max_retries = 0 }
 
   let make ?(max_retries = default.max_retries) ?(initial_delay = default.initial_delay) ?(max_delay = default.max_delay)
-      ?(retryable = retryable_status) () =
+      ?(max_retry_after = default.max_retry_after) ?(retryable = retryable_status) () =
     if max_retries < 0 then invalid_arg "Cloudflare_runtime.Retry.make: max_retries < 0";
     if not (initial_delay >= 0.) then invalid_arg "Cloudflare_runtime.Retry.make: initial_delay < 0";
     if not (max_delay >= 0.) then invalid_arg "Cloudflare_runtime.Retry.make: max_delay < 0";
-    { max_retries; initial_delay; max_delay; retryable }
+    if not (max_retry_after >= 0.) then invalid_arg "Cloudflare_runtime.Retry.make: max_retry_after < 0";
+    { max_retries; initial_delay; max_delay; max_retry_after; retryable }
 
   (* Days since 1970-01-01 of a date of the proleptic Gregorian calendar
      (H. Hinnant's days_from_civil). *)
@@ -611,7 +619,13 @@ module Retry = struct
 
   let delay t ~attempt ~retry_after =
     if attempt < 1 || attempt > t.max_retries then None
-    else Some (match retry_after with Some d -> Float.min d t.max_delay | None -> backoff t attempt)
+    else
+      match retry_after with
+      (* The server's delay, if it is acceptable; retrying sooner would
+         only spend the retries inside its window. *)
+      | Some d when d <= t.max_retry_after -> Some (Float.max 0. d)
+      | Some _ -> None
+      | None -> Some (backoff t attempt)
 
   let decode ?(retryable = retryable_status) ?now ~headers op ~status body =
     match of_http ~headers op ~status body with
