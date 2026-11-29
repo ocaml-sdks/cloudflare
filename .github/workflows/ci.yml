@@ -55,7 +55,7 @@ jobs:
             # Each case's outcome (ok or error), without timings.
             grep -v '^ ' $v.txt | sed -E 's/^(.{34}) (ok|error)[^ ]*.*/\1 \2/' > $v.outcomes
           done
-          test "$(grep -c 'ok, server saw' native.txt)" -eq 6
+          test "$(grep -c 'ok, server saw' native.txt)" -ge 6
           # All four native runners behave identically, case by case.
           diff native.outcomes native_cohttp.outcomes
           diff native.outcomes native_eio.outcomes

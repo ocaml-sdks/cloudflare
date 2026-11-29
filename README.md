@@ -120,8 +120,10 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `workers/extract/`: the TypeScript-to-JSON extractor.
 - `examples/`: small programs to start from. Their dune files use the
   packages' public names and `%{bin:worker-bundle}`, so they build outside
-  this repository too (their wasm builds use
-  `--effects=double-translation`: wasm_of_ocaml from master, see above).
+  this repository too, with the packages installed: the project's
+  `dune-project` then needs `(using directory-targets 0.1)` (for the
+  bundle). Their wasm builds use `--effects=double-translation`:
+  wasm_of_ocaml from master, see above.
   - `dns_records`: the same code natively and in a Worker (the DNS
     records of a zone, through the REST API);
   - `kv_counter`: a Worker with a typed environment, counting visits in

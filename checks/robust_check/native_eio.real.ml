@@ -118,6 +118,8 @@ let () =
         (Cloudflare_eio.upload ~base_url ~timeout:5. ~auth client
            (Eio.Flow.string_source (String.make (320 * 65536) 'u'))
            (R.make ~meth:`PUT ~path:("/early/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) ())));
+  scase "request body, accepted" (fun () ->
+      Printf.sprintf "ok, server saw %d bytes" (Cloudflare_eio.run ~base_url ~timeout:5. ~auth client (R.make ~meth:`PUT ~path:("/upload/" ^ id) ~body:(R.Raw_body { content_type = "application/octet-stream"; data = String.make 1234 'b' }) ~response:(R.Json (R.result_jsont hits_jsont)) ())));
   scase "request body answered early (401)" (fun () ->
       Printf.sprintf "ok, server saw %d bytes" (Cloudflare_eio.run ~base_url ~timeout:5. ~auth client (R.make ~meth:`PUT ~path:("/early/" ^ id) ~body:(R.Raw_body { content_type = "application/octet-stream"; data = String.make (320 * 65536) 'u' }) ~response:(R.Json (R.result_jsont hits_jsont)) ())));
   scase "6 unread downloads, then a request" (fun () ->

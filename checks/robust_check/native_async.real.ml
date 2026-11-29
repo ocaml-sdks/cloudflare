@@ -130,6 +130,10 @@ let main () =
              (R.make ~meth:`PUT ~path:("/early/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
   in
   let* () =
+    scase "request body, accepted" (fun () ->
+        Deferred.map ~f:(Printf.sprintf "ok, server saw %d bytes") (Cloudflare_async.run ~base_url ~timeout:5. ~auth (R.make ~meth:`PUT ~path:("/upload/" ^ id) ~body:(R.Raw_body { content_type = "application/octet-stream"; data = String.make 1234 'b' }) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
+  in
+  let* () =
     scase "request body answered early (401)" (fun () ->
         Deferred.map ~f:(Printf.sprintf "ok, server saw %d bytes") (Cloudflare_async.run ~base_url ~timeout:5. ~auth (R.make ~meth:`PUT ~path:("/early/" ^ id) ~body:(R.Raw_body { content_type = "application/octet-stream"; data = String.make (320 * 65536) 'u' }) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
   in
