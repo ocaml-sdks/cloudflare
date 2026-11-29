@@ -24,9 +24,9 @@ First release.
   `result_info` shape (`cursor`, `cursors.after`, `next_cursor`,
   `next_page_token`); operations paged in their request body fail loudly
   instead of returning one page.
-- Eio reports a server's early answer to a request body (e.g. a 401 to a
-  large upload) instead of a broken pipe, and does not retry it: the
-  response is read while the body is written, in `upload` and in `run`.
+- Eio and the cohttp backend report a server's early answer to a request
+  body (e.g. a 401 to a large upload) instead of a broken pipe, and do not
+  retry it: the response is read while the body is written.
 - Clients (`Client` in each runner) holding credentials, base URL,
   timeout, retry policy, logger and User-Agent; credentials from
   `CLOUDFLARE_API_TOKEN` (or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`,

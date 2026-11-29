@@ -96,11 +96,14 @@ let print_records ~zone_name =
     once, releasing the connection.
   - **Early answers:** a server may answer before it has read a request
     body (an authentication error, a body too large) and close the
-    connection. The curl backend (Lwt, Async) and Eio report that answer
-    (e.g. HTTP 401). The cohttp backend reports a transport error instead
-    (cohttp-lwt fails its requests when a write fails), and so does
-    `fetch` in a Worker for streamed uploads (workerd's "Network
-    connection lost").
+    connection. Every runner reports that answer (e.g. HTTP 401) rather
+    than a broken connection: curl reads while it sends, and Eio and the
+    cohttp backend write requests with a body themselves, reading the
+    response at the same time. In a Worker, `fetch` does too with
+    Cloudflare's API (checked on 2026-11-29: a 20 MB streamed upload with
+    a bad token gets its 401); only from a server that resets the
+    connection with the body unread does a streamed upload fail with
+    workerd's "Network connection lost".
   - `Cloudflare_services_lwt.R2.get_stream` and `put_stream` build on them.
   - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
     connect REST streams to requests and responses.
