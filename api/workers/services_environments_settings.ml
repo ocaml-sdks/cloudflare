@@ -186,12 +186,6 @@ module Script_settings_item_observability = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Script_settings_item_tags = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Tail_consumers_script = struct
   type t = {
     environment : string option;
@@ -217,7 +211,7 @@ module Script_settings_item = struct
   type t = {
     logpush : bool option;
     observability : Script_settings_item_observability.t option;
-    tags : Script_settings_item_tags.t option;
+    tags : string list option;
     tail_consumers : Tail_consumers_script.t list option;
   }
 
@@ -232,7 +226,8 @@ module Script_settings_item = struct
          (Jsont.option Script_settings_item_observability.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.observability)
-    |> Jsont.Object.mem "tags" (Jsont.option Script_settings_item_tags.jsont)
+    |> Jsont.Object.mem "tags"
+         (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tail_consumers"

@@ -19,7 +19,7 @@ end
 (** A scope object represents any resource that can have actions applied against invite. *)
 module Scope_object : sig
   type t = {
-    key : Jsont.json;
+    key : string;
         (** This is a combination of pre-defined resource name and identifier (like Zone ID etc.)
 
 Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
@@ -32,7 +32,7 @@ end
 (** A scope is a combination of scope objects which provides additional context. *)
 module Scope : sig
   type t = {
-    key : Jsont.json;
+    key : string;
         (** This is a combination of pre-defined resource name and identifier (like Account ID etc.)
 
 Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
@@ -69,7 +69,7 @@ end
 (** A scope object represents any resource that can have actions applied against invite. *)
 module Create_resource_group_scope_scope_object : sig
   type t = {
-    key : Jsont.json;
+    key : string;
         (** This is a combination of pre-defined resource name and identifier (like Zone ID etc.)
 
 Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
@@ -82,7 +82,7 @@ end
 (** A scope is a combination of scope objects which provides additional context. *)
 module Create_scope : sig
   type t = {
-    key : Jsont.json;
+    key : string;
         (** This is a combination of pre-defined resource name and identifier (like Account ID etc.)
 
 Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)

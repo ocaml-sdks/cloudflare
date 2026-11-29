@@ -8,13 +8,32 @@
 
 (** {1 Types} *)
 
+(** The unique component. *)
+module Components_schemas_name : sig
+  type t =
+    | Zones
+    | Page_rules
+    | Dedicated_certificates
+    | Dedicated_certificates_custom
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [components] member of {!Schemas_rate_plan.t}. *)
 module Plan_component_value : sig
   type t = {
     default : float option;  (** The default amount allocated.
 
 Example: [5]. *)
-    name : Jsont.json option;
+    name : Components_schemas_name.t option;
         (** The unique component.
 
 Example: [page_rules]. *)

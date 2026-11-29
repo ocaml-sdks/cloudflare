@@ -19,6 +19,25 @@ module List_result : sig
   (** JSON codec. *)
 end
 
+(** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). *)
+module Kind : sig
+  type t =
+    | Ip
+    | Redirect
+    | Hostname
+    | Asn
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
@@ -26,7 +45,7 @@ module Create_body : sig
         (** An informative summary of the list.
 
 Example: [This is a note]. *)
-    kind : Jsont.json;
+    kind : Kind.t;
         (** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects).
 
 Example: [ip]. *)

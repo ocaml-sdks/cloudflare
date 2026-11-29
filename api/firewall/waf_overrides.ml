@@ -14,42 +14,89 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Waf_rewrite_action = struct
+  type t = Challenge | Block | Simulate | Disable | Default | Other of string
+
+  let of_string = function
+    | "challenge" -> Challenge
+    | "block" -> Block
+    | "simulate" -> Simulate
+    | "disable" -> Disable
+    | "default" -> Default
+    | s -> Other s
+
+  let to_string = function
+    | Challenge -> "challenge"
+    | Block -> "block"
+    | Simulate -> "simulate"
+    | Disable -> "disable"
+    | Default -> "default"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Waf_rewrite_action" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Rewrite_action = struct
   type t = {
-    block : Jsont.json option;
-    challenge : Jsont.json option;
-    default : Jsont.json option;
-    disable : Jsont.json option;
-    simulate : Jsont.json option;
+    block : Waf_rewrite_action.t option;
+    challenge : Waf_rewrite_action.t option;
+    default : Waf_rewrite_action.t option;
+    disable : Waf_rewrite_action.t option;
+    simulate : Waf_rewrite_action.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Rewrite_action"
       (fun block challenge default disable simulate ->
         { block; challenge; default; disable; simulate })
-    |> Jsont.Object.mem "block" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "block" (Jsont.option Waf_rewrite_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.block)
-    |> Jsont.Object.mem "challenge" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "challenge" (Jsont.option Waf_rewrite_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.challenge)
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "default" (Jsont.option Waf_rewrite_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "disable" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "disable" (Jsont.option Waf_rewrite_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable)
-    |> Jsont.Object.mem "simulate" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "simulate" (Jsont.option Waf_rewrite_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.simulate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Waf_action = struct
+  type t = Challenge | Block | Simulate | Disable | Default | Other of string
+
+  let of_string = function
+    | "challenge" -> Challenge
+    | "block" -> Block
+    | "simulate" -> Simulate
+    | "disable" -> Disable
+    | "default" -> Default
+    | s -> Other s
+
+  let to_string = function
+    | Challenge -> "challenge"
+    | Block -> "block"
+    | Simulate -> "simulate"
+    | Disable -> "disable"
+    | Default -> "default"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Waf_action" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_body = struct
   type t = {
     id : string;
     rewrite_action : Rewrite_action.t;
-    rules : Jsont.json Cloudflare_runtime.String_map.t;
+    rules : Waf_action.t Cloudflare_runtime.String_map.t;
     urls : string list;
   }
 
@@ -62,7 +109,7 @@ module Update_body = struct
          ~enc:(fun (r : t) -> r.rewrite_action)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.json))
+            (Jsont.Object.as_string_map Waf_action.jsont))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.mem "urls"

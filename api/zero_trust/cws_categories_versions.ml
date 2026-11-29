@@ -157,7 +157,7 @@ end
 
 module Bundle_category = struct
   type t = {
-    children : Jsont.json list option;
+    children : t list option;
     definitions : Bundle_definition.t list;
     description : string option;
     id : string;
@@ -168,48 +168,60 @@ module Bundle_category = struct
     name : string;
   }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Bundle_category"
-      (fun
-        children definitions description id key kind legacy_id metadata name ->
-        {
-          children;
-          definitions;
-          description;
-          id;
-          key;
-          kind;
-          legacy_id;
-          metadata;
-          name;
-        })
-    |> Jsont.Object.mem "children"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.children)
-    |> Jsont.Object.mem "definitions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Bundle_definition.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.definitions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.legacy_id)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Bundle_category"
+         (fun
+           children
+           definitions
+           description
+           id
+           key
+           kind
+           legacy_id
+           metadata
+           name
+         ->
+           {
+             children;
+             definitions;
+             description;
+             id;
+             key;
+             kind;
+             legacy_id;
+             metadata;
+             name;
+           })
+      |> Jsont.Object.mem "children"
+           (Jsont.option (Jsont.list (Jsont.rec' self)))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.children)
+      |> Jsont.Object.mem "definitions"
+           (Cloudflare_runtime.lenient [] (Jsont.list Bundle_definition.jsont))
+           ~dec_absent:[]
+           ~enc:(fun (r : t) -> r.definitions)
+      |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.description)
+      |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+      |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+      |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+      |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int64)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.legacy_id)
+      |> Jsont.Object.mem "metadata"
+           (Jsont.option (Jsont.Object.as_string_map Json_value.jsont))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.metadata)
+      |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Lazy.force self
 end
 
 module Category_bundle = struct

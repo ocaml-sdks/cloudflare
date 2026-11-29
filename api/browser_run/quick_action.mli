@@ -62,7 +62,7 @@ module Serialized_ax_node : sig
   type t = {
     autocomplete : string option;
     checked : Accessibility_tree_result_accessibility_tree_checked.t option;
-    children : Jsont.json list option;
+    children : t list option;
     description : string option;
     disabled : bool option;
     expanded : bool option;

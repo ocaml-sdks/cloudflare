@@ -13,18 +13,21 @@ module Member_policy_role = struct
 end
 
 module Member_policy_scope = struct
-  type t = { key : string; subset_of : Jsont.json list option }
+  type t = { key : string; subset_of : t list option }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Member_policy_scope" (fun key subset_of ->
-        { key; subset_of })
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "subset_of"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subset_of)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Member_policy_scope" (fun key subset_of ->
+           { key; subset_of })
+      |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+      |> Jsont.Object.mem "subset_of"
+           (Jsont.option (Jsont.list (Jsont.rec' self)))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.subset_of)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Lazy.force self
 end
 
 module Member_policy = struct

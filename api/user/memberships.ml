@@ -154,6 +154,23 @@ module Schemas_account_settings = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Account_type = struct
+  type t = Standard | Enterprise | Other of string
+
+  let of_string = function
+    | "standard" -> Standard
+    | "enterprise" -> Enterprise
+    | s -> Other s
+
+  let to_string = function
+    | Standard -> "standard"
+    | Enterprise -> "enterprise"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Account_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Schemas_account = struct
   type t = {
     created_on : string option;
@@ -162,7 +179,7 @@ module Schemas_account = struct
     managed_by : Schemas_account_managed_by.t option;
     name : string;
     settings : Schemas_account_settings.t option;
-    type_ : Jsont.json;
+    type_ : Account_type.t;
   }
 
   let jsont =
@@ -187,7 +204,7 @@ module Schemas_account = struct
     |> Jsont.Object.mem "settings" (Jsont.option Schemas_account_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" Jsont.json ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -486,20 +503,22 @@ module Resource_group_meta = struct
 end
 
 module Scope_object = struct
-  type t = { key : Jsont.json }
+  type t = { key : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Scope_object" (fun key -> { key })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Scope = struct
-  type t = { key : Jsont.json; objects : Scope_object.t list }
+  type t = { key : string; objects : Scope_object.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Scope" (fun key objects -> { key; objects })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "objects"
          (Cloudflare_runtime.lenient [] (Jsont.list Scope_object.jsont))
          ~dec_absent:[]

@@ -128,845 +128,6 @@ module List_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Version_item_uploaded_resources_bindings = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
-module Version_item_uploaded_resources_script_named_handlers_item = struct
-  type t = { handlers : string list option; name : string option }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Version_item_uploaded_resources_script_named_handlers_item"
-      (fun handlers name -> { handlers; name })
-    |> Jsont.Object.mem "handlers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.handlers)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Version_item_uploaded_resources_script = struct
-  type t = {
-    etag : string option;
-    handlers : string list option;
-    last_deployed_from : string option;
-    named_handlers :
-      Version_item_uploaded_resources_script_named_handlers_item.t list option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded_resources_script"
-      (fun etag handlers last_deployed_from named_handlers ->
-        { etag; handlers; last_deployed_from; named_handlers })
-    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.etag)
-    |> Jsont.Object.mem "handlers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.handlers)
-    |> Jsont.Object.mem "last_deployed_from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_deployed_from)
-    |> Jsont.Object.mem "named_handlers"
-         (Jsont.option
-            (Jsont.list
-               Version_item_uploaded_resources_script_named_handlers_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.named_handlers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Entrypoint_cache_options = struct
-  type t = { enabled : bool }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Entrypoint_cache_options" (fun enabled ->
-        { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Worker_export = struct
-  type t = {
-    cache : Entrypoint_cache_options.t option;
-    state : string option;
-    type_ : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Worker_export" (fun cache state type_ ->
-        { cache; state; type_ })
-    |> Jsont.Object.mem "cache" (Jsont.option Entrypoint_cache_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cache)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Export_storage = struct
-  type t = Sqlite | Legacy_kv | Other of string
-
-  let of_string = function
-    | "sqlite" -> Sqlite
-    | "legacy-kv" -> Legacy_kv
-    | s -> Other s
-
-  let to_string = function
-    | Sqlite -> "sqlite"
-    | Legacy_kv -> "legacy-kv"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Export_storage" ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Durable_object_export = struct
-  type t = {
-    container : string option;
-    state : string option;
-    storage : Export_storage.t;
-    type_ : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Durable_object_export"
-      (fun container state storage type_ ->
-        { container; state; storage; type_ })
-    |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.container)
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "storage" Export_storage.jsont ~enc:(fun (r : t) ->
-        r.storage)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Durable_object_deleted_export = struct
-  type t = { state : string; type_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Durable_object_deleted_export" (fun state type_ ->
-        { state; type_ })
-    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Durable_object_renamed_export = struct
-  type t = { renamed_to : string; state : string; type_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Durable_object_renamed_export"
-      (fun renamed_to state type_ -> { renamed_to; state; type_ })
-    |> Jsont.Object.mem "renamed_to"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.renamed_to)
-    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Durable_object_transferred_export = struct
-  type t = { state : string; transferred_to : string; type_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Durable_object_transferred_export"
-      (fun state transferred_to type_ -> { state; transferred_to; type_ })
-    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "transferred_to"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.transferred_to)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Durable_object_expecting_transfer_export = struct
-  type t = {
-    container : string option;
-    state : string;
-    storage : Export_storage.t;
-    transfer_from : string;
-    type_ : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Durable_object_expecting_transfer_export"
-      (fun container state storage transfer_from type_ ->
-        { container; state; storage; transfer_from; type_ })
-    |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.container)
-    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "storage" Export_storage.jsont ~enc:(fun (r : t) ->
-        r.storage)
-    |> Jsont.Object.mem "transfer_from"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.transfer_from)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Export_config = struct
-  type t =
-    | Worker_export of Worker_export.t
-    | Durable_object_export of Durable_object_export.t
-    | Durable_object_deleted_export of Durable_object_deleted_export.t
-    | Durable_object_renamed_export of Durable_object_renamed_export.t
-    | Durable_object_transferred_export of Durable_object_transferred_export.t
-    | Durable_object_expecting_transfer_export of
-        Durable_object_expecting_transfer_export.t
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "cache"; "state"; "type" ], [ "type" ]))
-            Worker_export.jsont
-            (fun x -> Worker_export x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "container"; "state"; "storage"; "type" ],
-                 [ "type"; "storage" ] ))
-            Durable_object_export.jsont
-            (fun x -> Durable_object_export x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "state"; "type" ], [ "type"; "state" ]))
-            Durable_object_deleted_export.jsont
-            (fun x -> Durable_object_deleted_export x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "renamed_to"; "state"; "type" ],
-                 [ "type"; "state"; "renamed_to" ] ))
-            Durable_object_renamed_export.jsont
-            (fun x -> Durable_object_renamed_export x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "state"; "transferred_to"; "type" ],
-                 [ "type"; "state"; "transferred_to" ] ))
-            Durable_object_transferred_export.jsont
-            (fun x -> Durable_object_transferred_export x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "container"; "state"; "storage"; "transfer_from"; "type" ],
-                 [ "type"; "state"; "storage"; "transfer_from" ] ))
-            Durable_object_expecting_transfer_export.jsont
-            (fun x -> Durable_object_expecting_transfer_export x);
-        ]
-    in
-    let enc = function
-      | Worker_export x ->
-          Cloudflare_runtime.Untagged.encode Worker_export.jsont x
-      | Durable_object_export x ->
-          Cloudflare_runtime.Untagged.encode Durable_object_export.jsont x
-      | Durable_object_deleted_export x ->
-          Cloudflare_runtime.Untagged.encode Durable_object_deleted_export.jsont
-            x
-      | Durable_object_renamed_export x ->
-          Cloudflare_runtime.Untagged.encode Durable_object_renamed_export.jsont
-            x
-      | Durable_object_transferred_export x ->
-          Cloudflare_runtime.Untagged.encode
-            Durable_object_transferred_export.jsont x
-      | Durable_object_expecting_transfer_export x ->
-          Cloudflare_runtime.Untagged.encode
-            Durable_object_expecting_transfer_export.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Export_config" ~dec ~enc Jsont.json
-end
-
-module Version_item_uploaded_resources_script_runtime_limits = struct
-  type t = { cpu_ms : int option; subrequests : int option }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Version_item_uploaded_resources_script_runtime_limits"
-      (fun cpu_ms subrequests -> { cpu_ms; subrequests })
-    |> Jsont.Object.mem "cpu_ms" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cpu_ms)
-    |> Jsont.Object.mem "subrequests" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subrequests)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Version_item_uploaded_resources_script_runtime_usage_model = struct
-  type t = Bundled | Unbound | Standard | Other of string
-
-  let of_string = function
-    | "bundled" -> Bundled
-    | "unbound" -> Unbound
-    | "standard" -> Standard
-    | s -> Other s
-
-  let to_string = function
-    | Bundled -> "bundled"
-    | Unbound -> "unbound"
-    | Standard -> "standard"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Version_item_uploaded_resources_script_runtime_usage_model"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Version_item_uploaded_resources_script_runtime = struct
-  type t = {
-    compatibility_date : string option;
-    compatibility_flags : string list option;
-    exports : Export_config.t Cloudflare_runtime.String_map.t option;
-    limits : Version_item_uploaded_resources_script_runtime_limits.t option;
-    migration_tag : string option;
-    usage_model :
-      Version_item_uploaded_resources_script_runtime_usage_model.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded_resources_script_runtime"
-      (fun
-        compatibility_date
-        compatibility_flags
-        exports
-        limits
-        migration_tag
-        usage_model
-      ->
-        {
-          compatibility_date;
-          compatibility_flags;
-          exports;
-          limits;
-          migration_tag;
-          usage_model;
-        })
-    |> Jsont.Object.mem "compatibility_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compatibility_date)
-    |> Jsont.Object.mem "compatibility_flags"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compatibility_flags)
-    |> Jsont.Object.mem "exports"
-         (Jsont.option (Jsont.Object.as_string_map Export_config.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exports)
-    |> Jsont.Object.mem "limits"
-         (Jsont.option
-            Version_item_uploaded_resources_script_runtime_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.limits)
-    |> Jsont.Object.mem "migration_tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.migration_tag)
-    |> Jsont.Object.mem "usage_model"
-         (Jsont.option
-            Version_item_uploaded_resources_script_runtime_usage_model.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage_model)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Version_item_uploaded_resources = struct
-  type t = {
-    bindings : Version_item_uploaded_resources_bindings.t option;
-    script : Version_item_uploaded_resources_script.t option;
-    script_runtime : Version_item_uploaded_resources_script_runtime.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded_resources"
-      (fun bindings script script_runtime ->
-        { bindings; script; script_runtime })
-    |> Jsont.Object.mem "bindings"
-         (Jsont.option Version_item_uploaded_resources_bindings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bindings)
-    |> Jsont.Object.mem "script"
-         (Jsont.option Version_item_uploaded_resources_script.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script)
-    |> Jsont.Object.mem "script_runtime"
-         (Jsont.option Version_item_uploaded_resources_script_runtime.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.script_runtime)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Exports_reconciliation_scenario = struct
-  type t =
-    | Code_class_not_in_exports
-    | Provisioned_class_missing_from_config
-    | Config_export_not_in_code
-    | Config_references_nonexistent_class
-    | Orphaned_provisioned_namespace
-    | Storage_type_mismatch
-    | Free_tier_requires_sqlite
-    | Invalid_export
-    | Tombstone_delete_class_still_in_code
-    | Tombstone_delete_blocked_by_external_bindings
-    | Tombstone_renamed_to_occupied
-    | Transferred_pending_not_found
-    | Transferred_target_missing
-    | Transferred_target_mismatch
-    | Phase_one_transfer_source_missing
-    | Phase_one_transfer_source_namespace_missing
-    | Phase_one_transfer_target_class_provisioned
-    | Phase_one_transfer_after_commit_mismatch
-    | Phase_one_transfer_duplicate
-    | Phase_one_transfer_target_in_dispatch_namespace
-    | Phase_one_transfer_source_in_dispatch_namespace
-    | Transferred_source_in_dispatch_namespace
-    | Transferred_target_in_dispatch_namespace
-    | Container_undeclared_reference
-    | Container_class_not_durable_object
-    | Container_wiring_inconsistent
-    | Container_multiple_durable_objects
-    | Transfer_container_parity_mismatch
-    | Transfer_container_parity_mismatch_on_commit
-    | Tombstone_class_still_in_code
-    | Stale_tombstone
-    | Transfer_receive_already_applied
-    | Transfer_receive_cleanup_complete
-    | Other of string
-
-  let of_string = function
-    | "code_class_not_in_exports" -> Code_class_not_in_exports
-    | "provisioned_class_missing_from_config" ->
-        Provisioned_class_missing_from_config
-    | "config_export_not_in_code" -> Config_export_not_in_code
-    | "config_references_nonexistent_class" ->
-        Config_references_nonexistent_class
-    | "orphaned_provisioned_namespace" -> Orphaned_provisioned_namespace
-    | "storage_type_mismatch" -> Storage_type_mismatch
-    | "free_tier_requires_sqlite" -> Free_tier_requires_sqlite
-    | "invalid_export" -> Invalid_export
-    | "tombstone_delete_class_still_in_code" ->
-        Tombstone_delete_class_still_in_code
-    | "tombstone_delete_blocked_by_external_bindings" ->
-        Tombstone_delete_blocked_by_external_bindings
-    | "tombstone_renamed_to_occupied" -> Tombstone_renamed_to_occupied
-    | "transferred_pending_not_found" -> Transferred_pending_not_found
-    | "transferred_target_missing" -> Transferred_target_missing
-    | "transferred_target_mismatch" -> Transferred_target_mismatch
-    | "phase_one_transfer_source_missing" -> Phase_one_transfer_source_missing
-    | "phase_one_transfer_source_namespace_missing" ->
-        Phase_one_transfer_source_namespace_missing
-    | "phase_one_transfer_target_class_provisioned" ->
-        Phase_one_transfer_target_class_provisioned
-    | "phase_one_transfer_after_commit_mismatch" ->
-        Phase_one_transfer_after_commit_mismatch
-    | "phase_one_transfer_duplicate" -> Phase_one_transfer_duplicate
-    | "phase_one_transfer_target_in_dispatch_namespace" ->
-        Phase_one_transfer_target_in_dispatch_namespace
-    | "phase_one_transfer_source_in_dispatch_namespace" ->
-        Phase_one_transfer_source_in_dispatch_namespace
-    | "transferred_source_in_dispatch_namespace" ->
-        Transferred_source_in_dispatch_namespace
-    | "transferred_target_in_dispatch_namespace" ->
-        Transferred_target_in_dispatch_namespace
-    | "container_undeclared_reference" -> Container_undeclared_reference
-    | "container_class_not_durable_object" -> Container_class_not_durable_object
-    | "container_wiring_inconsistent" -> Container_wiring_inconsistent
-    | "container_multiple_durable_objects" -> Container_multiple_durable_objects
-    | "transfer_container_parity_mismatch" -> Transfer_container_parity_mismatch
-    | "transfer_container_parity_mismatch_on_commit" ->
-        Transfer_container_parity_mismatch_on_commit
-    | "tombstone_class_still_in_code" -> Tombstone_class_still_in_code
-    | "stale_tombstone" -> Stale_tombstone
-    | "transfer_receive_already_applied" -> Transfer_receive_already_applied
-    | "transfer_receive_cleanup_complete" -> Transfer_receive_cleanup_complete
-    | s -> Other s
-
-  let to_string = function
-    | Code_class_not_in_exports -> "code_class_not_in_exports"
-    | Provisioned_class_missing_from_config ->
-        "provisioned_class_missing_from_config"
-    | Config_export_not_in_code -> "config_export_not_in_code"
-    | Config_references_nonexistent_class ->
-        "config_references_nonexistent_class"
-    | Orphaned_provisioned_namespace -> "orphaned_provisioned_namespace"
-    | Storage_type_mismatch -> "storage_type_mismatch"
-    | Free_tier_requires_sqlite -> "free_tier_requires_sqlite"
-    | Invalid_export -> "invalid_export"
-    | Tombstone_delete_class_still_in_code ->
-        "tombstone_delete_class_still_in_code"
-    | Tombstone_delete_blocked_by_external_bindings ->
-        "tombstone_delete_blocked_by_external_bindings"
-    | Tombstone_renamed_to_occupied -> "tombstone_renamed_to_occupied"
-    | Transferred_pending_not_found -> "transferred_pending_not_found"
-    | Transferred_target_missing -> "transferred_target_missing"
-    | Transferred_target_mismatch -> "transferred_target_mismatch"
-    | Phase_one_transfer_source_missing -> "phase_one_transfer_source_missing"
-    | Phase_one_transfer_source_namespace_missing ->
-        "phase_one_transfer_source_namespace_missing"
-    | Phase_one_transfer_target_class_provisioned ->
-        "phase_one_transfer_target_class_provisioned"
-    | Phase_one_transfer_after_commit_mismatch ->
-        "phase_one_transfer_after_commit_mismatch"
-    | Phase_one_transfer_duplicate -> "phase_one_transfer_duplicate"
-    | Phase_one_transfer_target_in_dispatch_namespace ->
-        "phase_one_transfer_target_in_dispatch_namespace"
-    | Phase_one_transfer_source_in_dispatch_namespace ->
-        "phase_one_transfer_source_in_dispatch_namespace"
-    | Transferred_source_in_dispatch_namespace ->
-        "transferred_source_in_dispatch_namespace"
-    | Transferred_target_in_dispatch_namespace ->
-        "transferred_target_in_dispatch_namespace"
-    | Container_undeclared_reference -> "container_undeclared_reference"
-    | Container_class_not_durable_object -> "container_class_not_durable_object"
-    | Container_wiring_inconsistent -> "container_wiring_inconsistent"
-    | Container_multiple_durable_objects -> "container_multiple_durable_objects"
-    | Transfer_container_parity_mismatch -> "transfer_container_parity_mismatch"
-    | Transfer_container_parity_mismatch_on_commit ->
-        "transfer_container_parity_mismatch_on_commit"
-    | Tombstone_class_still_in_code -> "tombstone_class_still_in_code"
-    | Stale_tombstone -> "stale_tombstone"
-    | Transfer_receive_already_applied -> "transfer_receive_already_applied"
-    | Transfer_receive_cleanup_complete -> "transfer_receive_cleanup_complete"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Exports_reconciliation_scenario" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Exports_reconciliation_info = struct
-  type t = {
-    class_ : string;
-    message : string;
-    namespace_id : string option;
-    referencing_scripts : string list option;
-    scenario : Exports_reconciliation_scenario.t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exports_reconciliation_info"
-      (fun class_ message namespace_id referencing_scripts scenario ->
-        { class_; message; namespace_id; referencing_scripts; scenario })
-    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "namespace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace_id)
-    |> Jsont.Object.mem "referencing_scripts"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referencing_scripts)
-    |> Jsont.Object.mem "scenario" Exports_reconciliation_scenario.jsont
-         ~enc:(fun (r : t) -> r.scenario)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Exports_reconciliation_rename = struct
-  type t = { from : string; to_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exports_reconciliation_rename" (fun from to_ ->
-        { from; to_ })
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Exports_reconciliation_transfer_pending = struct
-  type t = { class_ : string; from : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exports_reconciliation_transfer_pending"
-      (fun class_ from -> { class_; from })
-    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Exports_reconciliation_transfer = struct
-  type t = { class_ : string; phase : string; to_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exports_reconciliation_transfer"
-      (fun class_ phase to_ -> { class_; phase; to_ })
-    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
-    |> Jsont.Object.mem "phase" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.phase)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Exports_reconciliation_warning = struct
-  type t = {
-    class_ : string;
-    message : string;
-    namespace_id : string option;
-    scenario : Exports_reconciliation_scenario.t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exports_reconciliation_warning"
-      (fun class_ message namespace_id scenario ->
-        { class_; message; namespace_id; scenario })
-    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
-    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "namespace_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace_id)
-    |> Jsont.Object.mem "scenario" Exports_reconciliation_scenario.jsont
-         ~enc:(fun (r : t) -> r.scenario)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Exports_reconciliation_result = struct
-  type t = {
-    created : string list;
-    deleted : string list;
-    info : Exports_reconciliation_info.t list;
-    removable_entries : string list;
-    renamed : Exports_reconciliation_rename.t list;
-    transfer_pending : Exports_reconciliation_transfer_pending.t list;
-    transferred : Exports_reconciliation_transfer.t list;
-    updated : string list;
-    warnings : Exports_reconciliation_warning.t list;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exports_reconciliation_result"
-      (fun
-        created
-        deleted
-        info
-        removable_entries
-        renamed
-        transfer_pending
-        transferred
-        updated
-        warnings
-      ->
-        {
-          created;
-          deleted;
-          info;
-          removable_entries;
-          renamed;
-          transfer_pending;
-          transferred;
-          updated;
-          warnings;
-        })
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleted"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "info"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Exports_reconciliation_info.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.info)
-    |> Jsont.Object.mem "removable_entries"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.removable_entries)
-    |> Jsont.Object.mem "renamed"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Exports_reconciliation_rename.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.renamed)
-    |> Jsont.Object.mem "transfer_pending"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Exports_reconciliation_transfer_pending.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.transfer_pending)
-    |> Jsont.Object.mem "transferred"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Exports_reconciliation_transfer.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.transferred)
-    |> Jsont.Object.mem "updated"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.updated)
-    |> Jsont.Object.mem "warnings"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Exports_reconciliation_warning.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.warnings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Version_item_uploaded = struct
-  type t = {
-    id : string option;
-    metadata : Version_item_short_metadata.t option;
-    number : float option;
-    resources : Version_item_uploaded_resources.t;
-    exports_reconciliation : Exports_reconciliation_result.t option;
-    startup_time_ms : int option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded"
-      (fun
-        id metadata number resources exports_reconciliation startup_time_ms ->
-        {
-          id;
-          metadata;
-          number;
-          resources;
-          exports_reconciliation;
-          startup_time_ms;
-        })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option Version_item_short_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "resources" Version_item_uploaded_resources.jsont
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.mem "exports_reconciliation"
-         (Jsont.option Exports_reconciliation_result.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exports_reconciliation)
-    |> Jsont.Object.mem "startup_time_ms" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.startup_time_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Version_item_full = struct
-  type t = {
-    id : string option;
-    metadata : Version_item_short_metadata.t option;
-    number : float option;
-    resources : Version_item_uploaded_resources.t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Version_item_full"
-      (fun id metadata number resources -> { id; metadata; number; resources })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option Version_item_short_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "resources" Version_item_uploaded_resources.jsont
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Create_body_metadata_annotations = struct
-  type t = {
-    workers_alias : string option;
-    workers_commit_sha : string option;
-    workers_message : string option;
-    workers_pull_request_number : string option;
-    workers_pull_request_title : string option;
-    workers_pull_request_url : string option;
-    workers_repository_url : string option;
-    workers_tag : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Create_body_metadata_annotations"
-      (fun
-        workers_alias
-        workers_commit_sha
-        workers_message
-        workers_pull_request_number
-        workers_pull_request_title
-        workers_pull_request_url
-        workers_repository_url
-        workers_tag
-      ->
-        {
-          workers_alias;
-          workers_commit_sha;
-          workers_message;
-          workers_pull_request_number;
-          workers_pull_request_title;
-          workers_pull_request_url;
-          workers_repository_url;
-          workers_tag;
-        })
-    |> Jsont.Object.mem "workers/alias" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_alias)
-    |> Jsont.Object.mem "workers/commit_sha" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_commit_sha)
-    |> Jsont.Object.mem "workers/message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_message)
-    |> Jsont.Object.mem "workers/pull_request_number"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_pull_request_number)
-    |> Jsont.Object.mem "workers/pull_request_title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_pull_request_title)
-    |> Jsont.Object.mem "workers/pull_request_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_pull_request_url)
-    |> Jsont.Object.mem "workers/repository_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_repository_url)
-    |> Jsont.Object.mem "workers/tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workers_tag)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
 module Binding_kind_ai = struct
   type t = { name : string }
 
@@ -2132,6 +1293,839 @@ module Binding_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+end
+
+module Version_item_uploaded_resources_script_named_handlers_item = struct
+  type t = { handlers : string list option; name : string option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Version_item_uploaded_resources_script_named_handlers_item"
+      (fun handlers name -> { handlers; name })
+    |> Jsont.Object.mem "handlers"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.handlers)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Version_item_uploaded_resources_script = struct
+  type t = {
+    etag : string option;
+    handlers : string list option;
+    last_deployed_from : string option;
+    named_handlers :
+      Version_item_uploaded_resources_script_named_handlers_item.t list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Version_item_uploaded_resources_script"
+      (fun etag handlers last_deployed_from named_handlers ->
+        { etag; handlers; last_deployed_from; named_handlers })
+    |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.etag)
+    |> Jsont.Object.mem "handlers"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.handlers)
+    |> Jsont.Object.mem "last_deployed_from" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_deployed_from)
+    |> Jsont.Object.mem "named_handlers"
+         (Jsont.option
+            (Jsont.list
+               Version_item_uploaded_resources_script_named_handlers_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.named_handlers)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Entrypoint_cache_options = struct
+  type t = { enabled : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Entrypoint_cache_options" (fun enabled ->
+        { enabled })
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Worker_export = struct
+  type t = {
+    cache : Entrypoint_cache_options.t option;
+    state : string option;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Worker_export" (fun cache state type_ ->
+        { cache; state; type_ })
+    |> Jsont.Object.mem "cache" (Jsont.option Entrypoint_cache_options.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
+    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Export_storage = struct
+  type t = Sqlite | Legacy_kv | Other of string
+
+  let of_string = function
+    | "sqlite" -> Sqlite
+    | "legacy-kv" -> Legacy_kv
+    | s -> Other s
+
+  let to_string = function
+    | Sqlite -> "sqlite"
+    | Legacy_kv -> "legacy-kv"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Export_storage" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Durable_object_export = struct
+  type t = {
+    container : string option;
+    state : string option;
+    storage : Export_storage.t;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_object_export"
+      (fun container state storage type_ ->
+        { container; state; storage; type_ })
+    |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.container)
+    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "storage" Export_storage.jsont ~enc:(fun (r : t) ->
+        r.storage)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Durable_object_deleted_export = struct
+  type t = { state : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_object_deleted_export" (fun state type_ ->
+        { state; type_ })
+    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Durable_object_renamed_export = struct
+  type t = { renamed_to : string; state : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_object_renamed_export"
+      (fun renamed_to state type_ -> { renamed_to; state; type_ })
+    |> Jsont.Object.mem "renamed_to"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.renamed_to)
+    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Durable_object_transferred_export = struct
+  type t = { state : string; transferred_to : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_object_transferred_export"
+      (fun state transferred_to type_ -> { state; transferred_to; type_ })
+    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "transferred_to"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.transferred_to)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Durable_object_expecting_transfer_export = struct
+  type t = {
+    container : string option;
+    state : string;
+    storage : Export_storage.t;
+    transfer_from : string;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Durable_object_expecting_transfer_export"
+      (fun container state storage transfer_from type_ ->
+        { container; state; storage; transfer_from; type_ })
+    |> Jsont.Object.mem "container" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.container)
+    |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "storage" Export_storage.jsont ~enc:(fun (r : t) ->
+        r.storage)
+    |> Jsont.Object.mem "transfer_from"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.transfer_from)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Export_config = struct
+  type t =
+    | Worker_export of Worker_export.t
+    | Durable_object_export of Durable_object_export.t
+    | Durable_object_deleted_export of Durable_object_deleted_export.t
+    | Durable_object_renamed_export of Durable_object_renamed_export.t
+    | Durable_object_transferred_export of Durable_object_transferred_export.t
+    | Durable_object_expecting_transfer_export of
+        Durable_object_expecting_transfer_export.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "cache"; "state"; "type" ], [ "type" ]))
+            Worker_export.jsont
+            (fun x -> Worker_export x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "container"; "state"; "storage"; "type" ],
+                 [ "type"; "storage" ] ))
+            Durable_object_export.jsont
+            (fun x -> Durable_object_export x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "state"; "type" ], [ "type"; "state" ]))
+            Durable_object_deleted_export.jsont
+            (fun x -> Durable_object_deleted_export x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "renamed_to"; "state"; "type" ],
+                 [ "type"; "state"; "renamed_to" ] ))
+            Durable_object_renamed_export.jsont
+            (fun x -> Durable_object_renamed_export x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "state"; "transferred_to"; "type" ],
+                 [ "type"; "state"; "transferred_to" ] ))
+            Durable_object_transferred_export.jsont
+            (fun x -> Durable_object_transferred_export x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [ "container"; "state"; "storage"; "transfer_from"; "type" ],
+                 [ "type"; "state"; "storage"; "transfer_from" ] ))
+            Durable_object_expecting_transfer_export.jsont
+            (fun x -> Durable_object_expecting_transfer_export x);
+        ]
+    in
+    let enc = function
+      | Worker_export x ->
+          Cloudflare_runtime.Untagged.encode Worker_export.jsont x
+      | Durable_object_export x ->
+          Cloudflare_runtime.Untagged.encode Durable_object_export.jsont x
+      | Durable_object_deleted_export x ->
+          Cloudflare_runtime.Untagged.encode Durable_object_deleted_export.jsont
+            x
+      | Durable_object_renamed_export x ->
+          Cloudflare_runtime.Untagged.encode Durable_object_renamed_export.jsont
+            x
+      | Durable_object_transferred_export x ->
+          Cloudflare_runtime.Untagged.encode
+            Durable_object_transferred_export.jsont x
+      | Durable_object_expecting_transfer_export x ->
+          Cloudflare_runtime.Untagged.encode
+            Durable_object_expecting_transfer_export.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Export_config" ~dec ~enc Jsont.json
+end
+
+module Version_item_uploaded_resources_script_runtime_limits = struct
+  type t = { cpu_ms : int option; subrequests : int option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Version_item_uploaded_resources_script_runtime_limits"
+      (fun cpu_ms subrequests -> { cpu_ms; subrequests })
+    |> Jsont.Object.mem "cpu_ms" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cpu_ms)
+    |> Jsont.Object.mem "subrequests" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.subrequests)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Version_item_uploaded_resources_script_runtime_usage_model = struct
+  type t = Bundled | Unbound | Standard | Other of string
+
+  let of_string = function
+    | "bundled" -> Bundled
+    | "unbound" -> Unbound
+    | "standard" -> Standard
+    | s -> Other s
+
+  let to_string = function
+    | Bundled -> "bundled"
+    | Unbound -> "unbound"
+    | Standard -> "standard"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Version_item_uploaded_resources_script_runtime_usage_model"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Version_item_uploaded_resources_script_runtime = struct
+  type t = {
+    compatibility_date : string option;
+    compatibility_flags : string list option;
+    exports : Export_config.t Cloudflare_runtime.String_map.t option;
+    limits : Version_item_uploaded_resources_script_runtime_limits.t option;
+    migration_tag : string option;
+    usage_model :
+      Version_item_uploaded_resources_script_runtime_usage_model.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Version_item_uploaded_resources_script_runtime"
+      (fun
+        compatibility_date
+        compatibility_flags
+        exports
+        limits
+        migration_tag
+        usage_model
+      ->
+        {
+          compatibility_date;
+          compatibility_flags;
+          exports;
+          limits;
+          migration_tag;
+          usage_model;
+        })
+    |> Jsont.Object.mem "compatibility_date" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compatibility_date)
+    |> Jsont.Object.mem "compatibility_flags"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.compatibility_flags)
+    |> Jsont.Object.mem "exports"
+         (Jsont.option (Jsont.Object.as_string_map Export_config.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exports)
+    |> Jsont.Object.mem "limits"
+         (Jsont.option
+            Version_item_uploaded_resources_script_runtime_limits.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.limits)
+    |> Jsont.Object.mem "migration_tag" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.migration_tag)
+    |> Jsont.Object.mem "usage_model"
+         (Jsont.option
+            Version_item_uploaded_resources_script_runtime_usage_model.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.usage_model)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Version_item_uploaded_resources = struct
+  type t = {
+    bindings : Binding_item.t list option;
+    script : Version_item_uploaded_resources_script.t option;
+    script_runtime : Version_item_uploaded_resources_script_runtime.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Version_item_uploaded_resources"
+      (fun bindings script script_runtime ->
+        { bindings; script; script_runtime })
+    |> Jsont.Object.mem "bindings"
+         (Jsont.option (Jsont.list Binding_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bindings)
+    |> Jsont.Object.mem "script"
+         (Jsont.option Version_item_uploaded_resources_script.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.script)
+    |> Jsont.Object.mem "script_runtime"
+         (Jsont.option Version_item_uploaded_resources_script_runtime.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.script_runtime)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Exports_reconciliation_scenario = struct
+  type t =
+    | Code_class_not_in_exports
+    | Provisioned_class_missing_from_config
+    | Config_export_not_in_code
+    | Config_references_nonexistent_class
+    | Orphaned_provisioned_namespace
+    | Storage_type_mismatch
+    | Free_tier_requires_sqlite
+    | Invalid_export
+    | Tombstone_delete_class_still_in_code
+    | Tombstone_delete_blocked_by_external_bindings
+    | Tombstone_renamed_to_occupied
+    | Transferred_pending_not_found
+    | Transferred_target_missing
+    | Transferred_target_mismatch
+    | Phase_one_transfer_source_missing
+    | Phase_one_transfer_source_namespace_missing
+    | Phase_one_transfer_target_class_provisioned
+    | Phase_one_transfer_after_commit_mismatch
+    | Phase_one_transfer_duplicate
+    | Phase_one_transfer_target_in_dispatch_namespace
+    | Phase_one_transfer_source_in_dispatch_namespace
+    | Transferred_source_in_dispatch_namespace
+    | Transferred_target_in_dispatch_namespace
+    | Container_undeclared_reference
+    | Container_class_not_durable_object
+    | Container_wiring_inconsistent
+    | Container_multiple_durable_objects
+    | Transfer_container_parity_mismatch
+    | Transfer_container_parity_mismatch_on_commit
+    | Tombstone_class_still_in_code
+    | Stale_tombstone
+    | Transfer_receive_already_applied
+    | Transfer_receive_cleanup_complete
+    | Other of string
+
+  let of_string = function
+    | "code_class_not_in_exports" -> Code_class_not_in_exports
+    | "provisioned_class_missing_from_config" ->
+        Provisioned_class_missing_from_config
+    | "config_export_not_in_code" -> Config_export_not_in_code
+    | "config_references_nonexistent_class" ->
+        Config_references_nonexistent_class
+    | "orphaned_provisioned_namespace" -> Orphaned_provisioned_namespace
+    | "storage_type_mismatch" -> Storage_type_mismatch
+    | "free_tier_requires_sqlite" -> Free_tier_requires_sqlite
+    | "invalid_export" -> Invalid_export
+    | "tombstone_delete_class_still_in_code" ->
+        Tombstone_delete_class_still_in_code
+    | "tombstone_delete_blocked_by_external_bindings" ->
+        Tombstone_delete_blocked_by_external_bindings
+    | "tombstone_renamed_to_occupied" -> Tombstone_renamed_to_occupied
+    | "transferred_pending_not_found" -> Transferred_pending_not_found
+    | "transferred_target_missing" -> Transferred_target_missing
+    | "transferred_target_mismatch" -> Transferred_target_mismatch
+    | "phase_one_transfer_source_missing" -> Phase_one_transfer_source_missing
+    | "phase_one_transfer_source_namespace_missing" ->
+        Phase_one_transfer_source_namespace_missing
+    | "phase_one_transfer_target_class_provisioned" ->
+        Phase_one_transfer_target_class_provisioned
+    | "phase_one_transfer_after_commit_mismatch" ->
+        Phase_one_transfer_after_commit_mismatch
+    | "phase_one_transfer_duplicate" -> Phase_one_transfer_duplicate
+    | "phase_one_transfer_target_in_dispatch_namespace" ->
+        Phase_one_transfer_target_in_dispatch_namespace
+    | "phase_one_transfer_source_in_dispatch_namespace" ->
+        Phase_one_transfer_source_in_dispatch_namespace
+    | "transferred_source_in_dispatch_namespace" ->
+        Transferred_source_in_dispatch_namespace
+    | "transferred_target_in_dispatch_namespace" ->
+        Transferred_target_in_dispatch_namespace
+    | "container_undeclared_reference" -> Container_undeclared_reference
+    | "container_class_not_durable_object" -> Container_class_not_durable_object
+    | "container_wiring_inconsistent" -> Container_wiring_inconsistent
+    | "container_multiple_durable_objects" -> Container_multiple_durable_objects
+    | "transfer_container_parity_mismatch" -> Transfer_container_parity_mismatch
+    | "transfer_container_parity_mismatch_on_commit" ->
+        Transfer_container_parity_mismatch_on_commit
+    | "tombstone_class_still_in_code" -> Tombstone_class_still_in_code
+    | "stale_tombstone" -> Stale_tombstone
+    | "transfer_receive_already_applied" -> Transfer_receive_already_applied
+    | "transfer_receive_cleanup_complete" -> Transfer_receive_cleanup_complete
+    | s -> Other s
+
+  let to_string = function
+    | Code_class_not_in_exports -> "code_class_not_in_exports"
+    | Provisioned_class_missing_from_config ->
+        "provisioned_class_missing_from_config"
+    | Config_export_not_in_code -> "config_export_not_in_code"
+    | Config_references_nonexistent_class ->
+        "config_references_nonexistent_class"
+    | Orphaned_provisioned_namespace -> "orphaned_provisioned_namespace"
+    | Storage_type_mismatch -> "storage_type_mismatch"
+    | Free_tier_requires_sqlite -> "free_tier_requires_sqlite"
+    | Invalid_export -> "invalid_export"
+    | Tombstone_delete_class_still_in_code ->
+        "tombstone_delete_class_still_in_code"
+    | Tombstone_delete_blocked_by_external_bindings ->
+        "tombstone_delete_blocked_by_external_bindings"
+    | Tombstone_renamed_to_occupied -> "tombstone_renamed_to_occupied"
+    | Transferred_pending_not_found -> "transferred_pending_not_found"
+    | Transferred_target_missing -> "transferred_target_missing"
+    | Transferred_target_mismatch -> "transferred_target_mismatch"
+    | Phase_one_transfer_source_missing -> "phase_one_transfer_source_missing"
+    | Phase_one_transfer_source_namespace_missing ->
+        "phase_one_transfer_source_namespace_missing"
+    | Phase_one_transfer_target_class_provisioned ->
+        "phase_one_transfer_target_class_provisioned"
+    | Phase_one_transfer_after_commit_mismatch ->
+        "phase_one_transfer_after_commit_mismatch"
+    | Phase_one_transfer_duplicate -> "phase_one_transfer_duplicate"
+    | Phase_one_transfer_target_in_dispatch_namespace ->
+        "phase_one_transfer_target_in_dispatch_namespace"
+    | Phase_one_transfer_source_in_dispatch_namespace ->
+        "phase_one_transfer_source_in_dispatch_namespace"
+    | Transferred_source_in_dispatch_namespace ->
+        "transferred_source_in_dispatch_namespace"
+    | Transferred_target_in_dispatch_namespace ->
+        "transferred_target_in_dispatch_namespace"
+    | Container_undeclared_reference -> "container_undeclared_reference"
+    | Container_class_not_durable_object -> "container_class_not_durable_object"
+    | Container_wiring_inconsistent -> "container_wiring_inconsistent"
+    | Container_multiple_durable_objects -> "container_multiple_durable_objects"
+    | Transfer_container_parity_mismatch -> "transfer_container_parity_mismatch"
+    | Transfer_container_parity_mismatch_on_commit ->
+        "transfer_container_parity_mismatch_on_commit"
+    | Tombstone_class_still_in_code -> "tombstone_class_still_in_code"
+    | Stale_tombstone -> "stale_tombstone"
+    | Transfer_receive_already_applied -> "transfer_receive_already_applied"
+    | Transfer_receive_cleanup_complete -> "transfer_receive_cleanup_complete"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Exports_reconciliation_scenario" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Exports_reconciliation_info = struct
+  type t = {
+    class_ : string;
+    message : string;
+    namespace_id : string option;
+    referencing_scripts : string list option;
+    scenario : Exports_reconciliation_scenario.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Exports_reconciliation_info"
+      (fun class_ message namespace_id referencing_scripts scenario ->
+        { class_; message; namespace_id; referencing_scripts; scenario })
+    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "namespace_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace_id)
+    |> Jsont.Object.mem "referencing_scripts"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.referencing_scripts)
+    |> Jsont.Object.mem "scenario" Exports_reconciliation_scenario.jsont
+         ~enc:(fun (r : t) -> r.scenario)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Exports_reconciliation_rename = struct
+  type t = { from : string; to_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Exports_reconciliation_rename" (fun from to_ ->
+        { from; to_ })
+    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Exports_reconciliation_transfer_pending = struct
+  type t = { class_ : string; from : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Exports_reconciliation_transfer_pending"
+      (fun class_ from -> { class_; from })
+    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
+    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Exports_reconciliation_transfer = struct
+  type t = { class_ : string; phase : string; to_ : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Exports_reconciliation_transfer"
+      (fun class_ phase to_ -> { class_; phase; to_ })
+    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
+    |> Jsont.Object.mem "phase" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.phase)
+    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Exports_reconciliation_warning = struct
+  type t = {
+    class_ : string;
+    message : string;
+    namespace_id : string option;
+    scenario : Exports_reconciliation_scenario.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Exports_reconciliation_warning"
+      (fun class_ message namespace_id scenario ->
+        { class_; message; namespace_id; scenario })
+    |> Jsont.Object.mem "class" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.class_)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "namespace_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.namespace_id)
+    |> Jsont.Object.mem "scenario" Exports_reconciliation_scenario.jsont
+         ~enc:(fun (r : t) -> r.scenario)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Exports_reconciliation_result = struct
+  type t = {
+    created : string list;
+    deleted : string list;
+    info : Exports_reconciliation_info.t list;
+    removable_entries : string list;
+    renamed : Exports_reconciliation_rename.t list;
+    transfer_pending : Exports_reconciliation_transfer_pending.t list;
+    transferred : Exports_reconciliation_transfer.t list;
+    updated : string list;
+    warnings : Exports_reconciliation_warning.t list;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Exports_reconciliation_result"
+      (fun
+        created
+        deleted
+        info
+        removable_entries
+        renamed
+        transfer_pending
+        transferred
+        updated
+        warnings
+      ->
+        {
+          created;
+          deleted;
+          info;
+          removable_entries;
+          renamed;
+          transfer_pending;
+          transferred;
+          updated;
+          warnings;
+        })
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "deleted"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "info"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Exports_reconciliation_info.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.info)
+    |> Jsont.Object.mem "removable_entries"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.removable_entries)
+    |> Jsont.Object.mem "renamed"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Exports_reconciliation_rename.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.renamed)
+    |> Jsont.Object.mem "transfer_pending"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Exports_reconciliation_transfer_pending.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.transfer_pending)
+    |> Jsont.Object.mem "transferred"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Exports_reconciliation_transfer.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.transferred)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "warnings"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Exports_reconciliation_warning.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.warnings)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Version_item_uploaded = struct
+  type t = {
+    id : string option;
+    metadata : Version_item_short_metadata.t option;
+    number : float option;
+    resources : Version_item_uploaded_resources.t;
+    exports_reconciliation : Exports_reconciliation_result.t option;
+    startup_time_ms : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Version_item_uploaded"
+      (fun
+        id metadata number resources exports_reconciliation startup_time_ms ->
+        {
+          id;
+          metadata;
+          number;
+          resources;
+          exports_reconciliation;
+          startup_time_ms;
+        })
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "metadata"
+         (Jsont.option Version_item_short_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.number)
+    |> Jsont.Object.mem "resources" Version_item_uploaded_resources.jsont
+         ~enc:(fun (r : t) -> r.resources)
+    |> Jsont.Object.mem "exports_reconciliation"
+         (Jsont.option Exports_reconciliation_result.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exports_reconciliation)
+    |> Jsont.Object.mem "startup_time_ms" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.startup_time_ms)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Version_item_full = struct
+  type t = {
+    id : string option;
+    metadata : Version_item_short_metadata.t option;
+    number : float option;
+    resources : Version_item_uploaded_resources.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Version_item_full"
+      (fun id metadata number resources -> { id; metadata; number; resources })
+    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "metadata"
+         (Jsont.option Version_item_short_metadata.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.number)
+    |> Jsont.Object.mem "resources" Version_item_uploaded_resources.jsont
+         ~enc:(fun (r : t) -> r.resources)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_body_metadata_annotations = struct
+  type t = {
+    workers_alias : string option;
+    workers_commit_sha : string option;
+    workers_message : string option;
+    workers_pull_request_number : string option;
+    workers_pull_request_title : string option;
+    workers_pull_request_url : string option;
+    workers_repository_url : string option;
+    workers_tag : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_metadata_annotations"
+      (fun
+        workers_alias
+        workers_commit_sha
+        workers_message
+        workers_pull_request_number
+        workers_pull_request_title
+        workers_pull_request_url
+        workers_repository_url
+        workers_tag
+      ->
+        {
+          workers_alias;
+          workers_commit_sha;
+          workers_message;
+          workers_pull_request_number;
+          workers_pull_request_title;
+          workers_pull_request_url;
+          workers_repository_url;
+          workers_tag;
+        })
+    |> Jsont.Object.mem "workers/alias" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_alias)
+    |> Jsont.Object.mem "workers/commit_sha" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_commit_sha)
+    |> Jsont.Object.mem "workers/message" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_message)
+    |> Jsont.Object.mem "workers/pull_request_number"
+         (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_pull_request_number)
+    |> Jsont.Object.mem "workers/pull_request_title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_pull_request_title)
+    |> Jsont.Object.mem "workers/pull_request_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_pull_request_url)
+    |> Jsont.Object.mem "workers/repository_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_repository_url)
+    |> Jsont.Object.mem "workers/tag" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.workers_tag)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Cache_options = struct

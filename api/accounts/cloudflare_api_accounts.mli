@@ -78,6 +78,23 @@ module Account_settings : sig
   (** JSON codec. *)
 end
 
+(** Type of the [type] member of {!Account.t}. *)
+module Account_type : sig
+  type t =
+    | Standard
+    | Enterprise
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-list}. *)
 module Account : sig
   type t = {
@@ -96,7 +113,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [Demo Account]. *)
     settings : Account_settings.t option;  (** Account settings *)
-    type_ : Jsont.json;
+    type_ : Account_type.t;
   }
 
   val jsont : t Jsont.t
@@ -139,7 +156,7 @@ module Create_account : sig
     name : string;  (** Account name, limited to 65 UTF-8 bytes. *)
     standalone : bool option;
         (** Set to [true] and omit [unit] to create a standalone Free Account. If provided, this field must be [true]. *)
-    type_ : Jsont.json option;
+    type_ : Account_type.t option;
         (** the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.
 
 Example: [standard].
@@ -171,7 +188,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [Demo Account]. *)
     settings : Account_settings.t option;  (** Account settings *)
-    type_ : Jsont.json;
+    type_ : Account_type.t;
   }
 
   val jsont : t Jsont.t

@@ -21,7 +21,7 @@ module Member_policy_scope : sig
   type t = {
     key : string;
         (** An Organization ([com.cloudflare.api.tenant.unit.<tag>]) or Account ([com.cloudflare.api.account.<tag>]) key. *)
-    subset_of : Jsont.json list option;
+    subset_of : t list option;
         (** The route Organization for Account scopes. Optional in requests and always returned for Account scopes. *)
   }
 

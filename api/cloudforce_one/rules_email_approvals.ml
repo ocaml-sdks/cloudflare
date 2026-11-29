@@ -225,83 +225,117 @@ module Email_rule_condition_group_2_operator = struct
       ~enc:to_string Jsont.string
 end
 
-module Email_rule_condition_group_2 = struct
+module rec Email_rule_condition_group_2_rec : sig
   type t = {
-    conditions : Jsont.json list;
+    conditions : Email_rule_condition_rec.t list;
     operator : Email_rule_condition_group_2_operator.t;
   }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Email_rule_condition_group_2"
-      (fun conditions operator -> { conditions; operator })
-    |> Jsont.Object.mem "conditions"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "operator" Email_rule_condition_group_2_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  val self : t Jsont.t Lazy.t
+end = struct
+  type t = {
+    conditions : Email_rule_condition_rec.t list;
+    operator : Email_rule_condition_group_2_operator.t;
+  }
+
+  let self =
+    lazy
+      (Jsont.Object.map ~kind:"Email_rule_condition_group_2"
+         (fun conditions operator -> { conditions; operator })
+      |> Jsont.Object.mem "conditions"
+           (Cloudflare_runtime.lenient []
+              (Jsont.list (Jsont.rec' Email_rule_condition_rec.self)))
+           ~dec_absent:[]
+           ~enc:(fun (r : t) -> r.conditions)
+      |> Jsont.Object.mem "operator" Email_rule_condition_group_2_operator.jsont
+           ~enc:(fun (r : t) -> r.operator)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
 
-module Email_rule_condition = struct
+and Email_rule_condition_rec : sig
   type case =
     | Scalar of Email_rule_scalar_condition.t
     | Array of Email_rule_array_condition.t
     | Header of Email_rule_header_condition.t
-    | Group of Email_rule_condition_group_2.t
+    | Group of Email_rule_condition_group_2_rec.t
     | Other of Jsont.json
 
   type t = { type_ : case }
 
-  let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known = [ "scalar"; "array"; "header"; "group" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Scalar =
-      Jsont.Object.Case.map (Stdlib.Option.Some "scalar")
-        Email_rule_scalar_condition.jsont ~dec:(fun x -> Scalar x)
-    in
-    let case_Array =
-      Jsont.Object.Case.map (Stdlib.Option.Some "array")
-        Email_rule_array_condition.jsont ~dec:(fun x -> Array x)
-    in
-    let case_Header =
-      Jsont.Object.Case.map (Stdlib.Option.Some "header")
-        Email_rule_header_condition.jsont ~dec:(fun x -> Header x)
-    in
-    let case_Group =
-      Jsont.Object.Case.map (Stdlib.Option.Some "group")
-        Email_rule_condition_group_2.jsont ~dec:(fun x -> Group x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Email_rule_condition" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Scalar x -> Jsont.Object.Case.value case_Scalar x
-           | Array x -> Jsont.Object.Case.value case_Array x
-           | Header x -> Jsont.Object.Case.value case_Header x
-           | Group x -> Jsont.Object.Case.value case_Group x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Scalar;
-             make case_Array;
-             make case_Header;
-             make case_Group;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+  val self : t Jsont.t Lazy.t
+end = struct
+  type case =
+    | Scalar of Email_rule_scalar_condition.t
+    | Array of Email_rule_array_condition.t
+    | Header of Email_rule_header_condition.t
+    | Group of Email_rule_condition_group_2_rec.t
+    | Other of Jsont.json
+
+  type t = { type_ : case }
+
+  let self =
+    lazy
+      (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+       let known = [ "scalar"; "array"; "header"; "group" ] in
+       let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+       let case_Scalar =
+         Jsont.Object.Case.map (Stdlib.Option.Some "scalar")
+           Email_rule_scalar_condition.jsont ~dec:(fun x -> Scalar x)
+       in
+       let case_Array =
+         Jsont.Object.Case.map (Stdlib.Option.Some "array")
+           Email_rule_array_condition.jsont ~dec:(fun x -> Array x)
+       in
+       let case_Header =
+         Jsont.Object.Case.map (Stdlib.Option.Some "header")
+           Email_rule_header_condition.jsont ~dec:(fun x -> Header x)
+       in
+       let case_Group =
+         Jsont.Object.Case.map (Stdlib.Option.Some "group")
+           (Lazy.force Email_rule_condition_group_2_rec.self) ~dec:(fun x ->
+             Group x)
+       in
+       let case_other =
+         Jsont.Object.Case.map Stdlib.Option.None
+           (Jsont.Object.map Stdlib.Fun.id
+           |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+           |> Jsont.Object.finish)
+           ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+       in
+       Jsont.Object.map ~kind:"Email_rule_condition" (fun type_ -> { type_ })
+       |> Jsont.Object.case_mem "type"
+            (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+            ~tag_compare
+            ~enc:(fun (r : t) -> r.type_)
+            ~enc_case:(function
+              | Scalar x -> Jsont.Object.Case.value case_Scalar x
+              | Array x -> Jsont.Object.Case.value case_Array x
+              | Header x -> Jsont.Object.Case.value case_Header x
+              | Group x -> Jsont.Object.Case.value case_Group x
+              | Other j ->
+                  Jsont.Object.Case.value case_other
+                    (Cloudflare_runtime.Tagged.encode_other tagged j))
+            Jsont.Object.Case.
+              [
+                make case_Scalar;
+                make case_Array;
+                make case_Header;
+                make case_Group;
+                make case_other;
+              ]
+       |> Jsont.Object.finish)
+end
+
+module Email_rule_condition_group_2 = struct
+  include Email_rule_condition_group_2_rec
+
+  let jsont = Lazy.force self
+end
+
+module Email_rule_condition = struct
+  include Email_rule_condition_rec
+
+  let jsont = Lazy.force self
 end
 
 module Email_rule_condition_group = struct

@@ -125,6 +125,23 @@ module Schemas_account_settings : sig
   (** JSON codec. *)
 end
 
+(** Type of the [type] member of {!Schemas_account.t}. *)
+module Account_type : sig
+  type t =
+    | Standard
+    | Enterprise
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [account] member of {!Membership.t}. *)
 module Schemas_account : sig
   type t = {
@@ -145,7 +162,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [Demo Account]. *)
     settings : Schemas_account_settings.t option;  (** Account settings *)
-    type_ : Jsont.json;
+    type_ : Account_type.t;
   }
 
   val jsont : t Jsont.t
@@ -334,7 +351,7 @@ end
 (** A scope object represents any resource that can have actions applied against invite. *)
 module Scope_object : sig
   type t = {
-    key : Jsont.json;
+    key : string;
         (** This is a combination of pre-defined resource name and identifier (like Zone ID etc.)
 
 Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
@@ -347,7 +364,7 @@ end
 (** A scope is a combination of scope objects which provides additional context. *)
 module Scope : sig
   type t = {
-    key : Jsont.json;
+    key : string;
         (** This is a combination of pre-defined resource name and identifier (like Account ID etc.)
 
 Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)

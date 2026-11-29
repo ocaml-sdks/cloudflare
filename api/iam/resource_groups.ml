@@ -18,20 +18,22 @@ module Resource_group_meta = struct
 end
 
 module Scope_object = struct
-  type t = { key : Jsont.json }
+  type t = { key : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Scope_object" (fun key -> { key })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Scope = struct
-  type t = { key : Jsont.json; objects : Scope_object.t list }
+  type t = { key : string; objects : Scope_object.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Scope" (fun key objects -> { key; objects })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "objects"
          (Cloudflare_runtime.lenient [] (Jsont.list Scope_object.jsont))
          ~dec_absent:[]
@@ -63,24 +65,26 @@ module Resource_group = struct
 end
 
 module Create_resource_group_scope_scope_object = struct
-  type t = { key : Jsont.json }
+  type t = { key : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_resource_group_scope_scope_object"
       (fun key -> { key })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Create_scope = struct
   type t = {
-    key : Jsont.json;
+    key : string;
     objects : Create_resource_group_scope_scope_object.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_scope" (fun key objects -> { key; objects })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "objects"
          (Cloudflare_runtime.lenient []
             (Jsont.list Create_resource_group_scope_scope_object.jsont))

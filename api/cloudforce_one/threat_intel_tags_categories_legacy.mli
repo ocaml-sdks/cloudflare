@@ -92,7 +92,7 @@ module Field_definition : sig
         (** Marks a field as unavailable for new values while retaining its definition for historical values. *)
     deprecated_values : string list option;
         (** Enum values unavailable for new writes but retained in allowedValues for historical display. *)
-    element : Jsont.json option;
+    element : t option;
         (** Nested FieldDefinition describing the element type of an array field. Required when kind is 'array'. See FieldDefinition (recursive). *)
     enforcement : Field_definition_enforcement.t option;
     format : Field_definition_format.t option;
@@ -101,7 +101,7 @@ module Field_definition : sig
     label : string option;  (** Example: [Attacker Name]. *)
     max_length : int option;
     number_constraint : Field_definition_number_constraint.t option;
-    properties : Jsont.json Cloudflare_runtime.String_map.t option;
+    properties : t Cloudflare_runtime.String_map.t option;
         (** Map of property key to FieldDefinition for object fields. Required when kind is 'object'. See FieldDefinition (recursive). *)
     required : bool option;
   }

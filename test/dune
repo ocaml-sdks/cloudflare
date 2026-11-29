@@ -49,3 +49,11 @@
  (name test_pagination)
  (modules test_pagination)
  (libraries cloudflare_api_rulesets cloudflare_api_organizations cloudflare_api_dns cloudflare_runtime jsont))
+
+; Recursive types, and arrays declared through allOf.
+(test
+ (name test_recursive)
+ (package cloudflare-api)
+ (modules test_recursive)
+ (libraries cloudflare_api_observability cloudflare_api_request_tracers cloudflare_api_workers_for_platforms
+  jsont jsont.bytesrw))

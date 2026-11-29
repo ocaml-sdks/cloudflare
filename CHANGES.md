@@ -13,6 +13,13 @@ First release.
   bodies, as typed records of text, JSON and file parts: Worker script
   uploads, Images uploads, DNS imports, … (31 more operations, none
   skipped now).
+- Types where the spec allows: recursive types (a filter tree, a trace
+  with sub-steps; mutually recursive ones as recursive modules), arrays
+  declared through `allOf` (a Worker's bindings), schemas with no `type`
+  but an enum, a length or a string example, and request bodies whose
+  `oneOf` only says which members are required. What remains `Jsont.json`
+  is free-form in the spec (metadata, user data, results it leaves
+  untyped), plus the `Other` fallback of unions.
 - Runners: `cloudflare-api-lwt`, with curl or cohttp backends natively and
   a `fetch` one in Workers; `cloudflare-api-eio`; `cloudflare-api-async`.
   Retries with backoff, timeouts, pagination, and streamed request and

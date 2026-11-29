@@ -109,7 +109,7 @@ module Field_definition = struct
     annotations : Field_definition_annotations.t option;
     deprecated : bool option;
     deprecated_values : string list option;
-    element : Jsont.json option;
+    element : t option;
     enforcement : Field_definition_enforcement.t option;
     format : Field_definition_format.t option;
     key : string;
@@ -117,91 +117,95 @@ module Field_definition = struct
     label : string option;
     max_length : int option;
     number_constraint : Field_definition_number_constraint.t option;
-    properties : Jsont.json Cloudflare_runtime.String_map.t option;
+    properties : t Cloudflare_runtime.String_map.t option;
     required : bool option;
   }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Field_definition"
-      (fun
-        allowed_values
-        annotations
-        deprecated
-        deprecated_values
-        element
-        enforcement
-        format
-        key
-        kind
-        label
-        max_length
-        number_constraint
-        properties
-        required
-      ->
-        {
-          allowed_values;
-          annotations;
-          deprecated;
-          deprecated_values;
-          element;
-          enforcement;
-          format;
-          key;
-          kind;
-          label;
-          max_length;
-          number_constraint;
-          properties;
-          required;
-        })
-    |> Jsont.Object.mem "allowedValues"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_values)
-    |> Jsont.Object.mem "annotations"
-         (Jsont.option Field_definition_annotations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.annotations)
-    |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated)
-    |> Jsont.Object.mem "deprecatedValues"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deprecated_values)
-    |> Jsont.Object.mem "element" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.element)
-    |> Jsont.Object.mem "enforcement"
-         (Jsont.option Field_definition_enforcement.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforcement)
-    |> Jsont.Object.mem "format" (Jsont.option Field_definition_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.format)
-    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "kind" Field_definition_kind.jsont ~enc:(fun (r : t) ->
-        r.kind)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "maxLength" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_length)
-    |> Jsont.Object.mem "numberConstraint"
-         (Jsont.option Field_definition_number_constraint.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number_constraint)
-    |> Jsont.Object.mem "properties"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Field_definition"
+         (fun
+           allowed_values
+           annotations
+           deprecated
+           deprecated_values
+           element
+           enforcement
+           format
+           key
+           kind
+           label
+           max_length
+           number_constraint
+           properties
+           required
+         ->
+           {
+             allowed_values;
+             annotations;
+             deprecated;
+             deprecated_values;
+             element;
+             enforcement;
+             format;
+             key;
+             kind;
+             label;
+             max_length;
+             number_constraint;
+             properties;
+             required;
+           })
+      |> Jsont.Object.mem "allowedValues"
+           (Jsont.option (Jsont.list Jsont.string))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.allowed_values)
+      |> Jsont.Object.mem "annotations"
+           (Jsont.option Field_definition_annotations.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.annotations)
+      |> Jsont.Object.mem "deprecated" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.deprecated)
+      |> Jsont.Object.mem "deprecatedValues"
+           (Jsont.option (Jsont.list Jsont.string))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.deprecated_values)
+      |> Jsont.Object.mem "element"
+           (Jsont.option (Jsont.rec' self))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.element)
+      |> Jsont.Object.mem "enforcement"
+           (Jsont.option Field_definition_enforcement.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.enforcement)
+      |> Jsont.Object.mem "format" (Jsont.option Field_definition_format.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.format)
+      |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+      |> Jsont.Object.mem "kind" Field_definition_kind.jsont
+           ~enc:(fun (r : t) -> r.kind)
+      |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.label)
+      |> Jsont.Object.mem "maxLength" (Jsont.option Jsont.int)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.max_length)
+      |> Jsont.Object.mem "numberConstraint"
+           (Jsont.option Field_definition_number_constraint.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.number_constraint)
+      |> Jsont.Object.mem "properties"
+           (Jsont.option (Jsont.Object.as_string_map (Jsont.rec' self)))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.properties)
+      |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.required)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Lazy.force self
 end
 
 module Get_response = struct

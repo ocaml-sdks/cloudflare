@@ -2,6 +2,35 @@
 
 [@@@warning "-30"]
 
+module Status = struct
+  type t =
+    | Active
+    | Pending
+    | Disabled
+    | Pending_disabled
+    | Error
+    | Other of string
+
+  let of_string = function
+    | "active" -> Active
+    | "pending" -> Pending
+    | "disabled" -> Disabled
+    | "pending-disabled" -> Pending_disabled
+    | "error" -> Error
+    | s -> Other s
+
+  let to_string = function
+    | Active -> "active"
+    | Pending -> "pending"
+    | Disabled -> "disabled"
+    | Pending_disabled -> "pending-disabled"
+    | Error -> "error"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Dnssec = struct
   type t = {
     algorithm : string option;
@@ -17,7 +46,7 @@ module Dnssec = struct
     key_type : string option;
     modified_on : string option;
     public_key : string option;
-    status : Jsont.json option;
+    status : Status.t option;
   }
 
   let jsont =
@@ -93,7 +122,7 @@ module Dnssec = struct
     |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -76,7 +76,7 @@ end
 (** Type of the [root] member of {!Category_bundle.t}. *)
 module Bundle_category : sig
   type t = {
-    children : Jsont.json list option;
+    children : t list option;
     definitions : Bundle_definition.t list;
     description : string option;
     id : string;

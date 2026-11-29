@@ -8,10 +8,923 @@
 
 (** {1 Types} *)
 
-(** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. *)
-module Namespace_script_and_version_settings_item_bindings : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+module Binding_kind_ai : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"ai\"] in {!Binding_item.t}."]
+
+module Binding_kind_ai_search : sig
+  type t = {
+    instance_name : string;
+        (** The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance.
+
+Example: [cloudflare-blog]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace : string option;
+        [@ocaml.doc
+          "The namespace the instance belongs to. Defaults to \"default\" if \
+           omitted. Customers who don't use namespaces can simply omit this \
+           field.\n\n\
+           Example: [production]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"ai_search\"] in {!Binding_item.t}."]
+
+module Binding_kind_ai_search_namespace : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace : string;
+        [@ocaml.doc
+          "The user-chosen namespace name. Must exist before deploy -- \
+           Wrangler handles auto-creation on deploy failure (R2 bucket \
+           pattern). The \"default\" namespace is auto-created by config-api \
+           for new accounts. Grants full access (CRUD + search + chat) to all \
+           instances within the namespace.\n\n\
+           Example: [production]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"ai_search_namespace\"] in {!Binding_item.t}."]
+
+module Binding_kind_messaging : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace : string;
+        (** The Messaging namespace to bind to.
+
+Example: [production]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"messaging\"] in {!Binding_item.t}."]
+
+module Binding_kind_analytics_engine : sig
+  type t = {
+    dataset : string;
+        (** The name of the dataset to bind to.
+
+Example: [some_dataset]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"analytics_engine\"] in {!Binding_item.t}."]
+
+module Binding_kind_artifacts : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace : string;
+        (** The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it.
+
+Example: [agent-workspace]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"artifacts\"] in {!Binding_item.t}."]
+
+module Binding_kind_assets : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"assets\"] in {!Binding_item.t}."]
+
+module Binding_kind_browser : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"browser\"] in {!Binding_item.t}."]
+
+module Binding_kind_d1 : sig
+  type t = {
+    database_id : string;
+        (** Identifier of the D1 database to bind to.
+
+Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]. *)
+    id : string option;
+        (** Identifier of the D1 database to bind to.
+
+Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx].
+
+{b Deprecated.} *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"d1\"] in {!Binding_item.t}."]
+
+module Binding_kind_data_blob : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    part : string;
+        (** The name of the file containing the data content. Only accepted for [service worker syntax] Workers.
+
+Example: [my-module.bin]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"data_blob\"] in {!Binding_item.t}."]
+
+(** Type of the [params] member of {!Binding_kind_dispatch_namespace_outbound.t}. *)
+module Binding_kind_dispatch_namespace_outbound_params_item : sig
+  type t = {
+    name : string;  (** Name of the parameter.
+
+Example: [customer_name]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Outbound worker. *)
+module Binding_kind_dispatch_namespace_outbound_worker : sig
+  type t = {
+    entrypoint : string option;
+        (** Entrypoint to invoke on the outbound worker. *)
+    environment : string option;  (** Environment of the outbound worker. *)
+    service : string option;  (** Name of the outbound worker. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Outbound worker. *)
+module Binding_kind_dispatch_namespace_outbound : sig
+  type t = {
+    params : Binding_kind_dispatch_namespace_outbound_params_item.t list option;
+        (** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. *)
+    worker : Binding_kind_dispatch_namespace_outbound_worker.t option;
+        (** Outbound worker. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Binding_kind_dispatch_namespace : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace : string;
+        (** The name of the dispatch namespace.
+
+Example: [my-namespace]. *)
+    outbound : Binding_kind_dispatch_namespace_outbound.t option;
+        (** Outbound worker. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"dispatch_namespace\"] in {!Binding_item.t}."]
+
+module Binding_kind_durable_object_namespace : sig
+  type t = {
+    class_name : string option;
+        (** The exported class name of the Durable Object.
+
+Example: [MyDurableObject]. *)
+    dispatch_namespace : string option;
+        (** The dispatch namespace the Durable Object script belongs to.
+
+Example: [my-dispatch-namespace]. *)
+    environment : string option;
+        (** The environment of the script_name to bind to.
+
+Example: [production]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace_id : string option;
+    script_name : string option;
+        (** The script where the Durable Object is defined, if it is external to this Worker.
+
+Example: [my-other-worker]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"durable_object_namespace\"] in \
+   {!Binding_item.t}."]
+
+module Binding_kind_hyperdrive : sig
+  type t = {
+    id : string;
+        (** Identifier of the Hyperdrive connection to bind to.
+
+Example: [57b7076f58be42419276f058a8968187]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"hyperdrive\"] in {!Binding_item.t}."]
+
+module Binding_kind_inherit : sig
+  type t = {
+    name : string;
+        (** The name of the inherited binding.
+
+Example: [MY_BINDING]. *)
+    old_name : string option;
+        (** The old name of the inherited binding. If set, the binding will be renamed from [old_name] to [name] in the new version. If not set, the binding will keep the same name between versions.
+
+Example: [MY_OLD_BINDING]. *)
+    version_id : string option;
+        [@ocaml.doc
+          "Identifier for the version to inherit the binding from. This can be \
+           a version ID, or the literal \"latest\" to inherit from the most \
+           recently uploaded version, which may not be the deployed version. \
+           Defaults to \"latest\". Only the Workers API version endpoints \
+           under [/accounts/{account_id}/workers/workers/{worker_id}/versions] \
+           accept a version ID. Other endpoints, including script upload and \
+           script version upload, accept only \"latest\" and reject a version \
+           ID with error 10057.\n\n\
+           Example: [latest]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"inherit\"] in {!Binding_item.t}."]
+
+module Binding_kind_images : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"images\"] in {!Binding_item.t}."]
+
+module Binding_kind_json : sig
+  type t = {
+    json : Jsont.json;  (** JSON data to use. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"json\"] in {!Binding_item.t}."]
+
+module Binding_kind_kv_namespace : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace_id : string;
+        (** Namespace identifier tag.
+
+Example: [0f2ac74b498b48028cb68387c421e279]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"kv_namespace\"] in {!Binding_item.t}."]
+
+module Binding_kind_media : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"media\"] in {!Binding_item.t}."]
+
+module Binding_kind_mtls_certificate : sig
+  type t = {
+    certificate_id : string;
+        (** Identifier of the certificate to bind to.
+
+Example: [efwu2n6s-q69d-2kr9-184j-4913e8h391k6]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"mtls_certificate\"] in {!Binding_item.t}."]
+
+module Binding_kind_plain_text : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    text : string;  (** The text value to use.
+
+Example: [Hello, world!]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"plain_text\"] in {!Binding_item.t}."]
+
+module Binding_kind_pipelines : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    pipeline : string;
+        (** Name of the Pipeline to bind to.
+
+Example: [my-pipeline]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"pipelines\"] in {!Binding_item.t}."]
+
+(** A K2 stream binding. Available only to accounts enabled for K2. *)
+module Binding_kind_k2 : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    stream : string;
+        (** ID of a K2 stream owned by the account deploying the Worker.
+
+Example: [0123456789abcdef0123456789abcdef]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Binding_kind_queue : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    queue_name : string;
+        (** Name of the Queue to bind to.
+
+Example: [my-queue]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"queue\"] in {!Binding_item.t}."]
+
+(** The rate limit configuration. *)
+module Binding_kind_ratelimit_simple : sig
+  type t = {
+    limit : float;  (** The limit (requests per period).
+
+Example: [100]. *)
+    mitigation_timeout : int option;
+        (** Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero.
+
+Example: [60]. *)
+    period : int;  (** The period in seconds.
+
+Example: [60]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Binding_kind_ratelimit : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    namespace_id : string;
+        (** Identifier of the rate limit namespace to bind to.
+
+Example: [1234]. *)
+    simple : Binding_kind_ratelimit_simple.t;
+        (** The rate limit configuration. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"ratelimit\"] in {!Binding_item.t}."]
+
+(** The {{:https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions} jurisdiction} of the R2 bucket. *)
+module Binding_kind_r2_bucket_jurisdiction : sig
+  type t =
+    | Eu
+    | Fedramp
+    | Fedramp_high
+    | Us
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Binding_kind_r2_bucket : sig
+  type t = {
+    bucket_name : string;
+        (** R2 bucket to bind to.
+
+Example: [my-r2-bucket]. *)
+    jurisdiction : Binding_kind_r2_bucket_jurisdiction.t option;
+        (** The {{:https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions} jurisdiction} of the R2 bucket.
+
+Example: [eu]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"r2_bucket\"] in {!Binding_item.t}."]
+
+module Binding_kind_secret_text : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    text : string;  (** The secret value to use.
+
+Example: [My secret.]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"secret_text\"] in {!Binding_item.t}."]
+
+module Binding_kind_send_email : sig
+  type t = {
+    allowed_destination_addresses : string list option;
+        [@ocaml.doc
+          "List of allowed destination addresses.\n\n\
+           Example: [[\"user1@example.com\",\"user2@example.com\"]]."]
+    allowed_sender_addresses : string list option;
+        [@ocaml.doc
+          "List of allowed sender addresses.\n\n\
+           Example: [[\"user1@example.com\",\"user2@example.com\"]]."]
+    destination_address : string option;
+        (** Destination address for the email.
+
+Example: [user@example.com]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"send_email\"] in {!Binding_item.t}."]
+
+module Binding_kind_service : sig
+  type t = {
+    entrypoint : string option;
+        (** Entrypoint to invoke on the target Worker.
+
+Example: [MyHandler]. *)
+    environment : string option;
+        (** Optional environment if the Worker utilizes one.
+
+Example: [production]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    service : string;  (** Name of Worker to bind to.
+
+Example: [my-worker]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"service\"] in {!Binding_item.t}."]
+
+module Binding_kind_text_blob : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    part : string;
+        (** The name of the file containing the text content. Only accepted for [service worker syntax] Workers.
+
+Example: [my-module.txt]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"text_blob\"] in {!Binding_item.t}."]
+
+module Binding_kind_vectorize : sig
+  type t = {
+    index_name : string;
+        (** Name of the Vectorize index to bind to.
+
+Example: [my-index-name]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"vectorize\"] in {!Binding_item.t}."]
+
+module Binding_kind_version_metadata : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"version_metadata\"] in {!Binding_item.t}."]
+
+module Binding_kind_secrets_store_secret : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    secret_name : string;
+        (** Name of the secret in the store.
+
+Example: [my_secret]. *)
+    store_id : string;
+        (** ID of the store containing the secret.
+
+Example: [8c8b1387108e49be85669169793e7bd2]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"secrets_store_secret\"] in {!Binding_item.t}."]
+
+module Binding_kind_flagship : sig
+  type t = {
+    app_id : string;
+        (** ID of the Flagship app to bind to for feature flag evaluation.
+
+Example: [app-12345678-1234-1234-1234-123456789012]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"flagship\"] in {!Binding_item.t}."]
+
+(** Data format of the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format} Learn more}. *)
+module Binding_kind_secret_key_format : sig
+  type t =
+    | Raw
+    | Pkcs8
+    | Spki
+    | Jwk
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [usages] member of {!Binding_kind_secret_key.t}. *)
+module Binding_kind_secret_key_usages_item : sig
+  type t =
+    | Encrypt
+    | Decrypt
+    | Sign
+    | Verify
+    | Derive_key
+    | Derive_bits
+    | Wrap_key
+    | Unwrap_key
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Binding_kind_secret_key : sig
+  type t = {
+    algorithm : Jsont.json;
+        (** Algorithm-specific key parameters. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm} Learn more}. *)
+    format : Binding_kind_secret_key_format.t;
+        (** Data format of the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format} Learn more}.
+
+Example: [raw]. *)
+    key_base64 : string option;
+        [@ocaml.doc
+          "Base64-encoded key data. Required if [format] is \"raw\", \
+           \"pkcs8\", or \"spki\"."]
+    key_jwk : Jsont.json option;
+        [@ocaml.doc
+          "Key data in \
+           {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key} \
+           JSON Web Key} format. Required if [format] is \"jwk\"."]
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    usages : Binding_kind_secret_key_usages_item.t list;
+        [@ocaml.doc
+          "Allowed operations with the key. \
+           {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} \
+           Learn more}.\n\n\
+           Example: [[\"encrypt\",\"decrypt\"]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"secret_key\"] in {!Binding_item.t}."]
+
+module Binding_kind_workflow : sig
+  type t = {
+    class_name : string option;
+        (** Class name of the Workflow. Should only be provided if the Workflow belongs to this script.
+
+Example: [my-workflow]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    script_name : string option;
+        (** Script name that contains the Workflow. If not provided, defaults to this script name.
+
+Example: [my-workflow]. *)
+    workflow_name : string;
+        (** Name of the Workflow to bind to.
+
+Example: [my-workflow]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [type = \"workflow\"] in {!Binding_item.t}."]
+
+module Binding_kind_wasm_module : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    part : string;
+        (** The name of the file containing the WebAssembly module content. Only accepted for [service worker syntax] Workers.
+
+Example: [my-module.wasm]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"wasm_module\"] in {!Binding_item.t}."]
+
+module Binding_kind_vpc_service : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    service_id : string;
+        (** Identifier of the VPC service to bind to.
+
+Example: [8c8b1387108e49be85669169793e7bd2]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"vpc_service\"] in {!Binding_item.t}."]
+
+module Binding_kind_vpc_network : sig
+  type t = {
+    identity : string option;
+        [@ocaml.doc
+          "Enables Gateway identity for the binding. Requires network_id to be \
+           \"cf1:network\" and cannot be combined with tunnel_id or an \
+           explicit \"cf1:vnet:<UUID>\" network_id."]
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    network_id : string option;
+        [@ocaml.doc
+          "Identifier of the network to bind to. Use \"cf1:network\" to select \
+           the account's default virtual network at runtime, or \
+           \"cf1:vnet:<UUID>\" to select an explicit virtual network in the \
+           Worker's account. Mutually exclusive with tunnel_id.\n\n\
+           Example: [cf1:network]."]
+    tunnel_id : string option;
+        (** UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
+
+Example: [abcd1234-5678-90ef-ghij-klmnopqrstuv]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"vpc_network\"] in {!Binding_item.t}."]
+
+module Binding_kind_worker_loader : sig
+  type t = {
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Members specific to [type = \"worker_loader\"] in {!Binding_item.t}."]
+
+(** A binding to allow the Worker to communicate with resources. *)
+module Binding_item : sig
+  type case =
+    | Ai of Binding_kind_ai.t
+    | Ai_search of Binding_kind_ai_search.t
+    | Ai_search_namespace of Binding_kind_ai_search_namespace.t
+    | Messaging of Binding_kind_messaging.t
+    | Analytics_engine of Binding_kind_analytics_engine.t
+    | Artifacts of Binding_kind_artifacts.t
+    | Assets of Binding_kind_assets.t
+    | Browser of Binding_kind_browser.t
+    | D1 of Binding_kind_d1.t
+    | Data_blob of Binding_kind_data_blob.t
+    | Dispatch_namespace of Binding_kind_dispatch_namespace.t
+    | Durable_object_namespace of Binding_kind_durable_object_namespace.t
+    | Hyperdrive of Binding_kind_hyperdrive.t
+    | Inherit of Binding_kind_inherit.t
+    | Images of Binding_kind_images.t
+    | Json of Binding_kind_json.t
+    | Kv_namespace of Binding_kind_kv_namespace.t
+    | Media of Binding_kind_media.t
+    | Mtls_certificate of Binding_kind_mtls_certificate.t
+    | Plain_text of Binding_kind_plain_text.t
+    | Pipelines of Binding_kind_pipelines.t
+    | K2 of Binding_kind_k2.t
+    | Queue of Binding_kind_queue.t
+    | Ratelimit of Binding_kind_ratelimit.t
+    | R2_bucket of Binding_kind_r2_bucket.t
+    | Secret_text of Binding_kind_secret_text.t
+    | Send_email of Binding_kind_send_email.t
+    | Service of Binding_kind_service.t
+    | Text_blob of Binding_kind_text_blob.t
+    | Vectorize of Binding_kind_vectorize.t
+    | Version_metadata of Binding_kind_version_metadata.t
+    | Secrets_store_secret of Binding_kind_secrets_store_secret.t
+    | Flagship of Binding_kind_flagship.t
+    | Secret_key of Binding_kind_secret_key.t
+    | Workflow of Binding_kind_workflow.t
+    | Wasm_module of Binding_kind_wasm_module.t
+    | Vpc_service of Binding_kind_vpc_service.t
+    | Vpc_network of Binding_kind_vpc_network.t
+    | Worker_loader of Binding_kind_worker_loader.t
+    | Other of Jsont.json
+        (** A [type] that was not known when these bindings were generated: the
+            object's members other than the common ones, [type] included. *)
+
+  type t = { type_ : case  (** The member [type] selects the case. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -29,15 +942,6 @@ Example: [true]. *)
 
 Example: [true]. *)
   }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a [compatibility_date]. *)
-module Namespace_script_and_version_settings_item_compatibility_flags : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -784,19 +1688,22 @@ module Namespace_script_and_version_settings_item_placement : sig
   (** JSON codec. *)
 end
 
-(** Tags associated with the Worker. *)
-module Namespace_script_and_version_settings_item_tags : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+(** A reference to a script that will consume logs from the attached Worker. *)
+module Tail_consumers_script : sig
+  type t = {
+    environment : string option;
+        (** Optional environment if the Worker utilizes one.
 
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
+Example: [production]. *)
+    namespace : string option;
+        (** Optional dispatch namespace the script belongs to.
 
-(** List of Workers that will consume logs from the attached Worker. *)
-module Namespace_script_and_version_settings_item_tail_consumers : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+Example: [my-namespace]. *)
+    service : string;
+        (** Name of Worker that is to be the consumer.
+
+Example: [my-log-consumer]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -823,12 +1730,11 @@ end
 (** Script and version settings for Workers for Platforms namespace scripts. Same as script-and-version-settings-item but without annotations, which are not supported for namespace scripts. *)
 module Namespace_script_and_version_settings_item : sig
   type t = {
-    bindings : Namespace_script_and_version_settings_item_bindings.t option;
+    bindings : Binding_item.t list option;
     cache_options : Cache_options.t option;
         (** Global CacheW configuration for the Worker. When caching is on, the platform provisions a [cloudflare.app] zone for the Worker. A [type: worker] entry in the [exports] map can override this value for a single entrypoint. *)
     compatibility_date : string option;
-    compatibility_flags :
-      Namespace_script_and_version_settings_item_compatibility_flags.t option;
+    compatibility_flags : string list option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
         (** Declarative exports for the Worker. Worker entrypoint entries ([type: worker]) carry cache configuration for that entrypoint. *)
     exports_reconciliation : Exports_reconciliation_result.t option;
@@ -843,9 +1749,8 @@ Example: [false]. *)
     observability : Observability_2.t option;
         (** Observability settings for the Worker. *)
     placement : Namespace_script_and_version_settings_item_placement.t option;
-    tags : Namespace_script_and_version_settings_item_tags.t option;
-    tail_consumers :
-      Namespace_script_and_version_settings_item_tail_consumers.t option;
+    tags : string list option;
+    tail_consumers : Tail_consumers_script.t list option;
     usage_model : Usage_model.t option;
         (** Usage model for the Worker invocations.
 

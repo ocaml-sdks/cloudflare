@@ -1,0 +1,6 @@
+filter: ($metadata.service (a b))
+  re-encoded: {"kind":"group","filterCombination":"and","filters":[{"kind":"filter","key":"$metadata.service","operation":"eq","type":"string","value":"api"},{"kind":"group","filterCombination":"or","filters":[{"kind":"filter","key":"a","operation":"exists","type":"string"},{"kind":"filter","key":"b","operation":"exists","type":"string"}]}]}
+trace: root[a,b[c]]
+  re-encoded: {"step_name":"root","trace":[{"step_name":"a"},{"step_name":"b","trace":[{"step_name":"c"}]}]}
+bindings: kv KV=0123; text GREETING; other
+  re-encoded: {"bindings":[{"type":"kv_namespace","name":"KV","namespace_id":"0123"},{"type":"plain_text","name":"GREETING","text":"hi"},{"type":"future_kind","name":"X"}]}

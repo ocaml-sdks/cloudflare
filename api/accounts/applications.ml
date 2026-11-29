@@ -179,38 +179,29 @@ module Application_list_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Create_application_request_1_hostnames = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Create_application_request_1 = struct
-  type t = { hostnames : Create_application_request_1_hostnames.t }
+  type t = { hostnames : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_application_request_1" (fun hostnames ->
         { hostnames })
-    |> Jsont.Object.mem "hostnames" Create_application_request_1_hostnames.jsont
+    |> Jsont.Object.mem "hostnames"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
          ~enc:(fun (r : t) -> r.hostnames)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Create_application_request_2_ip_subnets = struct
-  type t = Jsont.json
-
-  let jsont = Jsont.json
-end
-
 module Create_application_request_2 = struct
-  type t = { ip_subnets : Create_application_request_2_ip_subnets.t }
+  type t = { ip_subnets : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_application_request_2" (fun ip_subnets ->
         { ip_subnets })
     |> Jsont.Object.mem "ip_subnets"
-         Create_application_request_2_ip_subnets.jsont ~enc:(fun (r : t) ->
-           r.ip_subnets)
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.ip_subnets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

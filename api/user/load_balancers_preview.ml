@@ -55,8 +55,7 @@ let get ~preview_id () =
       (Stdlib.String.concat ""
          [
            "/user/load_balancers/preview/";
-           Cloudflare_runtime.path_segment
-             ((Cloudflare_runtime.Query.json Jsont.json) preview_id);
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id preview_id);
          ])
     ~response:
       (Cloudflare_runtime.Json

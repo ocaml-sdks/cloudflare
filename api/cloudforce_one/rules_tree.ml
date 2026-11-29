@@ -3,27 +3,25 @@
 [@@@warning "-30"]
 
 module Tree_node = struct
-  type t = {
-    children : Jsont.json list;
-    count : float;
-    name : string;
-    path : string;
-  }
+  type t = { children : t list; count : float; name : string; path : string }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Tree_node" (fun children count name path ->
-        { children; count; name; path })
-    |> Jsont.Object.mem "children"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.children)
-    |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Tree_node" (fun children count name path ->
+           { children; count; name; path })
+      |> Jsont.Object.mem "children"
+           (Cloudflare_runtime.lenient [] (Jsont.list (Jsont.rec' self)))
+           ~dec_absent:[]
+           ~enc:(fun (r : t) -> r.children)
+      |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
+           ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
+      |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+      |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Lazy.force self
 end
 
 module Tree_response = struct

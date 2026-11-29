@@ -8,6 +8,26 @@
 
 (** {1 Types} *)
 
+(** Status of DNSSEC, based on user-desired state and presence of necessary records. *)
+module Status : sig
+  type t =
+    | Active
+    | Pending
+    | Disabled
+    | Pending_disabled
+    | Error
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-get}. *)
 module Dnssec : sig
   type t = {
@@ -66,7 +86,7 @@ Example: [2014-01-01T05:20:00Z]. *)
         (** Public key for DS record.
 
 Example: [oXiGYrSTO+LSCJ3mohc8EP+CzF9KxBj8/ydXJ22pKuZP3VAC3/Md/k7xZfz470CoRyZJ6gV6vml07IC3d8xqhA==]. *)
-    status : Jsont.json option;
+    status : Status.t option;
         (** Status of DNSSEC, based on user-desired state and presence of necessary records.
 
 Example: [active]. *)

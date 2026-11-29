@@ -450,12 +450,79 @@ Example: [https://abc123-my-worker.my-subdomain.workers.dev]. *)
   (** JSON codec. *)
 end
 
+(** Type of the [files] member of {!Build_seed_repo_input.t}. *)
+module Build_seed_repo_input_file : sig
+  type t = {
+    content : string;
+        [@ocaml.doc "Example: [name = \"my-worker\" main = \"src/index.js\" ]."]
+    filename : string;  (** Example: [wrangler.toml]. *)
+    is_base64 : bool option;  (** Whether content is Base64-encoded. *)
+    replace : string option;
+        (** Existing text in the target file to replace with content. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Source control provider for the seed repository. *)
+module Build_seed_repo_input_provider : sig
+  type t =
+    | Github
+    | Gitlab
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [seed_repo] member of {!Create_build_request.t}. *)
+module Build_seed_repo_input : sig
+  type t = {
+    branch : string option;  (** Repository branch to seed.
+
+Example: [main]. *)
+    files : Build_seed_repo_input_file.t list option;
+        (** Files to add or replace for this build. Maximum 2. *)
+    owner : string;
+        (** Repository owner or namespace.
+
+Example: [cloudflare]. *)
+    path : string option;
+        (** Path within the repository to seed.
+
+Example: [/]. *)
+    provider : Build_seed_repo_input_provider.t;
+        (** Source control provider for the seed repository. *)
+    repository : string;  (** Repository name.
+
+Example: [workers-sdk]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-create_build}. *)
 module Create_build_request : sig
-  type t =
-    | Json of Jsont.json
-    | Json_2 of Jsont.json
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = {
+    branch : string option;
+        (** Git branch name (required if commit_hash not provided)
+
+Example: [main]. *)
+    commit_hash : string option;
+        (** Git commit hash (required if branch not provided)
+
+Example: [abc123def456]. *)
+    seed_repo : Build_seed_repo_input.t option;
+        (** Optional repository and file overrides used to seed this build. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

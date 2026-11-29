@@ -110,20 +110,22 @@ module Resource_group_meta = struct
 end
 
 module Scope_object = struct
-  type t = { key : Jsont.json }
+  type t = { key : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Scope_object" (fun key -> { key })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Scope = struct
-  type t = { key : Jsont.json; objects : Scope_object.t list }
+  type t = { key : string; objects : Scope_object.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Scope" (fun key objects -> { key; objects })
-    |> Jsont.Object.mem "key" Jsont.json ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "objects"
          (Cloudflare_runtime.lenient [] (Jsont.list Scope_object.jsont))
          ~dec_absent:[]

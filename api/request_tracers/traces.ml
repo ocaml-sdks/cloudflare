@@ -186,68 +186,71 @@ module Trace_item = struct
     matched : bool option;
     name : string option;
     step_name : string option;
-    trace : Jsont.json list option;
+    trace : t list option;
     type_ : string option;
   }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Trace_item"
-      (fun
-        action
-        action_parameters
-        description
-        expression
-        kind
-        matched
-        name
-        step_name
-        trace
-        type_
-      ->
-        {
-          action;
-          action_parameters;
-          description;
-          expression;
-          kind;
-          matched;
-          name;
-          step_name;
-          trace;
-          type_;
-        })
-    |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.action_parameters)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "matched" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.matched)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "step_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.step_name)
-    |> Jsont.Object.mem "trace"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trace)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Trace_item"
+         (fun
+           action
+           action_parameters
+           description
+           expression
+           kind
+           matched
+           name
+           step_name
+           trace
+           type_
+         ->
+           {
+             action;
+             action_parameters;
+             description;
+             expression;
+             kind;
+             matched;
+             name;
+             step_name;
+             trace;
+             type_;
+           })
+      |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.action)
+      |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.action_parameters)
+      |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.description)
+      |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.expression)
+      |> Jsont.Object.mem "kind" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.kind)
+      |> Jsont.Object.mem "matched" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.matched)
+      |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.name)
+      |> Jsont.Object.mem "step_name" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.step_name)
+      |> Jsont.Object.mem "trace"
+           (Jsont.option (Jsont.list (Jsont.rec' self)))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.trace)
+      |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.type_)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Lazy.force self
 end
 
 module Create_result = struct

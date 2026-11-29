@@ -113,75 +113,79 @@ module Scim_schema_attr = struct
     reference_types : string list option;
     required : bool;
     returned : Scim_schema_attr_returned.t;
-    sub_attributes : Jsont.json list option;
+    sub_attributes : t list option;
     type_ : Scim_schema_attr_type.t;
     uniqueness : Scim_schema_attr_uniqueness.t;
   }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Scim_schema_attr"
-      (fun
-        canonical_values
-        case_exact
-        description
-        multi_valued
-        mutability
-        name
-        reference_types
-        required
-        returned
-        sub_attributes
-        type_
-        uniqueness
-      ->
-        {
-          canonical_values;
-          case_exact;
-          description;
-          multi_valued;
-          mutability;
-          name;
-          reference_types;
-          required;
-          returned;
-          sub_attributes;
-          type_;
-          uniqueness;
-        })
-    |> Jsont.Object.mem "canonicalValues"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.canonical_values)
-    |> Jsont.Object.mem "caseExact"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.case_exact)
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "multiValued"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.multi_valued)
-    |> Jsont.Object.mem "mutability" Scim_schema_attr_mutability.jsont
-         ~enc:(fun (r : t) -> r.mutability)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "referenceTypes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reference_types)
-    |> Jsont.Object.mem "required" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "returned" Scim_schema_attr_returned.jsont
-         ~enc:(fun (r : t) -> r.returned)
-    |> Jsont.Object.mem "subAttributes"
-         (Jsont.option (Jsont.list Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_attributes)
-    |> Jsont.Object.mem "type" Scim_schema_attr_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "uniqueness" Scim_schema_attr_uniqueness.jsont
-         ~enc:(fun (r : t) -> r.uniqueness)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Scim_schema_attr"
+         (fun
+           canonical_values
+           case_exact
+           description
+           multi_valued
+           mutability
+           name
+           reference_types
+           required
+           returned
+           sub_attributes
+           type_
+           uniqueness
+         ->
+           {
+             canonical_values;
+             case_exact;
+             description;
+             multi_valued;
+             mutability;
+             name;
+             reference_types;
+             required;
+             returned;
+             sub_attributes;
+             type_;
+             uniqueness;
+           })
+      |> Jsont.Object.mem "canonicalValues"
+           (Jsont.option (Jsont.list Jsont.string))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.canonical_values)
+      |> Jsont.Object.mem "caseExact"
+           (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+           ~enc:(fun (r : t) -> r.case_exact)
+      |> Jsont.Object.mem "description"
+           (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+           ~enc:(fun (r : t) -> r.description)
+      |> Jsont.Object.mem "multiValued"
+           (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+           ~enc:(fun (r : t) -> r.multi_valued)
+      |> Jsont.Object.mem "mutability" Scim_schema_attr_mutability.jsont
+           ~enc:(fun (r : t) -> r.mutability)
+      |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+      |> Jsont.Object.mem "referenceTypes"
+           (Jsont.option (Jsont.list Jsont.string))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.reference_types)
+      |> Jsont.Object.mem "required"
+           (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+           ~enc:(fun (r : t) -> r.required)
+      |> Jsont.Object.mem "returned" Scim_schema_attr_returned.jsont
+           ~enc:(fun (r : t) -> r.returned)
+      |> Jsont.Object.mem "subAttributes"
+           (Jsont.option (Jsont.list (Jsont.rec' self)))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.sub_attributes)
+      |> Jsont.Object.mem "type" Scim_schema_attr_type.jsont
+           ~enc:(fun (r : t) -> r.type_)
+      |> Jsont.Object.mem "uniqueness" Scim_schema_attr_uniqueness.jsont
+           ~enc:(fun (r : t) -> r.uniqueness)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Lazy.force self
 end
 
 module Scim_schema_meta = struct

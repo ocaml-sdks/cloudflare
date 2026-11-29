@@ -213,28 +213,40 @@ module Source_field_Timestamp = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Source_field_Struct = struct
-  type t = { fields : Jsont.json list }
+module rec Source_field_Struct_rec : sig
+  type t = { fields : Source_field_rec.t list }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Source_field_Struct" (fun fields -> { fields })
-    |> Jsont.Object.mem "fields"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  val self : t Jsont.t Lazy.t
+end = struct
+  type t = { fields : Source_field_rec.t list }
+
+  let self =
+    lazy
+      (Jsont.Object.map ~kind:"Source_field_Struct" (fun fields -> { fields })
+      |> Jsont.Object.mem "fields"
+           (Cloudflare_runtime.lenient []
+              (Jsont.list (Jsont.rec' Source_field_rec.self)))
+           ~dec_absent:[]
+           ~enc:(fun (r : t) -> r.fields)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
 
-module Source_field_List = struct
-  type t = { items : Jsont.json }
+and Source_field_List_rec : sig
+  type t = { items : Source_field_rec.t }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Source_field_List" (fun items -> { items })
-    |> Jsont.Object.mem "items" Jsont.json ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  val self : t Jsont.t Lazy.t
+end = struct
+  type t = { items : Source_field_rec.t }
+
+  let self =
+    lazy
+      (Jsont.Object.map ~kind:"Source_field_List" (fun items -> { items })
+      |> Jsont.Object.mem "items" (Jsont.rec' Source_field_rec.self)
+           ~enc:(fun (r : t) -> r.items)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
 
-module Source_field = struct
+and Source_field_rec : sig
   type case =
     | Int32
     | Int64
@@ -245,8 +257,8 @@ module Source_field = struct
     | Binary
     | Timestamp of Source_field_Timestamp.t
     | Json
-    | Struct of Source_field_Struct.t
-    | List of Source_field_List.t
+    | Struct of Source_field_Struct_rec.t
+    | List of Source_field_List_rec.t
     | Other of Jsont.json
 
   type t = {
@@ -257,140 +269,183 @@ module Source_field = struct
     type_ : case;
   }
 
-  let jsont =
-    let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "int32";
-        "int64";
-        "float32";
-        "float64";
-        "bool";
-        "string";
-        "binary";
-        "timestamp";
-        "json";
-        "struct";
-        "list";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Int32 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "int32")
-        (Jsont.Object.map ~kind:"int32" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Int32)
-    in
-    let case_Int64 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "int64")
-        (Jsont.Object.map ~kind:"int64" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Int64)
-    in
-    let case_Float32 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "float32")
-        (Jsont.Object.map ~kind:"float32" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Float32)
-    in
-    let case_Float64 =
-      Jsont.Object.Case.map (Stdlib.Option.Some "float64")
-        (Jsont.Object.map ~kind:"float64" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Float64)
-    in
-    let case_Bool =
-      Jsont.Object.Case.map (Stdlib.Option.Some "bool")
-        (Jsont.Object.map ~kind:"bool" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Bool)
-    in
-    let case_String =
-      Jsont.Object.Case.map (Stdlib.Option.Some "string")
-        (Jsont.Object.map ~kind:"string" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> String)
-    in
-    let case_Binary =
-      Jsont.Object.Case.map (Stdlib.Option.Some "binary")
-        (Jsont.Object.map ~kind:"binary" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Binary)
-    in
-    let case_Timestamp =
-      Jsont.Object.Case.map (Stdlib.Option.Some "timestamp")
-        Source_field_Timestamp.jsont ~dec:(fun x -> Timestamp x)
-    in
-    let case_Json =
-      Jsont.Object.Case.map (Stdlib.Option.Some "json")
-        (Jsont.Object.map ~kind:"json" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Json)
-    in
-    let case_Struct =
-      Jsont.Object.Case.map (Stdlib.Option.Some "struct")
-        Source_field_Struct.jsont ~dec:(fun x -> Struct x)
-    in
-    let case_List =
-      Jsont.Object.Case.map (Stdlib.Option.Some "list") Source_field_List.jsont
-        ~dec:(fun x -> List x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Source_field"
-      (fun metadata_key name required sql_name type_ ->
-        { metadata_key; name; required; sql_name; type_ })
-    |> Jsont.Object.mem "metadata_key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata_key)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "sql_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sql_name)
-    |> Jsont.Object.case_mem "type"
-         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Int32 -> Jsont.Object.Case.value case_Int32 ()
-           | Int64 -> Jsont.Object.Case.value case_Int64 ()
-           | Float32 -> Jsont.Object.Case.value case_Float32 ()
-           | Float64 -> Jsont.Object.Case.value case_Float64 ()
-           | Bool -> Jsont.Object.Case.value case_Bool ()
-           | String -> Jsont.Object.Case.value case_String ()
-           | Binary -> Jsont.Object.Case.value case_Binary ()
-           | Timestamp x -> Jsont.Object.Case.value case_Timestamp x
-           | Json -> Jsont.Object.Case.value case_Json ()
-           | Struct x -> Jsont.Object.Case.value case_Struct x
-           | List x -> Jsont.Object.Case.value case_List x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Cloudflare_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Int32;
-             make case_Int64;
-             make case_Float32;
-             make case_Float64;
-             make case_Bool;
-             make case_String;
-             make case_Binary;
-             make case_Timestamp;
-             make case_Json;
-             make case_Struct;
-             make case_List;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+  val self : t Jsont.t Lazy.t
+end = struct
+  type case =
+    | Int32
+    | Int64
+    | Float32
+    | Float64
+    | Bool
+    | String
+    | Binary
+    | Timestamp of Source_field_Timestamp.t
+    | Json
+    | Struct of Source_field_Struct_rec.t
+    | List of Source_field_List_rec.t
+    | Other of Jsont.json
+
+  type t = {
+    metadata_key : string option;
+    name : string;
+    required : bool option;
+    sql_name : string option;
+    type_ : case;
+  }
+
+  let self =
+    lazy
+      (let tagged = Cloudflare_runtime.Tagged.create ~name:"type" in
+       let known =
+         [
+           "int32";
+           "int64";
+           "float32";
+           "float64";
+           "bool";
+           "string";
+           "binary";
+           "timestamp";
+           "json";
+           "struct";
+           "list";
+         ]
+       in
+       let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+       let case_Int32 =
+         Jsont.Object.Case.map (Stdlib.Option.Some "int32")
+           (Jsont.Object.map ~kind:"int32" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Int32)
+       in
+       let case_Int64 =
+         Jsont.Object.Case.map (Stdlib.Option.Some "int64")
+           (Jsont.Object.map ~kind:"int64" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Int64)
+       in
+       let case_Float32 =
+         Jsont.Object.Case.map (Stdlib.Option.Some "float32")
+           (Jsont.Object.map ~kind:"float32" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Float32)
+       in
+       let case_Float64 =
+         Jsont.Object.Case.map (Stdlib.Option.Some "float64")
+           (Jsont.Object.map ~kind:"float64" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Float64)
+       in
+       let case_Bool =
+         Jsont.Object.Case.map (Stdlib.Option.Some "bool")
+           (Jsont.Object.map ~kind:"bool" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Bool)
+       in
+       let case_String =
+         Jsont.Object.Case.map (Stdlib.Option.Some "string")
+           (Jsont.Object.map ~kind:"string" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> String)
+       in
+       let case_Binary =
+         Jsont.Object.Case.map (Stdlib.Option.Some "binary")
+           (Jsont.Object.map ~kind:"binary" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Binary)
+       in
+       let case_Timestamp =
+         Jsont.Object.Case.map (Stdlib.Option.Some "timestamp")
+           Source_field_Timestamp.jsont ~dec:(fun x -> Timestamp x)
+       in
+       let case_Json =
+         Jsont.Object.Case.map (Stdlib.Option.Some "json")
+           (Jsont.Object.map ~kind:"json" ()
+           |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+           ~dec:(fun () -> Json)
+       in
+       let case_Struct =
+         Jsont.Object.Case.map (Stdlib.Option.Some "struct")
+           (Lazy.force Source_field_Struct_rec.self) ~dec:(fun x -> Struct x)
+       in
+       let case_List =
+         Jsont.Object.Case.map (Stdlib.Option.Some "list")
+           (Lazy.force Source_field_List_rec.self) ~dec:(fun x -> List x)
+       in
+       let case_other =
+         Jsont.Object.Case.map Stdlib.Option.None
+           (Jsont.Object.map Stdlib.Fun.id
+           |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+           |> Jsont.Object.finish)
+           ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+       in
+       Jsont.Object.map ~kind:"Source_field"
+         (fun metadata_key name required sql_name type_ ->
+           { metadata_key; name; required; sql_name; type_ })
+       |> Jsont.Object.mem "metadata_key" (Jsont.option Jsont.string)
+            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+            ~enc:(fun (r : t) -> r.metadata_key)
+       |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+            ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+       |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+            ~enc:(fun (r : t) -> r.required)
+       |> Jsont.Object.mem "sql_name" (Jsont.option Jsont.string)
+            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+            ~enc:(fun (r : t) -> r.sql_name)
+       |> Jsont.Object.case_mem "type"
+            (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+            ~tag_compare
+            ~enc:(fun (r : t) -> r.type_)
+            ~enc_case:(function
+              | Int32 -> Jsont.Object.Case.value case_Int32 ()
+              | Int64 -> Jsont.Object.Case.value case_Int64 ()
+              | Float32 -> Jsont.Object.Case.value case_Float32 ()
+              | Float64 -> Jsont.Object.Case.value case_Float64 ()
+              | Bool -> Jsont.Object.Case.value case_Bool ()
+              | String -> Jsont.Object.Case.value case_String ()
+              | Binary -> Jsont.Object.Case.value case_Binary ()
+              | Timestamp x -> Jsont.Object.Case.value case_Timestamp x
+              | Json -> Jsont.Object.Case.value case_Json ()
+              | Struct x -> Jsont.Object.Case.value case_Struct x
+              | List x -> Jsont.Object.Case.value case_List x
+              | Other j ->
+                  Jsont.Object.Case.value case_other
+                    (Cloudflare_runtime.Tagged.encode_other tagged j))
+            Jsont.Object.Case.
+              [
+                make case_Int32;
+                make case_Int64;
+                make case_Float32;
+                make case_Float64;
+                make case_Bool;
+                make case_String;
+                make case_Binary;
+                make case_Timestamp;
+                make case_Json;
+                make case_Struct;
+                make case_List;
+                make case_other;
+              ]
+       |> Jsont.Object.finish)
+end
+
+module Source_field_Struct = struct
+  include Source_field_Struct_rec
+
+  let jsont = Lazy.force self
+end
+
+module Source_field_List = struct
+  include Source_field_List_rec
+
+  let jsont = Lazy.force self
+end
+
+module Source_field = struct
+  include Source_field_rec
+
+  let jsont = Lazy.force self
 end
 
 module Connection_schema = struct

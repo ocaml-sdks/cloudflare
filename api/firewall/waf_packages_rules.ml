@@ -85,6 +85,27 @@ module Mode_deny_traditional = struct
       Jsont.string
 end
 
+module Default_mode = struct
+  type t = Disable | Simulate | Block | Challenge | Other of string
+
+  let of_string = function
+    | "disable" -> Disable
+    | "simulate" -> Simulate
+    | "block" -> Block
+    | "challenge" -> Challenge
+    | s -> Other s
+
+  let to_string = function
+    | Disable -> "disable"
+    | Simulate -> "simulate"
+    | Block -> "block"
+    | Challenge -> "challenge"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Default_mode" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Traditional_deny_rule = struct
   type t = {
     description : string;
@@ -93,7 +114,7 @@ module Traditional_deny_rule = struct
     package_id : string;
     priority : string;
     allowed_modes : Mode_deny_traditional.t list;
-    default_mode : Jsont.json;
+    default_mode : Default_mode.t;
     mode : Mode_deny_traditional.t;
   }
 
@@ -136,7 +157,7 @@ module Traditional_deny_rule = struct
             (Jsont.list Mode_deny_traditional.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.allowed_modes)
-    |> Jsont.Object.mem "default_mode" Jsont.json ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "default_mode" Default_mode.jsont ~enc:(fun (r : t) ->
         r.default_mode)
     |> Jsont.Object.mem "mode" Mode_deny_traditional.jsont ~enc:(fun (r : t) ->
         r.mode)

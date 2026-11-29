@@ -399,26 +399,103 @@ module Delete_result = struct
     Jsont.map ~kind:"Delete_result" ~dec ~enc Jsont.json
 end
 
-module Create_build_request = struct
-  type t = Json of Jsont.json | Json_2 of Jsont.json | Other of Jsont.json
+module Build_seed_repo_input_file = struct
+  type t = {
+    content : string;
+    filename : string;
+    is_base64 : bool option;
+    replace : string option;
+  }
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
-            Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Any
-            Jsont.json (fun x -> Json_2 x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_build_request" ~dec ~enc Jsont.json
+    Jsont.Object.map ~kind:"Build_seed_repo_input_file"
+      (fun content filename is_base64 replace ->
+        { content; filename; is_base64; replace })
+    |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
+    |> Jsont.Object.mem "isBase64" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.is_base64)
+    |> Jsont.Object.mem "replace" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.replace)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Build_seed_repo_input_provider = struct
+  type t = Github | Gitlab | Other of string
+
+  let of_string = function
+    | "github" -> Github
+    | "gitlab" -> Gitlab
+    | s -> Other s
+
+  let to_string = function
+    | Github -> "github"
+    | Gitlab -> "gitlab"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Build_seed_repo_input_provider" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Build_seed_repo_input = struct
+  type t = {
+    branch : string option;
+    files : Build_seed_repo_input_file.t list option;
+    owner : string;
+    path : string option;
+    provider : Build_seed_repo_input_provider.t;
+    repository : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Build_seed_repo_input"
+      (fun branch files owner path provider repository ->
+        { branch; files; owner; path; provider; repository })
+    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.branch)
+    |> Jsont.Object.mem "files"
+         (Jsont.option (Jsont.list Build_seed_repo_input_file.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.files)
+    |> Jsont.Object.mem "owner" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
+    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "provider" Build_seed_repo_input_provider.jsont
+         ~enc:(fun (r : t) -> r.provider)
+    |> Jsont.Object.mem "repository"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.repository)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+end
+
+module Create_build_request = struct
+  type t = {
+    branch : string option;
+    commit_hash : string option;
+    seed_repo : Build_seed_repo_input.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_build_request"
+      (fun branch commit_hash seed_repo -> { branch; commit_hash; seed_repo })
+    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.branch)
+    |> Jsont.Object.mem "commit_hash" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.commit_hash)
+    |> Jsont.Object.mem "seed_repo" (Jsont.option Build_seed_repo_input.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.seed_repo)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
 module Build_outcome = struct

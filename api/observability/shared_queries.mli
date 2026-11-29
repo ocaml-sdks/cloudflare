@@ -215,18 +215,6 @@ module Create_body_parameters_filters_item_Group_filter_combination : sig
   (** JSON codec. *)
 end
 
-module Filter_node_Group : sig
-  type t = {
-    filter_combination :
-      Create_body_parameters_filters_item_Group_filter_combination.t;
-    filters : Jsont.json list;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-[@@ocaml.doc "Members specific to [kind = \"group\"] in {!Filter_node.t}."]
-
 (** Comparison operator. String operators: includes, not_includes, starts_with, ends_with, regex. Existence: exists, is_null. Set membership: in, not_in (comma-separated values). Numeric: eq, neq, gt, gte, lt, lte. *)
 module Filter_leaf_operation : sig
   type t =
@@ -319,8 +307,20 @@ module Filter_leaf : sig
   (** JSON codec. *)
 end
 
+module rec Filter_node_Group : sig
+  type t = {
+    filter_combination :
+      Create_body_parameters_filters_item_Group_filter_combination.t;
+    filters : Filter_node.t list;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc "Members specific to [kind = \"group\"] in {!Filter_node.t}."]
+
 (** Supports nested groups via kind: 'group'. *)
-module Filter_node : sig
+and Filter_node : sig
   type case =
     | Group of Filter_node_Group.t
     | Filter of Filter_leaf.t

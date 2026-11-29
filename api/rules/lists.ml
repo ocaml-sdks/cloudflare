@@ -24,8 +24,28 @@ module List_result = struct
     Jsont.map ~kind:"List_result" ~dec ~enc Jsont.json
 end
 
+module Kind = struct
+  type t = Ip | Redirect | Hostname | Asn | Other of string
+
+  let of_string = function
+    | "ip" -> Ip
+    | "redirect" -> Redirect
+    | "hostname" -> Hostname
+    | "asn" -> Asn
+    | s -> Other s
+
+  let to_string = function
+    | Ip -> "ip"
+    | Redirect -> "redirect"
+    | Hostname -> "hostname"
+    | Asn -> "asn"
+    | Other s -> s
+
+  let jsont = Jsont.map ~kind:"Kind" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Create_body = struct
-  type t = { description : string option; kind : Jsont.json; name : string }
+  type t = { description : string option; kind : Kind.t; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun description kind name ->
@@ -33,7 +53,7 @@ module Create_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "kind" Jsont.json ~enc:(fun (r : t) -> r.kind)
+    |> Jsont.Object.mem "kind" Kind.jsont ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -131,7 +131,7 @@ Example: [some ruleset name]. *)
         (** Tracing step identifying name
 
 Example: [rule_id01]. *)
-    trace : Jsont.json list option;
+    trace : t list option;
     type_ : string option;  (** Tracing step type
 
 Example: [rule]. *)

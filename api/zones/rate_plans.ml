@@ -2,10 +2,37 @@
 
 [@@@warning "-30"]
 
+module Components_schemas_name = struct
+  type t =
+    | Zones
+    | Page_rules
+    | Dedicated_certificates
+    | Dedicated_certificates_custom
+    | Other of string
+
+  let of_string = function
+    | "zones" -> Zones
+    | "page_rules" -> Page_rules
+    | "dedicated_certificates" -> Dedicated_certificates
+    | "dedicated_certificates_custom" -> Dedicated_certificates_custom
+    | s -> Other s
+
+  let to_string = function
+    | Zones -> "zones"
+    | Page_rules -> "page_rules"
+    | Dedicated_certificates -> "dedicated_certificates"
+    | Dedicated_certificates_custom -> "dedicated_certificates_custom"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Components_schemas_name" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Plan_component_value = struct
   type t = {
     default : float option;
-    name : Jsont.json option;
+    name : Components_schemas_name.t option;
     unit_price : float option;
   }
 
@@ -15,7 +42,7 @@ module Plan_component_value = struct
     |> Jsont.Object.mem "default" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "name" (Jsont.option Components_schemas_name.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "unit_price" (Jsont.option Jsont.number)

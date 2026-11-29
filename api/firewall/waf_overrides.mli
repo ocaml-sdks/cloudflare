@@ -19,15 +19,56 @@ module Create_body : sig
   (** JSON codec. *)
 end
 
+(** The WAF rule action to apply. *)
+module Waf_rewrite_action : sig
+  type t =
+    | Challenge
+    | Block
+    | Simulate
+    | Disable
+    | Default
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Specifies that, when a WAF rule matches, its configured action will be replaced by the action configured in this object. *)
 module Rewrite_action : sig
   type t = {
-    block : Jsont.json option;  (** The WAF rule action to apply. *)
-    challenge : Jsont.json option;  (** The WAF rule action to apply. *)
-    default : Jsont.json option;  (** The WAF rule action to apply. *)
-    disable : Jsont.json option;  (** The WAF rule action to apply. *)
-    simulate : Jsont.json option;  (** The WAF rule action to apply. *)
+    block : Waf_rewrite_action.t option;  (** The WAF rule action to apply. *)
+    challenge : Waf_rewrite_action.t option;
+        (** The WAF rule action to apply. *)
+    default : Waf_rewrite_action.t option;  (** The WAF rule action to apply. *)
+    disable : Waf_rewrite_action.t option;  (** The WAF rule action to apply. *)
+    simulate : Waf_rewrite_action.t option;  (** The WAF rule action to apply. *)
   }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The WAF rule action to apply. *)
+module Waf_action : sig
+  type t =
+    | Challenge
+    | Block
+    | Simulate
+    | Disable
+    | Default
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -42,7 +83,7 @@ module Update_body : sig
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     rewrite_action : Rewrite_action.t;
         (** Specifies that, when a WAF rule matches, its configured action will be replaced by the action configured in this object. *)
-    rules : Jsont.json Cloudflare_runtime.String_map.t;
+    rules : Waf_action.t Cloudflare_runtime.String_map.t;
         [@ocaml.doc
           "An object that allows you to override the action of specific WAF \
            rules. Each key of this object must be the ID of a WAF rule, and \

@@ -37,7 +37,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  preview_id:Jsont.json ->
+  preview_id:string ->
   unit ->
   Preview_result_value.t Cloudflare_runtime.String_map.t Cloudflare_runtime.op
 (** Preview Result.

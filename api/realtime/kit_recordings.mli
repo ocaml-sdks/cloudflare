@@ -132,7 +132,7 @@ end
 
 (** An alternative of {!Storage_config.t}. *)
 module Storage_config_1 : sig
-  type t = { type_ : Jsont.json option }
+  type t = { type_ : string option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -141,11 +141,28 @@ end
 (** An alternative of {!Storage_config.t}. *)
 module Storage_config_2 : sig
   type t = {
-    access_key : Jsont.json;
-    region : Jsont.json;
-    secret : Jsont.json;
-    type_ : Jsont.json option;
+    access_key : string;
+    region : string;
+    secret : string;
+    type_ : string option;
   }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [type] member of {!Storage_config_3.t}. *)
+module Storage_config_3_type : sig
+  type t =
+    | Azure
+    | Digitalocean
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -154,9 +171,9 @@ end
 (** An alternative of {!Storage_config.t}. *)
 module Storage_config_3 : sig
   type t = {
-    access_key : Jsont.json;
-    region : Jsont.json;
-    type_ : Jsont.json option;
+    access_key : string;
+    region : string;
+    type_ : Storage_config_3_type.t option;
   }
 
   val jsont : t Jsont.t
@@ -173,9 +190,9 @@ module Storage_config_4 : sig
             object's members other than the common ones, [auth_method] included. *)
 
   type t = {
-    access_key : Jsont.json;
-    region : Jsont.json;
-    type_ : Jsont.json option;
+    access_key : string;
+    region : string;
+    type_ : string option;
     auth_method : case;  (** The member [auth_method] selects the case. *)
   }
 

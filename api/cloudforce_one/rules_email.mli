@@ -280,9 +280,9 @@ module Email_rule_condition_group_2_operator : sig
 end
 
 (** Nested condition groups support up to 10 levels of depth. *)
-module Email_rule_condition_group_2 : sig
+module rec Email_rule_condition_group_2 : sig
   type t = {
-    conditions : Jsont.json list;
+    conditions : Email_rule_condition.t list;
     operator : Email_rule_condition_group_2_operator.t;
   }
 
@@ -290,8 +290,8 @@ module Email_rule_condition_group_2 : sig
   (** JSON codec. *)
 end
 
-(** Type of the [conditions] member of {!Email_rule_condition_group.t}. *)
-module Email_rule_condition : sig
+(** Type of the [conditions] member of {!Email_rule_condition_group_2.t}. *)
+and Email_rule_condition : sig
   type case =
     | Scalar of Email_rule_scalar_condition.t
     | Array of Email_rule_array_condition.t

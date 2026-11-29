@@ -91,6 +91,23 @@ module Account_settings = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Account_type = struct
+  type t = Standard | Enterprise | Other of string
+
+  let of_string = function
+    | "standard" -> Standard
+    | "enterprise" -> Enterprise
+    | s -> Other s
+
+  let to_string = function
+    | Standard -> "standard"
+    | Enterprise -> "enterprise"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Account_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Account = struct
   type t = {
     created_on : string option;
@@ -99,7 +116,7 @@ module Account = struct
     managed_by : Account_managed_by.t option;
     name : string;
     settings : Account_settings.t option;
-    type_ : Jsont.json;
+    type_ : Account_type.t;
   }
 
   let jsont =
@@ -122,7 +139,7 @@ module Account = struct
     |> Jsont.Object.mem "settings" (Jsont.option Account_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" Jsont.json ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
@@ -151,7 +168,7 @@ module Create_account = struct
   type t = {
     name : string;
     standalone : bool option;
-    type_ : Jsont.json option;
+    type_ : Account_type.t option;
     unit : Create_account_unit.t option;
   }
 
@@ -163,7 +180,7 @@ module Create_account = struct
     |> Jsont.Object.mem "standalone" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.standalone)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "type" (Jsont.option Account_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "unit" (Jsont.option Create_account_unit.jsont)
@@ -180,7 +197,7 @@ module Components_schemas_account = struct
     managed_by : Account_managed_by.t option;
     name : string;
     settings : Account_settings.t option;
-    type_ : Jsont.json;
+    type_ : Account_type.t;
   }
 
   let jsont =
@@ -203,7 +220,7 @@ module Components_schemas_account = struct
     |> Jsont.Object.mem "settings" (Jsont.option Account_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "type" Jsont.json ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 

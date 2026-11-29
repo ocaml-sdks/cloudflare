@@ -131,27 +131,9 @@ Example: [2025-01-01T00:00:00Z]. *)
   (** JSON codec. *)
 end
 
-(** Hostnames matched by the application. *)
-module Create_application_request_1_hostnames : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** An alternative of {!Create_application_request.t}. *)
 module Create_application_request_1 : sig
-  type t = { hostnames : Create_application_request_1_hostnames.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** IP subnets for this application. Custom application create and update requests accept IPv4 prefix lengths /8 through /32 and IPv6 prefix lengths /32 through /128. *)
-module Create_application_request_2_ip_subnets : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
+  type t = { hostnames : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -159,7 +141,7 @@ end
 
 (** An alternative of {!Create_application_request.t}. *)
 module Create_application_request_2 : sig
-  type t = { ip_subnets : Create_application_request_2_ip_subnets.t }
+  type t = { ip_subnets : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

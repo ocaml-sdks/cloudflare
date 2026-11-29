@@ -89,518 +89,6 @@ module List_result : sig
   (** JSON codec. *)
 end
 
-(** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. *)
-module Version_item_uploaded_resources_bindings : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [named_handlers] member of {!Version_item_uploaded_resources_script.t}. *)
-module Version_item_uploaded_resources_script_named_handlers_item : sig
-  type t = {
-    handlers : string list option;
-        [@ocaml.doc
-          "The names of handlers exported as part of the named export.\n\n\
-           Example: [[\"fetch\"]]."]
-    name : string option;
-        (** The name of the exported class or entrypoint.
-
-Example: [MyClass]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [script] member of {!Version_item_uploaded_resources.t}. *)
-module Version_item_uploaded_resources_script : sig
-  type t = {
-    etag : string option;
-        (** Hashed script content
-
-Example: [13a3240e8fb414561b0366813b0b8f42b3e6cfa0d9e70e99835dae83d0d8a794]. *)
-    handlers : string list option;
-        [@ocaml.doc
-          "The names of handlers exported as part of the default export.\n\n\
-           Example: [[\"fetch\"]]."]
-    last_deployed_from : string option;
-        (** The client most recently used to deploy this Worker.
-
-Example: [api]. *)
-    named_handlers :
-      Version_item_uploaded_resources_script_named_handlers_item.t list option;
-        [@ocaml.doc
-          "Named exports, such as Durable Object class implementations and \
-           named entrypoints.\n\n\
-           Example: [[{\"handlers\":[\"fetch\"],\"name\":\"MyClass\"}]]."]
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** CacheW configuration for a single [type: worker] entrypoint. When present it overrides the Worker's global [cache_options.enabled] for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. *)
-module Entrypoint_cache_options : sig
-  type t = {
-    enabled : bool;
-        (** Whether caching is enabled for this entrypoint.
-
-Example: [true]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
-module Worker_export : sig
-  type t = {
-    cache : Entrypoint_cache_options.t option;
-        (** Cache override for this entrypoint. Overrides the Worker's global [cache_options.enabled] for this entrypoint only. *)
-    state : string option;
-        (** Live export. May be omitted; defaults to [created]. *)
-    type_ : string;  (** Marks this entry as a Worker entrypoint export. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
-module Export_storage : sig
-  type t =
-    | Sqlite
-    | Legacy_kv
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
-module Durable_object_export : sig
-  type t = {
-    container : string option;
-        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries.
-
-Example: [my-container]. *)
-    state : string option;
-        (** Live export. May be omitted; defaults to [created]. *)
-    storage : Export_storage.t;
-        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
-module Durable_object_deleted_export : sig
-  type t = {
-    state : string;  (** Tombstone that deletes the namespace. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
-module Durable_object_renamed_export : sig
-  type t = {
-    renamed_to : string;
-        (** The destination class name. Must differ from the source class (the map key) and must be declared as a live ([created]) entry in the same [exports] map. Write-only: never present in GET responses.
-
-Example: [NewName]. *)
-    state : string;  (** Tombstone that renames the namespace's class. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
-module Durable_object_transferred_export : sig
-  type t = {
-    state : string;
-        (** Tombstone that transfers the namespace to another script. *)
-    transferred_to : string;
-        (** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses.
-
-Example: [target-worker]. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
-module Durable_object_expecting_transfer_export : sig
-  type t = {
-    container : string option;
-        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object once the transfer settles. Valid only on live entries.
-
-Example: [my-container]. *)
-    state : string;  (** Target side of a two-phase transfer. *)
-    storage : Export_storage.t;
-        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
-    transfer_from : string;
-        (** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for [expecting-transfer] entries.
-
-Example: [source-worker]. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A single entry in the [exports] map, keyed by export name (a [WorkerEntrypoint] class name, a Durable Object class name, or [default] for the Worker's default export). The [type] discriminator selects the top-level shape: [worker] entrypoint entries may carry [cache] configuration, while [durable-object] entries are further refined by the optional [state] field (default [created]). Tombstone states ([deleted], [renamed], [transferred]) express destructive lifecycle operations declaratively; [expecting-transfer] is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. *)
-module Export_config : sig
-  type t =
-    | Worker_export of Worker_export.t
-        (** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
-    | Durable_object_export of Durable_object_export.t
-        (** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
-    | Durable_object_deleted_export of Durable_object_deleted_export.t
-        (** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
-    | Durable_object_renamed_export of Durable_object_renamed_export.t
-        (** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
-    | Durable_object_transferred_export of Durable_object_transferred_export.t
-        (** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
-    | Durable_object_expecting_transfer_export of
-        Durable_object_expecting_transfer_export.t
-        (** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Resource limits for the Worker. *)
-module Version_item_uploaded_resources_script_runtime_limits : sig
-  type t = {
-    cpu_ms : int option;
-        (** The amount of CPU time this Worker can use in milliseconds.
-
-Example: [50]. *)
-    subrequests : int option;
-        (** The number of subrequests this Worker can make per request.
-
-Example: [1000]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Usage model for the Worker invocations. *)
-module Version_item_uploaded_resources_script_runtime_usage_model : sig
-  type t =
-    | Bundled
-    | Unbound
-    | Standard
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Runtime configuration for the Worker. *)
-module Version_item_uploaded_resources_script_runtime : sig
-  type t = {
-    compatibility_date : string option;
-        (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-
-Example: [2022-11-08T00:00:00Z]. *)
-    compatibility_flags : string list option;
-        (** Lists the flags this version sets explicitly to enable or disable Workers runtime features. Excludes behavior that [compatibility_date] enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. *)
-    exports : Export_config.t Cloudflare_runtime.String_map.t option;
-        (** Declarative exports for this version, including Durable Object classes (with their [storage] backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports ([created] and [expecting-transfer]) are returned. *)
-    limits : Version_item_uploaded_resources_script_runtime_limits.t option;
-        [@ocaml.doc
-          "Resource limits for the Worker.\n\nExample: [{\"cpu_ms\":50}]."]
-    migration_tag : string option;
-        (** The tag of the Durable Object migration that was most recently applied for this Worker.
-
-Example: [v1]. *)
-    usage_model :
-      Version_item_uploaded_resources_script_runtime_usage_model.t option;
-        (** Usage model for the Worker invocations.
-
-Example: [standard]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [resources] member of {!Version_item_uploaded.t}. *)
-module Version_item_uploaded_resources : sig
-  type t = {
-    bindings : Version_item_uploaded_resources_bindings.t option;
-    script : Version_item_uploaded_resources_script.t option;
-    script_runtime : Version_item_uploaded_resources_script_runtime.t option;
-        (** Runtime configuration for the Worker. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing [message]. *)
-module Exports_reconciliation_scenario : sig
-  type t =
-    | Code_class_not_in_exports
-    | Provisioned_class_missing_from_config
-    | Config_export_not_in_code
-    | Config_references_nonexistent_class
-    | Orphaned_provisioned_namespace
-    | Storage_type_mismatch
-    | Free_tier_requires_sqlite
-    | Invalid_export
-    | Tombstone_delete_class_still_in_code
-    | Tombstone_delete_blocked_by_external_bindings
-    | Tombstone_renamed_to_occupied
-    | Transferred_pending_not_found
-    | Transferred_target_missing
-    | Transferred_target_mismatch
-    | Phase_one_transfer_source_missing
-    | Phase_one_transfer_source_namespace_missing
-    | Phase_one_transfer_target_class_provisioned
-    | Phase_one_transfer_after_commit_mismatch
-    | Phase_one_transfer_duplicate
-    | Phase_one_transfer_target_in_dispatch_namespace
-    | Phase_one_transfer_source_in_dispatch_namespace
-    | Transferred_source_in_dispatch_namespace
-    | Transferred_target_in_dispatch_namespace
-    | Container_undeclared_reference
-    | Container_class_not_durable_object
-    | Container_wiring_inconsistent
-    | Container_multiple_durable_objects
-    | Transfer_container_parity_mismatch
-    | Transfer_container_parity_mismatch_on_commit
-    | Tombstone_class_still_in_code
-    | Stale_tombstone
-    | Transfer_receive_already_applied
-    | Transfer_receive_cleanup_complete
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A non-blocking reconciliation info entry. Emitted for stale tombstones (a no-op on this deploy) and for tombstones applied with the source class still in code (the supported zero-downtime rollout pattern). *)
-module Exports_reconciliation_info : sig
-  type t = {
-    class_ : string;  (** The class name the info entry is about. *)
-    message : string;  (** Human-readable explanation. *)
-    namespace_id : string option;
-        (** The provisioned namespace the entry relates to, when applicable. *)
-    referencing_scripts : string list option;
-        (** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove — redeploy these Workers with bindings re-pointed first. *)
-    scenario : Exports_reconciliation_scenario.t;
-        (** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing [message]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A single applied [renamed] tombstone. *)
-module Exports_reconciliation_rename : sig
-  type t = {
-    from : string;  (** The original (source) class name. *)
-    to_ : string;  (** The new class name ([renamed_to]). *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A single phase-1 transfer hint recorded on the target side (a live [expecting-transfer] entry). *)
-module Exports_reconciliation_transfer_pending : sig
-  type t = {
-    class_ : string;  (** The target-side class name awaiting transfer. *)
-    from : string;
-        (** The source script the namespace will be transferred from. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A single committed [transferred] tombstone (phase-2 commit). *)
-module Exports_reconciliation_transfer : sig
-  type t = {
-    class_ : string;  (** The source class name that was transferred. *)
-    phase : string;
-        (** The transfer phase. Currently always [committed].
-
-Example: [committed]. *)
-    to_ : string;  (** The destination script that now owns the namespace. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A non-blocking reconciliation warning. Reserved: no scenario populates this array today ([code_class_not_in_exports] is surfaced as info and [provisioned_class_missing_from_config] is a hard error). Clients should still surface any entries that appear. *)
-module Exports_reconciliation_warning : sig
-  type t = {
-    class_ : string;  (** The class name the warning is about. *)
-    message : string;  (** Human-readable explanation of the warning. *)
-    namespace_id : string option;
-        (** The provisioned namespace the warning relates to, when applicable. *)
-    scenario : Exports_reconciliation_scenario.t;
-        (** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing [message]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-module Exports_reconciliation_result : sig
-  type t = {
-    created : string list;
-        (** Class names for which a new namespace was provisioned. *)
-    deleted : string list;
-        (** Class names whose namespace was deleted by a [deleted] tombstone. *)
-    info : Exports_reconciliation_info.t list;
-        (** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See [exports_reconciliation_info]. *)
-    removable_entries : string list;
-        (** Source class names whose tombstone entry is now stale and safe to delete from [exports] (no remaining referencing scripts). *)
-    renamed : Exports_reconciliation_rename.t list;
-        (** Applied [renamed] tombstones. *)
-    transfer_pending : Exports_reconciliation_transfer_pending.t list;
-        (** Phase-1 transfer hints recorded on the target side. *)
-    transferred : Exports_reconciliation_transfer.t list;
-        (** Committed [transferred] tombstones (phase-2). *)
-    updated : string list;
-        (** Class names whose provisioned namespace was mutated in place. *)
-    warnings : Exports_reconciliation_warning.t list;
-        (** Non-blocking warnings. See [exports_reconciliation_warning]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-[@@ocaml.doc
-  "Summary of what the declarative exports reconciliation did on this upload. \
-   Present only on uploads that included an [exports] block. Reconciliation \
-   acts on Durable Object entries; [type: worker] entries in the same map do \
-   not participate. Every array is always present (possibly empty) so clients \
-   can iterate unconditionally. Clients should surface [warnings] prominently, \
-   render [info] at lower visibility, and use [removable_entries] as the \
-   \"safe to delete from your config\" hint."]
-
-(** Response of {!val-create}. *)
-module Version_item_uploaded : sig
-  type t = {
-    id : string option;
-        (** Unique identifier for the version.
-
-Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
-    metadata : Version_item_short_metadata.t option;
-    number : float option;  (** Sequential version number.
-
-Example: [1]. *)
-    resources : Version_item_uploaded_resources.t;
-    exports_reconciliation : Exports_reconciliation_result.t option;
-        (** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an [exports] block. Durable Object entries drive reconciliation; [type: worker] entries do not contribute to this summary. *)
-    startup_time_ms : int option;
-        (** Time in milliseconds spent on {{:https://developers.cloudflare.com/workers/platform/limits/#worker-startup-time} Worker startup}.
-
-Example: [10]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Response of {!val-get}. *)
-module Version_item_full : sig
-  type t = {
-    id : string option;
-        (** Unique identifier for the version.
-
-Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
-    metadata : Version_item_short_metadata.t option;
-    number : float option;  (** Sequential version number.
-
-Example: [1]. *)
-    resources : Version_item_uploaded_resources.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [annotations] member of {!Create_body_metadata.t}. *)
-module Create_body_metadata_annotations : sig
-  type t = {
-    workers_alias : string option;
-        (** Associated alias for a version.
-
-Example: [staging]. *)
-    workers_commit_sha : string option;
-        (** Full commit SHA associated with the version, detected from the CI environment. Maximum 64 bytes.
-
-Example: [8b6aeb38455e2f92e170deb46313b90166ccc1e5]. *)
-    workers_message : string option;
-        (** Human-readable message about the version. Truncated to 1000 bytes if longer.
-
-Example: [Fixed worker code.]. *)
-    workers_pull_request_number : string option;
-        (** Number of the pull or merge request associated with the version, detected from the CI environment. Maximum 20 bytes.
-
-Example: [14966]. *)
-    workers_pull_request_title : string option;
-        (** Title of the pull or merge request associated with the version, detected from the CI environment. Maximum 512 bytes.
-
-Example: [Add a cool new feature]. *)
-    workers_pull_request_url : string option;
-        (** URL of the pull or merge request associated with the version, detected from the CI environment. Maximum 512 bytes.
-
-Example: [https://github.com/cloudflare/workers-sdk/pull/14966]. *)
-    workers_repository_url : string option;
-        (** URL of the source repository the version was built from, detected from the CI environment. Maximum 512 bytes.
-
-Example: [https://github.com/cloudflare/workers-sdk]. *)
-    workers_tag : string option;
-        (** User-provided identifier for the version. Maximum 100 bytes.
-
-Example: [any-identifier-from-external-system]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 module Binding_kind_ai : sig
   type t = {
     name : string;
@@ -1518,6 +1006,509 @@ module Binding_item : sig
             object's members other than the common ones, [type] included. *)
 
   type t = { type_ : case  (** The member [type] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [named_handlers] member of {!Version_item_uploaded_resources_script.t}. *)
+module Version_item_uploaded_resources_script_named_handlers_item : sig
+  type t = {
+    handlers : string list option;
+        [@ocaml.doc
+          "The names of handlers exported as part of the named export.\n\n\
+           Example: [[\"fetch\"]]."]
+    name : string option;
+        (** The name of the exported class or entrypoint.
+
+Example: [MyClass]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [script] member of {!Version_item_uploaded_resources.t}. *)
+module Version_item_uploaded_resources_script : sig
+  type t = {
+    etag : string option;
+        (** Hashed script content
+
+Example: [13a3240e8fb414561b0366813b0b8f42b3e6cfa0d9e70e99835dae83d0d8a794]. *)
+    handlers : string list option;
+        [@ocaml.doc
+          "The names of handlers exported as part of the default export.\n\n\
+           Example: [[\"fetch\"]]."]
+    last_deployed_from : string option;
+        (** The client most recently used to deploy this Worker.
+
+Example: [api]. *)
+    named_handlers :
+      Version_item_uploaded_resources_script_named_handlers_item.t list option;
+        [@ocaml.doc
+          "Named exports, such as Durable Object class implementations and \
+           named entrypoints.\n\n\
+           Example: [[{\"handlers\":[\"fetch\"],\"name\":\"MyClass\"}]]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** CacheW configuration for a single [type: worker] entrypoint. When present it overrides the Worker's global [cache_options.enabled] for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. *)
+module Entrypoint_cache_options : sig
+  type t = {
+    enabled : bool;
+        (** Whether caching is enabled for this entrypoint.
+
+Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
+module Worker_export : sig
+  type t = {
+    cache : Entrypoint_cache_options.t option;
+        (** Cache override for this entrypoint. Overrides the Worker's global [cache_options.enabled] for this entrypoint only. *)
+    state : string option;
+        (** Live export. May be omitted; defaults to [created]. *)
+    type_ : string;  (** Marks this entry as a Worker entrypoint export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+module Export_storage : sig
+  type t =
+    | Sqlite
+    | Legacy_kv
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
+module Durable_object_export : sig
+  type t = {
+    container : string option;
+        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries.
+
+Example: [my-container]. *)
+    state : string option;
+        (** Live export. May be omitted; defaults to [created]. *)
+    storage : Export_storage.t;
+        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
+module Durable_object_deleted_export : sig
+  type t = {
+    state : string;  (** Tombstone that deletes the namespace. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
+module Durable_object_renamed_export : sig
+  type t = {
+    renamed_to : string;
+        (** The destination class name. Must differ from the source class (the map key) and must be declared as a live ([created]) entry in the same [exports] map. Write-only: never present in GET responses.
+
+Example: [NewName]. *)
+    state : string;  (** Tombstone that renames the namespace's class. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
+module Durable_object_transferred_export : sig
+  type t = {
+    state : string;
+        (** Tombstone that transfers the namespace to another script. *)
+    transferred_to : string;
+        (** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses.
+
+Example: [target-worker]. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
+module Durable_object_expecting_transfer_export : sig
+  type t = {
+    container : string option;
+        (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object once the transfer settles. Valid only on live entries.
+
+Example: [my-container]. *)
+    state : string;  (** Target side of a two-phase transfer. *)
+    storage : Export_storage.t;
+        (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
+    transfer_from : string;
+        (** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for [expecting-transfer] entries.
+
+Example: [source-worker]. *)
+    type_ : string;  (** Marks this entry as a Durable Object export. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A single entry in the [exports] map, keyed by export name (a [WorkerEntrypoint] class name, a Durable Object class name, or [default] for the Worker's default export). The [type] discriminator selects the top-level shape: [worker] entrypoint entries may carry [cache] configuration, while [durable-object] entries are further refined by the optional [state] field (default [created]). Tombstone states ([deleted], [renamed], [transferred]) express destructive lifecycle operations declaratively; [expecting-transfer] is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. *)
+module Export_config : sig
+  type t =
+    | Worker_export of Worker_export.t
+        (** A named Worker entrypoint export ([type: worker]). Worker entrypoints are always live ([state: created]) and carry no storage or lifecycle fields. The optional [cache] block overrides the Worker's global [cache_options.enabled] for this entrypoint. *)
+    | Durable_object_export of Durable_object_export.t
+        (** A live Durable Object export ([state: created], the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. [storage] is required; [renamed_to], [transferred_to] and [transfer_from] are not allowed on a live entry. *)
+    | Durable_object_deleted_export of Durable_object_deleted_export.t
+        (** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
+    | Durable_object_renamed_export of Durable_object_renamed_export.t
+        (** A [renamed] tombstone: rewrites the provisioned namespace's class name from this map key to [renamed_to]. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [transferred_to] and [transfer_from] are not allowed. *)
+    | Durable_object_transferred_export of Durable_object_transferred_export.t
+        (** A [transferred] tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by [transferred_to]. The target must have already deployed a matching [expecting-transfer] entry. The source class may stay in code during the rollout window (an info notice is emitted). [storage], [renamed_to] and [transfer_from] are not allowed. *)
+    | Durable_object_expecting_transfer_export of
+        Durable_object_expecting_transfer_export.t
+        (** The target side of a two-phase transfer ([state: expecting-transfer]). Declares that this script expects to receive a namespace for this class from the [transfer_from] script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a [transferred] tombstone. [storage] and [transfer_from] are required; [renamed_to] and [transferred_to] are not allowed. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Resource limits for the Worker. *)
+module Version_item_uploaded_resources_script_runtime_limits : sig
+  type t = {
+    cpu_ms : int option;
+        (** The amount of CPU time this Worker can use in milliseconds.
+
+Example: [50]. *)
+    subrequests : int option;
+        (** The number of subrequests this Worker can make per request.
+
+Example: [1000]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Usage model for the Worker invocations. *)
+module Version_item_uploaded_resources_script_runtime_usage_model : sig
+  type t =
+    | Bundled
+    | Unbound
+    | Standard
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Runtime configuration for the Worker. *)
+module Version_item_uploaded_resources_script_runtime : sig
+  type t = {
+    compatibility_date : string option;
+        (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
+
+Example: [2022-11-08T00:00:00Z]. *)
+    compatibility_flags : string list option;
+        (** Lists the flags this version sets explicitly to enable or disable Workers runtime features. Excludes behavior that [compatibility_date] enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. *)
+    exports : Export_config.t Cloudflare_runtime.String_map.t option;
+        (** Declarative exports for this version, including Durable Object classes (with their [storage] backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports ([created] and [expecting-transfer]) are returned. *)
+    limits : Version_item_uploaded_resources_script_runtime_limits.t option;
+        [@ocaml.doc
+          "Resource limits for the Worker.\n\nExample: [{\"cpu_ms\":50}]."]
+    migration_tag : string option;
+        (** The tag of the Durable Object migration that was most recently applied for this Worker.
+
+Example: [v1]. *)
+    usage_model :
+      Version_item_uploaded_resources_script_runtime_usage_model.t option;
+        (** Usage model for the Worker invocations.
+
+Example: [standard]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [resources] member of {!Version_item_uploaded.t}. *)
+module Version_item_uploaded_resources : sig
+  type t = {
+    bindings : Binding_item.t list option;
+    script : Version_item_uploaded_resources_script.t option;
+    script_runtime : Version_item_uploaded_resources_script_runtime.t option;
+        (** Runtime configuration for the Worker. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing [message]. *)
+module Exports_reconciliation_scenario : sig
+  type t =
+    | Code_class_not_in_exports
+    | Provisioned_class_missing_from_config
+    | Config_export_not_in_code
+    | Config_references_nonexistent_class
+    | Orphaned_provisioned_namespace
+    | Storage_type_mismatch
+    | Free_tier_requires_sqlite
+    | Invalid_export
+    | Tombstone_delete_class_still_in_code
+    | Tombstone_delete_blocked_by_external_bindings
+    | Tombstone_renamed_to_occupied
+    | Transferred_pending_not_found
+    | Transferred_target_missing
+    | Transferred_target_mismatch
+    | Phase_one_transfer_source_missing
+    | Phase_one_transfer_source_namespace_missing
+    | Phase_one_transfer_target_class_provisioned
+    | Phase_one_transfer_after_commit_mismatch
+    | Phase_one_transfer_duplicate
+    | Phase_one_transfer_target_in_dispatch_namespace
+    | Phase_one_transfer_source_in_dispatch_namespace
+    | Transferred_source_in_dispatch_namespace
+    | Transferred_target_in_dispatch_namespace
+    | Container_undeclared_reference
+    | Container_class_not_durable_object
+    | Container_wiring_inconsistent
+    | Container_multiple_durable_objects
+    | Transfer_container_parity_mismatch
+    | Transfer_container_parity_mismatch_on_commit
+    | Tombstone_class_still_in_code
+    | Stale_tombstone
+    | Transfer_receive_already_applied
+    | Transfer_receive_cleanup_complete
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A non-blocking reconciliation info entry. Emitted for stale tombstones (a no-op on this deploy) and for tombstones applied with the source class still in code (the supported zero-downtime rollout pattern). *)
+module Exports_reconciliation_info : sig
+  type t = {
+    class_ : string;  (** The class name the info entry is about. *)
+    message : string;  (** Human-readable explanation. *)
+    namespace_id : string option;
+        (** The provisioned namespace the entry relates to, when applicable. *)
+    referencing_scripts : string list option;
+        (** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove — redeploy these Workers with bindings re-pointed first. *)
+    scenario : Exports_reconciliation_scenario.t;
+        (** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing [message]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A single applied [renamed] tombstone. *)
+module Exports_reconciliation_rename : sig
+  type t = {
+    from : string;  (** The original (source) class name. *)
+    to_ : string;  (** The new class name ([renamed_to]). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A single phase-1 transfer hint recorded on the target side (a live [expecting-transfer] entry). *)
+module Exports_reconciliation_transfer_pending : sig
+  type t = {
+    class_ : string;  (** The target-side class name awaiting transfer. *)
+    from : string;
+        (** The source script the namespace will be transferred from. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A single committed [transferred] tombstone (phase-2 commit). *)
+module Exports_reconciliation_transfer : sig
+  type t = {
+    class_ : string;  (** The source class name that was transferred. *)
+    phase : string;
+        (** The transfer phase. Currently always [committed].
+
+Example: [committed]. *)
+    to_ : string;  (** The destination script that now owns the namespace. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** A non-blocking reconciliation warning. Reserved: no scenario populates this array today ([code_class_not_in_exports] is surfaced as info and [provisioned_class_missing_from_config] is a hard error). Clients should still surface any entries that appear. *)
+module Exports_reconciliation_warning : sig
+  type t = {
+    class_ : string;  (** The class name the warning is about. *)
+    message : string;  (** Human-readable explanation of the warning. *)
+    namespace_id : string option;
+        (** The provisioned namespace the warning relates to, when applicable. *)
+    scenario : Exports_reconciliation_scenario.t;
+        (** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing [message]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+module Exports_reconciliation_result : sig
+  type t = {
+    created : string list;
+        (** Class names for which a new namespace was provisioned. *)
+    deleted : string list;
+        (** Class names whose namespace was deleted by a [deleted] tombstone. *)
+    info : Exports_reconciliation_info.t list;
+        (** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See [exports_reconciliation_info]. *)
+    removable_entries : string list;
+        (** Source class names whose tombstone entry is now stale and safe to delete from [exports] (no remaining referencing scripts). *)
+    renamed : Exports_reconciliation_rename.t list;
+        (** Applied [renamed] tombstones. *)
+    transfer_pending : Exports_reconciliation_transfer_pending.t list;
+        (** Phase-1 transfer hints recorded on the target side. *)
+    transferred : Exports_reconciliation_transfer.t list;
+        (** Committed [transferred] tombstones (phase-2). *)
+    updated : string list;
+        (** Class names whose provisioned namespace was mutated in place. *)
+    warnings : Exports_reconciliation_warning.t list;
+        (** Non-blocking warnings. See [exports_reconciliation_warning]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "Summary of what the declarative exports reconciliation did on this upload. \
+   Present only on uploads that included an [exports] block. Reconciliation \
+   acts on Durable Object entries; [type: worker] entries in the same map do \
+   not participate. Every array is always present (possibly empty) so clients \
+   can iterate unconditionally. Clients should surface [warnings] prominently, \
+   render [info] at lower visibility, and use [removable_entries] as the \
+   \"safe to delete from your config\" hint."]
+
+(** Response of {!val-create}. *)
+module Version_item_uploaded : sig
+  type t = {
+    id : string option;
+        (** Unique identifier for the version.
+
+Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
+    metadata : Version_item_short_metadata.t option;
+    number : float option;  (** Sequential version number.
+
+Example: [1]. *)
+    resources : Version_item_uploaded_resources.t;
+    exports_reconciliation : Exports_reconciliation_result.t option;
+        (** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an [exports] block. Durable Object entries drive reconciliation; [type: worker] entries do not contribute to this summary. *)
+    startup_time_ms : int option;
+        (** Time in milliseconds spent on {{:https://developers.cloudflare.com/workers/platform/limits/#worker-startup-time} Worker startup}.
+
+Example: [10]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Response of {!val-get}. *)
+module Version_item_full : sig
+  type t = {
+    id : string option;
+        (** Unique identifier for the version.
+
+Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
+    metadata : Version_item_short_metadata.t option;
+    number : float option;  (** Sequential version number.
+
+Example: [1]. *)
+    resources : Version_item_uploaded_resources.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [annotations] member of {!Create_body_metadata.t}. *)
+module Create_body_metadata_annotations : sig
+  type t = {
+    workers_alias : string option;
+        (** Associated alias for a version.
+
+Example: [staging]. *)
+    workers_commit_sha : string option;
+        (** Full commit SHA associated with the version, detected from the CI environment. Maximum 64 bytes.
+
+Example: [8b6aeb38455e2f92e170deb46313b90166ccc1e5]. *)
+    workers_message : string option;
+        (** Human-readable message about the version. Truncated to 1000 bytes if longer.
+
+Example: [Fixed worker code.]. *)
+    workers_pull_request_number : string option;
+        (** Number of the pull or merge request associated with the version, detected from the CI environment. Maximum 20 bytes.
+
+Example: [14966]. *)
+    workers_pull_request_title : string option;
+        (** Title of the pull or merge request associated with the version, detected from the CI environment. Maximum 512 bytes.
+
+Example: [Add a cool new feature]. *)
+    workers_pull_request_url : string option;
+        (** URL of the pull or merge request associated with the version, detected from the CI environment. Maximum 512 bytes.
+
+Example: [https://github.com/cloudflare/workers-sdk/pull/14966]. *)
+    workers_repository_url : string option;
+        (** URL of the source repository the version was built from, detected from the CI environment. Maximum 512 bytes.
+
+Example: [https://github.com/cloudflare/workers-sdk]. *)
+    workers_tag : string option;
+        (** User-provided identifier for the version. Maximum 100 bytes.
+
+Example: [any-identifier-from-external-system]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

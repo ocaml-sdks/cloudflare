@@ -54,41 +54,6 @@ module Spf_component_type : sig
   (** JSON codec. *)
 end
 
-module Spf_component : sig
-  type t = {
-    lookup_count : int;
-        (** Number of DNS lookups this component requires (per RFC 7208).
-
-{ul
-{- MX, A, EXISTS, INCLUDE, REDIRECT, PTR: 1}
-{- IP4, IP6, ALL: 0}}
-
-Example: [0]. *)
-    nested : Jsont.json option;
-        (** Nested SPF tree for INCLUDE or REDIRECT mechanisms. Only present for INCLUDE/REDIRECT components. *)
-    result : Spf_result.t;  (** SPF mechanism result qualifier *)
-    type_ : Spf_component_type.t;
-        (** Component type (UPPERCASE)
-
-Example: [IP4]. *)
-    value : string;
-        [@ocaml.doc
-          "Component value with qualifier prefix. For IP4/IP6, stores just the \
-           IP address (no \"ip4:\" or \"ip6:\" prefix). Examples: \
-           \"203.0.113.1\", \"203.0.113.0/24\", \"2001:db8::1/64\", \"-all\", \
-           \"~mx:example.com\", \"include:_spf.example.com\"\n\n\
-           Example: [203.0.113.1]."]
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-[@@ocaml.doc
-  "A single SPF component (mechanism) in the inspection tree.\n\n\
-   The [value] field includes the qualifier prefix (e.g., \"-all\", \
-   \"~mx:example.com\") to match the raw SPF record syntax. The qualifier is \
-   also available separately in the [result] field for programmatic access."]
-
 (** An error encountered during SPF inspection *)
 module Inspect_error : sig
   type t = {
@@ -130,8 +95,43 @@ Example: [RFC 7208 10-lookup limit exceeded]. *)
   (** JSON codec. *)
 end
 
+module rec Spf_component : sig
+  type t = {
+    lookup_count : int;
+        (** Number of DNS lookups this component requires (per RFC 7208).
+
+{ul
+{- MX, A, EXISTS, INCLUDE, REDIRECT, PTR: 1}
+{- IP4, IP6, ALL: 0}}
+
+Example: [0]. *)
+    nested : Spf_tree.t option;
+        (** Nested SPF tree for INCLUDE or REDIRECT mechanisms. Only present for INCLUDE/REDIRECT components. *)
+    result : Spf_result.t;  (** SPF mechanism result qualifier *)
+    type_ : Spf_component_type.t;
+        (** Component type (UPPERCASE)
+
+Example: [IP4]. *)
+    value : string;
+        [@ocaml.doc
+          "Component value with qualifier prefix. For IP4/IP6, stores just the \
+           IP address (no \"ip4:\" or \"ip6:\" prefix). Examples: \
+           \"203.0.113.1\", \"203.0.113.0/24\", \"2001:db8::1/64\", \"-all\", \
+           \"~mx:example.com\", \"include:_spf.example.com\"\n\n\
+           Example: [203.0.113.1]."]
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+[@@ocaml.doc
+  "A single SPF component (mechanism) in the inspection tree.\n\n\
+   The [value] field includes the qualifier prefix (e.g., \"-all\", \
+   \"~mx:example.com\") to match the raw SPF record syntax. The qualifier is \
+   also available separately in the [result] field for programmatic access."]
+
 (** Recursive SPF inspection tree *)
-module Spf_tree : sig
+and Spf_tree : sig
   type t = {
     components : Spf_component.t list;
         (** Parsed SPF components (mechanisms) *)

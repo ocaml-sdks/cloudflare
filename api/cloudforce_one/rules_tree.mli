@@ -11,7 +11,7 @@
 (** Type of the [tree] member of {!Tree_response.t}. *)
 module Tree_node : sig
   type t = {
-    children : Jsont.json list;
+    children : t list;
     count : float;  (** Example: [15]. *)
     name : string;  (** Example: [workers]. *)
     path : string;  (** Example: [yara/workers]. *)

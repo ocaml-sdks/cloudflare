@@ -117,7 +117,7 @@ Example: [false]. *)
         (** Indicates when an attribute and associated values are returned in response to a GET request or in response to a PUT, POST, or PATCH request.
 
 Example: [default]. *)
-    sub_attributes : Jsont.json list option;
+    sub_attributes : t list option;
         (** Defines a set of sub-attributes when the attribute type is [complex]. *)
     type_ : Scim_schema_attr_type.t;
         (** The attribute's data type.

@@ -79,32 +79,6 @@ module Spf_component_type = struct
       Jsont.string
 end
 
-module Spf_component = struct
-  type t = {
-    lookup_count : int;
-    nested : Jsont.json option;
-    result : Spf_result.t;
-    type_ : Spf_component_type.t;
-    value : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Spf_component"
-      (fun lookup_count nested result type_ value ->
-        { lookup_count; nested; result; type_; value })
-    |> Jsont.Object.mem "lookup_count" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.lookup_count)
-    |> Jsont.Object.mem "nested" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.nested)
-    |> Jsont.Object.mem "result" Spf_result.jsont ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "type" Spf_component_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
 module Inspect_error = struct
   type t = {
     code : string;
@@ -128,34 +102,99 @@ module Inspect_error = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
-module Spf_tree = struct
+module rec Spf_component_rec : sig
   type t = {
-    components : Spf_component.t list;
+    lookup_count : int;
+    nested : Spf_tree_rec.t option;
+    result : Spf_result.t;
+    type_ : Spf_component_type.t;
+    value : string;
+  }
+
+  val self : t Jsont.t Lazy.t
+end = struct
+  type t = {
+    lookup_count : int;
+    nested : Spf_tree_rec.t option;
+    result : Spf_result.t;
+    type_ : Spf_component_type.t;
+    value : string;
+  }
+
+  let self =
+    lazy
+      (Jsont.Object.map ~kind:"Spf_component"
+         (fun lookup_count nested result type_ value ->
+           { lookup_count; nested; result; type_; value })
+      |> Jsont.Object.mem "lookup_count"
+           (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+           ~enc:(fun (r : t) -> r.lookup_count)
+      |> Jsont.Object.mem "nested"
+           (Jsont.option (Jsont.rec' Spf_tree_rec.self))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.nested)
+      |> Jsont.Object.mem "result" Spf_result.jsont ~enc:(fun (r : t) ->
+          r.result)
+      |> Jsont.Object.mem "type" Spf_component_type.jsont ~enc:(fun (r : t) ->
+          r.type_)
+      |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+end
+
+and Spf_tree_rec : sig
+  type t = {
+    components : Spf_component_rec.t list;
     domain : string;
     errors : Inspect_error.t list option;
     record : string;
     total_lookups : int;
   }
 
-  let jsont =
-    Jsont.Object.map ~kind:"Spf_tree"
-      (fun components domain errors record total_lookups ->
-        { components; domain; errors; record; total_lookups })
-    |> Jsont.Object.mem "components"
-         (Cloudflare_runtime.lenient [] (Jsont.list Spf_component.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.components)
-    |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "errors"
-         (Jsont.option (Jsont.list Inspect_error.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "record" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.record)
-    |> Jsont.Object.mem "total_lookups" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_lookups)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  val self : t Jsont.t Lazy.t
+end = struct
+  type t = {
+    components : Spf_component_rec.t list;
+    domain : string;
+    errors : Inspect_error.t list option;
+    record : string;
+    total_lookups : int;
+  }
+
+  let self =
+    lazy
+      (Jsont.Object.map ~kind:"Spf_tree"
+         (fun components domain errors record total_lookups ->
+           { components; domain; errors; record; total_lookups })
+      |> Jsont.Object.mem "components"
+           (Cloudflare_runtime.lenient []
+              (Jsont.list (Jsont.rec' Spf_component_rec.self)))
+           ~dec_absent:[]
+           ~enc:(fun (r : t) -> r.components)
+      |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
+      |> Jsont.Object.mem "errors"
+           (Jsont.option (Jsont.list Inspect_error.jsont))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.errors)
+      |> Jsont.Object.mem "record" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.record)
+      |> Jsont.Object.mem "total_lookups"
+           (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+           ~enc:(fun (r : t) -> r.total_lookups)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+end
+
+module Spf_component = struct
+  include Spf_component_rec
+
+  let jsont = Lazy.force self
+end
+
+module Spf_tree = struct
+  include Spf_tree_rec
+
+  let jsont = Lazy.force self
 end
 
 let inspect ~zone_id ~id () =

@@ -123,11 +123,11 @@ module Livestreaming_config = struct
 end
 
 module Storage_config_1 = struct
-  type t = { type_ : Jsont.json option }
+  type t = { type_ : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Storage_config_1" (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -135,40 +135,63 @@ end
 
 module Storage_config_2 = struct
   type t = {
-    access_key : Jsont.json;
-    region : Jsont.json;
-    secret : Jsont.json;
-    type_ : Jsont.json option;
+    access_key : string;
+    region : string;
+    secret : string;
+    type_ : string option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Storage_config_2"
       (fun access_key region secret type_ ->
         { access_key; region; secret; type_ })
-    |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
-        r.access_key)
-    |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "access_key"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.access_key)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
 
+module Storage_config_3_type = struct
+  type t = Azure | Digitalocean | Other of string
+
+  let of_string = function
+    | "azure" -> Azure
+    | "digitalocean" -> Digitalocean
+    | s -> Other s
+
+  let to_string = function
+    | Azure -> "azure"
+    | Digitalocean -> "digitalocean"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Storage_config_3_type" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Storage_config_3 = struct
   type t = {
-    access_key : Jsont.json;
-    region : Jsont.json;
-    type_ : Jsont.json option;
+    access_key : string;
+    region : string;
+    type_ : Storage_config_3_type.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Storage_config_3" (fun access_key region type_ ->
         { access_key; region; type_ })
-    |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
-        r.access_key)
-    |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "access_key"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.access_key)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "type" (Jsont.option Storage_config_3_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -178,9 +201,9 @@ module Storage_config_4 = struct
   type case = KEY | PASSWORD | Other of Jsont.json
 
   type t = {
-    access_key : Jsont.json;
-    region : Jsont.json;
-    type_ : Jsont.json option;
+    access_key : string;
+    region : string;
+    type_ : string option;
     auth_method : case;
   }
 
@@ -210,10 +233,12 @@ module Storage_config_4 = struct
     Jsont.Object.map ~kind:"Storage_config_4"
       (fun access_key region type_ auth_method ->
         { access_key; region; type_; auth_method })
-    |> Jsont.Object.mem "access_key" Jsont.json ~enc:(fun (r : t) ->
-        r.access_key)
-    |> Jsont.Object.mem "region" Jsont.json ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "access_key"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.access_key)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.case_mem "auth_method"

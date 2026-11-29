@@ -158,23 +158,23 @@ module Source_field_Timestamp : sig
 end
 
 (** Struct *)
-module Source_field_Struct : sig
-  type t = { fields : Jsont.json list }
+module rec Source_field_Struct : sig
+  type t = { fields : Source_field.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
 (** List *)
-module Source_field_List : sig
-  type t = { items : Jsont.json }
+and Source_field_List : sig
+  type t = { items : Source_field.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** Type of the [fields] member of {!Connection_schema.t}. *)
-module Source_field : sig
+(** Type of the [fields] member of {!Source_field_Struct.t}. *)
+and Source_field : sig
   type case =
     | Int32
     | Int64

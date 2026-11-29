@@ -157,15 +157,6 @@ Example: [false]. *)
   (** JSON codec. *)
 end
 
-(** Tags associated with the Worker. *)
-module Script_settings_item_tags : sig
-  type t = Jsont.json
-  (** Arbitrary JSON object. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A reference to a script that will consume logs from the attached Worker. *)
 module Tail_consumers_script : sig
   type t = {
@@ -195,7 +186,7 @@ module Script_settings_item : sig
 
 Example: [false]. *)
     observability : Script_settings_item_observability.t option;
-    tags : Script_settings_item_tags.t option;
+    tags : string list option;
     tail_consumers : Tail_consumers_script.t list option;
         (** List of Workers that will consume logs from the attached Worker. *)
   }

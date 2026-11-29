@@ -96,6 +96,25 @@ module Mode_deny_traditional : sig
   (** JSON codec. *)
 end
 
+(** Defines the default action/mode of a rule. *)
+module Default_mode : sig
+  type t =
+    | Disable
+    | Simulate
+    | Block
+    | Challenge
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** When triggered, traditional WAF rules cause the firewall to immediately act upon the request based on the configuration of the rule. A 'deny' rule will immediately respond to the request based on the configured rule action/mode (for example, 'block') and no other rules will be processed. *)
 module Traditional_deny_rule : sig
   type t = {
@@ -121,7 +140,7 @@ Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
            triggered.\n\n\
            Example: \
            [[\"default\",\"disable\",\"simulate\",\"block\",\"challenge\"]]."]
-    default_mode : Jsont.json;
+    default_mode : Default_mode.t;
         (** Defines the default action/mode of a rule.
 
 Example: [block]. *)
