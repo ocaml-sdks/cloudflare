@@ -17,3 +17,9 @@
  (name decode_items)
  (modules decode_items)
  (libraries cloudflare_api_zones jsont jsont.bytesrw))
+
+; api_diff [-v] OLD NEW: operations and types removed or added between two
+; generated api/ trees (gen/update-spec.sh runs it).
+(executable
+ (name api_diff)
+ (modules api_diff))

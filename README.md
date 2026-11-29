@@ -110,6 +110,8 @@ the REST API's, converted from the OpenAPI specification. The guides:
 - `gen/`: the generators and their inputs.
   - `gen-api.sh` regenerates `api/` from `spec/openapi.json`,
     `overrides.json` (corrections to the spec) and `groups.json`;
+    `update-spec.sh` updates the spec, regenerates, and summarizes the
+    changes;
     `gen-workers.sh` regenerates `worker/generated/` from
     `workers/bindings.json` and `workers/types/runtime.d.ts`.
   - `src/`: the code. `markdown_odoc.ml` (Markdown to odoc),
