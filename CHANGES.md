@@ -89,7 +89,8 @@ First release.
   the Cache API, RPC and service bindings, AI streaming;
   `cloudflare-worker.eio.flow`: streams and sockets as Eio flows;
   `cloudflare-worker.eio.bindings`: the generated bindings, HTMLRewriter,
-  Workflows, Email, Tail and rate limiting in direct style. REST R2 streams too (`Rest.R2.get_stream`, `put_stream`), as JS streams.
+  Workflows, Email, Tail and rate limiting in direct style.
+  REST R2 streams too (`Rest.R2.get_stream`, `put_stream`), as JS streams.
 - `worker-bundle` turns compiled OCaml into a Worker; `cfgen-env
   --wrangler` generates the Worker's typed environment from its wrangler
   configuration, in the Worker's own project (its TypeScript extractor
