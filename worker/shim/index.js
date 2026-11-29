@@ -8,7 +8,7 @@ import { NonRetryableError } from "cloudflare:workflows";
 import { EmailMessage } from "cloudflare:email";
 import { connect } from "cloudflare:sockets";
 
-// For Email_message.make and Cloudflare_socket.connect (OCaml cannot
+// For Cloudflare_email_message.make and Cloudflare_socket.connect (OCaml cannot
 // import modules).
 globalThis.__cloudflare_EmailMessage = EmailMessage;
 globalThis.__cloudflare_connect = connect;

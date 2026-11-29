@@ -114,7 +114,7 @@ retry failed steps, and sleep or wait for events.
 - **Exporting:** like Durable Objects, the class must be exported:
   `worker-bundle --workflow Order`.
 - **Instances** are created and managed through the generated
-  `Workflow_binding`.
+  `Cloudflare_worker_bindings.Workflow`.
 - `checks/wf_check` (driven by `run.sh` against `wrangler dev`) checks,
   under both compilers:
   - a step that fails once and succeeds on its retry;
@@ -127,7 +127,7 @@ retry failed steps, and sleep or wait for events.
 ## Containers
 
 A Durable Object class declared with `[[containers]]` has a container:
-`Cloudflare_durable_object.State.container` gives a `Container_binding.t`
+`Cloudflare_durable_object.State.container` gives a `Cloudflare_worker_bindings.Container.t`
 (generated), with which to:
 - start it, or stop it with `destroy`;
 - reach its ports (`get_tcp_port`, a `Cloudflare_worker.Service.t`);

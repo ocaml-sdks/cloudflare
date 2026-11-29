@@ -4,12 +4,12 @@
     "Response": "Cloudflare_worker.Response",
     "Request": "Cloudflare_worker.Request",
     "ReadableStream": "Cloudflare_stream",
-    "EmailMessage": "Email_message",
+    "EmailMessage": "Cloudflare_email_message",
     "Socket": "Cloudflare_socket"
   },
   "bindings": [
     {
-      "module": "vectorize_binding",
+      "module": "vectorize",
       "class": "Vectorize",
       "prefix": "Vectorize",
       "title": "Vectorize: vector search indexes, through a [vectorize] binding.",
@@ -23,13 +23,13 @@
       }
     },
     {
-      "module": "hyperdrive_binding",
+      "module": "hyperdrive",
       "class": "Hyperdrive",
       "prefix": "Hyperdrive",
       "title": "Hyperdrive: connection details of an accelerated database, through a [hyperdrive] binding."
     },
     {
-      "module": "workflow_binding",
+      "module": "workflow",
       "class": "Workflow",
       "prefix": "Workflow",
       "handles": {
@@ -44,13 +44,13 @@
       }
     },
     {
-      "module": "secrets_store_binding",
+      "module": "secrets_store",
       "class": "SecretsStoreSecret",
       "prefix": "SecretsStore",
       "title": "Secrets Store: a secret, through a [secrets_store_secrets] binding."
     },
     {
-      "module": "send_email_binding",
+      "module": "send_email",
       "class": "SendEmail",
       "prefix": "Email",
       "title": "Email: sending email from a Worker, through a [send_email] binding.",
@@ -62,7 +62,7 @@
       }
     },
     {
-      "module": "images_binding",
+      "module": "images",
       "class": "ImagesBinding",
       "prefix": "Image",
       "handles": {
@@ -74,7 +74,7 @@
       "title": "Images: transforming images, and Cloudflare Images storage, through an [images] binding."
     },
     {
-      "module": "browser_run_binding",
+      "module": "browser_run",
       "class": "BrowserRun",
       "prefix": "BrowserRun",
       "title": "Browser Rendering: headless browsers, through a [browser] binding.",
@@ -97,13 +97,13 @@
       }
     },
     {
-      "module": "dispatch_namespace_binding",
+      "module": "dispatch_namespace",
       "class": "DispatchNamespace",
       "prefix": "Dispatch",
       "title": "Workers for Platforms: the user Workers of a dispatch namespace, through a [dispatch_namespaces] binding."
     },
     {
-      "module": "ai_search_binding",
+      "module": "ai_search",
       "class": "AiSearchNamespace",
       "prefix": "AiSearch",
       "handles": {
@@ -126,7 +126,7 @@
       }
     },
     {
-      "module": "media_binding",
+      "module": "media",
       "class": "MediaBinding",
       "prefix": "Media",
       "handles": {
@@ -137,7 +137,7 @@
       "title": "Media Transformations: transforming videos, through a [media] binding."
     },
     {
-      "module": "stream_binding",
+      "module": "stream",
       "class": "StreamBinding",
       "prefix": "Stream",
       "handles": {
@@ -156,7 +156,7 @@
       }
     },
     {
-      "module": "artifacts_binding",
+      "module": "artifacts",
       "class": "Artifacts",
       "prefix": "Artifacts",
       "handles": {
@@ -165,7 +165,7 @@
       "title": "Artifacts: repositories of files, through an [artifacts] binding."
     },
     {
-      "module": "agent_memory_binding",
+      "module": "agent_memory",
       "class": "AgentMemoryNamespace",
       "prefix": "AgentMemory",
       "handles": {
@@ -174,25 +174,25 @@
       "title": "Agent Memory: memory for AI agents, through an [agent_memory] binding."
     },
     {
-      "module": "analytics_sql_binding",
+      "module": "analytics_sql",
       "class": "AnalyticsSQLBinding",
       "prefix": "AnalyticsSQL",
       "title": "Analytics Engine SQL: querying datasets, through an analytics SQL binding."
     },
     {
-      "module": "pipeline_binding",
+      "module": "pipeline",
       "class": "cloudflare:pipelines.Pipeline",
       "prefix": "cloudflare:pipelines.Pipeline",
       "title": "Pipelines: sending records to a pipeline, through a [pipelines] binding."
     },
     {
-      "module": "hello_world_binding",
+      "module": "hello_world",
       "class": "HelloWorldBinding",
       "prefix": "HelloWorld",
       "title": "Hello World: the example binding of the Workers runtime, through a [hello_world] binding (handy to test the generator)."
     },
     {
-      "module": "container_binding",
+      "module": "container",
       "class": "Container",
       "prefix": "Container",
       "handles": {

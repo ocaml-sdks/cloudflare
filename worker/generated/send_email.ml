@@ -257,7 +257,7 @@ let send_message t message =
   Lwt.map
     (fun r -> (Cloudflare_js.decode ~what:"SendEmail.send" Send_result.jsont) r)
     (Cloudflare_js.call ~what:"SendEmail.send" t "send"
-       (Cloudflare_js.args [ Some (Email_message.to_any message) ]))
+       (Cloudflare_js.args [ Some (Cloudflare_email_message.to_any message) ]))
 
 let send t builder =
   Lwt.map

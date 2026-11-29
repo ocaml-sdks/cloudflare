@@ -4,7 +4,7 @@
 (executable
  (name worker)
  (modes js wasm)
- (libraries cloudflare_worker cloudflare_worker_generated cloudflare_tail jsont jsont.bytesrw js_of_ocaml
+ (libraries cloudflare_worker cloudflare_worker_bindings cloudflare_tail jsont jsont.bytesrw js_of_ocaml
   (select worker.ml from
    (cloudflare_worker_eio_bindings cloudflare_worker_eio js_of_ocaml-eio -> worker.real.ml)
    (-> worker.missing.ml)))

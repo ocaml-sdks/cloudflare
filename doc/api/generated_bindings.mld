@@ -2,33 +2,33 @@
 
 Bindings to Workers runtime APIs, generated from the runtime's TypeScript declarations.
 
-[cfgen-workers] ([gen/gen-workers.sh]) generates bindings from the Workers runtime's TypeScript declarations ([gen/workers/types/runtime.d.ts], extracted to JSON by [gen/workers/extract/extract.mjs]). [gen/workers/bindings.json] lists the modules; they are committed in [worker/generated/] ([cloudflare-worker.generated]). There are 19 of them:
+[cfgen-workers] ([gen/gen-workers.sh]) generates bindings from the Workers runtime's TypeScript declarations ([gen/workers/types/runtime.d.ts], extracted to JSON by [gen/workers/extract/extract.mjs]). [gen/workers/bindings.json] lists the modules; they are committed in [worker/generated/] ([cloudflare-worker.bindings]). There are 19 of them:
 
 {t
 | Module | Binding |
 |---|---|
-| [Vectorize_binding] | Vectorize |
-| [Hyperdrive_binding] | Hyperdrive |
-| [Workflow_binding] ([Instance]) | Workflows |
-| [Secrets_store_binding] | Secrets Store |
-| [Send_email_binding] | Email (sending) |
-| [Images_binding] ([Hosted], [Handle], [Transformer], [Transformation_result]) | Images |
-| [Browser_run_binding] | Browser Rendering |
-| [Dispatch_namespace_binding] | Workers for Platforms |
-| [Ai_search_binding] ([Instance], [Items], [Item], [Jobs], [Job]) | AI Search |
-| [Media_binding] ([Transformer], [Generator], [Result]) | Media Transformations |
-| [Stream_binding] ([Videos], [Video_handle], [Captions], [Downloads], [Watermarks]) | Stream |
-| [Artifacts_binding] ([Repo]) | Artifacts |
-| [Agent_memory_binding] ([Profile]) | Agent Memory |
-| [Analytics_sql_binding] | Analytics Engine SQL |
-| [Pipeline_binding] | Pipelines |
-| [Hello_world_binding] | the runtime's example binding |
-| [Container_binding] ([Exec_process]) | Containers ([Cloudflare_durable_object.State.container]) |
-| [Incoming_email] | a received email ([Cloudflare_email.handle]) |
-| [Trace_item] | what a tail Worker receives ([Cloudflare_tail.handle]) |
+| [Cloudflare_worker_bindings.Vectorize] | Vectorize |
+| [Cloudflare_worker_bindings.Hyperdrive] | Hyperdrive |
+| [Cloudflare_worker_bindings.Workflow] ([Instance]) | Workflows |
+| [Cloudflare_worker_bindings.Secrets_store] | Secrets Store |
+| [Cloudflare_worker_bindings.Send_email] | Email (sending) |
+| [Cloudflare_worker_bindings.Images] ([Hosted], [Handle], [Transformer], [Transformation_result]) | Images |
+| [Cloudflare_worker_bindings.Browser_run] | Browser Rendering |
+| [Cloudflare_worker_bindings.Dispatch_namespace] | Workers for Platforms |
+| [Cloudflare_worker_bindings.Ai_search] ([Instance], [Items], [Item], [Jobs], [Job]) | AI Search |
+| [Cloudflare_worker_bindings.Media] ([Transformer], [Generator], [Result]) | Media Transformations |
+| [Cloudflare_worker_bindings.Stream] ([Videos], [Video_handle], [Captions], [Downloads], [Watermarks]) | Stream |
+| [Cloudflare_worker_bindings.Artifacts] ([Repo]) | Artifacts |
+| [Cloudflare_worker_bindings.Agent_memory] ([Profile]) | Agent Memory |
+| [Cloudflare_worker_bindings.Analytics_sql] | Analytics Engine SQL |
+| [Cloudflare_worker_bindings.Pipeline] | Pipelines |
+| [Cloudflare_worker_bindings.Hello_world] | the runtime's example binding |
+| [Cloudflare_worker_bindings.Container] ([Exec_process]) | Containers ([Cloudflare_durable_object.State.container]) |
+| [Cloudflare_worker_bindings.Incoming_email] | a received email ([Cloudflare_email.handle]) |
+| [Cloudflare_worker_bindings.Trace_item] | what a tail Worker receives ([Cloudflare_tail.handle]) |
 }
 
-[cfgen-env] reads [bindings.json] too, so every generated binding (including submodules, e.g. [Ai_search_binding.Instance] for an [ai_search] binding) gets its OCaml type in [env.mli].
+[cfgen-env] reads [bindings.json] too, so every generated binding (including submodules, e.g. [Cloudflare_worker_bindings.Ai_search.Instance] for an [ai_search] binding) gets its OCaml type in [env.mli].
 
 {ul
 {- {b Data types:} [Ts_schema] converts TypeScript types to JSON Schema, and the REST API's normaliser and emitter turn them into OCaml types with jsont codecs. This handles interfaces, type literals, intersections, [Partial]/[Pick]/[Omit], [Exclude], [Record], generics (instantiated in place), and unions (tagged, untagged, or enums).
@@ -38,15 +38,15 @@ Bindings to Workers runtime APIs, generated from the runtime's TypeScript declar
 {- {b Classes:} each listed class becomes an abstract type [t], with its properties as getters and its methods as functions. A promise becomes [Lwt.t], an optional parameter becomes [?label], and [T | null] becomes [option].
 
 {ul
-{- Other listed classes become submodules (e.g. [Workflow_binding.Instance]).}
+{- Other listed classes become submodules (e.g. [Cloudflare_worker_bindings.Workflow.Instance]).}
 {- Other objects with methods are raw JS values.}
 {- Submodules come in dependency order. A cyclic reference, or one from a submodule to the main class, is a raw JS value.}}}
-{- {b Externals:} types that already have OCaml bindings are used as is: [Fetcher] ([Cloudflare_worker.Service]), [Response], [Request] ([Cloudflare_worker]), [ReadableStream] ([Cloudflare_stream]), [EmailMessage] ([Email_message]), and [Socket] ([Cloudflare_socket], e.g. for [Hyperdrive_binding.connect]).}
+{- {b Externals:} types that already have OCaml bindings are used as is: [Fetcher] ([Cloudflare_worker.Service]), [Response], [Request] ([Cloudflare_worker]), [ReadableStream] ([Cloudflare_stream]), [EmailMessage] ([Cloudflare_email_message]), and [Socket] ([Cloudflare_socket], e.g. for [Cloudflare_worker_bindings.Hyperdrive.connect]).}
 {- {b Overloads:} ["overloads"] gives each signature of a method a name, or skips it ([null]). For example, Browser Rendering's [quickAction(action: "pdf", …)] becomes [pdf], [screenshot], ….
 
 {ul
 {- A parameter whose type is a single string literal is passed as a constant, not exposed.}
-{- [SendEmail.send] exposes both the builder form ([send]) and the raw [Email_message.t] form ([send_message], constructed with [Email_message.make]).}}}
+{- [SendEmail.send] exposes both the builder form ([send]) and the raw [Cloudflare_email_message.t] form ([send_message], constructed with [Cloudflare_email_message.make]).}}}
 {- {b Bytes:} [ArrayBuffer], [ArrayBufferView] and [Uint8Array] values are OCaml strings ([Cloudflare_js.bytes_jsont]): [decode] accepts [ArrayBuffer]s, typed arrays and [DataView]s, and [encode] produces a JS [Uint8Array].}
 {- {b Promise-typed properties} (e.g. [ExecProcess.exitCode]) are Lwt getters.}
 {- {b Getters:} objects of runtime classes often keep their properties as getters on the prototype, which [JSON.stringify] skips: a container exec's [exitCode] decoded as 0 through lenient decoding. So [Cloudflare_js.decode] copies prototype getters into plain objects first.}

@@ -1,7 +1,7 @@
 (* A tail Worker: records what it receives from the Worker it tails
    (producer/), in KV; GET /last shows it. *)
 module W = Cloudflare_worker
-module T = Trace_item
+module T = Cloudflare_worker_bindings.Trace_item
 
 let describe (item : T.t) =
   Printf.sprintf "script %s, outcome %s, event %s, logs [%s], exceptions [%s]"

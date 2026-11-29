@@ -7,14 +7,14 @@ let handle f =
        (Js.Unsafe.callback_with_arity 3 (fun (msg : J.any) (env : J.any) (ctx : J.any) ->
             Cloudflare_stream.promise_of_lwt
               (Lwt.catch
-                 (fun () -> f (Incoming_email.of_any msg) env (Cloudflare_worker.Exports.ctx_of_any ctx))
+                 (fun () -> f (Cloudflare_worker_bindings.Incoming_email.of_any msg) env (Cloudflare_worker.Exports.ctx_of_any ctx))
                  (fun e ->
                    ignore
                      (J.meth_call (Js.Unsafe.get Js.Unsafe.global "console") "error"
                         [| J.js_str ("Uncaught exception in email handler: " ^ Printexc.to_string e) |]);
                    Lwt.fail e)))))
 
-let js_headers m = Incoming_email.headers m
+let js_headers m = Cloudflare_worker_bindings.Incoming_email.headers m
 
 let header m name =
   J.opt J.str (J.meth_call (js_headers m) "get" [| J.js_str name |])
@@ -25,7 +25,7 @@ let headers m =
     (fun pair -> match J.list pair with [ k; v ] -> (J.str k, J.str v) | _ -> assert false)
     (J.list (Js.Unsafe.fun_call (Js.Unsafe.get (Js.Unsafe.get Js.Unsafe.global "Array") "from") [| entries |]))
 
-let raw_string m = Cloudflare_stream.to_string (Incoming_email.raw m)
+let raw_string m = Cloudflare_stream.to_string (Cloudflare_worker_bindings.Incoming_email.raw m)
 
 let forward ?headers m rcpt =
   Lwt.bind
@@ -37,4 +37,4 @@ let forward ?headers m rcpt =
                  List.iter (fun (k, v) -> ignore (J.meth_call h "append" [| J.js_str k; J.js_str v |])) l;
                  h))
            headers))
-    (fun headers -> Incoming_email.forward ?headers m rcpt)
+    (fun headers -> Cloudflare_worker_bindings.Incoming_email.forward ?headers m rcpt)

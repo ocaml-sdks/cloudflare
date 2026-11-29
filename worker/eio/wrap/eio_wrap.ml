@@ -123,11 +123,15 @@ let wrap m file =
   print_string (Buffer.contents buf)
 
 (* The rules for the interfaces involving Lwt, sorted by file. An argument is
-   FILE.mli (the module named after the file) or FILE.mli=Module.Path (e.g.
-   a submodule of a library's main module); the target is named after the
-   module's last component. A file given both ways takes the module path
-   (so that it can also be in the rule's %{deps}, to be depended on). *)
-let dune args =
+   FILE.mli (the module named after the file, inside [prefix] if given) or
+   FILE.mli=Module.Path (e.g. a submodule of a library's main module), or
+   FILE.mli=Module.Path:name, to name the target (on a clash). A
+   file given both ways takes the module path (so that it can also be in the
+   rule's %{deps}, to be depended on). The target is named after the
+   module's last component, without a [Cloudflare_] prefix: the wrapping
+   library's name says what it is (e.g. Cloudflare_worker_eio_bindings.Vectorize,
+   Cloudflare_worker_eio_bindings.Html_rewriter). *)
+let dune ?prefix args =
   let parsed =
     List.map
       (fun a ->
@@ -136,10 +140,23 @@ let dune args =
         | None -> (a, None))
       args
   in
+  let mapping file = List.find_map (fun (f, m) -> if f = file then m else None) parsed in
   let module_of file =
-    match List.find_map (fun (f, m) -> if f = file then m else None) parsed with
-    | Some m -> m
-    | None -> module_name file
+    match mapping file with
+    | Some m -> ( match String.index_opt m ':' with Some i -> String.sub m 0 i | None -> m)
+    | None -> ( match prefix with Some p -> p ^ "." ^ module_name file | None -> module_name file)
+  in
+  let name_of file =
+    match mapping file with
+    | Some m -> ( match String.index_opt m ':' with Some i -> Some (String.sub m (i + 1) (String.length m - i - 1)) | None -> None)
+    | None -> None
+  in
+  let target_of m =
+    let last = match List.rev (String.split_on_char '.' m) with l :: _ -> l | [] -> m in
+    let last = String.uncapitalize_ascii last in
+    let pre = "cloudflare_" in
+    let n = String.length pre in
+    if String.length last > n && String.sub last 0 n = pre then String.sub last n (String.length last - n) else last
   in
   let files = List.sort_uniq compare (List.map fst parsed) in
   let entries =
@@ -147,14 +164,13 @@ let dune args =
     |> List.filter (fun f -> signature_has_lwt (parse f))
     |> List.map (fun f ->
            let m = module_of f in
-           let last = match List.rev (String.split_on_char '.' m) with l :: _ -> l | [] -> m in
-           (String.uncapitalize_ascii last, f, m))
+           ((match name_of f with Some n -> n | None -> target_of m), f, m))
   in
   let seen = Hashtbl.create 16 in
   List.iter
     (fun (base, f, _) ->
       if Hashtbl.mem seen base then (
-        Printf.eprintf "eio_wrap: duplicate target %s_eio.ml (for %s)\n" base f;
+        Printf.eprintf "eio_wrap: duplicate target %s.ml (for %s)\n" base f;
         exit 2);
       Hashtbl.add seen base ())
     entries;
@@ -162,14 +178,16 @@ let dune args =
   List.iter
     (fun (base, f, m) ->
       Printf.printf
-        "\n(rule\n (target %s_eio.ml)\n (deps %s)\n (action\n  (with-stdout-to %%{target}\n   (run %%{exe:../wrap/eio_wrap.exe} %s %%{deps}))))\n"
+        "\n(rule\n (target %s.ml)\n (deps %s)\n (action\n  (with-stdout-to %%{target}\n   (run %%{exe:../wrap/eio_wrap.exe} %s %%{deps}))))\n"
         base f m)
     entries
 
 let () =
   match Array.to_list Sys.argv with
+  | _ :: "--dune" :: "--prefix" :: prefix :: files -> dune ~prefix files
   | _ :: "--dune" :: files -> dune files
   | [ _; m; file ] -> wrap m file
   | _ ->
-      prerr_endline "usage: eio_wrap Module.Path FILE.mli | eio_wrap --dune (FILE.mli | FILE.mli=Module.Path)...";
+      prerr_endline
+        "usage: eio_wrap Module.Path FILE.mli | eio_wrap --dune [--prefix Module] (FILE.mli | FILE.mli=Module.Path)...";
       exit 2

@@ -1,6 +1,9 @@
 ; The rest of the Workers API in direct style, with Eio: the generated
 ; bindings (../../generated) and the hand-written ones, wrapped by eio-wrap
-; (../wrap): Foo_eio is Foo with direct-style functions. The rules are in
+; (../wrap): Cloudflare_worker_eio_bindings.Vectorize is
+; Cloudflare_worker_bindings.Vectorize with direct-style functions, and
+; likewise Html_rewriter, Email, Tail, Rate_limit, ... (Workflow_entrypoint
+; for Cloudflare_workflow, Workflow being the binding). The rules are in
 ; dune.inc, which eio-wrap derives from the interfaces: `dune build
 ; @runtest` checks it, `dune promote` updates it (e.g. after
 ; gen/gen-workers.sh adds a binding). Optional: needs js_of_ocaml-eio.
@@ -9,9 +12,8 @@
  (name cloudflare_worker_eio_bindings)
  (public_name cloudflare-worker.eio.bindings)
  (optional)
- (wrapped false)
- (libraries cloudflare_worker_eio cloudflare_worker_generated html_rewriter cloudflare_workflow cloudflare_email
-  cloudflare_tail lwt))
+ (libraries cloudflare_worker_eio cloudflare_worker cloudflare_worker_bindings cloudflare_html_rewriter
+  cloudflare_workflow cloudflare_email cloudflare_tail lwt))
 
 (include dune.inc)
 
@@ -19,7 +21,7 @@
  (target dune.inc.gen)
  (deps
   (glob_files ../../generated/*.mli)
-  ../../html_rewriter/html_rewriter.mli
+  ../../html_rewriter/cloudflare_html_rewriter.mli
   ../../workflow/cloudflare_workflow.mli
   ../../email/cloudflare_email.mli
   ../../tail/cloudflare_tail.mli
@@ -27,7 +29,10 @@
  (action
   (with-stdout-to
    %{target}
-   (run %{exe:../wrap/eio_wrap.exe} --dune %{deps} ../../rate_limit.mli=Cloudflare_worker.Rate_limit))))
+   (run %{exe:../wrap/eio_wrap.exe} --dune --prefix Cloudflare_worker_bindings %{deps}
+    ../../html_rewriter/cloudflare_html_rewriter.mli=Cloudflare_html_rewriter
+    ../../workflow/cloudflare_workflow.mli=Cloudflare_workflow:workflow_entrypoint ../../email/cloudflare_email.mli=Cloudflare_email
+    ../../tail/cloudflare_tail.mli=Cloudflare_tail ../../rate_limit.mli=Cloudflare_worker.Rate_limit))))
 
 (rule
  (alias runtest)

@@ -23,4 +23,4 @@ val call_js : t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.U
 
 val to_any : t -> Js_of_ocaml.Js.Unsafe.any
 val of_any : Js_of_ocaml.Js.Unsafe.any -> t
-(** E.g. a Worker of a dispatch namespace ([Dispatch_namespace_binding.get]). *)
+(** E.g. a Worker of a dispatch namespace ([Cloudflare_worker_bindings.Dispatch_namespace.get]). *)

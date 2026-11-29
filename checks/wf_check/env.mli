@@ -3,6 +3,6 @@
 
 type t = Cloudflare_worker.env
 
-val order : t -> Workflow_binding.t
+val order : t -> Cloudflare_worker_bindings.Workflow.t
 (** Workflows [ORDER]. *)
 

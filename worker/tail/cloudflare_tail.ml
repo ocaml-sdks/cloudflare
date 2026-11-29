@@ -8,7 +8,7 @@ let handle f =
             Cloudflare_stream.promise_of_lwt
               (Lwt.catch
                  (fun () ->
-                   f (List.map Trace_item.of_any (J.list events)) env (Cloudflare_worker.Exports.ctx_of_any ctx))
+                   f (List.map Cloudflare_worker_bindings.Trace_item.of_any (J.list events)) env (Cloudflare_worker.Exports.ctx_of_any ctx))
                  (fun e ->
                    ignore
                      (J.meth_call (Js.Unsafe.get Js.Unsafe.global "console") "error"

@@ -1,6 +1,6 @@
 (** Outgoing TCP connections from a Worker ([connect] from
     [cloudflare:sockets]), with Lwt: e.g. to a database, or to Hyperdrive
-    ([Hyperdrive_binding.connect]).
+    ([Cloudflare_worker_bindings.Hyperdrive.connect]).
 
     {[
       let s = Cloudflare_socket.connect "db.example.com:5432" in

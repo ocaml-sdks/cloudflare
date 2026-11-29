@@ -2,5 +2,5 @@
 
 type t = Cloudflare_worker.env
 
-let order env = Workflow_binding.of_env env "ORDER"
+let order env = Cloudflare_worker_bindings.Workflow.of_env env "ORDER"
 

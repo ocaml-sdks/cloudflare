@@ -113,7 +113,7 @@ type t
 
 val to_any : t -> Js_of_ocaml.Js.Unsafe.any
 val of_any : Js_of_ocaml.Js.Unsafe.any -> t
-val send_message : t -> Email_message.t -> Send_result.t Lwt.t
+val send_message : t -> Cloudflare_email_message.t -> Send_result.t Lwt.t
 val send : t -> Message_builder.t -> Send_result.t Lwt.t
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t

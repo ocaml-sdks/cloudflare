@@ -91,7 +91,7 @@ module State : sig
   val wait_until : t -> (unit -> unit) -> unit
   (** Run [f] in a new group of fibers, kept running after the event. *)
 
-  val container : t -> Container_binding.t option
+  val container : t -> Cloudflare_worker_bindings.Container.t option
 
   val block_concurrency_while : t -> (unit -> 'a) -> 'a
   (** Deliver no other event to the object until [f ()] returns. From a

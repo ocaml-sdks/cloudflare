@@ -2,19 +2,19 @@
 
 type t = Cloudflare_worker.env
 
-let hyperdrive env = Hyperdrive_binding.of_env env "HYPERDRIVE"
+let hyperdrive env = Cloudflare_worker_bindings.Hyperdrive.of_env env "HYPERDRIVE"
 
-let email env = Send_email_binding.of_env env "EMAIL"
+let email env = Cloudflare_worker_bindings.Send_email.of_env env "EMAIL"
 
-let api_key env = Secrets_store_binding.of_env env "API_KEY"
+let api_key env = Cloudflare_worker_bindings.Secrets_store.of_env env "API_KEY"
 
-let artifacts env = Artifacts_binding.of_env env "ARTIFACTS"
+let artifacts env = Cloudflare_worker_bindings.Artifacts.of_env env "ARTIFACTS"
 
-let hello env = Hello_world_binding.of_env env "HELLO"
+let hello env = Cloudflare_worker_bindings.Hello_world.of_env env "HELLO"
 
-let images env = Images_binding.of_env env "IMAGES"
+let images env = Cloudflare_worker_bindings.Images.of_env env "IMAGES"
 
-let stream env = Stream_binding.of_env env "STREAM"
+let stream env = Cloudflare_worker_bindings.Stream.of_env env "STREAM"
 
-let pipeline env = Pipeline_binding.of_env env "PIPELINE"
+let pipeline env = Cloudflare_worker_bindings.Pipeline.of_env env "PIPELINE"
 

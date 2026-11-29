@@ -254,7 +254,7 @@ let reply_message t message =
          Send_result.jsont)
         r)
     (Cloudflare_js.call ~what:"ForwardableEmailMessage.reply" t "reply"
-       (Cloudflare_js.args [ Some (Email_message.to_any message) ]))
+       (Cloudflare_js.args [ Some (Cloudflare_email_message.to_any message) ]))
 
 let reply t builder =
   Lwt.map

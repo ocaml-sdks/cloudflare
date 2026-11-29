@@ -89,7 +89,7 @@ Stateful and long-running Workers, and calls between Workers.
 {- Step results go through their codecs, because on replay the runtime returns the stored result instead of running the step again. Outside steps, the function must be deterministic.}}}
 {- {b Failing for good:} raising [Non_retryable msg] fails the instance at once (the runtime's [NonRetryableError]), also when a step raises it.}
 {- {b Exporting:} like Durable Objects, the class must be exported: [worker-bundle --workflow Order].}
-{- {b Instances} are created and managed through the generated [Workflow_binding].}
+{- {b Instances} are created and managed through the generated [Cloudflare_worker_bindings.Workflow].}
 {- [checks/wf_check] (driven by [run.sh] against [wrangler dev]) checks, under both compilers:
 
 {ul
@@ -102,7 +102,7 @@ Stateful and long-running Workers, and calls between Workers.
 
 {1 Containers}
 
-A Durable Object class declared with [[[containers]]] has a container: [Cloudflare_durable_object.State.container] gives a [Container_binding.t] (generated), with which to:
+A Durable Object class declared with [[[containers]]] has a container: [Cloudflare_durable_object.State.container] gives a [Cloudflare_worker_bindings.Container.t] (generated), with which to:
 
 {ul
 {- start it, or stop it with [destroy];}

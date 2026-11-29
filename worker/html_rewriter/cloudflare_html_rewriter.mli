@@ -3,7 +3,7 @@
 
     {[
       let rewrite response =
-        Html_rewriter.(
+        Cloudflare_html_rewriter.(
           create ()
           |> on "a[href^='http:']" ~element:(fun a ->
                  Element.set_attribute a "rel" "nofollow";

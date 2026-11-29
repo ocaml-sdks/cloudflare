@@ -15,7 +15,7 @@ let content_args ?(strings_only = false) = function
   | Text s -> [| J.js_str s; html_option false |]
   | Html s -> [| J.js_str s; html_option true |]
   | Stream { stream; html } ->
-      if strings_only then invalid_arg "Html_rewriter: stream content is not allowed here";
+      if strings_only then invalid_arg "Cloudflare_html_rewriter: stream content is not allowed here";
       [| Cloudflare_stream.to_any stream; html_option html |]
 
 let call o m args = J.sync ~what:("HTMLRewriter " ^ m) (fun () -> ignore (J.meth_call o m args))

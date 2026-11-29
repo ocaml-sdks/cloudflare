@@ -5,7 +5,7 @@
    /delete    delete the three vectors *)
 open Lwt.Syntax
 module W = Cloudflare_worker
-module V = Vectorize_binding
+module V = Cloudflare_worker_bindings.Vectorize
 
 let json s = Result.get_ok (Jsont_bytesrw.decode_string Jsont.json s)
 let show j = Result.get_ok (Jsont_bytesrw.encode_string Jsont.json j)

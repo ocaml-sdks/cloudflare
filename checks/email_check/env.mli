@@ -6,6 +6,6 @@ type t = Cloudflare_worker.env
 val kv : t -> Cloudflare_worker.Kv.t
 (** KV namespace [KV]. *)
 
-val send : t -> Send_email_binding.t
+val send : t -> Cloudflare_worker_bindings.Send_email.t
 (** Email [SEND]. *)
 

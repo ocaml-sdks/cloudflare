@@ -137,8 +137,8 @@ let () =
   conditional reads, writes with options, and multipart uploads (`R2`).
 - **The rest of the Workers API:** `cloudflare-worker.eio.bindings` has
   a direct-style version of each module whose functions use Lwt: of the
-  generated bindings (`Vectorize_binding_eio`, `Workflow_binding_eio`,
-  `Hyperdrive_binding_eio`, …) and of `Html_rewriter`,
+  generated bindings (`Cloudflare_worker_eio_bindings.Vectorize`, `Cloudflare_worker_eio_bindings.Workflow`,
+  `Cloudflare_worker_eio_bindings.Hyperdrive`, …) and of `Cloudflare_html_rewriter`,
   `Cloudflare_workflow` (Workflows written in OCaml), `Cloudflare_email`,
   `Cloudflare_tail` and `Cloudflare_worker.Rate_limit`. `Foo_eio` is `Foo` with its
   types, where each function returning `'a Lwt.t` returns `'a`, and each
@@ -231,7 +231,7 @@ let () =
 
 ## HTMLRewriter
 
-`Html_rewriter` (`cloudflare-worker.html-rewriter`) rewrites HTML as it
+`Cloudflare_html_rewriter` (`cloudflare-worker.html-rewriter`) rewrites HTML as it
 streams through a Worker:
 - `create () |> on selector ~element ~comments ~text |> on_document
   ~doctype ~comments ~text ~end_ |> transform response`;
@@ -260,12 +260,12 @@ callback-based, which `cfgen-workers` does not translate.
 
 - **Receiving:** `Cloudflare_email.handle (fun msg env ctx -> …)`
   registers the Worker's `email` handler.
-  - Messages are `Incoming_email.t` (generated): `from`, `to_`, `raw`,
+  - Messages are `Cloudflare_worker_bindings.Incoming_email.t` (generated): `from`, `to_`, `raw`,
     `set_reject`, `forward`, `reply` (with a builder) and `reply_message`.
   - `Cloudflare_email` adds `header`, `headers`, `raw_string`, and
     `forward ?headers`.
-- **Sending:** `Send_email_binding.send` (a builder) or `send_message` (an
-  `Email_message.t`, a raw message). `Email_message.make` constructs the
+- **Sending:** `Cloudflare_worker_bindings.Send_email.send` (a builder) or `send_message` (an
+  `Cloudflare_email_message.t`, a raw message). `Cloudflare_email_message.make` constructs the
   runtime's `EmailMessage` class: the entry point imports it from
   `cloudflare:email`, since OCaml can't import modules.
 - `checks/email_check` checks, under both compilers, with messages
@@ -281,7 +281,7 @@ callback-based, which `cfgen-workers` does not translate.
 
 `Cloudflare_tail.handle (fun items env ctx -> …)` registers the `tail`
 handler of a Worker named in another Worker's `tail_consumers`.
-- After each invocation of that Worker, it receives `Trace_item.t`s
+- After each invocation of that Worker, it receives `Cloudflare_worker_bindings.Trace_item.t`s
   (generated): the event, logs, uncaught exceptions, outcome, CPU and wall
   time.
 - `checks/tail_check` (a JS producer and the OCaml tail Worker in one
@@ -322,7 +322,7 @@ Cloudflare_socket.close s
 - **TLS:** `` ~secure_transport:`On `` from the start, or `` `Starttls ``
   and then `start_tls ?expected_server_hostname`, which returns the new,
   encrypted socket.
-- **Hyperdrive:** `Hyperdrive_binding.connect` returns a
+- **Hyperdrive:** `Cloudflare_worker_bindings.Hyperdrive.connect` returns a
   `Cloudflare_socket.t` (`Socket` is an external of the generated
   bindings).
 - **Failures** are `Cloudflare_lwt.Error (Runtime _)`. A refused
@@ -351,7 +351,7 @@ Cloudflare_socket.close s
   - TLS from the start, and STARTTLS (with `expected_server_hostname`,
     and a wrong one);
   - `start_tls` on a plain socket;
-  - `Hyperdrive_binding.connect`, with a local Hyperdrive configuration
+  - `Cloudflare_worker_bindings.Hyperdrive.connect`, with a local Hyperdrive configuration
     pointing to the echo server (with `sslmode=disable`, the default,
     wrangler dev connects directly, without its proxy).
 

@@ -140,7 +140,7 @@ val forward :
        object}.
     @return A promise that resolves when the email message is forwarded. *)
 
-val reply_message : t -> Email_message.t -> Send_result.t Lwt.t
+val reply_message : t -> Cloudflare_email_message.t -> Send_result.t Lwt.t
 (** Reply to the sender of this email message with a new EmailMessage object.
 
     @param message The reply message.

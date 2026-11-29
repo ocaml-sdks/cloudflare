@@ -3,6 +3,6 @@
 
 type t = Cloudflare_worker.env
 
-val hyperdrive : t -> Hyperdrive_binding.t
+val hyperdrive : t -> Cloudflare_worker_bindings.Hyperdrive.t
 (** Hyperdrive [HYPERDRIVE]. *)
 

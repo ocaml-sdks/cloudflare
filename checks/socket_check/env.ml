@@ -2,5 +2,5 @@
 
 type t = Cloudflare_worker.env
 
-let hyperdrive env = Hyperdrive_binding.of_env env "HYPERDRIVE"
+let hyperdrive env = Cloudflare_worker_bindings.Hyperdrive.of_env env "HYPERDRIVE"
 

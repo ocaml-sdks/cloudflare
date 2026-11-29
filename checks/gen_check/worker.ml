@@ -6,8 +6,8 @@
      decoding, including Float32Array vectors. *)
 open Lwt.Syntax
 module W = Cloudflare_worker
-module V = Vectorize_binding
-module Wf = Workflow_binding
+module V = Cloudflare_worker_bindings.Vectorize
+module Wf = Cloudflare_worker_bindings.Workflow
 
 let line buf fmt = Printf.kbprintf (fun b -> Buffer.add_char b '\n') buf fmt
 let json s = Result.get_ok (Jsont_bytesrw.decode_string Jsont.json s)
@@ -51,13 +51,13 @@ let workflow_mock : Js_of_ocaml.Js.Unsafe.any =
 let check env =
   let buf = Buffer.create 1024 in
   let h = Env.hyperdrive env in
-  line buf "hyperdrive: %s@%s:%.0f/%s (password %d chars), connection string %s" (Hyperdrive_binding.user h)
-    (Hyperdrive_binding.host h) (Hyperdrive_binding.port h) (Hyperdrive_binding.database h)
-    (String.length (Hyperdrive_binding.password h))
-    (if String.starts_with ~prefix:"postgres" (Hyperdrive_binding.connection_string h) then "postgres://…" else "?");
+  line buf "hyperdrive: %s@%s:%.0f/%s (password %d chars), connection string %s" (Cloudflare_worker_bindings.Hyperdrive.user h)
+    (Cloudflare_worker_bindings.Hyperdrive.host h) (Cloudflare_worker_bindings.Hyperdrive.port h) (Cloudflare_worker_bindings.Hyperdrive.database h)
+    (String.length (Cloudflare_worker_bindings.Hyperdrive.password h))
+    (if String.starts_with ~prefix:"postgres" (Cloudflare_worker_bindings.Hyperdrive.connection_string h) then "postgres://…" else "?");
   let* secret =
     Lwt.catch
-      (fun () -> Lwt.map (Printf.sprintf "%S") (Secrets_store_binding.get (Env.api_key env)))
+      (fun () -> Lwt.map (Printf.sprintf "%S") (Cloudflare_worker_bindings.Secrets_store.get (Env.api_key env)))
       (function Cloudflare_lwt.Error (Runtime m) -> Lwt.return ("error: " ^ m) | e -> Lwt.fail e)
   in
   line buf "secrets store: %s" secret;
@@ -128,15 +128,15 @@ let more env =
   let* () =
     attempt buf "hello world" (fun () ->
         let h = Env.hello env in
-        let* () = Hello_world_binding.set h ("hi from OCaml " ^ run) in
-        let+ r = Hello_world_binding.get h in
+        let* () = Cloudflare_worker_bindings.Hello_world.set h ("hi from OCaml " ^ run) in
+        let+ r = Cloudflare_worker_bindings.Hello_world.get h in
         line buf "hello world: get after set: %S (run matches: %b)" r.value
           (String.ends_with ~suffix:run r.value))
   in
   let* () =
     attempt buf "send email" (fun () ->
         let+ r =
-          Send_email_binding.send (Env.email env)
+          Cloudflare_worker_bindings.Send_email.send (Env.email env)
             { from = String "sender@example.com"; subject = "Hello from OCaml"; reply_to = None; headers = None;
               text = Some "Sent through the generated binding."; html = None; attachments = None;
               to_ = Some (String "recipient@example.com"); cc = None; bcc = None }
@@ -145,35 +145,35 @@ let more env =
   in
   let* () =
     attempt buf "pipeline" (fun () ->
-        let+ () = Pipeline_binding.send (Env.pipeline env) [ json {|{"event":"click","n":1}|}; json {|{"event":"view"}|} ] in
+        let+ () = Cloudflare_worker_bindings.Pipeline.send (Env.pipeline env) [ json {|{"event":"click","n":1}|}; json {|{"event":"view"}|} ] in
         line buf "pipeline: sent 2 records")
   in
   let* () =
     attempt buf "artifacts" (fun () ->
         let a = Env.artifacts env in
         let name = "repo-" ^ run in
-        let* c = Artifacts_binding.create a name in
-        let* repo = Artifacts_binding.get a name in
-        let* info = Artifacts_binding.Repo.info repo in
-        let* l = Artifacts_binding.list a in
-        let* d = Artifacts_binding.delete a name in
+        let* c = Cloudflare_worker_bindings.Artifacts.create a name in
+        let* repo = Cloudflare_worker_bindings.Artifacts.get a name in
+        let* info = Cloudflare_worker_bindings.Artifacts.Repo.info repo in
+        let* l = Cloudflare_worker_bindings.Artifacts.list a in
+        let* d = Cloudflare_worker_bindings.Artifacts.delete a name in
         line buf "artifacts: created with the right name %s (default branch %s), info name %s, listed %b, deleted %b" (c.name = name |> string_of_bool)
           c.default_branch (if info.name = name then "matches" else info.name)
-          (List.exists (fun (r : Artifacts_binding.Repo_list_result_repos_item.t) -> r.name = name) l.repos)
+          (List.exists (fun (r : Cloudflare_worker_bindings.Artifacts.Repo_list_result_repos_item.t) -> r.name = name) l.repos)
           d;
         Lwt.return_unit)
   in
   let* () =
     attempt buf "stream" (fun () ->
         let s = Env.stream env in
-        let* videos = Stream_binding.Videos.list (Stream_binding.videos s) in
-        let+ marks = Stream_binding.Watermarks.list (Stream_binding.watermarks s) in
+        let* videos = Cloudflare_worker_bindings.Stream.Videos.list (Cloudflare_worker_bindings.Stream.videos s) in
+        let+ marks = Cloudflare_worker_bindings.Stream.Watermarks.list (Cloudflare_worker_bindings.Stream.watermarks s) in
         line buf "stream: %d videos, %d watermarks" (List.length videos) (List.length marks))
   in
   let* () =
     attempt buf "images" (fun () ->
-        let+ i = Images_binding.info (Env.images env) (Cloudflare_stream.of_string one_pixel_png) in
-        line buf "images: info of a 1x1 PNG: %s" (Result.get_ok (Jsont_bytesrw.encode_string Images_binding.Info_response.jsont i)))
+        let+ i = Cloudflare_worker_bindings.Images.info (Env.images env) (Cloudflare_stream.of_string one_pixel_png) in
+        line buf "images: info of a 1x1 PNG: %s" (Result.get_ok (Jsont_bytesrw.encode_string Cloudflare_worker_bindings.Images.Info_response.jsont i)))
   in
   Lwt.return (Buffer.contents buf)
 

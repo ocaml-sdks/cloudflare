@@ -9,7 +9,7 @@
                     addresses, start_tls on a plain socket
    /localhost?port=P  "localhost:P" instead of "127.0.0.1:P"
    /tls?port=P      TLS from the start (port P + 2), and STARTTLS (port P)
-   /hyperdrive      Hyperdrive_binding.connect (local: the echo server) *)
+   /hyperdrive      Cloudflare_worker_bindings.Hyperdrive.connect (local: the echo server) *)
 open Lwt.Syntax
 module W = Cloudflare_worker
 module S = Cloudflare_socket
@@ -161,7 +161,7 @@ let tls port =
   Lwt.return (Buffer.contents buf)
 
 let hyperdrive env =
-  let s = Hyperdrive_binding.connect (Env.hyperdrive env) in
+  let s = Cloudflare_worker_bindings.Hyperdrive.connect (Env.hyperdrive env) in
   let* back = round_trip s "through Hyperdrive" in
   let* () = S.close s in
   Lwt.return (Printf.sprintf "hyperdrive: read back %S\n" back)

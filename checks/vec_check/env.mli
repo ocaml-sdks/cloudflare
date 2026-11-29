@@ -3,6 +3,6 @@
 
 type t = Cloudflare_worker.env
 
-val vec : t -> Vectorize_binding.t
+val vec : t -> Cloudflare_worker_bindings.Vectorize.t
 (** Vectorize index (v2) [VEC]. *)
 

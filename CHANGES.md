@@ -79,7 +79,11 @@ First release.
   (`cfgen-workers`): Vectorize, Hyperdrive, Workflows, Secrets Store,
   Images, Browser Rendering, Workers for Platforms, AI Search, Media,
   Stream, Artifacts, Agent Memory, Analytics Engine SQL, Pipelines,
-  Containers, and more.
+  Containers, and more, as `Cloudflare_worker_bindings.Vectorize` and so on
+  (`cloudflare-worker.bindings`); in direct style with Eio,
+  `Cloudflare_worker_eio_bindings.Vectorize`. Every module the packages
+  install is prefixed (`Cloudflare_html_rewriter`,
+  `Cloudflare_email_message`, ...).
 - `cloudflare-worker.eio`: Workers and Durable Objects in direct style,
   with Eio: handlers, bindings, REST, streams, TCP sockets, WebSockets,
   the Cache API, RPC and service bindings, AI streaming;

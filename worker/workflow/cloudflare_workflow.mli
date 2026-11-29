@@ -16,7 +16,7 @@
     The class must also be declared in the wrangler configuration
     ([[[workflows]]], with [class_name]) and exported by the bundle:
     [worker-bundle --workflow Order ...]. Instances are created and managed
-    through a Workflow binding ([Workflow_binding]).
+    through a Workflow binding ([Cloudflare_worker_bindings.Workflow]).
 
     {b Replay.} After a sleep, an event or a restart, the runtime runs the
     function again from the start: steps that completed return their
@@ -64,7 +64,7 @@ module Step : sig
 
   val wait_for_event : ?timeout:string -> t -> string -> type_:string -> 'a Jsont.t -> 'a event Lwt.t
   (** Wait for an event of type [type_], sent with
-      [Workflow_binding.Instance.send_event]. On timeout (default 24
+      [Cloudflare_worker_bindings.Workflow.Instance.send_event]. On timeout (default 24
       hours), [Cloudflare_lwt.Error (Runtime _)]. *)
 end
 

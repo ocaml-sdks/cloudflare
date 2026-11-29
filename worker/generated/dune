@@ -2,9 +2,8 @@
 ; gen/workers/types/runtime.json); do not edit the .ml/.mli files.
 
 (library
- (name cloudflare_worker_generated)
- (public_name cloudflare-worker.generated)
- (wrapped false)
+ (name cloudflare_worker_bindings)
+ (public_name cloudflare-worker.bindings)
  (flags
   (:standard -w -27-33))
- (libraries email_message cloudflare_socket cloudflare_js cloudflare_runtime cloudflare_worker cloudflare_stream js_of_ocaml lwt jsont))
+ (libraries cloudflare_email_message cloudflare_socket cloudflare_js cloudflare_runtime cloudflare_worker cloudflare_stream js_of_ocaml lwt jsont))

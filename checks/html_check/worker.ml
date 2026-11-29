@@ -2,7 +2,7 @@
    handler; /fail has a handler that raises. *)
 open Lwt.Syntax
 module W = Cloudflare_worker
-open Html_rewriter
+open Cloudflare_html_rewriter
 
 let page =
   {|<!DOCTYPE html>

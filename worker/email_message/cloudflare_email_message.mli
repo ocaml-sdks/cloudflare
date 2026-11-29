@@ -1,6 +1,6 @@
 (** An email to send, as the runtime's [EmailMessage] class (from
     [cloudflare:email]): a sender, a recipient and a raw RFC 5322 message.
-    For [Send_email_binding.send_message] and [Incoming_email.reply]. *)
+    For [Cloudflare_worker_bindings.Send_email.send_message] and [Cloudflare_worker_bindings.Incoming_email.reply]. *)
 
 type t
 

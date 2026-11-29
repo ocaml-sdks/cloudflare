@@ -1,4 +1,4 @@
 (library
- (name html_rewriter)
+ (name cloudflare_html_rewriter)
  (public_name cloudflare-worker.html-rewriter)
  (libraries cloudflare_worker cloudflare_js cloudflare_stream js_of_ocaml lwt))

@@ -2,5 +2,5 @@
 
 type t = Cloudflare_worker.env
 
-let vec env = Vectorize_binding.of_env env "VEC"
+let vec env = Cloudflare_worker_bindings.Vectorize.of_env env "VEC"
 

@@ -1,4 +1,4 @@
 (library
  (name cloudflare_tail)
  (public_name cloudflare-worker.tail)
- (libraries cloudflare_worker_generated cloudflare_worker cloudflare_js cloudflare_stream js_of_ocaml lwt))
+ (libraries cloudflare_worker_bindings cloudflare_worker cloudflare_js cloudflare_stream js_of_ocaml lwt))

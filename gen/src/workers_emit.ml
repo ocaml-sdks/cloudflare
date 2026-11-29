@@ -7,7 +7,7 @@
    declarations (gen/workers/types/runtime.json, from extract.mjs). BINDINGS.json
    lists the modules to generate:
 
-     [{"module": "vectorize_binding", "class": "Vectorize", "prefix": "Vectorize",
+     [{"module": "vectorize", "class": "Vectorize", "prefix": "Vectorize",
        "title": "...", "handles": {"OtherClass": "Submodule"}}, ...]
 
    [class] becomes the module's abstract type [t]; [handles] are other

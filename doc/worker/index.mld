@@ -10,7 +10,7 @@ Worker bindings", and "Services".
 
 {1 Writing Workers}
 
-{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Cloudflare_durable_object Cloudflare_workflow Html_rewriter Cloudflare_email Email_message Cloudflare_tail Cloudflare_socket}
+{!modules: Cloudflare_worker Cloudflare_stream Cloudflare_rpc Cloudflare_durable_object Cloudflare_workflow Cloudflare_html_rewriter Cloudflare_email Cloudflare_email_message Cloudflare_tail Cloudflare_socket}
 
 {1 Built-in bindings}
 
@@ -18,7 +18,7 @@ Worker bindings", and "Services".
 
 {1 Generated bindings}
 
-{!modules: Vectorize_binding Hyperdrive_binding Workflow_binding Secrets_store_binding Send_email_binding Images_binding Browser_run_binding Dispatch_namespace_binding Ai_search_binding Media_binding Stream_binding Artifacts_binding Agent_memory_binding Analytics_sql_binding Pipeline_binding Hello_world_binding Container_binding Incoming_email Trace_item}
+{!modules: Cloudflare_worker_bindings.Vectorize Cloudflare_worker_bindings.Hyperdrive Cloudflare_worker_bindings.Workflow Cloudflare_worker_bindings.Secrets_store Cloudflare_worker_bindings.Send_email Cloudflare_worker_bindings.Images Cloudflare_worker_bindings.Browser_run Cloudflare_worker_bindings.Dispatch_namespace Cloudflare_worker_bindings.Ai_search Cloudflare_worker_bindings.Media Cloudflare_worker_bindings.Stream Cloudflare_worker_bindings.Artifacts Cloudflare_worker_bindings.Agent_memory Cloudflare_worker_bindings.Analytics_sql Cloudflare_worker_bindings.Pipeline Cloudflare_worker_bindings.Hello_world Cloudflare_worker_bindings.Container Cloudflare_worker_bindings.Incoming_email Cloudflare_worker_bindings.Trace_item}
 
 {1 Workers with Eio}
 

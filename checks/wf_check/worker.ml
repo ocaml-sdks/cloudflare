@@ -6,7 +6,7 @@
    /status?id=ID                       its status, output or error *)
 open Lwt.Syntax
 module W = Cloudflare_worker
-module Wf = Workflow_binding
+module Wf = Cloudflare_worker_bindings.Workflow
 module Step = Cloudflare_workflow.Step
 
 type order = { item : string; flaky : bool; fatal : bool }

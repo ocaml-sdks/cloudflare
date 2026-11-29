@@ -40,7 +40,7 @@ let known =
        see [generated] below. wrangler types names every Vectorize binding VectorizeIndex (the beta
        API), not knowing the index's version; indexes created today are v2
        (Vectorize). *)
-    ("VectorizeIndex", ("Vectorize_binding.t", "Vectorize_binding.of_env", "Vectorize index (v2)"));
+    ("VectorizeIndex", ("Cloudflare_worker_bindings.Vectorize.t", "Cloudflare_worker_bindings.Vectorize.of_env", "Vectorize index (v2)"));
     ( "DurableObjectNamespace",
       ("Cloudflare_durable_object.Namespace.t", "Cloudflare_durable_object.Namespace.of_env", "Durable Object namespace") ) ]
 
@@ -53,7 +53,7 @@ let generated file =
     (fun b ->
       match (str "module" b, str "class" b) with
       | Some m, Some cls ->
-          let m = String.capitalize_ascii m in
+          let m = "Cloudflare_worker_bindings." ^ String.capitalize_ascii m in
           let title = Option.value (str "title" b) ~default:cls in
           let what = match String.index_opt title ':' with Some i -> String.sub title 0 i | None -> title in
           (cls, (m ^ ".t", m ^ ".of_env", what))

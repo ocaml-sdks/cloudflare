@@ -1,19 +1,19 @@
 (* The rest of the Workers API in direct style, with Eio
    (cloudflare-worker.eio.bindings: Foo_eio is Foo in direct style).
-   /html                   HTMLRewriter (Html_rewriter_eio), the document of
+   /html                   HTMLRewriter (Cloudflare_worker_eio_bindings.Html_rewriter), the document of
                            checks/html_check, with an Eio sleep in a handler
    /wf/start, /wf/approve?id=, /wf/status?id=
-                           a Workflow written in Eio (Cloudflare_workflow_eio),
-                           driven through Workflow_binding_eio
-   /email-last, /send      an email handler in Eio (Cloudflare_email_eio;
+                           a Workflow written in Eio (Cloudflare_worker_eio_bindings.Workflow_entrypoint),
+                           driven through Cloudflare_worker_eio_bindings.Workflow
+   /email-last, /send      an email handler in Eio (Cloudflare_worker_eio_bindings.Email;
                            deliver with POST /cdn-cgi/local/email), and sending
    /gen                    generated bindings: Hyperdrive, Hello World
    /ratelimit?key=         5 calls against a limit of 3 *)
 
 module W = Cloudflare_worker_eio
-module Wf = Workflow_binding_eio
-module Step = Cloudflare_workflow_eio.Step
-open Html_rewriter_eio
+module Wf = Cloudflare_worker_eio_bindings.Workflow
+module Step = Cloudflare_worker_eio_bindings.Workflow_entrypoint.Step
+open Cloudflare_worker_eio_bindings.Html_rewriter
 
 let page =
   {|<!DOCTYPE html>
@@ -72,7 +72,7 @@ let rewrite () =
 let approval_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "by" Jsont.string ~enc:Fun.id |> Jsont.Object.finish
 
 let () =
-  Cloudflare_workflow_eio.define "Order" ~params:Jsont.string ~output:Jsont.string (fun _env event step ->
+  Cloudflare_worker_eio_bindings.Workflow_entrypoint.define "Order" ~params:Jsont.string ~output:Jsont.string (fun _env event step ->
       let item = event.payload in
       let reserved = Step.do_ step "reserve" Jsont.string (fun _ -> Js_of_ocaml_eio.Eio_js.sleep 0.01; "reserved " ^ item) in
       let flaky =
@@ -87,11 +87,11 @@ let () =
 
 (* An email handler, in direct style. *)
 let () =
-  Cloudflare_email_eio.handle (fun msg env _ctx ->
-      let raw = Cloudflare_email_eio.raw_string msg in
+  Cloudflare_worker_eio_bindings.Email.handle (fun msg env _ctx ->
+      let raw = Cloudflare_worker_eio_bindings.Email.raw_string msg in
       let subject = Option.value (Cloudflare_email.header msg "subject") ~default:"" in
       W.Kv.put (W.Kv.of_env env "KV") "last"
-        (Printf.sprintf "from %s, subject %S, %d bytes read" (Incoming_email.from msg) subject (String.length raw)))
+        (Printf.sprintf "from %s, subject %S, %d bytes read" (Cloudflare_worker_bindings.Incoming_email.from msg) subject (String.length raw)))
 
 let fetch req env _ctx =
   let q k = Option.value ~default:"" (W.Request.query req k) in
@@ -114,7 +114,7 @@ let fetch req env _ctx =
       let s = Wf.Instance.status (Wf.get (wf ()) (q "id")) in
       W.Response.text
         (Printf.sprintf "%s%s%s\n"
-           (Workflow_binding.Instance_status_status.to_string s.status)
+           (Cloudflare_worker_bindings.Workflow.Instance_status_status.to_string s.status)
            (match s.output with Some o -> " " ^ Result.get_ok (Jsont_bytesrw.encode_string Jsont.json o) | None -> "")
            (match s.error with Some e -> Printf.sprintf " %s: %s" e.name e.message | None -> ""))
   | "/email-last" -> W.Response.text (Option.value (W.Kv.get (W.Kv.of_env env "KV") "last") ~default:"nothing yet" ^ "\n")
@@ -125,21 +125,21 @@ let fetch req env _ctx =
             "Message-ID: <cfgen-eio-bindings-check@example.com>"; "Content-Type: text/plain"; ""; "Hello from Eio." ]
       in
       let r =
-        Send_email_binding_eio.send_message (Send_email_binding.of_env env "SEND")
-          (Email_message.make ~from:"sender@example.com" ~to_:"someone@example.com" raw)
+        Cloudflare_worker_eio_bindings.Send_email.send_message (Cloudflare_worker_bindings.Send_email.of_env env "SEND")
+          (Cloudflare_email_message.make ~from:"sender@example.com" ~to_:"someone@example.com" raw)
       in
       W.Response.text (Printf.sprintf "send_message: message id %s\n" (if r.message_id = "" then "empty" else "present"))
   | "/gen" ->
-      let h = Hyperdrive_binding.of_env env "HYPERDRIVE" in
-      let hello = Hello_world_binding.of_env env "HELLO" in
-      Hello_world_binding_eio.set hello "hi from Eio";
-      let r = Hello_world_binding_eio.get hello in
+      let h = Cloudflare_worker_bindings.Hyperdrive.of_env env "HYPERDRIVE" in
+      let hello = Cloudflare_worker_bindings.Hello_world.of_env env "HELLO" in
+      Cloudflare_worker_eio_bindings.Hello_world.set hello "hi from Eio";
+      let r = Cloudflare_worker_eio_bindings.Hello_world.get hello in
       W.Response.text
-        (Printf.sprintf "hyperdrive: %s@%s/%s; hello world: get after set: %S\n" (Hyperdrive_binding.user h)
-           (Hyperdrive_binding.host h) (Hyperdrive_binding.database h) r.value)
+        (Printf.sprintf "hyperdrive: %s@%s/%s; hello world: get after set: %S\n" (Cloudflare_worker_bindings.Hyperdrive.user h)
+           (Cloudflare_worker_bindings.Hyperdrive.host h) (Cloudflare_worker_bindings.Hyperdrive.database h) r.value)
   | "/ratelimit" ->
       let rl = Cloudflare_worker.Rate_limit.of_env env "LIMITER" in
-      let results = List.map (fun _ -> Rate_limit_eio.limit rl (q "key")) [ 1; 2; 3; 4; 5 ] in
+      let results = List.map (fun _ -> Cloudflare_worker_eio_bindings.Rate_limit.limit rl (q "key")) [ 1; 2; 3; 4; 5 ] in
       W.Response.text (Printf.sprintf "rate limit: %s\n" (String.concat " " (List.map string_of_bool results)))
   | _ -> W.Response.text ~status:404 "not found\n"
 

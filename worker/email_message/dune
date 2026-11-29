@@ -1,4 +1,4 @@
 (library
- (name email_message)
+ (name cloudflare_email_message)
  (public_name cloudflare-worker.email-message)
  (libraries cloudflare_js js_of_ocaml))

@@ -7,7 +7,7 @@
 open Lwt.Syntax
 module W = Cloudflare_worker
 module D = Cloudflare_durable_object
-module C = Container_binding
+module C = Cloudflare_worker_bindings.Container
 
 let rec fetch_port port req n =
   Lwt.catch
